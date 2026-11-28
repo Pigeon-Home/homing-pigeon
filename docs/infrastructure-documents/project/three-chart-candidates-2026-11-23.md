@@ -211,6 +211,54 @@ If any figure the recount finds differs from this
 supposition, the panel prints the figure found, and this
 paragraph stands as the record of what was expected.
 
+![Candidate A in a teaching scope: a coverage panel over the finite map's teaching universe of 2,952 enumerated formulas, its ceiling solid at 2,952 because the universe is counted rather than projected, with 2 dated counts standing on the ceiling, the count of 2026-11-23 from the finite map record and the recount of 2026-11-28, each at 2,952 of 2,952 witnessed, the gap at the latest count printed as 0, and the scope printed on the panel's face](../../../assets/security-tokens-squeeze-teaching-panel-2026-11-28.svg)
+
+The recount, run 2026-11-28. The recount matched the
+supposition figure for figure. The domain stands at
+2,952 formulas, split 1, 26, 325 and 2,600 by size. The
+truth table settles 2,853 satisfiable formulas and 99
+unsatisfiable ones. The witness search at the cell
+(1, 1) found a verified witness for every satisfiable
+formula, at 12,945 program runs and 21,669 steps, the
+same cost the finite map's PASS cells report. The finite
+map's grid record recomputes to its published data hash,
+so the first count's anchor holds. The panel's own
+record, produced by the same run, carries data sha256
+d85c014a25ce660e68437c9127916d3d1d11e2c32ebb5d07b3665fce73db684b,
+which also stands on the figure, so the picture and the
+record can be checked against each other. The unit tests
+in runner/tests/test_candidate_a_panel.py pin the
+enumeration, the ids, the settlement, the recount and
+its cost, the anchor hash, and the figure's face, and a
+text extent check at the chart's own width passes: every
+line's estimated extent stands inside the canvas, and
+the 2 point labels stand clear of each other and of the
+ceiling label.
+
+How to read it. The horizontal axis is the date of each
+count, as in the statistics record's snapshots. The
+vertical axis is distinct witnessed formulas, from 0 to
+the universe size, which is printed on the axis. The
+ceiling is solid because the universe is enumerated, not
+projected: the difference from the size axis's ceilings,
+which are rules and stand dashed or dotted there. The
+step between the 2 counts is solid and flat, because
+both counts found the witnessed set complete; a count
+taken later under this same frozen scope would stand as
+a further point, and a count under any other scope
+starts a new panel. The gap is the region between the
+step and the ceiling, and here it carries the number 0:
+at teaching size the squeeze has closed, L = U, and by
+the equality case above this scope's behaviour set is
+characterized exactly at this observation. That the
+first count already stands on the ceiling is the honest
+shape of this universe: it was built small enough to
+check completely, and it was completely checked on the
+day it was defined. The climb a scope counted more than
+once would show is not drawn here, because this universe
+was counted completely at its first count; the panel
+does not borrow a climb it does not have.
+
 ## Candidate B: trajectories
 
 ![Trajectories: a family of panels. The main panel plots normalized Levin cost against scale, with a dotted fixed horizontal bound, A = a + max(c, 0), 2 dashed schematic fates, bounded and escaping, and the running maximum as the precise object; a side panel states the chain rule hinge as implications; a theorem panel keeps rKt and pKt apart as separate randomized measures; an evidence panel holds the finite checks off the axes](../../../assets/security-tokens-trajectories-2026-11-23.svg)

@@ -277,27 +277,29 @@ def render_svg(record):
         'font-family="sans-serif">Candidate A, teaching '
         'scope: a coverage curve over a fixed finite '
         'universe</text>',
-        '<text x="40" y="64" fill="#c8c8c8" font-size="12.5" '
+        '<text x="40" y="62" fill="#c8c8c8" font-size="12.5" '
         'font-family="sans-serif">Scope, printed on the '
         'panel: the finite map teaching universe. CNF over '
-        'x0, x1, x2; formulas of 0 to 3 distinct clauses in '
-        'canonical order;</text>',
-        '<text x="40" y="82" fill="#c8c8c8" font-size="12.5" '
-        'font-family="sans-serif">encoded length at most 20 '
-        'bits; interpreter %s. Behaviour id: a formula\'s '
-        'own encoding. This is a teaching universe, not the '
-        'runner\'s permitted set.</text>' % record["scope"]["interpreter"],
-        '<text x="40" y="106" fill="#c8c8c8" font-size="12.5" '
-        'font-family="sans-serif">Witnessed: satisfiability '
-        'settled by the complete truth table over the 8 '
+        'x0, x1, x2; formulas of 0 to 3 distinct clauses</text>',
+        '<text x="40" y="80" fill="#c8c8c8" font-size="12.5" '
+        'font-family="sans-serif">in canonical order; '
+        'encoded length at most 20 bits; interpreter %s. '
+        'Behaviour id: a formula\'s own encoding.</text>'
+        % record["scope"]["interpreter"],
+        '<text x="40" y="98" fill="#c8c8c8" font-size="12.5" '
+        'font-family="sans-serif">This is a teaching '
+        'universe, not the runner\'s permitted set. '
+        'Witnessed: satisfiability settled by the complete '
+        'truth</text>',
+        '<text x="40" y="116" fill="#c8c8c8" font-size="12.5" '
+        'font-family="sans-serif">table over the 8 '
         'assignments, and for each satisfiable formula a '
-        'witness assignment %s outputs</text>' % "U0",
-        '<text x="40" y="124" fill="#c8c8c8" font-size="12.5" '
-        'font-family="sans-serif">and the independent '
-        'verifier checks. Solid marks are counted. A point '
-        'never grows into a line: the step joins the counts '
-        'that stand, and nothing is drawn ahead of them.</text>',
-        '<text x="40" y="150" fill="#f2f2f2" font-size="13" '
+        'witness assignment U0 outputs and the independent</text>',
+        '<text x="40" y="134" fill="#c8c8c8" font-size="12.5" '
+        'font-family="sans-serif">verifier checks. Solid '
+        'marks are counted. A point never grows into a line: '
+        'the step joins the counts that stand.</text>',
+        '<text x="40" y="156" fill="#f2f2f2" font-size="13" '
         'font-family="sans-serif">distinct witnessed '
         'formulas, of %s enumerated</text>' % _fmt(universe),
     ]
@@ -334,6 +336,7 @@ def render_svg(record):
         y = y_of(count["witnessed"])
         anchor = "start" if index == 0 else "end"
         label_x = x + 12 if index == 0 else x - 12
+        label_y = y + 26 if index == 0 else y + 46
         parts.append(
             '<circle cx="%.1f" cy="%.1f" r="7" fill="#4dd0e1" '
             'stroke="#ffffff" stroke-width="2"/>' % (x, y))
@@ -342,7 +345,7 @@ def render_svg(record):
             'font-size="12.5" text-anchor="%s" '
             'font-family="sans-serif">%s: %s of %s '
             'witnessed</text>' % (
-                label_x, y + 26, anchor, count["date"],
+                label_x, label_y, anchor, count["date"],
                 _fmt(count["witnessed"]), _fmt(universe)))
         parts.append(
             '<text x="%.1f" y="%d" fill="#c8c8c8" font-size="12" '
@@ -352,36 +355,53 @@ def render_svg(record):
         '<text x="%d" y="%d" fill="#f2f2f2" font-size="13" '
         'text-anchor="middle" font-family="sans-serif">date '
         'of each count</text>' % ((left + right) // 2, bottom + 46))
-    gap_y = y_of(0) - 128
+    gap_y = y_of(0) - 152
     parts.append(
         '<text x="40" y="%.1f" fill="#f2f2f2" font-size="13" '
         'font-family="sans-serif">Gap at the latest count: '
-        '%s of the %s formulas without a validated witness. '
-        'Composition: %s satisfiable, each with a verified '
-        'witness assignment;</text>' % (
-            gap_y, _fmt(record["gap"]), _fmt(universe),
-            _fmt(record["satisfiable"])))
+        '%s of the %s formulas without a validated '
+        'witness.</text>' % (
+            gap_y, _fmt(record["gap"]), _fmt(universe)))
     parts.append(
         '<text x="40" y="%.1f" fill="#f2f2f2" font-size="13" '
-        'font-family="sans-serif">%s unsatisfiable, settled '
-        'by the complete truth table. The teaching universe '
-        'was defined and completely counted on 2026-11-23, '
-        'so its first count already stands on the '
-        'ceiling.</text>' % (gap_y + 20, _fmt(record["unsatisfiable"])))
+        'font-family="sans-serif">Composition: %s '
+        'satisfiable, each with a verified witness '
+        'assignment; %s unsatisfiable, settled by the '
+        'complete</text>' % (
+            gap_y + 19, _fmt(record["satisfiable"]),
+            _fmt(record["unsatisfiable"])))
+    parts.append(
+        '<text x="40" y="%.1f" fill="#f2f2f2" font-size="13" '
+        'font-family="sans-serif">truth table. The teaching '
+        'universe was defined and completely counted on '
+        '2026-11-23, so its first count</text>' % (gap_y + 38))
+    parts.append(
+        '<text x="40" y="%.1f" fill="#f2f2f2" font-size="13" '
+        'font-family="sans-serif">already stands on the '
+        'ceiling. No line is drawn ahead of the latest '
+        'count.</text>' % (gap_y + 57))
     parts.append(
         '<text x="40" y="%.1f" fill="#c8c8c8" font-size="12" '
         'font-family="sans-serif">This panel covers a '
         'teaching scope only. The runner\'s permitted set '
         'has never been counted, so the runner\'s scope '
-        'still has no coverage curve, and candidate A\'s '
-        'schematic stands unchanged.</text>' % (gap_y + 48))
+        'still has</text>' % (gap_y + 82))
+    parts.append(
+        '<text x="40" y="%.1f" fill="#c8c8c8" font-size="12" '
+        'font-family="sans-serif">no coverage curve, and '
+        'candidate A\'s schematic stands unchanged.</text>'
+        % (gap_y + 99))
     parts.append(
         '<text x="40" y="%.1f" fill="#9a9a9a" font-size="11" '
-        'font-family="sans-serif">Data sha256 %s. Produced '
-        'by runner/tools/candidate_a_panel.py from '
+        'font-family="sans-serif">Data sha256 %s.</text>' % (
+            gap_y + 123, record["data_sha256"]))
+    parts.append(
+        '<text x="40" y="%.1f" fill="#9a9a9a" font-size="11" '
+        'font-family="sans-serif">Produced by '
+        'runner/tools/candidate_a_panel.py from '
         'runner/tools/finite_map.py; the record and the '
-        'figure can be checked against each other.</text>' % (
-            gap_y + 72, record["data_sha256"]))
+        'figure can be checked against each other.</text>'
+        % (gap_y + 139))
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
