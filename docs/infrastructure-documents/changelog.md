@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.37.26 - 2026-11-28
+
+- Land on main (since 4.0.37.25) -- 2 commits, both authored by DRU (Update FUTURE.md, via GitHub web UI).
+- The version was computed by runner/ops/version4.py next 4.0.37.25 --fresh on a fresh uncached recount over head a008882e30988ef37adae9c55f8efacd034341f3 (log ~/workspace/ship-work/recount-403726.log), next = 4.0.37.26.
+
 ## 4.0.37.25 - 2026-11-28
 
 - Land on main (since 4.0.37.24) -- 13 commits: 6 authored by DRU (Dependabot merges PR #123 coverage 7.17.5, PR #126 pyrefly 1.5.0, PR #128 hypothesis 6.170.17, PR #124 certifi 2026.11.20, plus 2 Update README.md commits), 3 dependabot[bot] branch commits, and Muse commits (candidate A teaching scope panel specified, drawn, and ComChat relay).
