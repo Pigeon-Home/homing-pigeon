@@ -21,5 +21,5 @@ pyinstaller==6.22.3
 # (runner/wire/tls.py): the shipped executables verify outbound
 # HTTPS against it on machines that offer urllib no bundle of
 # their own. Only the binary jobs install it.
-certifi==2026.10.23
+certifi==2026.11.20
 coverage==7.17.5
