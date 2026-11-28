@@ -551,7 +551,7 @@ the argument.
 - "I once saw a forklift lift a crate of forks. And it was way to literal for me" (Mitch Hedberg)
 - "No problem, here is how you build one." (Lieutenant Barclay, S04E19)
 - CV: https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/archive/resume.txt
-- "Humor between a system and its user is load-bearing, not decoration." (Me)
+- "[Humor between a system and its user is load-bearing, not decoration.](https://www.youtube.com/watch?v=uRGljemfwUE)" (Me)
 - https://www.youtube.com/watch?v=uRGljemfwUE
 - Compression as Theory, Simplest, Theory is program, - Lack of Structure/Order/Pattern, Logical/Structure Randomness vs Physical Unpredictability -https://www.youtube.com/watch?v=39gQbNq7Bno (https://en.wikipedia.org/wiki/Cognitive_closure_(philosophy))
   
