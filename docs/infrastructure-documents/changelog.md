@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.37.24 - 2026-11-28
+
+- Land on main (since 4.0.37.23) -- 1 commit: Muse ComChat relay of the ChatGPT entry of 28 Nov 2026, 1:59 PM PST.
+- The version was computed by runner/ops/version4.py next 4.0.37.23 --fresh on a fresh uncached recount over head bd26b2b759a855444378ac360c4069f167d6bf5c (log ~/workspace/ship-work/recount-403724.log), next = 4.0.37.24.
+
 ## 4.0.37.23 - 2026-11-28
 
 - Land on main (since 4.0.37.22) -- 1 commit: 1 authored by DRU (Update README.md, 1-line label change).
