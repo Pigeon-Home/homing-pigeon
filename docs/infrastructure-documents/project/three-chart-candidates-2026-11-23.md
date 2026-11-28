@@ -159,6 +159,58 @@ borrows nothing. Its limit is unchanged: it describes the
 proof work, not the day's P versus NP structure, and the
 hinge of the day does not stand on it.
 
+The teaching scope panel, added 2026-11-28. The
+requirements above name what a true coverage curve needs,
+and the runner's scope meets none of them yet. One scope
+in the project does meet all of them today, at teaching
+size: the finite map's domain, drawn for candidate C's
+plane and recorded at [the finite
+map](../proofs/finite-map-2026-11-23.md). Its universe is
+fixed and finite: CNF over exactly 3 variables, formulas
+of 0 to 3 distinct clauses in canonical order, encoded
+length at most 20 bits, 2,952 formulas, enumerated
+completely on 2026-11-23. Its denominator is complete
+because the enumeration is the universe. Its behaviour
+ids are the formulas' own encodings, 1 per formula and
+distinct by construction. Its witness mappings are
+independently validated: satisfiability is settled by a
+complete truth table over the 8 assignments through a
+verifier that is a separate code path from U0's own
+clause evaluation, and every satisfiable formula carries
+a witness assignment U0 produced and the verifier
+checked. And its behaviours lie within the abstraction
+by construction, because the universe is the grammar
+itself, not an approximation of something larger. A
+panel over this universe is therefore a true coverage
+curve, of a teaching scope. It says nothing about the
+runner's scope, whose permitted set has never been
+counted, and the schematic above stands unchanged beside
+it. The kept fuzz corpus is a separate finite set,
+standing in the bindings registry under its own
+denominator; it is not part of this universe, and no
+figure from it stands here.
+
+Supposition, written before the recount ran. A new tool,
+runner/tools/candidate_a_panel.py, re-derives every
+number from runner/tools/finite_map.py rather than
+copying any page. From the definitions and the finite
+map record, the recount should find: the domain at 2,952
+formulas, split 1, 26, 325 and 2,600 by size; 2,853
+satisfiable formulas and 99 unsatisfiable ones, settled
+by the truth table; a verified witness for every
+satisfiable formula at the cell (1, 1), at a cost of
+12,945 program runs and 21,669 steps, matching the finite
+map's PASS cells; and the finite map's grid record
+reproduced with its published data hash, sha256
+e7229e46925cb5c7d57a1e1367a6afeedb982f0d58ddb24d785f11cf30e714ad.
+On those figures the panel carries 2 counts: the count
+of 2026-11-23, standing on the finite map record, and
+the recount of 2026-11-28, each at 2,952 of 2,952
+witnessed under the definition above, with a gap of 0.
+If any figure the recount finds differs from this
+supposition, the panel prints the figure found, and this
+paragraph stands as the record of what was expected.
+
 ## Candidate B: trajectories
 
 ![Trajectories: a family of panels. The main panel plots normalized Levin cost against scale, with a dotted fixed horizontal bound, A = a + max(c, 0), 2 dashed schematic fates, bounded and escaping, and the running maximum as the precise object; a side panel states the chain rule hinge as implications; a theorem panel keeps rKt and pKt apart as separate randomized measures; an evidence panel holds the finite checks off the axes](../../../assets/security-tokens-trajectories-2026-11-23.svg)
