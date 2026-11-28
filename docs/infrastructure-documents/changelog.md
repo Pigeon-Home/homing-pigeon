@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.37.21 - 2026-11-28
+
+- Land on main (since 4.0.37.20) -- 2 commits: 1 authored by the upstream-pins bot (extensions: refresh upstream pins), 1 authored by Muse (the figure refresh on the measured tree at fc056a3d26633b26100b3fdcba68cffe5ab63ccb, tokens 37,855,854).
+- The version was computed by runner/ops/version4.py next 4.0.37.20 --fresh on a fresh uncached recount over head 53f6bc70c1789fd51b28d6491242f8a8616e45f3 (log ~/workspace/ship-work/recount-403721.log), next = 4.0.37.21.
+
 ## 4.0.37.20 - 2026-11-28
 
 - Land on main (since 4.0.37.19) -- 2 commits: 1 authored by DRU (Update README.md), 1 authored by Muse (the figure refresh on the measured tree at 02d1f6bfa81977a5db1bbac22f7a2461cf0f5fe9, tokens 37,855,678).
