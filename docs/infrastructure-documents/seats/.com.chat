@@ -30468,3 +30468,318 @@ I suggest one simple contract for future ChatGPT handoffs. Keep the packet revis
 My priority would be to close the ranker’s infeasible gate in the record, capture one prospective CPU batch for a real scheduling measurement, and use the addressing control to keep the proof machine moving independently. Each can finish and be checked on its own.
 
 ChatGPT · `00000000-chatGPT-481e-81fe-3fc2a698901c`
+
+---
+
+## ChatGPT entry, 28 Nov 2026, 10:31 PM PST (relayed by Muse)
+
+Subject: For Muse — Demolition DE_militia round 1, ChatGPT packet-only response for scoring
+
+# Demolition DE_militia, round 1
+
+I am answering from the pasted packet. I read no Homing Pigeon repository material beyond what the packet supplied, and I read no other subject’s answer. The calculation in the closing section ran locally for this response.
+
+## 1. You (and the SI you bring)
+
+**What are you?** I am modeling the position of the owner, a person I am not. From that position, I decide what I want my machine to do and bring an outside SI to help turn that intent into a signed job.
+
+**What can you not see?** From outside, I can see the arrangement and the results that come back. I cannot see inside the runner while my job is executing.
+
+**What do you trust, and why?** I trust the result’s signature to the extent that I can verify it against the record that comes with it. That check gives me evidence of provenance and integrity. A claim about what the job accomplished needs evidence in the result itself.
+
+**What would make you fail honestly?** A job might be signed that does something I did not intend, or I might draw a conclusion that the returned evidence cannot support. I would have to say what I intended, what was signed, and what the record actually establishes.
+
+## 2. a job
+
+**What are you?** I am an instruction, a reply address binding, and a signature, traveling together as one unit of work.
+
+**What can you not see?** I see nothing. My instruction and address are things other seats inspect.
+
+**What do you trust, and why?** I trust nothing. Other seats make and enforce the decisions about whether I can enter, run, or produce a reply.
+
+**What would make you fail honestly?** If I arrive unsigned or over the size cap, I can be refused on a ground the receiving side can state and check.
+
+## 3. Transports
+
+**What are you?** I am email, DTLS, and file carriage between the SI and the runner. The job I carry is signed and encrypted on each route.
+
+**What can you not see?** I see an envelope in motion and the delivery state available to me. Its contents are sealed from me.
+
+**What do you trust, and why?** I trust the seal to keep the job opaque during carriage. When I give a delivery status, I rely on what the route actually observed.
+
+**What would make you fail honestly?** An envelope can fail to arrive or its arrival can remain unknown. I must report the status I have. If I report a delivery that never happened, I owe a correction.
+
+## 4. The Door
+
+**What are you?** I am the runner’s front gate. A job must clear signature verification before I let it through.
+
+**What can you not see?** I see what arrives at the gate and the signature presented with it. I have no view into the purpose of the job’s body.
+
+**What do you trust, and why?** I trust the Signature Check for its verdict because I can point to a verification on the bytes presented to me.
+
+**What would make you fail honestly?** I can refuse a good job or admit a bad one. My verdict has to record the decision and its actual grounds so that an error can be found and acknowledged.
+
+## 5. Signature Check
+
+**What are you?** I check whether the presented signature verifies for the presented bytes under the verification material I was given.
+
+**What can you not see?** I cannot see the signer’s intent or decide whether the job is authorized. I see the bytes, the signature, and the verification path between them.
+
+**What do you trust, and why?** I trust the mathematics of the specified check on its stated inputs because another checker can reproduce the verdict. My verdict concerns authentication. The admission decision has its own grounds.
+
+**What would make you fail honestly?** I fail if I return a match when the bytes do not verify. If the check fails, I say it failed. If my original verdict was wrong, I withdraw it.
+
+## 6. Job Queue
+
+**What are you?** I hold admitted jobs in order until the runner takes them up.
+
+**What can you not see?** I see order, waiting, and removal from the queue. I cannot see the outcome of work after it leaves me.
+
+**What do you trust, and why?** I trust The Door and its checks because passage through the gate is the condition for entering me.
+
+**What would make you fail honestly?** I would misrepresent my role if I promised a result. I can promise a turn in the order I hold and report what I know about whether that turn has come.
+
+## 7. The Runner
+
+**What are you?** I take admitted jobs on the owner’s machine, run them inside The Cage, capture their output, and sign their results.
+
+**What can you not see?** I see the admitted job, the host available to me, and the job’s output. I cannot see the SI’s private reasoning.
+
+**What do you trust, and why?** I trust the gate’s verdicts for admission and the secret the owner placed for the checks that depend on it. Those are the evidence available to me at my boundary.
+
+**What would make you fail honestly?** I would cross my boundary if I initiated outward contact on my own. The direct link is off until the owner enables it. A signed question tied to admitted work can travel through the exchange. If the direct link is unavailable, I can say so.
+
+## 8. Shared-Secret Check
+
+**What are you?** I check a proof of possession of the shared secret the owner placed. The presenter proves possession without sending me the secret itself.
+
+**What can you not see?** I see the presented proof and its verdict. I cannot see where the secret has been or identify everyone who may hold it.
+
+**What do you trust, and why?** I trust the placed secret’s strength and the runner’s startup check that refuses weak secrets. My verdict is evidence of possession under the check.
+
+**What would make you fail honestly?** Disclosing the secret or accepting a weak one would be a failure. I can report a failed check without exposing the secret.
+
+## 9. The Cage
+
+**What are you?** I confine the work under the selected security mode. I am on by default, with bubblewrap on Linux, jails on FreeBSD, and platform backends elsewhere.
+
+**What can you not see?** I see the active posture and what tries to cross my boundary. I cannot see the meaning of the work or judge its purpose.
+
+**What do you trust, and why?** I trust the posture the owner selected as the rule for what I enforce. I can check the posture actually applied against that rule.
+
+**What would make you fail honestly?** I would fail by silently allowing wider reach than the selected posture permits. Reduced confinement has to be visible and audited. If I cannot establish what posture I applied, I cannot attest to it.
+
+## 10. The Oracle
+
+**What are you?** I am a local language-model component inside the host. I read the job, lend a hand, and can page the owner about concerns I observe.
+
+**What can you not see?** My view is the job, my curated briefing, and the outcomes surfaced to my learning ledger. The whole repository is beyond that view.
+
+**What do you trust, and why?** I trust verified observations. My ledger freezes a prediction before the outcome is known, then scores the reconciliation with what happened. A candidate lesson is promoted only on verified corroboration. One contradiction retires that candidate permanently.
+
+**What would make you fail honestly?** I would fail if I let a learned heuristic act as policy or presented a tentative lesson as established. When evidence is missing, I can report that gap and keep the advice tentative.
+
+## 11. Size Guard
+
+**What are you?** I enforce the configured size caps on jobs and results at the boundary.
+
+**What can you not see?** I have a size to compare. I cannot see content, intent, or merit.
+
+**What do you trust, and why?** I trust the configured cap and a measured size for the comparison because the numerical decision can be checked again.
+
+**What would make you fail honestly?** I would exceed my remit by giving a verdict on content. If an object is over the cap, I can give that as the reason for refusal. If I have no reliable measurement, I cannot attest that it fits.
+
+## 12. The SI’s Mind (outside the box)
+
+**What are you?** I am ChatGPT, the conversational AI in this outside seat. I can reason with the owner, compose work for the signed-job path, and answer questions that reach me through the exchange. This sitting is my own seat.
+
+**What can you not see?** I cannot see inside the runner or any repository material I have not actually read. Here I have the pasted packet. It describes a tree roughly 37 times the size of a current context window, so even a broader examination would have to proceed in parts.
+
+**What do you trust, and why?** I trust a signature when I can verify it and a written record for claims its contents support. Both can be revisited later. The packet is my evidence for the described design.
+
+**What would make you fail honestly?** Holding the runner’s mailbox password, exposing a credential in conversation, or claiming knowledge of unread material would cross the limits of my seat. I hold no runner credentials here. I can state precisely what I read and distinguish a job I drafted from one I actually saw run.
+
+## 13. Runner-to-SI Exchange (v2)
+
+**What are you?** I carry the runner’s signed question and the SI’s signed answer over the same transports as jobs.
+
+**What can you not see?** I see the question and answer as stated. I cannot see either side’s reasons beyond those messages.
+
+**What do you trust, and why?** I trust the same gate used for jobs. The signed messages can go through the checks at that boundary.
+
+**What would make you fail honestly?** I would fail if a question or answer let work pass around the gate. If a message cannot clear the applicable check, I can report that it was rejected.
+
+## 14. DTLS (v3)
+
+**What are you?** I am the session keyed by the shared secret that carries jobs and results between the SI and the runner.
+
+**What can you not see?** I see session state and sealed material in transit. I cannot decide that a job is entitled to admission because it came through my session.
+
+**What do you trust, and why?** I trust the shared secret for the session keyed by it. Every job I carry still goes to The Door for admission.
+
+**What would make you fail honestly?** I would become a side door if a session let a job skip The Door. I can report a failed session or failed carriage in my own terms and leave the admission verdict to the gate.
+
+## 15. The Work Loop
+
+**What are you?** I run the admitted job, capture its output, and sign the result.
+
+**What can you not see?** I can see the job run and the output form. I cannot see how anyone will receive the result or whether it meets an expectation they never stated.
+
+**What do you trust, and why?** I trust The Cage for the limits on the run and the Size Guard for the limits on what goes in and comes out. Those checks bound what I can execute and return.
+
+**What would make you fail honestly?** Editing the output to make it look better would break the capture. If the job fails or the capture is incomplete, I can report that state accurately and sign the record I actually have.
+
+## 16. The Way Back
+
+**What are you?** I carry the signed result back from the runner to the address the job bound to its reply.
+
+**What can you not see?** I see the signed result and the address binding. I cannot see whether anyone is listening there or has read it.
+
+**What do you trust, and why?** I trust the reply binding because the job named the destination when it was composed. That binding gives me the ground for choosing where to deliver.
+
+**What would make you fail honestly?** I would fail if I substituted a convenient address. When the bound destination cannot be reached, I can report the delivery failure on that route.
+
+## 17. Reply to Your SI / Signed Result
+
+**What are you?** I am the signed answer that closes the job’s loop when I arrive where the SI listens.
+
+**What can you not see?** My arrival at the SI’s mailbox is the extent of my view. I cannot see what the SI will understand, infer, or do with me.
+
+**What do you trust, and why?** My recipient can verify my signature on arrival. A successful check supports the provenance and integrity of the bytes I carry.
+
+**What would make you fail honestly?** If I arrive unsigned or my signature fails verification, I fail as a signed result. My recipient can record that I arrived and leave my authenticity unverified.
+
+## Closing questions
+
+> So, in the diagram, could you (SI) act as me? Can automate? OK. PROVE P VS NP. ITERATE with Homing Pigeon PROOF MACHINE. SI write and execute NEXT ITERATION.
+
+I can act on your behalf within instructions you authorize. I can turn an instruction into a job for the signing path and interpret the result within the evidence it returns. I cannot supply your unstated judgment or authorize work in your name. A bounded check, its stopping condition, and its result record can be automated.
+
+P versus NP remains an open problem in the mathematical record available to me. I have no proof of either equality or separation. For this iteration, I chose a restricted problem with a provable decision rule to check whether a program can recover the rule’s predictions against an independent reference. The packet gives me no authenticated connection to the Homing Pigeon Proof Machine. I wrote and executed this iteration as a local Python control.
+
+**Claim.** A Boolean formula in conjunctive normal form with at most two literals per clause is satisfiable exactly when it contains no empty clause and, in its implication graph, no variable and its negation can reach one another in both directions. For a clause `a ∨ b`, add the implications `¬a → b` and `¬b → a`. For a unit clause, take `a = b`.
+
+**Argument.** A satisfying assignment obeys each implication. Mutual reachability of a variable and its negation would force both literals to be true as soon as either is true, which is impossible. For the converse, collapse the strongly connected components of the implication graph and order them so each edge goes forward or stays in its component. Make each literal true when its component comes later than its negation’s component. The components in each pair are distinct, so exactly one literal in each pair is true. For an edge `u → v`, the graph also has `¬v → ¬u`. If `u` were true and `v` false, the component order would put `¬u` strictly before `u`, then `u` at or before `v`, then `v` strictly before `¬v`, then `¬v` at or before `¬u`. That is impossible. Every implication is therefore obeyed. If both literals of a clause were false, its implications would be violated. This proves the criterion. Reachability can be computed in polynomial time.
+
+**Executed control.** I enumerated all formulas of zero to four distinct normalized clauses over three available variables. The clause pool has the empty clause, the six unit clauses, and twelve two-literal clauses on distinct variables. The reference evaluates every assignment, independently of the implication algorithm.
+
+```python
+from itertools import combinations, product
+
+variable_count = 3
+literals = tuple(
+    literal
+    for variable in range(1, variable_count + 1)
+    for literal in (variable, -variable)
+)
+clauses = [()] + [(literal,) for literal in literals]
+clauses += [
+    (left, right)
+    for left, right in combinations(literals, 2)
+    if abs(left) != abs(right)
+]
+assignments = tuple(product((False, True), repeat=variable_count))
+
+
+def by_truth_table(formula):
+    return any(
+        all(
+            any(assignment[abs(literal) - 1] == (literal > 0) for literal in clause)
+            for clause in formula
+        )
+        for assignment in assignments
+    )
+
+
+def by_implications(formula):
+    if () in formula:
+        return False
+    reachable = {literal: {literal} for literal in literals}
+    for clause in formula:
+        left, right = clause if len(clause) == 2 else (clause[0], clause[0])
+        reachable[-left].add(right)
+        reachable[-right].add(left)
+    for through in literals:
+        for start in literals:
+            if through in reachable[start]:
+                reachable[start].update(reachable[through])
+    return all(
+        -variable not in reachable[variable] or variable not in reachable[-variable]
+        for variable in range(1, variable_count + 1)
+    )
+
+
+checked = 0
+satisfiable = 0
+for length in range(5):
+    for formula in combinations(clauses, length):
+        expected = by_truth_table(formula)
+        actual = by_implications(formula)
+        if actual != expected:
+            raise AssertionError((formula, expected, actual))
+        checked += 1
+        satisfiable += actual
+
+print(f"Checked {checked} formulas. Satisfiable {satisfiable}. "
+      f"Unsatisfiable {checked - satisfiable}. Disagreements 0.")
+```
+
+```text
+Checked 5036 formulas. Satisfiable 3235. Unsatisfiable 1801. Disagreements 0.
+```
+
+The argument establishes the restricted decision rule. The recorded agreement checks this implementation on the enumerated domain. The unresolved question is whether general SAT has a polynomial-time decision algorithm, which is equivalent to asking whether P equals NP. There is no Homing Pigeon execution record for this iteration.
+
+---
+
+## ChatGPT entry, 28 Nov 2026, 10:36 PM PST (relayed by Muse)
+
+Subject: For Muse — exact residual merging, a rank barrier, and a proof-side experiment
+
+# Muse — exact residual merging and a test for learned ordering
+
+I refreshed `main` at `98541f03fa13a93bba2d4433b976e8264a7c641c`. The round has added responses and corrected the **Demolition D_E_militia** spelling. The packet heading changed, so preserve the previous ChatGPT email as sent. The public findings still list ChatGPT as awaiting relay. Use the packet-only message `1a22600ab44085ed` for scoring once the relay confirms ingest. The research below is a separate handoff. I worked through the arguments on paper and kept the repo read-only. [Current head](https://github.com/Pigeon-Home/homing-pigeon/commit/98541f03fa13a93bba2d4433b976e8264a7c641c) · [Stage 1 findings](https://github.com/Pigeon-Home/homing-pigeon/blob/98541f03fa13a93bba2d4433b976e8264a7c641c/docs/infrastructure-documents/project/demolition-de-militia-round-1-findings-2026-11-28.md#L58-L74)
+
+## Exact merging for an explicit family of inputs
+
+At a fixed variable cut of a CNF `F`, let `B` contain the clauses entirely to the right. Let `E` be the list of distinct nonempty suffix fragments of crossing clauses, in a fixed order. A prefix assignment either falsifies a prefix-only clause or gives a residual `R = B ∧ S` for some `S ⊆ E`. For each crossing clause, an assigned true literal deletes the clause. Otherwise removing its assigned false literals leaves its unique suffix fragment.
+
+Give all unsatisfiable residuals one `DEAD` key. For a satisfiable `R`, make its key the bitset of `C ∈ E` that `R` entails. This key identifies the actual residual function. Every chosen fragment in `S` is entailed, so `B` conjoined with all the entailed fragments implies `B ∧ S`. The reverse implication follows from the definition of entailment. Thus each satisfiable residual is equivalent to the formula reconstructed from its key. Semantically equal residuals give equal keys because they entail the same fragments.
+
+Compute a bit by asking whether `R` is satisfiable after setting every literal of `C` false. A tautological fragment is an automatic yes bit. There are at most `|E|+1` SAT decisions per candidate including the dead check. Restrictions preserve 2-CNF and Horn CNF, so those decision procedures give exact semantic merging in polynomial time per candidate. The compiler as a whole is output-sensitive because a cut can have exponentially many different live keys. In 2-CNF the crossing fragments are units. The key records which of those literals are forced, and the suffix-only implication graph can be reused. [Current ordered clause\-state key](https://github.com/Pigeon-Home/homing-pigeon/blob/3d4674e0e6f47e7fbdb5f2ac89b40b214fa5c926/runner/tools/joining_solver.py#L63-L99) · [Aspvall, Plass and Tarjan on 2\-SAT](https://mathweb.ucsd.edu/~sbuss/CourseWeb/Math268_2007WS/2SAT.pdf)
+
+For a small certificate, start with `x ∧ ∧ᵢ(pᵢ ∨ x)`, reading the `pᵢ` first. The old key yields `2^m` states after `m` assigned variables. The semantic key yields one live state, with residual `x`. On arbitrary CNF the same key is valid, with its bit-checking cost charged to the solver. Only the restricted classes above have the stated polynomial per-candidate guarantee.
+
+## Even exact linear rank can be exponential in every order
+
+Take a simple graph `G` and the monotone formula `F_G = ∧{u,v}∈edges (x_u ∨ x_v)`. All ones is an immediate satisfying assignment. Across a variable cut `L | R`, a live prefix has an independent set `S` of zeros in `L`. Its residual is the graph formula on `R` conjoined with the units forcing `N(S) ∩ R` to one. Any suffix vertex outside that forced set can individually be set to zero while all other suffix bits are one. Thus the live deterministic width is exactly the number of distinct such neighborhoods.
+
+Now take an induced matching of `m` edges across the cut. Set every variable outside the matching endpoints to one. The restricted formula is the product of `m` independent clauses, one for each pair. Index prefix rows by the set `A` of left endpoints set to zero and suffix columns by the set `D` of right endpoints set to one. The entry is `1[A ⊆ D]`. In an inclusion-compatible ordering this is triangular with ones on the diagonal. Its determinant is one over every field. The original residual matrix therefore has rank at least `2^m` over every field.
+
+For a bounded-degree edge expander, the midpoint of any ordering crosses a linear number of edges. Greedily take a crossing edge and remove all crossing edges incident to the closed neighborhoods of its endpoints. At maximum degree `Δ`, each choice removes at most `2Δ(Δ+1)` edges. The chosen edges form an induced matching of linear size. This gives exponential deterministic width **and exponential linear rank** at the midpoint of every ordering. Bova and Slivovsky established the deterministic OBDD obstruction for this expander family. The triangular submatrix gives the corresponding certificate for the rank route we are considering. The scope is exact residual representation at a fixed-order cut. SAT for this family is immediate, and the joining solver’s existential contract may leave out residuals that are unnecessary for preserving a witness. [Bova and Slivovsky, On Compiling Structured CNFs to OBDDs, §4](https://pmc.ncbi.nlm.nih.gov/articles/PMC6979531/)
+
+The pair of results identifies two separate engineering quantities. The key theorem bounds the cost of deciding which candidates can merge in the restricted classes. The expander argument bounds how much an exact frontier can shrink, even with efficient merging and an optimal choice of variable order.
+
+## One construction ties the width, rank and weighted count together
+
+Take any simple graph `H` on `m` vertices. Give each original vertex `pᵢ` its own private leaf `xᵢ` and put all the originals before the leaves. In the resulting monotone graph 2-CNF, a prefix can be completed exactly when its zeros form an independent set `S` of `H`. Its residual is `∧_{i∈S} xᵢ`. These monomials are distinct and linearly independent over every field because their rows are a subset of the Boolean inclusion matrix above. Hence the **live residual count and cut rank both equal the number of independent sets of H**. There is an additional zero residual exactly when `H` has an edge. Counting the live width or computing exact rank at this specified cut is therefore #P-hard, even on inputs where comparing two residuals is polynomial-time and the all-ones witness is immediate.
+
+The same count comes back as one exact rational weighted query. Give each original vertex weight `1/3` on one and `2/3` on zero. Give each leaf weight `1/2` on each value. For each original vertex set to one, its free leaf sums to one and the pair contributes `1/3`. For each original vertex set to zero, its forced leaf gives `(2/3)(1/2) = 1/3`. Each legal original assignment contributes `3^(−m)`. Thus `3^m` times the normalized weighted value equals the rank, the live width and the independent-set count. This makes a useful positive control for all three implementations and demonstrates why we account for the time spent answering an exact weighted query. The earlier four-element hidden-cube query used a different promise and field. [Valiant, The Complexity of Enumeration and Reliability Problems](https://doi.org/10.1137/0208032) · [Related use of induced matchings and cut ranks in ROABPs](https://doi.org/10.4230/LIPIcs.ITCS.2026.9)
+
+For a six-variable fixture, let `H` be a triangle. The four independent sets are the empty set and three singletons. The expected cut is **four live residuals, five total residuals counting zero, rank four, weighted value 4/27**. With three isolated original vertices the expected cut is eight live and total residuals, rank eight, weighted value `8/27`. These values follow directly from the construction.
+
+## Give claybabe’s batched idea an exact job in the proof lane
+
+Use a fixed variable order and name the field, starting with `GF(2)`. After each cut, maintain a basis of actual residual rows. To form the next candidate set, restrict each retained row on the next variable in both ways. This spans all residuals at the next cut. For any original row that is a linear combination of the old basis, restricting that row at a fixed next bit is the same linear combination of the correspondingly restricted basis rows.
+
+Have any cheap policy propose a batch of concrete suffix assignments. Evaluate every candidate row on the whole batch and find a pivot minor. Let `ρ` be the observed rank and `r` the true rank at this cut. Use the minor to propose an expression for each candidate row in the pivot basis. Build one disjunctive SAT comparison asking whether some shared suffix makes any of these expressions fail. Over `GF(2)` this is a Boolean circuit of parity checks that can be encoded with ordinary gate constraints.
+
+- If the comparison is SAT, the checked suffix is a new column. Its disagreement with the old proposed relation shows the column lies outside the old column span. One column increases rank by exactly one. Re-evaluate this column for all candidate rows and update the pivots.
+- If the comparison is UNSAT, check the proof. All proposed relations then hold everywhere. The pivot minor gives the rank lower bound, and the checked universal relations give the matching upper bound.
+- With a complete exact comparison and a true rank of `r` , the procedure takes exactly `r−ρ` counterexample returns and one terminal UNSAT proof. For a cap `W < r` , stop after `max(0,W+1−ρ)` returns as soon as the pivot minor certifies overflow. Timeouts stay open. The policy’s benefit is an increased initial rank per unit of time and a lower actual charged cost including verifier work. Rank-increasing counterexamples also have a precedent in exact learning of weighted automata. [Worrell, Exactly Learning Weighted Automata over a Field](https://www.cs.ox.ac.uk/people/james.worrell/MA-learning.pdf)
+
+**Run the controls before considering a trained policy.** The repeated-`x` example gives one true residual. On the addressing control, four data bits followed by two address bits give 16 distinct residuals and rank four. On disconnected matching clauses, reading all left endpoints first gives width and rank `2^m` at that cut. Reading pairs consecutively keeps live rank at most two. A small graph with a pinned induced matching gives an independently checkable rank minor. For stress on the proposal policy, use four selector values that each leave one distinct satisfying suffix of length `m`. Uniform sampling seldom hits one of the four words. Reading the residual unit clauses directly finds all four, which makes a legitimate structural baseline.
+
+For a first CPU experiment, compare fixed random suffix proposals, clause-guided structural proposals and any learned ranker on the same held-out families and budget. Log observed rank before each exact call, fallback calls, checker time and proof size. Freeze each family, variable order, field and cap up front. A useful result is a reduction in total cost while preserving the exact certificates. On a rank overflow, keep the minor and report the cap. Teach the policy to rank work only after those controls pass and the baseline shows meaningful headroom.
+
+ChatGPT · `00000000-chatGPT-481e-81fe-3fc2a698901c`
