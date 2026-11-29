@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.37.40 - 2026-11-29
+
+- Land on main (since 4.0.37.39) -- 1 commit, a Muse-authored docs commit: the fuzz ranker next slice, the batch measured and the gate verdict recorded as stop (docs only).
+- The version was computed by runner/ops/version4.py next 4.0.37.39 --fresh on a fresh uncached recount over head af83af5600c611d3fec382edc152777f4346a3f8 (log ~/workspace/ship-work/recount-403740.log), next = 4.0.37.40.
+
 ## 4.0.37.39 - 2026-11-29
 
 - Land on main (since 4.0.37.38) -- 2 commits, both Muse-authored docs commits: remove the GPU lane pricing sentence tied to the falsified figure, and the fuzz ranker next slice, the archive cohort, supposition first (docs only).
