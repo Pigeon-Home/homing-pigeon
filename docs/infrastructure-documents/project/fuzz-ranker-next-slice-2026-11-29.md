@@ -156,7 +156,105 @@ reason the tests need is registered in
 neighbouring suites named in the build note (the ranker tests,
 `test_de_dust2`, `test_platinum_wire`) are run at the same head.
 
-## Conclusions
+## Conclusions, appended after the batch
 
-Appended after the batch, below this line, with the measured
-numbers and the gate verdict in plain words.
+Measured 2026-11-29 on this VM, the corpus built from copies
+pulled out of the rig's archive directory, each of the 12 files
+verified against its run log receipt before use (bytes and
+SHA-384 matched, 12 of 12). The batch driver called the tool's
+own functions throughout: the loader, the seed exclusion, the
+time split, the featurizer, both training losses at the tool's
+standing defaults (300 epochs), the batched scorer, the top
+decile and the mutator table. Its only additions are the
+recorded milliseconds, the budget and the walk the gate is
+stated in. A CLI `evaluate` cross-check of the BCE configuration
+was started and stood down once the driver's figures were in,
+because it recomputes the identical training through the
+identical functions; nothing in the verdict rests on it. The
+first attempt at the batch was killed by a service restart
+before any training completed; the batch was relaunched with a
+checkpoint per configuration, and the figures below are from
+the completed run.
+
+The cohort as built: 74,219 tried children pooled in receipt
+time order, 12 positives among them, 24 first-hit arcs in
+total, and 0 seed entries by the tool's own is-seed test, so
+the exclusion removed 0 and the eligible population is the
+whole stream. The time split gave a training half of 37,109
+entries (3 positives) and a test queue of 37,110 entries
+(9 positives, 18 arcs, a base rate of 0.000243). The test
+queue's total recorded cost is 1,870,658.7 milliseconds, so
+the budget, the first 10 percent of it, is 187,065.9
+milliseconds.
+
+At the budget, walking each order until the next candidate
+would pass it:
+
+- The unsmoothed mutator table, charged zero, walked 3,757
+  candidates and spent 186,927.9 milliseconds, reaching
+  1 positive: 2 new distinct verified arcs, by the first-hit
+  bound the supposition section names.
+- The BCE configuration, charged its measured scoring time of
+  2,985.4 milliseconds for the whole test queue before its
+  first candidate, walked 3,367 candidates and spent
+  186,980.7 milliseconds, reaching 1 positive: 2 arcs. Its
+  first positive stands 1,476th in its order; its second
+  stands 8,569th, outside the walk. Final training loss
+  0.00724, after 613.3 seconds of training on this shared VM.
+- The KL configuration, charged 2,369.8 milliseconds of
+  scoring time, walked 3,289 candidates and spent 187,038.1
+  milliseconds, reaching 1 positive: 2 arcs. Its first
+  positive stands 1,635th in its order; its second stands
+  3,971st, just outside its walk. Final training loss
+  10.5216, after 600.7 seconds of training.
+
+Beside the walks, the decile figures on the same split: the
+top decile of 3,711 test entries holds exactly 1 of the 9
+positives under every order measured, the table's, both
+models', and the stream's own recorded order, a witnessed new
+rate of 0.000269 against the base rate of 0.000243 in each
+case. The table's within-target lift is 1.111.
+
+**The verdict, in plain words: the supposition is not met,
+and the lane stops.** The better of the KL and BCE
+configurations produced 2 new distinct verified arcs at
+budget; the mutator table produced 2. Two is not more than
+two, and Argon's gate is a single inequality. Both models did
+rank a positive high in a queue of 37,110, and neither found
+a second positive inside the first tenth of the spend, which
+is the thing the gate pays for. No configuration is re-run
+with changed settings, there is no second cohort, and the
+L4 and GPU lane stays off. With 9 positives in the test
+stream the measurement is coarse; it is the measurement the
+cuts ordered, one cohort and then stop, and a tie is a stop.
+
+One correction to the archive section above, found after it
+was pushed: this VM's workspace does hold an archive
+directory after all. `~/workspace/bluemonday-archive` holds
+8,833 gzip files from the early campaign, 2026-10-27 to
+2026-11-02, covering 7,835 of the 44,233 receipts, including
+many the Germany directory lacks; the Germany directory at
+`C:\hp-rig\archive` holds the later bulk, with 405 of the
+1,076 gaining receipts verified present there. Two
+spot-checked receipts, `v2-20261027T002702Z-61.jsonl.gz` and
+`crypto-20261107T234917Z-104992.jsonl.gz`, were found in
+neither directory and not in `C:\hp-rig\presync-20261107`
+either; a drive-wide search of the Germany rig did not
+complete inside its timeout, so their absence is stated for
+the places searched, not for the whole drive. The cohort is
+unaffected: it was built only from batches verified present
+in the Germany directory, as registered.
+
+Proof of work: the `--exclude-seeds` change and its test
+family stand on main in `runner/tools/fuzz_ranker.py` and
+`runner/tests/test_fuzz_ranker.py` (7 new tests in
+`TestExcludeSeeds`: the filter's seed mutator and seed parent
+cases, non-seeds kept in stream order, the empty population,
+the evaluate wiring before the split, the empty corpus and
+the all-seed corpus). At that head the ranker suite posted
+69 tests OK, `test_de_dust2` posted OK, `test_platinum_wire`
+posted OK (15 tests, 14 skipped) and `test_skip_registry`
+posted OK; no new skip reasons were needed. The batch
+numbers stand in this note and nowhere else; the cohort
+corpus itself is scratch, built from the rig's archive
+copies, and was not landed.
