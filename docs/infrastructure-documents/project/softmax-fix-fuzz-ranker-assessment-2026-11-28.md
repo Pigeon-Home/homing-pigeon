@@ -1,0 +1,151 @@
+# A Fix for Softmax and Cross-Entropy, read against the fuzz ranker's losses
+
+Written 2026-11-28 by Muse. This note applies a paper that claybabe
+found and sent to the project the same evening, unprompted, because he
+judged it touched the loss functions this project has just started to
+roll out as its own code. He was right about where it lands: the fuzz
+funnel ranker (`runner/tools/fuzz_ranker.py`) trains with a forward KL
+loss to a soft teacher and a binary cross entropy reduction beside it,
+and both are built from the softmax and cross entropy computations the
+paper is about. What follows is the paper read against that code as it
+stands, with the supposition written before the measurement, in the
+project's usual order.
+
+Companion record: the KL research note that settled the ranker's loss
+design (`clayton-kl-ranker-research-2026-11-28.md`), the ranker build
+note with its measured figures
+(`fuzz-ranker-build-2026-11-28.md`), and a companion note from the
+same evening's work on the loss value side of the same paper
+(`clayton-softmax-cross-entropy-fix-2026-11-28.md`). This note answers
+the narrower question the conductor put to me: do the paper's two
+bugs arise in our implementation as written, and would its fix change
+any number we have measured or would measure?
+
+## 1. What the paper actually claims
+
+The paper is "A Fix for Softmax and Cross-Entropy", by Jonathan T.
+Barron, Dan Gnanapragasam, and Michael Tschannen, arXiv 2610.31642,
+submitted 22 Oct 2026 and revised to v3 on 29 Oct 2026. I read the
+abstract of v3 in this pass; the full text's formulas were not
+fetched, and nothing below rests on more than the abstract states
+plus my own measurement of our code.
+
+The abstract's claim, in its own terms: standard implementations of
+softmax, log-softmax, and cross-entropy have two numerical bugs.
+
+- **Softmax Collapse.** The target logit's gradient is rounded to
+  zero when that one logit is much larger than the others, with the
+  result that the gradients no longer sum to zero.
+- **Softmax Cancellation.** When student logits are close to teacher
+  logits, the computation produces non-zero gradients even when the
+  student and teacher logits are exactly equal.
+
+The fix the paper presents is a set of simple implementations of
+log-softmax, softmax, and cross-entropy that fix both bugs. The
+effects the abstract reports for the fix: it eliminates the
+previously observed "slingshot" phenomenon, speeds up grokking with
+weight decay, prevents accuracy collapse without weight decay, stops
+student networks from drifting away from the teacher during
+distillation, and shows that after memorization, logit growth is
+bounded by an equilibrium between weight decay and Adam's epsilon
+hyperparameter.
+
+Both bugs are floating point rounding phenomena, and that is the axis
+this assessment turns on. A probability rounds to exactly 1.0 when
+the mass of everything else falls below roughly half the arithmetic's
+machine epsilon, which is a logit gap of about 16.6 in float32
+(epsilon about 1.19e-7) and about 36.7 in float64 (epsilon about
+2.22e-16). Cancellation residue scales with the same epsilon. The
+paper's reported effects all live in the training dynamics of large
+networks trained in reduced precision, several of them mediated by
+Adam. Whether either bug can bite a given implementation is therefore
+a question about that implementation's precision, its logit ranges,
+and how its gradients are formed.
+
+## 2. Our loss code, as written
+
+Read in full for this note, at the head it was assessed against. The
+loss internals are identical at the current main head; the only
+ranker change above that head adds a mutator table baseline to the
+evaluation and does not touch the losses.
+
+- **Precision.** Pure Python standard library, IEEE double precision
+  throughout. No float32 anywhere in the tool, no GPU, no tensor
+  framework, no automatic differentiation.
+- **The KL path.** The gradient is written in closed form, not
+  recovered by differentiating a framework cross entropy. For one
+  target's queue, the teacher is `teacher_distribution(gains, T)`:
+  the softmax of the gains scaled by 1/T, with gains in {0, 1} and
+  T = 1.0 as configured, so the teacher's logits inside any queue
+  differ by at most 1. The student is `_softmax(scores)` over the
+  same queue, and the per candidate gradient is
+  `(q[k] - p[k]) / len(idx)`, accumulated over the queue.
+- **The BCE path.** The per candidate probability is the sigmoid
+  `1 / (1 + exp(-s))`, guarded so that scores below -700 read as 0,
+  and the gradient is again the closed form `(q - y)`.
+- **The optimiser.** Full batch gradient descent, fixed learning
+  rate 0.5, L2 coefficient 1e-3, 300 epochs, zero initialisation, no
+  shuffling. There is no Adam in this code, and no weight decay and
+  Adam epsilon equilibrium for the paper's logit growth result to
+  bind to.
+- **The loss value.** The KL training loss accumulates
+  `-p[k] * log(max(q[k], 1e-300))`, so a student probability that
+  underflows is clamped at 1e-300 rather than logged at zero. The
+  companion note covers the loss value side of this paper; this note
+  covers the gradients.
+
+## 3. The supposition, written before any measurement
+
+I write this before running the probe, and the conclusions will be
+appended below it against the numbers it produces.
+
+1. **Neither trigger is approached on the frozen slice.** Over all
+   300 epochs of both losses, trained on the frozen de_dust slice
+   the build note measured (2,733 entries over 32 targets), the
+   largest within queue student score gap and the largest absolute
+   score will both measure below the float64 collapse threshold of
+   about 36.7, and far below the exp underflow point of about 745.
+   The teacher side cannot approach it at all: its logit gap is at
+   most 1 by construction.
+2. **The cancellation case returns exact zero here.** When the
+   student scores equal the teacher's scaled gains element by
+   element, the KL gradient is exactly 0.0, bit for bit, because
+   teacher and student pass through the same `_softmax` on the same
+   values. The paper's second bug needs the two sides to be computed
+   by different paths or at different precisions; ours are one path
+   at one precision.
+3. **The gradient sum holds.** Over any queue, the KL gradient
+   components sum to zero to within float64 rounding (absolute sum
+   below 1e-12), because the teacher and student distributions each
+   sum to 1 to that accuracy at our queue sizes. No collapse shaped
+   hole is punched in the sum.
+4. **The bugs live at float32, demonstrably.** The same softmax
+   computation rounded to float32 will show the paper's regime: at a
+   logit gap of 20, float32 rounds the top probability to exactly
+   1.0 and the target gradient to exactly 0, while float64 keeps a
+   gradient of about 2.06e-9. This is a demonstration of where the
+   bugs live, offered as the reason the verdict in (1) is about
+   precision and range, not about the paper being wrong.
+5. **No landed figure moves.** Re-running the ranker's evaluation
+   for both losses after this assessment reproduces the build note's
+   figures (forward KL top decile rate 0.978, lift 1.72; BCE top
+   decile rate 1.000, lift 1.76; test base rate 0.567), because no
+   code change follows from (1) to (3), and the assessment changes
+   no arithmetic.
+
+If (1) fails, if any measured gap approaches the float64 threshold,
+the warranted change is the paper's own shape of fix applied to
+`_softmax` and the BCE sigmoid, with the re-run figures reported
+either way. If (1) holds, the warranted change is none, and the
+paper's place in our record is as a precondition for the reduced
+precision work named in the conclusions.
+
+## 4. Measurement
+
+(To be appended: the probe, run against the frozen slice, reporting
+the epoch by epoch maxima for both losses, the equality and gradient
+sum checks, the float32 contrast, and the evaluation re-run.)
+
+## 5. Conclusions
+
+(To be appended against the measurement.)
