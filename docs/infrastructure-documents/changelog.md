@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.37.30 - 2026-11-29
+
+- Land on main (since 4.0.37.29) -- 1 commit, Muse-authored: docs: the Google GPU lane record: the quota gate, the history plan, and the rig record (new file docs/infrastructure-documents/project/gpu-quota-history-plan-2026-11-28.md only, docs only).
+- The version was computed by runner/ops/version4.py next 4.0.37.29 --fresh on a fresh uncached recount over head 4517fe8fc1bf6f3d96862112ddb67485dd8f4565 (log ~/workspace/ship-work/recount-403730.log), next = 4.0.37.30.
+
 ## 4.0.37.29 - 2026-11-29
 
 - Land on main (since 4.0.37.28) -- 2 commits, both authored by DRU (Update FUTURE.md, via GitHub web UI, docs/FUTURE.md only).
