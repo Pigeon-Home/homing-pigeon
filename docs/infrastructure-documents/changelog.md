@@ -4,6 +4,12 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.37.34 - 2026-11-29
+
+- Replacement cut for 4.0.37.33, whose gate went genuinely red on test_layout's stale path scan over the ranker default corpus path (build run 46240037930); the fix landed on main (the corpus path built from the repository root, with its regression pin) and 4.0.37.33 is spent, never reused.
+- Land on main (since 4.0.37.32) -- 24 commits: the fuzz funnel ranker first build with its measured evaluation, the claybabe softmax record, the D_E_militia round 1 record and Argon delineation sittings, the checklist closing-conditions pair taken by the spent cut's prepare push, and the ranker corpus path fix, with the ComChat relays between them.
+- The version was computed by runner/ops/version4.py next 4.0.37.33 --fresh on a fresh uncached recount over head f2260e7f07fc092595c30491f9d4bdd5e245cc40 (log ~/workspace/ship-work/recount-403734.log), next = 4.0.37.34.
+
 ## 4.0.37.33 - 2026-11-29
 
 - Land on main (since 4.0.37.32) -- 20 commits: the fuzz funnel ranker first build with its measured evaluation and mutator table (Muse and Grok), the claybabe softmax and cross entropy incorporation and its measured assessment, the D_E_militia round 1 record, and the ComChat relays between them.
