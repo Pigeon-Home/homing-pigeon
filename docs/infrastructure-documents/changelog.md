@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.37.38 - 2026-11-29
+
+- Land on main (since 4.0.37.37) -- 1 commit, a Muse-authored docs commit: the de_militia next iteration findings addendum, the remaining legs run and recorded (docs only).
+- The version was computed by runner/ops/version4.py next 4.0.37.37 --fresh on a fresh uncached recount over head dd13eb49fbd2bf597a366d80f1e0b20172a49199 (log ~/workspace/ship-work/recount-403738.log), next = 4.0.37.38.
+
 ## 4.0.37.37 - 2026-11-29
 
 - Land on main (since 4.0.37.36) -- 2 commits, both Muse-authored docs commits: the de_militia next iteration plan written before it runs, and Muse seat work and the findings so far (docs only).
