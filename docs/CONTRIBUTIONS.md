@@ -1,5 +1,3 @@
-# Contributions
-
 This page names contributions
 
 - JFL: the privacy program, taken from the Fremont Derby work; lane author of the privacy lane. Record: [the privacy research](steady/security/privacy-fremont-research.md).
