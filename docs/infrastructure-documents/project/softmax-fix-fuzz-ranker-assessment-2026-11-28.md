@@ -142,10 +142,53 @@ precision work named in the conclusions.
 
 ## 4. Measurement
 
-(To be appended: the probe, run against the frozen slice, reporting
-the epoch by epoch maxima for both losses, the equality and gradient
-sum checks, the float32 contrast, and the evaluation re-run.)
+Run 2026-11-28 against the frozen de_dust slice, 2,733 entries,
+1,360 train and 1,373 test, the same loader and the same 300
+epoch full batch loop the tool trains with. The loop was
+instrumented to record the score range. The loss code was not
+changed. The evaluation figures below are from
+`fuzz_ranker.evaluate` itself.
+
+1. The KL path, which is the within queue softmax, reached a
+   largest absolute student score of 0.840 and a largest within
+   queue score gap of 1.142. The BCE path is not a queue softmax.
+   Its largest absolute score, over every candidate, was 7.419,
+   and the gap between its largest and smallest score was 14.619.
+   Both sit under the float64 collapse threshold of about 36.7,
+   and far under the exp underflow point of about 745. The
+   teacher's own logit gap, gains divided by T = 1, was 1.0 on
+   every queue and never more.
+2. On the longest training queue, `local`, 259 candidates, the
+   student distribution formed by `_softmax` on the gains and the
+   teacher distribution formed by the same function on the same
+   gains were equal, and every KL gradient component was 0.0.
+3. Across all 300 KL epochs and every queue, the worst absolute
+   sum of `(q - p)` was 1.69e-15, under the 1e-12 bound.
+4. The float32 contrast holds as stated. At a logit gap of 20 the
+   float64 target gradient is -2.061e-9. The same softmax rounded
+   to float32 gives a top probability of exactly 1.0 and a target
+   gradient of exactly 0.0.
+5. The re-run reproduces the build note. Forward KL top decile
+   rate 0.978, lift 1.724. BCE top decile rate 1.000, lift 1.763,
+   which is the note's 1.76 at one more digit. Test base rate
+   0.567. The mutator table on the same cut is 0.978.
 
 ## 5. Conclusions
 
-(To be appended against the measurement.)
+Suppositions 1 through 5 hold. Neither bug is approached in this
+tool at this size, in float64, with these score ranges. No change
+to `_softmax`, the BCE sigmoid, or either loss follows from this
+measurement. The paper's place here is the one the supposition
+named: a precondition for any later reduced precision training,
+not a correction to the figures already measured.
+
+The companion note's log space rule is not contradicted. That
+rule is about the loss value when a probability underflows, and
+the companion's own sweep showed the naive computation breaking
+at logit scale 700. The scores measured here top out at 7.419.
+The clamp at 1e-300 in the KL loss was not reached. If a later
+training run pushes a score gap toward 36, the loss gets the
+paper's fix before that run is trusted. This run does not.
+
+The L4 stays off. Nothing in these ranges is a reason to change
+precision, and nothing in them reopens the ranker gate.
