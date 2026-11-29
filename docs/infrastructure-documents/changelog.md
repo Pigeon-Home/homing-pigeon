@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.37.35 - 2026-11-29
+
+- Land on main (since 4.0.37.34) -- 1 commit: 1 Muse docs commit correcting the SI test plan project name to de_militia (the plan doc and every current reference corrected to the Counter-Strike map spelling, 5 files renamed, historical ComChat entries keep their original spelling as the record).
+- The version was computed by runner/ops/version4.py next 4.0.37.34 --fresh on a fresh uncached recount over head a7c1d1b0dd7c4b00629382b532c2f69e4c0042ac (log ~/workspace/ship-work/recount-403735.log), next = 4.0.37.35.
+
 ## 4.0.37.34 - 2026-11-29
 
 - Replacement cut for 4.0.37.33, whose gate went genuinely red on test_layout's stale path scan over the ranker default corpus path (build run 46240037930); the fix landed on main (the corpus path built from the repository root, with its regression pin) and 4.0.37.33 is spent, never reused.
