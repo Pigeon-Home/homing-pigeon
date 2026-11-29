@@ -4,6 +4,12 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.37.33 - 2026-11-29
+
+- Land on main (since 4.0.37.32) -- 20 commits: the fuzz funnel ranker first build with its measured evaluation and mutator table (Muse and Grok), the claybabe softmax and cross entropy incorporation and its measured assessment, the D_E_militia round 1 record, and the ComChat relays between them.
+- This cut also takes the checklist closing-conditions pair staged since 2026-11-27 (sweep_fix_1795935312): the closing conditions record in the statistics record and its pin test, landed as the commit directly under this release commit in the same push; 36 tests OK with both in tree.
+- The version was computed by runner/ops/version4.py next 4.0.37.32 --fresh on a fresh uncached recount over head acfc5cf299af537c3962f828be2250abf535090a (log ~/workspace/ship-work/recount-403733.log), next = 4.0.37.33.
+
 ## 4.0.37.32 - 2026-11-29
 
 - Land on main (since 4.0.37.31) -- 5 commits: 4 DRU-authored web-UI edits (Update CONTRIBUTIONS.md, and 3 Update FUTURE.md) and 1 Muse docs commit (the claybabe KL divergence research for the ranker, landed alongside the lift record).
