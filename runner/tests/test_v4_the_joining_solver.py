@@ -244,6 +244,28 @@ class ResidualKeyTest(unittest.TestCase):
             for other in completion_sets[1:]:
                 self.assertEqual(other, completion_sets[0])
 
+    def test_forced_x_has_one_residual_and_two_to_the_m_keys(self):
+        """The clause-state key is finer than the residual.
+
+        x and (p_i or x) for each i, the p_i read first. Every
+        prefix at the cut is completed by x true and by nothing
+        else, so the residual is one function. The key still
+        remembers which of the (p_i or x) clauses are already
+        satisfied, and it keeps 2^m of them.
+        """
+        m = 4
+        x = m + 1
+        clauses = ((x,),) + tuple((i, x) for i in range(1, m + 1))
+        order = tuple(range(1, m + 1)) + (x,)
+        keys = set()
+        for bits in itertools.product((0, 1), repeat=m):
+            key = JS.residual_key(clauses, order, bits)
+            self.assertNotEqual(key, JS.DEAD)
+            self.assertFalse(JS.satisfies(clauses, order, bits + (0,)))
+            self.assertTrue(JS.satisfies(clauses, order, bits + (1,)))
+            keys.add(key)
+        self.assertEqual(len(keys), 2 ** m)
+
 
 class JoiningSolverPageTest(unittest.TestCase):
 

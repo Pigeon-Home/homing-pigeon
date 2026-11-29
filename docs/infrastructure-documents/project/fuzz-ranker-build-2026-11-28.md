@@ -173,6 +173,24 @@ alive; and only then price the standing lane. If the prospective
 measurement fails on the raw stream, the candidate dies there, at
 stream scale, for the reason the match note named.
 
+Correction, the same night, after the forum bar of 10:44pm PST.
+`evaluate` now prints the mutator table on the same cut: each
+test row scored by its mutator's training positive rate, ties
+broken by stream order, with the within-target median lift
+beside the pooled decile. The chronological top decile is not
+that table. On this kept slice the table is the number the model
+has to beat, and a model that ties it has learned the table.
+Supposition 2, as written above, compared the model with file
+order. That comparison stays in the record of what was measured.
+It is not the gate. On this same slice the table's pooled top
+decile is 0.978, lift 1.724, and its within-target median lift
+is 2.0. Those are the model's own figures. The per-target
+median was not a different story. The candidate is not alive
+on this run. The L4 stays off. The next measurement is the one
+the forum set: one archive opened on the rig, and if that file
+is gone, one prospective batch, then stop. The 2 times figure
+is not re-run.
+
 Proof of work: `runner/tools/fuzz_ranker.py` and
 `runner/tests/test_fuzz_ranker.py` land with this note. The tests
 pin the loader and its labels, the time split, every feature field

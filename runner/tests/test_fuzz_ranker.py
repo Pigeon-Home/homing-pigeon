@@ -429,6 +429,51 @@ class TestEvaluateOnFixture(unittest.TestCase):
         self.assertEqual(rec["test"], 10)
         self.assertGreater(rec["score_per_second"], 0)
         self.assertEqual(rec["train_only_targets"], [])
+        self.assertEqual(rec["mutator_table_decile_rate"],
+                         rec["chrono_decile_rate"])
+
+
+class TestMutatorTable(unittest.TestCase):
+    def _entry(self, target, mutator, arcs, order):
+        return FR.Entry(target, "text", mutator, "", "x", arcs, order)
+
+    def test_table_puts_the_training_positive_mutator_first(self):
+        train = [self._entry("t", "seed", 0, i) for i in range(5)]
+        train += [self._entry("t", "hit", 1, 5 + i) for i in range(5)]
+        test = [self._entry("t", "seed", 0, 10 + i) for i in range(5)]
+        test += [self._entry("t", "hit", 1, 15 + i) for i in range(5)]
+        rate, median = FR.mutator_table(train, test)
+        self.assertEqual(rate, 1.0)
+        self.assertEqual(median, 2.0)
+
+    def test_unseen_mutator_takes_the_training_base_rate(self):
+        train = [self._entry("t", "seed", 0, i) for i in range(4)]
+        train += [self._entry("t", "hit", 1, 4 + i) for i in range(4)]
+        test = [self._entry("t", "seed", 0, 10),
+                self._entry("t", "new", 1, 11)]
+        rate, _median = FR.mutator_table(train, test)
+        self.assertEqual(rate, 1.0)
+
+    def test_within_target_median_needs_ten_rows(self):
+        train = []
+        test = []
+        order = 0
+        for target in ("a", "b"):
+            for i in range(6):
+                train.append(self._entry(target, "seed", 0, order))
+                order += 1
+            for i in range(6):
+                train.append(self._entry(target, "hit", 1, order))
+                order += 1
+            for i in range(6):
+                test.append(self._entry(target, "seed", 0, order))
+                order += 1
+            for i in range(6):
+                test.append(self._entry(target, "hit", 1, order))
+                order += 1
+        rate, median = FR.mutator_table(train, test)
+        self.assertEqual(rate, 1.0)
+        self.assertEqual(median, 2.0)
 
 
 if __name__ == "__main__":

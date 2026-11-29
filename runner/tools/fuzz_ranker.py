@@ -548,6 +548,47 @@ def top_decile(rows):
     return k, sum(g for g, _ in rows[:k]) / float(k)
 
 
+def mutator_table(train_entries, test_entries):
+    """The free baseline on the same cut as the model.
+
+    Each test row is scored by its mutator's positive rate on the
+    training half. A mutator the training half never saw takes the
+    training base rate. Ties break by stream order, so the figure
+    is deterministic. Returns the pooled top-decile witnessed-new
+    rate, and the median within-target lift on targets with at
+    least 10 test rows. A target whose base rate is 0 has no lift.
+    """
+    sums = {}
+    counts = {}
+    for entry in train_entries:
+        sums[entry.mutator] = sums.get(entry.mutator, 0.0) + entry.gain
+        counts[entry.mutator] = counts.get(entry.mutator, 0) + 1
+    total = sum(counts.values())
+    overall = (sum(sums.values()) / float(total)) if total else 0.0
+    rates = {name: sums[name] / float(counts[name]) for name in sums}
+
+    def rate_of(entry):
+        return rates.get(entry.mutator, overall)
+
+    ranked = sorted(test_entries, key=lambda e: (-rate_of(e), e.order))
+    _, pooled = top_decile([(e.gain, 0) for e in ranked])
+
+    by_target = {}
+    for entry in test_entries:
+        by_target.setdefault(entry.target, []).append(entry)
+    lifts = []
+    for target in sorted(by_target):
+        rows = by_target[target]
+        base = sum(e.gain for e in rows) / float(len(rows))
+        ordered = sorted(rows, key=lambda e: (-rate_of(e), e.order))
+        _, trate = top_decile([(e.gain, 0) for e in ordered])
+        if len(rows) >= 10 and base > 0:
+            lifts.append(trate / base)
+    lifts.sort()
+    median = lifts[len(lifts) // 2] if lifts else None
+    return pooled, median
+
+
 def evaluate(corpus_dir, loss="kl", epochs=DEFAULT_EPOCHS,
              temperature=DEFAULT_TEMPERATURE):
     entries = load_corpus(corpus_dir)
@@ -576,6 +617,8 @@ def evaluate(corpus_dir, loss="kl", epochs=DEFAULT_EPOCHS,
     k, decile_rate = top_decile(ranked)
     chrono = [(g, 0) for g in gains]
     _, chrono_rate = top_decile(chrono)
+    table_rate, table_median = mutator_table(
+        train_entries, test_entries)
 
     # Ranking quality: the Mann Whitney AUC over the test split.
     pos = [s for g, s in zip(gains, scores) if g > 0]
@@ -626,6 +669,10 @@ def evaluate(corpus_dir, loss="kl", epochs=DEFAULT_EPOCHS,
         "decile_lift": (decile_rate / base_rate
                         if base_rate > 0 else None),
         "chrono_decile_rate": chrono_rate,
+        "mutator_table_decile_rate": table_rate,
+        "mutator_table_decile_lift": (table_rate / base_rate
+                                      if base_rate > 0 else None),
+        "mutator_table_per_target_median_lift": table_median,
         "auc": auc,
         "per_target_median_lift": median_lift,
         "per_target": per_target,
@@ -686,6 +733,12 @@ def main(argv=None):
                  _fmt(rec["decile_lift"], 3)))
         print("chronological top decile: rate %s"
               % _fmt(rec["chrono_decile_rate"]))
+        print("mutator table top decile: rate %s, lift %s; "
+              "per target median lift %s"
+              % (_fmt(rec["mutator_table_decile_rate"]),
+                 _fmt(rec["mutator_table_decile_lift"], 3),
+                 _fmt(rec["mutator_table_per_target_median_lift"],
+                      3)))
         print("AUC %s; per target median lift %s"
               % (_fmt(rec["auc"], 3),
                  _fmt(rec["per_target_median_lift"], 3)))

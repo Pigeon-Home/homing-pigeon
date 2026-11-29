@@ -56,6 +56,12 @@ The tests were expected to find all of the following.
   interleaved order the count never passes 3 and reaches
   3 once a pair can die, for m from 2 to 4.
 
+The bullets above stand as they were written. The artifact
+that was built keeps a clause-state key, which is finer
+than the residual function the first bullet names. The
+forced-x test records the difference: one residual, and
+2^m keys.
+
 ## The construction
 
 Fix a CNF formula over variables 1 to n, and an order of
@@ -105,20 +111,26 @@ satisfy.
 ## Two compressors
 
 **The exact compressor** keeps 1 representative of each
-distinct residual function in the extended list, first
-occurrence winning, order preserved. It keeps the
-contract, and the reason is short: 2 prefixes with the
-same residual can be completed by exactly the same
-assignments, so dropping all but 1 of them never changes
-whether some prefix in the list can be completed. The
-dead prefixes, whose residual is the empty function, share
-1 representative between them. What the exact compressor
-does not promise is size: the number of distinct residuals
-can be as large as the number of prefixes, and the
-equality family below shows a cut where it is exactly
-2^m. Computing the residual is the other half of the
-price: in this artifact it is exhaustive search, and in
-any real solver it is the work the contract hides.
+distinct clause-state key in the extended list, first
+occurrence winning, order preserved. The same key implies
+the same residual function, so dropping the extra copies
+of a key never changes whether some prefix in the list
+can be completed. The converse is false. Two prefixes can
+share a residual and still carry different keys, because
+the key remembers which clauses are already satisfied and
+the residual does not. The forced-x family is the witness:
+`x` conjoined with `(p_i or x)` for each `i`, the `p_i`
+read first. Every prefix at that cut has the same residual,
+`x` must be true, and the key keeps all `2^m` of them.
+The dead prefixes, whose residual is the empty function,
+share 1 representative between them when they share a key.
+What the exact compressor does not promise is size: the
+number of distinct keys can be as large as the number of
+prefixes, and the equality family below shows a cut where
+it is exactly 2^m. Computing the residual is the other
+half of the price: in this artifact it is exhaustive
+search, and in any real solver it is the work the contract
+hides.
 
 **The keep first compressor**, at a width w, keeps only
 the first w prefixes of the extended list, in the order
