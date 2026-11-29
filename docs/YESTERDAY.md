@@ -1,5 +1,5 @@
 # Overkill (cut)
-- define runner HOST boundry for Oracle to dispatch patrols: repair, hdd, audit, security_patrols
+- define runner HOST boundry for Oracle to dispatch patrols: repair, hdd, audit, security_patrols (NETWORK boundry?)
 - oracle key distribution based on IETF and Committee on National Security Systems:
 INSTRUCTION FOR
 SECRET NATIONAL SECURITY SYSTEMS
