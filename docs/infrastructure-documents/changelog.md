@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.37.31 - 2026-11-29
+
+- Land on main (since 4.0.37.30) -- 9 commits: 3 DRU-authored web-UI edits (Update YESTERDAY.md, Update FUTURE.md, Update and rename contributors.md to CONTRIBUTIONS.md), 5 Muse docs commits (contributors page, claybabe resource caution, claybabe neuralcube dataset/solvers/evaluation incorporation, the claybabe relay failure record and its safeguards, the relay record way of working), and 1 Muse figure-refresh commit (statistics facts block and figure slots refilled from the fresh measure).
+- The version was computed by runner/ops/version4.py next 4.0.37.30 --fresh on a fresh uncached recount over head d24da22a014699240edfe16450b885b2fe471c45 (log ~/workspace/ship-work/recount-403731.log), next = 4.0.37.31.
+
 ## 4.0.37.30 - 2026-11-29
 
 - Land on main (since 4.0.37.29) -- 1 commit, Muse-authored: docs: the Google GPU lane record: the quota gate, the history plan, and the rig record (new file docs/infrastructure-documents/project/gpu-quota-history-plan-2026-11-28.md only, docs only).
