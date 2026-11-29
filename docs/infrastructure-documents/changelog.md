@@ -4,6 +4,12 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.37.43 - 2026-11-29
+
+- Replacement cut for 4.0.37.42, whose tag build failed genuinely in the release job (the windows-x86_64 archive upload died with a network error after the gate went green) and is spent, never reused.
+- Land on main (since 4.0.37.41) -- 2 commits: 1 authored by Muse (the ComChat relay of the ChatGPT proof week entry of 29 Nov 2026, docs-only, already opinioned sound by the commit-opinion run) and the spent 4.0.37.42 release commit.
+- The version was computed by runner/ops/version4.py next 4.0.37.42 --fresh on a fresh uncached recount over head 140b2326e648b4355380a77ef6aa0f1bb60c7419 (log ~/workspace/ship-work/recount-403743.log), next = 4.0.37.43.
+
 ## 4.0.37.42 - 2026-11-29
 
 - Land on main (since 4.0.37.41) -- 1 commit, authored by Muse: the ComChat relay of the ChatGPT proof week entry of 29 Nov 2026 (docs-only, append-only to docs/infrastructure-documents/seats/.com.chat), already opinioned sound by the commit-opinion run.
