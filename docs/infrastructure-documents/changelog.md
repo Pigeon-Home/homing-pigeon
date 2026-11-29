@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.37.32 - 2026-11-29
+
+- Land on main (since 4.0.37.31) -- 5 commits: 4 DRU-authored web-UI edits (Update CONTRIBUTIONS.md, and 3 Update FUTURE.md) and 1 Muse docs commit (the claybabe KL divergence research for the ranker, landed alongside the lift record).
+- The version was computed by runner/ops/version4.py next 4.0.37.31 --fresh on a fresh uncached recount over head 79e7ba11c3c853719b33a552f453692494bf8201 (log ~/workspace/ship-work/recount-403732.log), next = 4.0.37.32.
+
 ## 4.0.37.31 - 2026-11-29
 
 - Land on main (since 4.0.37.30) -- 9 commits: 3 DRU-authored web-UI edits (Update YESTERDAY.md, Update FUTURE.md, Update and rename contributors.md to CONTRIBUTIONS.md), 5 Muse docs commits (contributors page, claybabe resource caution, claybabe neuralcube dataset/solvers/evaluation incorporation, the claybabe relay failure record and its safeguards, the relay record way of working), and 1 Muse figure-refresh commit (statistics facts block and figure slots refilled from the fresh measure).
