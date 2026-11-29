@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.37.36 - 2026-11-29
+
+- Land on main (since 4.0.37.35) -- 1 commit: 1 DRU-authored web-UI edit (Update FUTURE.md, docs only, a reorder moving the Anna AI OS Founding Builder Program line in his own FUTURE.md).
+- The version was computed by runner/ops/version4.py next 4.0.37.35 --fresh on a fresh uncached recount over head 6f7ada0fd592ed523dc9ab7431d314758793cacc (log ~/workspace/ship-work/recount-403736.log), next = 4.0.37.36.
+
 ## 4.0.37.35 - 2026-11-29
 
 - Land on main (since 4.0.37.34) -- 1 commit: 1 Muse docs commit correcting the SI test plan project name to de_militia (the plan doc and every current reference corrected to the Counter-Strike map spelling, 5 files renamed, historical ComChat entries keep their original spelling as the record).
