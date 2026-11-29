@@ -1,6 +1,6 @@
 {
   "bytes": 53685,
-  "fetched_at": "2026-11-28T16:22:49Z",
+  "fetched_at": "2026-11-29T16:29:16Z",
   "files": {
     "LICENSE": {
       "bytes": 7371,
@@ -20,7 +20,7 @@
     }
   },
   "license": "BSD-3-Clause",
-  "pin": "b7c7d83e9a6dbedc00500169c333e69651c222b5",
+  "pin": "4997a0bac73a71a5b3bae20d757373257ff76326",
   "ref": "master",
   "repo": "https://github.com/irino/softflowd"
 }

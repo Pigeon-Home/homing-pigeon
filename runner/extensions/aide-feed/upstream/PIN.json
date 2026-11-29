@@ -1,6 +1,6 @@
 {
   "bytes": 62302,
-  "fetched_at": "2026-10-22T22:41:02Z",
+  "fetched_at": "2026-11-29T16:29:15Z",
   "files": {
     "COPYING": {
       "bytes": 18092,
@@ -16,7 +16,7 @@
     }
   },
   "license": "GPL-2.0-or-later",
-  "pin": "db923656149ea64bee63f7e45275322a20c7dbe3",
+  "pin": "e4c5cfc80f443aab46bfa9d8f27fe1e0f7c1cb55",
   "ref": "master",
   "repo": "https://github.com/aide/aide"
 }
