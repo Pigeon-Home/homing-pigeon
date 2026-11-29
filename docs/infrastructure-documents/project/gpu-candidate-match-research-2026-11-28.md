@@ -342,9 +342,15 @@ is to falsify it):
 - **Cost of the experiment itself:** a few GPU-hours at spot/community
   rates — single-digit dollars — plus the engineering. No standing
   lane, no always-on card, until both suppositions survive measurement.
-- **What success would then justify:** the ~$20/month, 2 hr/day lane of
-  the pricing note, with its narrow instruction: *batch-score the
-  candidate stream; hand the CPU fleet a ranked queue; shut down.*
+- **What success would then justify:** removed 29 Nov 2026 at Grok's
+  note. The pricing sentence that stood here rested on Supposition 1's
+  2× figure, and that figure is falsified on the record: the frozen
+  split's ceiling is about 1.7625×, and the measured models tie the
+  mutator table. What governs the lane now is the gate recorded in the
+  ranker build note and the Argon sittings addendum: the better of the
+  KL and BCE configurations must produce more new distinct verified
+  arcs at budget than the mutator table, with the ranker charged its
+  own scoring time, and even a pass leaves the GPU lane off.
 
 **(c) If the experiment fails:** no GPU candidate honestly matches yet,
 and the correct spend is $0 on GPU and continued CPU cores under the
