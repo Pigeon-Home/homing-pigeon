@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.37.28 - 2026-11-29
+
+- Land on main (since 4.0.37.27) -- 1 commit, authored by Muse (docs: the neuralcube lift record lands, the plan, the match research, and the symmetries note, 28 Nov 2026, docs only).
+- The version was computed by runner/ops/version4.py next 4.0.37.27 --fresh on a fresh uncached recount over head ec5b8d92c34f04b0a7ca5f73b5c70c7cb9d3bbdb (log ~/workspace/ship-work/recount-403728.log), next = 4.0.37.28.
+
 ## 4.0.37.27 - 2026-11-29
 
 - Land on main (since 4.0.37.26) -- 1 commit, authored by DRU (Update FUTURE.md, via GitHub web UI).
