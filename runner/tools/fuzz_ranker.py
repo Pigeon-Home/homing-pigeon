@@ -42,6 +42,7 @@ proof note attached, and it stands empty.
 
     python runner/tools/fuzz_ranker.py evaluate [--corpus DIR]
         [--loss kl|bce] [--epochs N] [--temperature T]
+        [--exclude-seeds]
     python runner/tools/fuzz_ranker.py fields
 """
 
@@ -134,6 +135,17 @@ def load_corpus(corpus_dir):
                     arcs=rec["arcs"],
                     order=len(entries)))
     return entries
+
+
+def exclude_seed_entries(entries):
+    """The eligible population: every entry the is-seed test does
+    not call a seed. The funnel already ran the seeds, so a queue
+    that still holds them ranks a population the funnel will never
+    meet, and on the kept corpus the label is nearly the not-a-seed
+    boolean itself. Returns (kept, removed_count); stream order is
+    preserved."""
+    kept = [e for e in entries if not f_is_seed(e)]
+    return kept, len(entries) - len(kept)
 
 
 def split_by_time(entries):
@@ -482,6 +494,8 @@ def train(ranker, entries, vectors, loss="kl",
     """Train on the training split. Groups are the per target
     queues for the KL loss; the BCE loss reads candidates one by
     one. Returns the final training loss."""
+    if not vectors:
+        return None
     _fit_standardizer(ranker, vectors)
     xs = [ranker._standardize(v) for v in vectors]
     gains = [e.gain for e in entries]
@@ -590,8 +604,11 @@ def mutator_table(train_entries, test_entries):
 
 
 def evaluate(corpus_dir, loss="kl", epochs=DEFAULT_EPOCHS,
-             temperature=DEFAULT_TEMPERATURE):
+             temperature=DEFAULT_TEMPERATURE, exclude_seeds=False):
     entries = load_corpus(corpus_dir)
+    excluded_seeds = 0
+    if exclude_seeds:
+        entries, excluded_seeds = exclude_seed_entries(entries)
     train_entries, test_entries, train_only = split_by_time(entries)
     featurizer = Featurizer(train_entries)
     train_vectors = featurizer.vectors(train_entries)
@@ -654,6 +671,8 @@ def evaluate(corpus_dir, loss="kl", epochs=DEFAULT_EPOCHS,
     median_lift = (lifts[len(lifts) // 2] if lifts else None)
 
     return {
+        "exclude_seeds": bool(exclude_seeds),
+        "excluded_seeds": excluded_seeds,
         "entries": len(entries),
         "targets": len({e.target for e in entries}),
         "train": len(train_entries),
@@ -702,6 +721,12 @@ def main(argv=None):
     ev.add_argument("--epochs", type=int, default=DEFAULT_EPOCHS)
     ev.add_argument("--temperature", type=float,
                     default=DEFAULT_TEMPERATURE)
+    ev.add_argument("--exclude-seeds", action="store_true",
+                    help="drop seed entries from the population "
+                         "before the time split, so the training "
+                         "half, the test queue and the mutator "
+                         "table are all computed inside the "
+                         "eligible non-seed population")
     ev.add_argument("--json", action="store_true")
     sub.add_parser("fields")
     args = ap.parse_args(argv)
@@ -715,7 +740,8 @@ def main(argv=None):
     if args.cmd == "evaluate":
         rec = evaluate(args.corpus, loss=args.loss,
                        epochs=args.epochs,
-                       temperature=args.temperature)
+                       temperature=args.temperature,
+                       exclude_seeds=args.exclude_seeds)
         if args.json:
             print(json.dumps(rec, indent=2, sort_keys=True))
             return 0
@@ -724,6 +750,9 @@ def main(argv=None):
               % (rec["entries"], rec["targets"], rec["train"],
                  rec["test"],
                  ", ".join(rec["train_only_targets"]) or "none"))
+        if rec["exclude_seeds"]:
+            print("seed entries excluded from the population: %d"
+                  % rec["excluded_seeds"])
         print("test base rate %s (%d of %d witnessed new)"
               % (_fmt(rec["test_base_rate"]),
                  rec["test_positives"], rec["test"]))

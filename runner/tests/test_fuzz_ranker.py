@@ -433,6 +433,107 @@ class TestEvaluateOnFixture(unittest.TestCase):
                          rec["chrono_decile_rate"])
 
 
+class TestExcludeSeeds(unittest.TestCase):
+    """The seed exclusion: the eligible population is the non-seed
+    population, because the funnel already ran the seeds and on
+    the kept corpus the label is nearly the not-a-seed boolean.
+    The family pins the filter itself, the evaluate wiring, and
+    the two degenerate populations (empty, all seeds)."""
+
+    def _corpus(self, dirpath, rows):
+        path = os.path.join(dirpath, "wire.jsonl")
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps({"de_dust": 1}) + "\n")
+            for row in rows:
+                fh.write(json.dumps(row) + "\n")
+
+    def _row(self, i, seed=False, arcs=0):
+        if seed:
+            return {"arcs": arcs, "data": "seed-%d" % i,
+                    "kind": "text", "mutator": "seed",
+                    "from": "seed:x"}
+        return {"arcs": arcs, "data": "row-%d" % i,
+                "kind": "text", "mutator": "m%d" % (i % 3),
+                "from": "parent-%d" % i}
+
+    def test_filter_drops_seed_mutator_and_seed_parent(self):
+        rows = [entry(data="a", mutator="seed", parent="x"),
+                entry(data="b", mutator="m", parent="seed:y"),
+                entry(data="c", mutator="m", parent="abc"),
+                entry(data="d", mutator="seed", parent="seed:z")]
+        kept, removed = FR.exclude_seed_entries(rows)
+        self.assertEqual([e.data for e in kept], ["c"])
+        self.assertEqual(removed, 3)
+
+    def test_filter_keeps_stream_order_and_non_seeds(self):
+        rows = [entry(data=str(i), mutator="m", parent="p")
+                for i in range(6)]
+        kept, removed = FR.exclude_seed_entries(rows)
+        self.assertEqual([e.data for e in kept],
+                         ["0", "1", "2", "3", "4", "5"])
+        self.assertEqual(removed, 0)
+
+    def test_filter_on_empty_population(self):
+        kept, removed = FR.exclude_seed_entries([])
+        self.assertEqual(kept, [])
+        self.assertEqual(removed, 0)
+
+    def test_evaluate_excludes_seeds_before_the_split(self):
+        rows = ([self._row(i, seed=True) for i in range(6)]
+                + [self._row(i, arcs=2 if i % 2 else 0)
+                   for i in range(14)])
+        with tempfile.TemporaryDirectory() as d:
+            self._corpus(d, rows)
+            rec = FR.evaluate(d, epochs=10, exclude_seeds=True)
+            plain = FR.evaluate(d, epochs=10)
+        self.assertEqual(plain["entries"], 20)
+        self.assertFalse(plain["exclude_seeds"])
+        self.assertEqual(plain["excluded_seeds"], 0)
+        self.assertTrue(rec["exclude_seeds"])
+        self.assertEqual(rec["excluded_seeds"], 6)
+        self.assertEqual(rec["entries"], 14)
+        self.assertEqual(rec["train"] + rec["test"], 14)
+        # The population is the non-seed stream alone, so its
+        # split is that stream's own halves, 7 and 7.
+        self.assertEqual(rec["train"], 7)
+        self.assertEqual(rec["test"], 7)
+        self.assertAlmostEqual(rec["test_base_rate"], 4 / 7.0)
+
+    def test_empty_corpus_evaluates_to_an_empty_record(self):
+        with tempfile.TemporaryDirectory() as d:
+            rec = FR.evaluate(d, epochs=10, exclude_seeds=True)
+        self.assertEqual(rec["entries"], 0)
+        self.assertEqual(rec["excluded_seeds"], 0)
+        self.assertEqual(rec["train"], 0)
+        self.assertEqual(rec["test"], 0)
+        self.assertIsNone(rec["auc"])
+        self.assertIsNone(rec["final_train_loss"])
+
+    def test_all_seed_corpus_excludes_to_empty(self):
+        rows = [self._row(i, seed=True) for i in range(10)]
+        with tempfile.TemporaryDirectory() as d:
+            self._corpus(d, rows)
+            rec = FR.evaluate(d, epochs=10, exclude_seeds=True)
+            plain = FR.evaluate(d, epochs=10)
+        self.assertEqual(plain["entries"], 10)
+        self.assertEqual(rec["entries"], 0)
+        self.assertEqual(rec["excluded_seeds"], 10)
+        self.assertEqual(rec["train"], 0)
+        self.assertEqual(rec["test"], 0)
+
+    def test_excluded_population_still_trains_and_scores(self):
+        rows = [self._row(i, seed=True) for i in range(4)]
+        rows += [self._row(i, arcs=3 if i % 2 else 0)
+                 for i in range(16)]
+        with tempfile.TemporaryDirectory() as d:
+            self._corpus(d, rows)
+            rec = FR.evaluate(d, loss="bce", epochs=20,
+                              exclude_seeds=True)
+        self.assertEqual(rec["entries"], 16)
+        self.assertGreater(rec["score_per_second"], 0)
+        self.assertIsNotNone(rec["final_train_loss"])
+
+
 class TestMutatorTable(unittest.TestCase):
     def _entry(self, target, mutator, arcs, order):
         return FR.Entry(target, "text", mutator, "", "x", arcs, order)
