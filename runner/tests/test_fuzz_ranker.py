@@ -476,5 +476,76 @@ class TestMutatorTable(unittest.TestCase):
         self.assertEqual(median, 2.0)
 
 
+class TestSoftmaxNumericalShape(unittest.TestCase):
+    """The numerical properties the softmax fix assessment rests on
+    (docs/infrastructure-documents/project/
+    softmax-fix-fuzz-ranker-assessment-2026-11-28.md). The paper
+    claybabe pointed at names two bugs in standard softmax and
+    cross entropy implementations, Softmax Collapse and Softmax
+    Cancellation. Both are reduced precision phenomena. These tests
+    pin the properties that keep this tool's float64, closed form
+    losses outside that regime, so a change that carries the loss
+    code into reduced precision or a mixed precision teacher fails
+    here first."""
+
+    def test_softmax_extreme_gap_is_exact_and_sums_to_one(self):
+        p = FR._softmax([1000.0, 0.0, -1000.0])
+        self.assertEqual(p, [1.0, 0.0, 0.0])
+        self.assertEqual(sum(p), 1.0)
+
+    def test_softmax_gap_20_keeps_float64_resolution(self):
+        # At a logit gap of 20 a float32 softmax rounds the top
+        # probability to exactly 1.0 and the target gradient to
+        # exactly zero (the paper's collapse). In float64 the small
+        # probability survives at full resolution.
+        p = FR._softmax([20.0, 0.0])
+        self.assertLess(p[0], 1.0)
+        self.assertGreater(p[0] - 1.0, -1e-8)
+        expected = math.exp(-20.0) / (1.0 + math.exp(-20.0))
+        self.assertAlmostEqual(p[1], expected, delta=1e-18)
+        self.assertNotEqual(p[0] - 1.0, 0.0)
+
+    def test_student_equals_teacher_gives_exactly_zero_gradient(self):
+        # The cancellation case: student logits equal to the
+        # teacher's scaled gains. Teacher and student pass through
+        # the same _softmax on the same values, so the two
+        # distributions agree bit for bit and every gradient
+        # component is exactly zero, not a rounded residue.
+        gains = [1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0]
+        p = FR.teacher_distribution(gains, 1.0)
+        q = FR._softmax([g / 1.0 for g in gains])
+        self.assertEqual(q, p)
+        self.assertTrue(all((qk - pk) == 0.0
+                            for qk, pk in zip(q, p)))
+
+    def test_kl_gradient_sums_to_zero(self):
+        # The collapse bug's signature is gradients that no longer
+        # sum to zero. Ours do, to float64 rounding, because both
+        # distributions sum to one at these queue sizes.
+        cases = [
+            ([1.0, 0.0], [0.3, -0.2]),
+            ([1.0, 0.0, 1.0, 0.0, 0.0], [2.0, -1.0, 0.5, 0.25, -0.75]),
+            ([0.0] * 9 + [1.0], [0.1 * i for i in range(10)]),
+            ([1.0] * 5 + [0.0] * 5, [-0.4, 0.9, 0.0, 1.3, -2.0,
+                                     0.7, -0.1, 0.2, -0.6, 1.1]),
+        ]
+        for gains, scores in cases:
+            p = FR.teacher_distribution(gains, 1.0)
+            q = FR._softmax(scores)
+            total = sum(qk - pk for qk, pk in zip(q, p))
+            self.assertLess(abs(total), 1e-12)
+
+    def test_teacher_probability_stays_far_from_one(self):
+        # The teacher's logits are the gains themselves, so its
+        # largest logit gap is 1 at any queue size and no teacher
+        # probability can approach the rounding point. The worst
+        # case is a queue of 2 split evenly: e / (e + 1) = 0.731.
+        for n in range(2, 65):
+            for gains in ([1.0] + [0.0] * (n - 1),
+                          [1.0] * (n - 1) + [0.0]):
+                p = FR.teacher_distribution(gains, 1.0)
+                self.assertLessEqual(max(p), 0.74)
+
+
 if __name__ == "__main__":
     unittest.main()

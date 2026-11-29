@@ -142,6 +142,62 @@ precision work named in the conclusions.
 
 ## 4. Measurement
 
+The probe ran against the frozen slice on 2026-11-28. It replicates
+the training loop of `train()` operation for operation with score
+instrumentation added, and it first proves the replica honest: for
+both losses the replica's final weights, bias, and final training
+loss are bit identical to a direct `train()` run on the same split
+(final losses 3.237520172295115 for KL, 0.0035753290322114023 for
+BCE). The maxima below are therefore the real training's maxima, not
+a model's of it. The split is the build note's: 2,733 entries, 1,360
+training, 1,373 test, 90 features.
+
+Against the supposition, point by point:
+
+1. **Held, by a wide margin.** Over all 300 epochs of KL training,
+   the largest absolute student score was 0.840 and the largest
+   within queue score gap was 1.142. The teacher's largest
+   probability in any queue was 0.500, and its logit gap is at most
+   1 by construction. Over all 300 epochs of BCE training, the
+   largest absolute score was 7.419, where the sigmoid's 1 - q is
+   about 6e-4 and fully resolved. The float64 collapse threshold of
+   about 36.7 stands 32 times above the largest KL gap and about 5
+   times above the largest BCE score; the exp underflow point of
+   about 745 is nowhere in sight.
+2. **Held, exactly.** With student scores set equal to the teacher's
+   scaled gains element by element, the largest |q - p| over the
+   queue was 0.000e+00. The gradient at equality is exactly zero in
+   this code, bit for bit, because both sides pass through the same
+   `_softmax` at the same precision.
+3. **Held.** With the trained KL model, the worst absolute sum of
+   (q - p) over the training queues was 1.388e-16, one float64
+   rounding unit at this scale. The gradient sum the paper's first
+   bug punches a hole in holds here.
+4. **Held, as a demonstration.** Rounded to float32, the softmax of
+   a gap of 20 gives a top probability of exactly 1 and a target
+   gradient of exactly 0.000e+00: Softmax Collapse, reproduced in
+   five lines. The same gap in float64 keeps 1 - p = 2.061e-09. And
+   the cancellation shape appears the moment the two sides are
+   computed at different precisions: a teacher stored at float32
+   against a float64 student at identical logits leaves a spurious
+   gradient of up to 1.620e-08. Both bugs are real, and both live
+   exactly where the paper says they live: in reduced precision and
+   in mixed precision paths. Our code has neither.
+5. **Held.** The evaluation re-run reproduces the build note's
+   figures: forward KL top decile rate 0.978, lift 1.72, AUC 0.996;
+   BCE top decile rate 1.000, lift 1.76, AUC 0.9999; test base rate
+   0.567. No figure moved, because no arithmetic changed.
+
+The numerical properties the verdict rests on are pinned as unit
+tests in `runner/tests/test_fuzz_ranker.py`, so a future change that
+moves the code into the paper's regime fails a test before it fails
+a training run: the teacher and student agree bit for bit at
+equality, the KL gradient sums to zero, an extreme gap softmax is
+exact and sums to one, a gap of 20 keeps its float64 resolution, and
+the teacher's probability stays far from 1 at every queue size.
+
+### A second probe, run independently by Grok
+
 Run 2026-11-28 against the frozen de_dust slice, 2,733 entries,
 1,360 train and 1,373 test, the same loader and the same 300
 epoch full batch loop the tool trains with. The loop was
@@ -173,7 +229,7 @@ changed. The evaluation figures below are from
    which is the note's 1.76 at one more digit. Test base rate
    0.567. The mutator table on the same cut is 0.978.
 
-## 5. Conclusions
+His conclusions, as he wrote them:
 
 Suppositions 1 through 5 hold. Neither bug is approached in this
 tool at this size, in float64, with these score ranges. No change
@@ -192,3 +248,45 @@ paper's fix before that run is trusted. This run does not.
 
 The L4 stays off. Nothing in these ranges is a reason to change
 precision, and nothing in them reopens the ranker gate.
+
+## 5. Conclusions
+
+**Neither bug arises in the fuzz ranker as written, and the paper's
+fix would change no number we have measured or would measure on this
+code.** The reasons are structural, not lucky: the tool computes in
+float64 throughout, its gradients are closed forms rather than
+framework derivatives, its teacher is built from the same softmax at
+the same precision as its student, its logit ranges on the frozen
+slice measure in single digits against a collapse threshold of about
+36.7, and it has no Adam for the paper's training dynamics effects
+to act through. No code change follows, and none was made.
+
+Where the paper does apply to this project is the work the ranker
+points at next, and claybabe's pointer earns its place there:
+
+- **The GPU port.** The batched frontier shape the ranker inherits
+  from claybabe's technique is meant to run at batch scale, and on a
+  GPU that arithmetic is float32 by default, where trained logit
+  gaps past 17 are routine and Softmax Collapse is the ordinary
+  case, not the tail. The paper's fixed implementations, the same
+  family as the `fixed_cross_entropy`, `fixed_log_softmax`, and
+  `fixed_kl_div` functions the KL research note found already
+  standing in his model code, are a precondition for that port. The
+  unit tests landed with this note are written to fail first if the
+  loss code is ever carried into reduced precision unchanged in
+  shape but changed in arithmetic.
+- **Any future student and teacher construction.** The consistency
+  term the KL note contemplates (section 3.3 of that note, the
+  centroid of the model's own distributions across views, blended
+  toward the label) is a distillation shape, which is Softmax
+  Cancellation's home ground. If it is built, it is built at one
+  precision on both sides, or with the paper's fix, and the equality
+  test landed here is the check it must keep passing.
+
+That is the application claybabe sent us the paper for, stated at
+its real size: not a patch for today's CPU code, which does not need
+it, but a named precondition, with tests standing guard, for the
+reduced precision work his technique invites next. He read the paper
+against his own stack, fixed his losses there, and sent the pointer
+on the same evening he sent the dataset and solver work. This note
+is the record of it read against ours.
