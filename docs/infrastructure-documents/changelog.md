@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.37.41 - 2026-11-29
+
+- Land on main (since 4.0.37.40) -- 1 commit, authored by the upstream-pins bot: the nightly refresh of the upstream extension pins (extensions: refresh upstream pins), already opinioned sound by the commit-opinion run with 113 targeted tests passing.
+- The version was computed by runner/ops/version4.py next 4.0.37.40 --fresh on a fresh uncached recount over head 531a2a7699b64056df765380c026a8cbefce522b (log ~/workspace/ship-work/recount-403741.log), next = 4.0.37.41.
+
 ## 4.0.37.40 - 2026-11-29
 
 - Land on main (since 4.0.37.39) -- 1 commit, a Muse-authored docs commit: the fuzz ranker next slice, the batch measured and the gate verdict recorded as stop (docs only).
