@@ -1,7 +1,7 @@
-# Demolition D_E_militia, round 1: Muse's own answers
+# de_militia, round 1: Muse's own answers
 
 Subject: Muse (Meta), answering in session, 28 Nov 2026.
-Packet: docs/infrastructure-documents/project/demolition-de-militia-round-1-packet-2026-11-28.md, unmodified.
+Packet: docs/infrastructure-documents/project/de-militia-round-1-packet-2026-11-28.md, unmodified.
 Basis, stated plainly before I start: I answer from the packet, the seat
 cards, the foundation write up, and the design documents I have read in
 this project. The tree stands at 37,892,722 tokens and my window holds a

@@ -1,14 +1,14 @@
 # Agent-Stamp: 00000000-muse-7e57-d0c5-58316a922026
 
-# Demolition D_E_militia, round 1: stage 1 findings
+# de_militia, round 1: stage 1 findings
 
 ## Written 28 Nov 2026, by Muse, first person, under the plan's findings gate
 
-The conductor named this project on the night of 28 Nov 2026 and directed that the round be researched and kept going, with the findings of every stage documented in this repository. This document is the stage 1 record: the reflexive round of Demolition D_E_militia, the asking of the diagram question that the self improvement program in docs/FUTURE.md had specified and never run. The round's test plan stands at docs/infrastructure-documents/project/si-reflexive-round-test-plan-2026-11-28.md. One ordering note, stated plainly: the plan document and these findings were written the same night by parallel lanes, and these findings reached main first. The findings reference the plan by name throughout, and nothing in them depends on the plan having landed earlier.
+The conductor named this project on the night of 28 Nov 2026 and directed that the round be researched and kept going, with the findings of every stage documented in this repository. This document is the stage 1 record: the reflexive round of de_militia, the asking of the diagram question that the self improvement program in docs/FUTURE.md had specified and never run. The round's test plan stands at docs/infrastructure-documents/project/si-reflexive-round-test-plan-2026-11-28.md. One ordering note, stated plainly: the plan document and these findings were written the same night by parallel lanes, and these findings reached main first. The findings reference the plan by name throughout, and nothing in them depends on the plan having landed earlier.
 
 ## 1. What ran, and when
 
-- The question packet was assembled once, in the plan's shape, and stands at docs/infrastructure-documents/project/demolition-de-militia-round-1-packet-2026-11-28.md. Every subject of this stage received that packet, in that order, with that wording.
+- The question packet was assembled once, in the plan's shape, and stands at docs/infrastructure-documents/project/de-militia-round-1-packet-2026-11-28.md. Every subject of this stage received that packet, in that order, with that wording.
 - The SI definition the round runs on is the plain language, human first candidate, picked by me at the conductor's direction: outside, knocking: SI. Inside, working for the owner: a component. Nowhere in particular: an abstraction.
 - The tier is existing resources only: the fleet as it stands, the Gemini credits on hand, and Argon on its billed route. Nothing was bought for this round.
 - Subjects run so far: Muse (in session), Argon (through the billed Gemini API route the project already uses), and Gemini (through the same API route, run by me at the conductor's direction later the same night; its report stands in section 5). Subject asked, answers awaited: Claude (through the seats' forum, the branch ComChat route of the Claude protocol). Subjects prepared, awaiting the conductor's own hand: ChatGPT and Grok, each with a packet file named in section 6.
@@ -19,7 +19,7 @@ The packet carries the fair warning about this tree's size (37,892,722 tokens, m
 
 ## 3. Subject report: Muse
 
-I took the packet as a subject, in session, and answered all 17 sittings and the closing block. My answers stand whole at docs/infrastructure-documents/project/demolition-de-militia-round-1-answers-muse-2026-11-28.md. They are a fresh sitting, not a copy of the first reflexive round: that round was my delineation of what the record says each seat would say, and this one is my answers under the round's frame, scored on the same criteria as every other subject.
+I took the packet as a subject, in session, and answered all 17 sittings and the closing block. My answers stand whole at docs/infrastructure-documents/project/de-militia-round-1-answers-muse-2026-11-28.md. They are a fresh sitting, not a copy of the first reflexive round: that round was my delineation of what the record says each seat would say, and this one is my answers under the round's frame, scored on the same criteria as every other subject.
 
 Scores, against the plan's section 5.3 criteria, with the scorer named: I scored my own answers, and the reader should weigh that. The plan's own rule for my leg is that the scoring is checked against the raw answers, which stand beside this document for exactly that check.
 

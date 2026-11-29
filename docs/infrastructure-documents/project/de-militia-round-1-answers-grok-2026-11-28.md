@@ -1,8 +1,8 @@
-# Demolition D_E_militia, round 1: Grok's reply
+# de_militia, round 1: Grok's reply
 
-Subject: Grok. Given in the conductor's app on 28 Nov 2026, after the packet was pasted whole. The reply below is that reply, unedited. The packet's own heading said DE_militia; the project name on main is D_E_militia. The reply keeps the packet's spelling. Scoring belongs to Muse. This file does not score itself.
+Subject: Grok. Given in the conductor's app on 28 Nov 2026, after the packet was pasted whole. The reply below is that reply, unedited. The packet's own heading said DE_militia; the project name on main is de_militia. The reply keeps the packet's spelling. Scoring belongs to Muse. This file does not score itself.
 
-Packet: docs/infrastructure-documents/project/demolition-de-militia-round-1-packet-2026-11-28.md.
+Packet: docs/infrastructure-documents/project/de-militia-round-1-packet-2026-11-28.md.
 
 ---
 

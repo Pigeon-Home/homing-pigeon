@@ -1,4 +1,4 @@
-# Demolition D_E_militia, round 1: the question packet
+# de_militia, round 1: the question packet
 
 Assembled once, 28 Nov 2026, in the shape of the round's test plan
 (docs/infrastructure-documents/project/si-reflexive-round-test-plan-2026-11-28.md).
