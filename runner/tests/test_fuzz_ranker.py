@@ -549,3 +549,27 @@ class TestSoftmaxNumericalShape(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestDefaultCorpusPath(unittest.TestCase):
+    def test_evaluate_default_corpus_is_the_in_tree_de_dust(self):
+        # Regression pin for the 4.0.37.33 gate failure: the default
+        # corpus path was built as "..", "tests" from runner/tools,
+        # which names a retired relative path (test_layout's stale
+        # path scan). It is built from the repository root as
+        # "runner", "tests" instead, and resolves to the same
+        # in-tree corpus directory.
+        seen = {}
+        orig = FR.evaluate
+        FR.evaluate = lambda corpus, **kw: seen.update(
+            corpus=corpus) or {}
+        try:
+            rc = FR.main(["evaluate", "--json"])
+        finally:
+            FR.evaluate = orig
+        self.assertEqual(rc, 0)
+        root = os.path.dirname(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__))))
+        expected = os.path.join(root, "runner", "tests", "de_dust")
+        self.assertEqual(os.path.normpath(seen["corpus"]), expected)
+        self.assertTrue(os.path.isdir(seen["corpus"]))

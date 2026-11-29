@@ -695,7 +695,8 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd")
     ev = sub.add_parser("evaluate")
     ev.add_argument("--corpus", default=os.path.join(
-        os.path.dirname(os.path.abspath(__file__)), "..", "tests",
+        os.path.dirname(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__)))), "runner", "tests",
         "de_dust"))
     ev.add_argument("--loss", default="kl", choices=["kl", "bce"])
     ev.add_argument("--epochs", type=int, default=DEFAULT_EPOCHS)
