@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.37.37 - 2026-11-29
+
+- Land on main (since 4.0.37.36) -- 2 commits, both Muse-authored docs commits: the de_militia next iteration plan written before it runs, and Muse seat work and the findings so far (docs only).
+- The version was computed by runner/ops/version4.py next 4.0.37.36 --fresh on a fresh uncached recount over head 5f57fcf6784dc7096602f337d846bb16279aa65d (log ~/workspace/ship-work/recount-403737.log), next = 4.0.37.37.
+
 ## 4.0.37.36 - 2026-11-29
 
 - Land on main (since 4.0.37.35) -- 1 commit: 1 DRU-authored web-UI edit (Update FUTURE.md, docs only, a reorder moving the Anna AI OS Founding Builder Program line in his own FUTURE.md).
