@@ -97,6 +97,90 @@ if it dies. Supposition 2 failing while 1 holds would say the model
 learned the corpus's keeping habits rather than the funnel's future,
 which is the same warning in a quieter voice.
 
-## Conclusions
+## Conclusions, appended after the measurement
 
-To be appended after the measurement, in this same place.
+Measured 2026-11-28 on the tree as it stood when the build ran, by
+`runner/tools/fuzz_ranker.py evaluate`, on CPU only. The slice as
+loaded held 2,733 entries over 32 targets (the supposition draft
+above said 33 targets; the loader's count of files with entries is
+32, and the correction stands here rather than rewriting the
+supposition). The split gave 1,360 training entries (585 positive)
+and 1,373 test entries (779 positive, a test base rate of 0.567).
+The model has 90 fields: the 19 scalar fields, 32 target fields,
+and 39 mutator fields.
+
+Against the suppositions, one by one:
+
+1. Ranking value: NOT met as stated, and the reason is arithmetic
+   before it is anything else. The KL model's top decile of 138
+   test entries held a witnessed new rate of 0.978, a lift of 1.72
+   against the demanded 2. With a test base rate of 0.567, no
+   ranking of this slice can post a lift above 1.76, because the
+   decile rate cannot pass 1.0; the BCE reduction's decile was in
+   fact perfect (rate 1.000, lift 1.76) and still could not reach
+   2. The supposition's number was written, in the match note, for
+   the raw stream, whose base rate is far lower; on the kept corpus
+   it is unreachable by construction. Per target, where base rates
+   sit lower, the KL model's median lift across targets with at
+   least 10 test entries was 2.0. The honest sentence is: the
+   ranker ranks this slice about as well as this slice can be
+   ranked, and the 2 times figure must be re-measured on the raw
+   stream before it is claimed or buried.
+2. Better than the standing order: met, decisively. The test
+   stream in its recorded order put a witnessed new rate of 0.268
+   in its top decile. The KL model put 0.978 there, the BCE
+   reduction 1.000. Ranking quality over the whole test split:
+   AUC 0.996 for the KL model, 0.9999 for BCE.
+3. CPU shape: met. KL training took 35.5 seconds on one core for
+   300 epochs (BCE 44.4), and batch scoring ran at 15,380
+   candidates per second on one core. The batch design is not the
+   bottleneck; nothing about this size of model needs a GPU to
+   score, which refines the match note's second supposition for
+   our scale: the GPU question is about training volume and stream
+   volume, not about scoring speed at corpus scale.
+
+The caveat that rides on all of it: this corpus is templated.
+Entries are mutations of a few seeds per target, so near relatives
+stand on both sides of the time split and share labels; no single
+field separates the classes (the best scalar, log length, posts an
+AUC of 0.63), but the field combination nearly determines the
+recorded outcome on this kept set. What is established is ranking
+value on the recorded corpus under the prescribed split. What is
+not established is ranking value on the raw stream, where families
+are unseen and the base rate is the funnel's real one. The
+measurement that settles it is prospective: score a fresh grow
+run's candidates before anything is kept, spend the CPU in the
+ranker's order, and compare witnessed new per CPU hour against the
+standing order. Until that runs, the candidate is alive and
+unproven at stream scale, and no GPU lane is justified by this
+build alone.
+
+One bug the corpus itself taught: a deeply nested JSON input in
+the record drove a recursive feature walk past the interpreter's
+recursion limit. Every feature field is now iterative or capped
+(the JSON depth field caps at 64, part of its definition), and a
+regression family stands in the tests around depths at, under, and
+far past the cap. The funnel's inputs are adversarial by design;
+a field that can crash on one is a funnel bug, not a data problem.
+
+What the GPU pass should change when quota opens: training stops
+being the constraint it is not (35 seconds), and becomes about
+volume. Score and train on the raw stream rather than the kept
+corpus, millions of candidates in batches of thousands, the shape
+claybabe's training half uses and his inference half only hints
+at; re-run supposition 1 there, where 2 times is arithmetically
+alive; and only then price the standing lane. If the prospective
+measurement fails on the raw stream, the candidate dies there, at
+stream scale, for the reason the match note named.
+
+Proof of work: `runner/tools/fuzz_ranker.py` and
+`runner/tests/test_fuzz_ranker.py` land with this note. The tests
+pin the loader and its labels, the time split, every feature field
+on its own (one test per field), the categorical fields, the
+teacher distribution, both loss configurations, the batched
+scorer, the transform registry's theorem rule, and the nesting
+regression family: 54 tests, all passing at the landing head.
+The neighbouring suites run at the same head (the doc tests, the
+skip registry, the platinum wire set, and this module among them)
+posted 1,152 tests OK with 14 skipped, and test_de_dust2 posted
+191 tests OK.
