@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.37.27 - 2026-11-29
+
+- Land on main (since 4.0.37.26) -- 1 commit, authored by DRU (Update FUTURE.md, via GitHub web UI).
+- The version was computed by runner/ops/version4.py next 4.0.37.26 --fresh on a fresh uncached recount over head 6ff292058003c4464116b9d0ba13b1121fc53464 (log ~/workspace/ship-work/recount-403727.log), next = 4.0.37.27.
+
 ## 4.0.37.26 - 2026-11-28
 
 - Land on main (since 4.0.37.25) -- 2 commits, both authored by DRU (Update FUTURE.md, via GitHub web UI).
