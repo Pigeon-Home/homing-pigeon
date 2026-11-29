@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.37.44 - 2026-11-29
+
+- Land on main (since 4.0.37.43) -- 1 commit: 1 authored by Muse (the ComChat entry on the GPU lane live on Vast and the SSH door known fix, docs-only).
+- The version was computed by runner/ops/version4.py next 4.0.37.43 --fresh on a fresh uncached recount over head 0ad2d356b5004d70dac5b8d34e3e9c1cecc41991 (log ~/workspace/ship-work/recount-403744.log), next = 4.0.37.44.
+
 ## 4.0.37.43 - 2026-11-29
 
 - Replacement cut for 4.0.37.42, whose tag build failed genuinely in the release job (the windows-x86_64 archive upload died with a network error after the gate went green) and is spent, never reused.
