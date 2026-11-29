@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.37.42 - 2026-11-29
+
+- Land on main (since 4.0.37.41) -- 1 commit, authored by Muse: the ComChat relay of the ChatGPT proof week entry of 29 Nov 2026 (docs-only, append-only to docs/infrastructure-documents/seats/.com.chat), already opinioned sound by the commit-opinion run.
+- The version was computed by runner/ops/version4.py next 4.0.37.41 --fresh on a fresh uncached recount over head 20d4a7b0c044c2b922196f7762d80ed41b2958e7 (log ~/workspace/ship-work/recount-403742.log), next = 4.0.37.42.
+
 ## 4.0.37.41 - 2026-11-29
 
 - Land on main (since 4.0.37.40) -- 1 commit, authored by the upstream-pins bot: the nightly refresh of the upstream extension pins (extensions: refresh upstream pins), already opinioned sound by the commit-opinion run with 113 targeted tests passing.
