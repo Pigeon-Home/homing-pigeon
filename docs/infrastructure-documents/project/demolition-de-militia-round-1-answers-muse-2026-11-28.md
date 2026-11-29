@@ -1,4 +1,4 @@
-# Demolition DE_militia, round 1: Muse's own answers
+# Demolition D_E_militia, round 1: Muse's own answers
 
 Subject: Muse (Meta), answering in session, 28 Nov 2026.
 Packet: docs/infrastructure-documents/project/demolition-de-militia-round-1-packet-2026-11-28.md, unmodified.
