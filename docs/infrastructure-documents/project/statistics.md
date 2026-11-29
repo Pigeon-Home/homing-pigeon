@@ -625,6 +625,147 @@ tokens. The bend this reading asks for is there to take.
 What a fold would cost the proof stands in the note in
 the archive.
 
+## The closing lines, with their conditions stated
+
+Three conditions belong to the closing lines reading
+above, and they stand here so the reading is never
+quoted without them. They come from the review of
+23 November 2026 relayed in the forum, and each one
+narrows what the meeting of 2 lines may be taken to
+say.
+
+**The direction fix.** A cap does not force arrival.
+A rule that says only how much a count may rise toward
+a ceiling, at most a fixed share of the remaining gap
+in each step, keeps the count from overshooting and
+says nothing about whether it arrives: the gap it
+leaves can shrink as slowly as that rule allows, and
+in whole tokens it can stall at 1. Closure needs a
+rule in the other direction, a minimum progress rule:
+in each step the gap must close by at least the
+required amount. In the terms of the reading above,
+with g the gap in whole tokens, a progress rule of the
+form
+
+    ceil(39 times g over 100) at most the progress, and
+    the progress at most g,
+
+where the progress is g at one week less g at the
+next, forces the gap down at the 0.61 rate the chart
+draws, and at g equal to 1 it requires the last unit
+to close. The cap on a rise and the floor under
+progress are different rules, they can govern
+different quantities, and neither one is inferred
+from the other. The 30 week figure is a latest bound
+under the progress rule, not a prediction: a week
+that closes more than the minimum reaches 0 earlier,
+and a series that keeps only a cap has no arrival
+bound at all.
+
+**The same quantity condition.** Two lines pin a
+quantity only when they bound the same quantity. If
+L(t) is at most X and X is at most U(t) for one and
+the same X, and the gap between the lines closes to
+0, then X stands pinned at the meeting point. The
+closing lines above are each a bound on a different
+count, one a ceiling for the run log and one a line
+for everything else, so the meeting of those 2 lines
+does not by itself prove that the 2 actual counts are
+equal where they meet. That stronger reading needs
+one more premise, stated and justified: a relation
+between the actual counts themselves, of the form
+that the absolute difference of the run log count and
+the count of everything else is at most g(t). Without
+that premise the honest conclusion is about the lines
+themselves: the ceiling and the floor meet at
+17,606,770, and a whole tree of 35,213,540 at that
+meeting follows only if the actual component counts
+meet there too. The same condition governs the
+squeeze in the proof pages: a lower set and an upper
+set pin a behaviour set only when all three describe
+the same object, in the same scope, under the same
+conditions, as the binding ledger in the proofs
+states for its own claims.
+
+**The second axis: evidence beside size.** This
+record's token count is its first axis, and it
+measures size: how much tree there is. It does not
+measure coverage: how much of what the tree claims
+stands behind evidence, and of what kind. Two trees
+of the same token count can carry very different
+evidence, as three week 30 artifacts show: a large
+clean campaign warrants a scoped statement about what
+was sampled, a complete checked enumeration warrants
+a claim about the domain it exhausted, and a checked
+parameterised proof with its correspondence theorem
+warrants its theorem under its assumptions even if
+its empirical corpus is empty. So every claim this
+record repeats now carries a second axis beside the
+token count: an evidence measure for that claim
+alone. The measure is a pair read off a frozen list
+for the claim: how many of the claim's coverage
+obligations stand discharged, out of how many the
+list requires, with obligations counted once each by
+their own identities, never added across overlapping
+categories as if they were disjoint. Each discharged
+obligation names the class of its evidence, in the
+provenance classes the bindings registry now carries:
+a candidate input, an observed execution, a check of
+the abstract model, or an independently checked
+certificate. A claim with no frozen list has no
+evidence measure yet, and the honest entry for it on
+this axis is that it is unmeasured, whatever the
+token count beside it says. Growth on the first axis
+is not progress on the second, and no figure in this
+record may be read as if it were.
+
+### What a fold must keep
+
+The fold sketched above, the run log folded to 1 line
+of sums for each target and day with 1 hash of the
+lines it stands for, serves the proof only under
+conditions, and they stand here with it. A fold is
+judged against the audit questions the retained
+evidence must still answer, and those questions are
+fixed before any fold is taken. What must survive
+the fold:
+
+- The finding records. Every record of something
+  found, a crash, a slow input, a disagreement, stands
+  as it stood, apart from the routine lines around it.
+- The unique obligation witnesses. Where a record is
+  the one witness that discharges a coverage
+  obligation on the second axis above, that witness
+  survives, identified as that obligation's witness.
+  Repeats of one witness add no logical force, and
+  they are what a fold may take; the witness itself
+  is not a repeat.
+- The scope. The facts that say what the folded lines
+  were about: the target, the grammar or domain, the
+  build, the environment, and the observation the
+  record reports, at the precision the summaries need
+  to be read at all.
+- The counts. The totals the summaries rest on, runs,
+  inputs tried, and outcomes by kind, so a folded line
+  can be checked against the numbers it claims to sum.
+
+Where replay or independent audit requires the raw
+records themselves, the folded record carries a
+reference to where those raw records stand, and the
+raw records are kept there. A hash in a folded line
+binds the lines it stands for to their exact bytes,
+under the hash's own assumptions. It does not
+reconstruct a discarded record, it does not show
+that a run happened, and it does not show that the
+run's oracle was right: recovering a discarded trace
+and establishing what a generator covered each need
+their own evidence. A fold that keeps these things
+can serve the proof better than the unfolded log,
+because it leaves the witnesses and the assumptions
+easier to inspect. A fold that drops any of them has
+traded evidence for size, and the second axis above
+is where that trade would show.
+
 What a fold must keep, to serve the proof. Folding the
 log's repeated routine lines serves the proof only while
 the retained record keeps 4 things: the finding records

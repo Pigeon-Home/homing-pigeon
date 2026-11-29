@@ -1001,6 +1001,25 @@ class TheRecordAndTheChartsCarryTheLines(unittest.TestCase):
                 "a line that falls by %s a week" % A_WEEK):
             self.assertIn(stated, record, stated)
 
+    def test_the_record_states_the_closing_conditions(self):
+        with open(self.RECORD, encoding="utf-8") as handle:
+            flat = " ".join(handle.read().split())
+        for stated in (
+                "A cap does not force arrival",
+                "Closure needs a rule in the other direction, "
+                "a minimum progress rule",
+                "Two lines pin a quantity only when they bound "
+                "the same quantity",
+                "the absolute difference of the run log count and "
+                "the count of everything else is at most g(t)",
+                "an evidence measure for that claim alone",
+                "It does not measure coverage",
+                "The finding records",
+                "The unique obligation witnesses",
+                "a reference to where those raw records stand",
+                ):
+            self.assertIn(stated, flat, stated)
+
     def test_each_line_a_chart_draws_ends_where_the_rule_puts_it(self):
         def drawn(count, top):
             # A count as the charts place it: 320 units of height
