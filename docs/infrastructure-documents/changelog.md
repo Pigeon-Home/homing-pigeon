@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.6 - 2026-11-30
+
+- Land on main (since 4.0.38.5) -- 1 commit, Muse authored: the Clayton relay note on chunked and RAM limited dataset generation for neuralcube, incorporating claybabe's tested run with supposition first and arithmetic conclusions appended, personal content stripped.
+- The version was computed by runner/ops/version4.py next 4.0.38.5 --fresh on a fresh uncached recount over head 8f20ac77e1d17962ba5f6aa9577b22291745b791 (log ~/workspace/ship-work/recount-40386.log), next = 4.0.38.6.
+
 ## 4.0.38.5 - 2026-11-30
 
 - Land on main (since 4.0.38.4) -- 3 commits, all Muse authored: the statistics display rounding supposition stated before the change, the generator change that rounds the statistics display line percentage to one decimal, and the ComChat note that the statistics display line reads 96.3 now.
