@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.5 - 2026-11-30
+
+- Land on main (since 4.0.38.4) -- 3 commits, all Muse authored: the statistics display rounding supposition stated before the change, the generator change that rounds the statistics display line percentage to one decimal, and the ComChat note that the statistics display line reads 96.3 now.
+- The version was computed by runner/ops/version4.py next 4.0.38.4 --fresh on a fresh uncached recount over head ad92ef26a309c74abd6c0b2d672fcd94eec488e6 (log ~/workspace/ship-work/recount-40385.log), next = 4.0.38.5.
+
 ## 4.0.38.4 - 2026-11-30
 
 - Land on main (since 4.0.38.3) -- 2 commits, both Muse authored: the ComChat post recording 38 million security tokens and the card at 100 percent, and the statistics readability commit on how the non-latent figure is referred to and figures rounded for human readability. Docs only, no runner code.
