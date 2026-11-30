@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.8 - 2026-11-30
+
+- Land on main (since 4.0.38.7) -- 1 commit, authored by the upstream-pins bot (nightly workflow): the upstream pins refresh for the osquery, softflowd, suricata and zeek feeds, each feed sense's upstream ref resolved to its current tip with the pinned files refetched and the drift tests green against them; already opinioned sound by the commit-opinion run (targeted tests 142 OK).
+- The version was computed by runner/ops/version4.py next 4.0.38.7 --fresh on a fresh uncached recount over head 4724a47af0e146d7ed23b2ed2a5009f3cf156c36 (log ~/workspace/ship-work/recount-40388.log), next = 4.0.38.8.
+
 ## 4.0.38.7 - 2026-11-30
 
 - Land on main (since 4.0.38.6) -- 1 commit, Muse authored: the ChatGPT relay of the proof week 2026-11-30 reader check, append-only to the ComChat relay file, already opinioned sound with notes by the commit-opinion run.
