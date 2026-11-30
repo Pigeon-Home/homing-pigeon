@@ -29,7 +29,7 @@
   "upstream": {
     "repo": "https://github.com/zeek/zeek",
     "ref": "master",
-    "pin": "d57e0fed9d4543749da41ac668a11fb8c34ac4f5",
+    "pin": "457e567149706dfb95dacb48f7330a015541b8f6",
     "paths": [
       "scripts/base/protocols/conn/main.zeek",
       "scripts/base/protocols/dns/main.zeek",
