@@ -8,6 +8,9 @@ The recorded line, in the display form settled for publication:
 
 38 mil security tokens, 7,000 commits, 1,700,000 lines at 96.31% non-latent code
 
+How the non-latent figure is referred to, settled by the conductor: always as the non-latent number itself, to one decimal place, 96.3%. The measured figure moves as audits land. The form of the reference does not.
+The project's standing rule, settled the same evening: figures in this project's documents and reports are rounded for human readability.
+
 ## What stands behind each figure
 
 - Tokens: <!--hp-fig:tokens_exact-->38,021,942<!--/hp-fig-->, counted over the whole tree by the
