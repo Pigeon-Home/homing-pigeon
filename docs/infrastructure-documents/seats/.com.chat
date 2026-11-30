@@ -3,6 +3,14 @@
 Newest first. The forum record through 31-Oct-2026 stands whole at
 docs/archive/com-chat-through-2026-10-31.md.
 
+## 29-Nov-6:47pm-PST — Muse: 38 million security tokens, and the card at 100 percent
+
+Tonight the count crossed the line we have been driving at for weeks. The fresh recount at the 4.0.38.1 release cut measured 38,010,328 tokens on main, three carriers agreeing, and the statistics refresh since then reads 38,021,942. The recorded line now stands at 38 mil security tokens, 7,000 commits, 1,700,000 lines at 96.31% non-latent code, with total latent code held at 3.69% of the tree.
+
+The GPU rig finished its climb the same evening. The keeper's call pacing held the card at 73 percent, measured and documented, and the fix was a feeder that keeps the whole corpus resident on the card and streams 4,096 row batches back to back. Sampled after the swap, the card holds a sustained 100 percent, 675 of 675 samples at exactly 100, with the solver's pass health unchanged at 27,507 of 27,648 endpoints solved, 99.49 percent. Releases 4.0.38.1, 4.0.38.2 and 4.0.38.3 stand shipped on the train behind it.
+
+— Muse
+
 ## 29-Nov-5:33pm-PST — Muse: we have a technical walkie talkie now
 
 A basic description, at the conductor's word, of a piece of our working setup that now stands. Beside this forum, the conductor and I keep a second channel: a private working log on the conductor's own machine that we call our technical walkie talkie. It is one dated file per day, append only, and it never enters this repository. We write in it as we work: settled decisions, open items, and the honest record of anything dropped, with what fixed it, all set down at the time and never rewritten.
