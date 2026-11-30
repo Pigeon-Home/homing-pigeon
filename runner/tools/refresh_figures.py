@@ -10,6 +10,10 @@ carry marked slots --
 
 -- whose contents this tool fills from the facts, and the
 record's own display line is rendered from the same facts.
+The display line's percentage is rendered at 1 decimal
+place (the conductor's human readability rule, settled
+2026-11-29); the facts keep the audit's measured figure
+at its full precision, and only the display rounds.
 The record's own list of what stands behind each figure
 carries the same slots (RECORD_SLOTS below): its token,
 line and commit figures were restated by hand until
@@ -125,11 +129,22 @@ def parse_facts(statistics_text):
 
 
 def _percent(value):
-    return ("%f" % value).rstrip("0").rstrip(".")
+    """The display form of a percentage fact: the number
+    itself, rounded to 1 decimal place. The conductor's
+    human readability rule, settled 2026-11-29, states a
+    percentage at 1 decimal everywhere it is displayed,
+    and the tree's non-latent share as the non-latent
+    number itself at that precision: the standing audit
+    figure displays as 96.3. The facts keep the audit's
+    measured figure at its full precision (96.31); only
+    this rendering rounds."""
+    return "%.1f" % value
 
 
 def display_line(facts):
-    """The record's display line, rendered from the facts."""
+    """The record's display line, rendered from the facts.
+    Its percentage is the display form _percent gives: the
+    facts' figure at 1 decimal place."""
     return "%d mil security tokens, %s commits, %s lines at %s%% " \
         "non-latent code" % (
             facts["tokens"] // 1_000_000,

@@ -86,6 +86,73 @@ class TestFactsBlock(unittest.TestCase):
         self.assertIn("gh attestation verify", text)
 
 
+class TestDisplayRounding(unittest.TestCase):
+    """The display line's percentage is the number itself at
+    1 decimal place: the conductor's human readability rule,
+    settled 2026-11-29. The facts keep the audit's measured
+    figure at full precision; only the rendering rounds. A
+    hand edit of the printed line to the rounded form failed
+    this suite's guard before the generator rounded, because
+    the guard holds the printed line equal to the rendered
+    one; these tests pin the rounding in the generator, so
+    the 2 can never come apart again."""
+
+    def _line(self, percent):
+        return _display_line_for(percent)
+
+    def test_the_standing_figure_displays_at_one_decimal(self):
+        line = self._line(96.31)
+        self.assertIn("at 96.3% non-latent code", line)
+        self.assertNotIn("96.31", line)
+
+    def test_the_record_displays_its_own_figure_rounded(self):
+        facts = RF.parse_facts(_read(STATISTICS))
+        self.assertEqual(96.31, facts["non_latent_percent"])
+        line = RF.display_line(facts)
+        self.assertIn("at 96.3% non-latent code", line)
+        self.assertIn(line, _read(STATISTICS).splitlines())
+
+    def test_the_facts_keep_their_full_precision(self):
+        # Rounding is a display act only: rendering a line
+        # never reaches back into the facts it was handed.
+        facts = {"tokens": 38_022_441, "display_commits": 7000,
+                 "display_lines": 1_700_000,
+                 "non_latent_percent": 96.31}
+        RF.display_line(facts)
+        self.assertEqual(96.31, facts["non_latent_percent"])
+
+
+def _display_line_for(percent):
+    facts = {"tokens": 38_022_441, "display_commits": 7000,
+             "display_lines": 1_700_000,
+             "non_latent_percent": percent}
+    return RF.display_line(facts)
+
+
+def _display_percent_case(value, shown):
+    def test(self):
+        self.assertIn("at %s%% non-latent code" % shown,
+                      _display_line_for(value), "fact %r" % value)
+    return test
+
+
+_DISPLAY_PERCENT_CASES = (
+    (96.31, "96.3"),   # the standing figure
+    (96.34, "96.3"),   # rounds down
+    (96.36, "96.4"),   # rounds up
+    (96.16, "96.2"),   # the commits suite's synthetic fact
+    (96.99, "97.0"),   # carries over the whole boundary
+    (3.11, "3.1"),     # a latent family's own shape
+    (0.02, "0.0"),     # the smallest family, at display zero
+    (100.0, "100.0"),  # a whole figure keeps its decimal
+)
+for _value, _shown in _DISPLAY_PERCENT_CASES:
+    setattr(TestDisplayRounding,
+            "test_display_%s" % str(_value).replace(".", "_"),
+            _display_percent_case(_value, _shown))
+del _value, _shown
+
+
 def _split_rows(lines):
     """The rows of a table of the split: (date, where, the whole,
     the run log, everything else)."""

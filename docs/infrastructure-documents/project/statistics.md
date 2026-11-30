@@ -6,7 +6,7 @@ refresh was measured on.
 
 The recorded line, in the display form settled for publication:
 
-38 mil security tokens, 7,000 commits, 1,700,000 lines at 96.31% non-latent code
+38 mil security tokens, 7,000 commits, 1,700,000 lines at 96.3% non-latent code
 
 How the non-latent figure is referred to, settled by the conductor: always as the non-latent number itself, to one decimal place, 96.3%. The measured figure moves as audits land. The form of the reference does not.
 The project's standing rule, settled the same evening: figures in this project's documents and reports are rounded for human readability.
@@ -40,7 +40,7 @@ The project's standing rule, settled the same evening: figures in this project's
   its reachable count, 170, at display 0; the counting
   layer has refused an incomplete history ever since, and
   5,874 was the first count the fixed tool measured.
-- Non-latent: 96.31%, from the fresh dormant-code audit
+- Non-latent: 96.3%, the display form of the measured 96.31%, from the fresh dormant-code audit
   ([dormant-code-audit-2026-11-16.md](dormant-code-audit-2026-11-16.md), 2026-11-16):
   total latent code held at 3.69% of the tree, with 3.11% in
   near copies, 0.63% in templated lines (the lines of a

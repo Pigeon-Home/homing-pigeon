@@ -65,4 +65,37 @@ the numbers support.
 
 ## Conclusions
 
-(To be written after the change is made and measured.)
+Measured after the change, the same evening. Every part of
+the supposition held.
+
+1. The change is the one helper: _percent in
+   runner/tools/refresh_figures.py now renders a percentage
+   fact at 1 decimal place, and display_line's rendering is
+   its only caller. No slot renders a percentage, and no
+   slot moved.
+2. The rendered line for the standing facts is the line
+   ending "at 96.3% non-latent code". The record's printed
+   display line was updated to exactly that string, and the
+   record's own list now opens its non-latent entry with
+   the display form, naming the measured figure beside it.
+   The facts block is untouched: non_latent_percent stands
+   at 96.31, the audit's measured figure at full precision.
+3. The affected tests were exactly the pins named: the 2
+   display line pins in test_refresh_figures_commits.py,
+   whose synthetic fact of 96.16 now renders as 96.2. No
+   other test moved.
+4. The verification, all of it run on the changed tree:
+   refresh_figures.py in check mode reports that the figure
+   slots and the display line match the facts; the figure
+   suites (test_doc_figure_slots.py and
+   test_refresh_figures_commits.py) run 160 tests, all
+   passing; the doc guard suites run 993 tests, all passing.
+5. The proof of work stands in test_doc_figure_slots.py as
+   the TestDisplayRounding family: 11 tests pinning the
+   standing figure at 1 decimal, a figure that rounds down,
+   a figure that rounds up, the carry over a whole boundary,
+   a whole figure keeping its decimal, the record displaying
+   its own figure rounded, and the facts keeping their full
+   precision through a render. Against the old helper the
+   family's rendering tests fail, because the old form
+   printed 96.31 where the rule reads 96.3.

@@ -112,7 +112,12 @@ del _value
 class DisplayLineTest(unittest.TestCase):
     """The record's line rendered from each shape of facts:
     the bug's line is reproducible from the bug's facts, so
-    the pin holds the rendering as well as the count."""
+    the pin holds the rendering as well as the count. The
+    line's percentage is the display form: the fact at 1
+    decimal place under the conductor's human readability
+    rule (settled 2026-11-29), so this class's synthetic
+    fact of 96.16 renders as 96.2, while the fact itself
+    keeps its full precision."""
 
     def _facts(self, commits, display):
         return {"tokens": 25_883_898, "display_commits": display,
@@ -123,13 +128,13 @@ class DisplayLineTest(unittest.TestCase):
         self.assertEqual(
             RF.display_line(self._facts(170, 0)),
             "25 mil security tokens, 0 commits, 1,500,000 "
-            "lines at 96.16% non-latent code")
+            "lines at 96.2% non-latent code")
 
     def test_the_true_facts_render_the_standing_line(self):
         self.assertEqual(
             RF.display_line(self._facts(5866, 6000)),
             "25 mil security tokens, 6,000 commits, "
-            "1,500,000 lines at 96.16% non-latent code")
+            "1,500,000 lines at 96.2% non-latent code")
 
 
 class ValidateCommitCountTest(unittest.TestCase):
