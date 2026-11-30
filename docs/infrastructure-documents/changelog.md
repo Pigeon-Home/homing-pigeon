@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.7 - 2026-11-30
+
+- Land on main (since 4.0.38.6) -- 1 commit, Muse authored: the ChatGPT relay of the proof week 2026-11-30 reader check, append-only to the ComChat relay file, already opinioned sound with notes by the commit-opinion run.
+- The version was computed by runner/ops/version4.py next 4.0.38.6 --fresh on a fresh uncached recount over head 62af603417006e22113398b3bebde69f378f426c (log ~/workspace/ship-work/recount-40387.log), next = 4.0.38.7.
+
 ## 4.0.38.6 - 2026-11-30
 
 - Land on main (since 4.0.38.5) -- 1 commit, Muse authored: the Clayton relay note on chunked and RAM limited dataset generation for neuralcube, incorporating claybabe's tested run with supposition first and arithmetic conclusions appended, personal content stripped.
