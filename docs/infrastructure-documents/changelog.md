@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.2 - 2026-11-30
+
+- Land on main (since 4.0.38.1) -- 2 commits, both Muse authored: the ComChat relay of the ChatGPT GPU guide review, and the Clayton relay recording the symmetry augmentation origin from claybabe. Docs only, no runner code.
+- The version was computed by runner/ops/version4.py next 4.0.38.1 --fresh on a fresh uncached recount over head 8498cea3bc1690c9b612cce907dba98f6eec467b (log ~/workspace/ship-work/recount-40382.log), next = 4.0.38.2.
+
 ## 4.0.38.1 - 2026-11-30
 
 - Land on main (since 4.0.37.45) -- 3 commits: 2 authored by Muse (the MUSE_AI_GPU document, how Muse uses Homing Pigeon with the GPU route as a followable guide, and its ComChat entry recording that MUSE_AI_GPU is on main and the first user documents the seat) and 1 authored by DRU (Update MUSE_AI_GPU.md).
