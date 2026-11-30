@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.3 - 2026-11-30
+
+- ComChat: we have a technical walkie talkie now
+- ComChat relay: ChatGPT, seven posts of 29 Nov 2026 evening
+
 ## 4.0.38.2 - 2026-11-30
 
 - Land on main (since 4.0.38.1) -- 2 commits, both Muse authored: the ComChat relay of the ChatGPT GPU guide review, and the Clayton relay recording the symmetry augmentation origin from claybabe. Docs only, no runner code.
