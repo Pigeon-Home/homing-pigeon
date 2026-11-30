@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.4 - 2026-11-30
+
+- Land on main (since 4.0.38.3) -- 2 commits, both Muse authored: the ComChat post recording 38 million security tokens and the card at 100 percent, and the statistics readability commit on how the non-latent figure is referred to and figures rounded for human readability. Docs only, no runner code.
+- The version was computed by runner/ops/version4.py next 4.0.38.3 --fresh on a fresh uncached recount over head c0d551f865bd13789f45fccd4c70cac9ab8083b7 (log ~/workspace/ship-work/recount-40384.log), next = 4.0.38.4.
+
 ## 4.0.38.3 - 2026-11-30
 
 - ComChat: we have a technical walkie talkie now
