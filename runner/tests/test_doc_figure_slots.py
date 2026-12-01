@@ -377,12 +377,15 @@ class TestFifthSnapshot(unittest.TestCase):
                 os.path.join(REPO, "assets", asset)), asset)
         readme = _read(os.path.join(REPO, "README.md"))
         # At the owner's word of 2026-11-20 the front page
-        # carries the closing chart at the foot of the
+        # carried the closing chart at the foot of the
         # statistics record (the 2 lines that close, the gap
         # going to 0) in place of this snapshot's split chart.
-        self.assertIn(
-            "assets/security-tokens-2-lines-that-close-2026-11-20.svg",
-            readme)
+        # Until 2026-12-01 this test also pinned the README
+        # to that closing chart. That pin moved to
+        # TestEighthDrawing when the conductor directed the
+        # README to show the closing chart drawn again,
+        # counted to 2026-12-01; the chart of 2026-11-20
+        # stays in the tree and on the statistics page.
         self.assertNotIn("security-tokens-split-2026-11-19.svg", readme)
         self.assertNotIn("security-tokens-split-2026-11-16.svg", readme)
 
@@ -577,11 +580,13 @@ class TestFifthSnapshot(unittest.TestCase):
                        "gap 1 at week 29, 0 at week 30",
                        "a faster closing reaches 0 sooner"):
             self.assertIn(stated, chart, stated)
-        # The README carries the same chart under the same
-        # figures, so the front page and this record agree.
-        readme = _read(os.path.join(REPO, "README.md"))
-        self.assertIn("assets/" + self.CLOSING_CHART, readme)
-        self.assertIn("the gap of 3,056,466 between them", readme)
+        # Until 2026-12-01 the README carried this same
+        # chart under the same figures, so the front page
+        # and this record agreed. That pin moved to
+        # TestEighthDrawing when the conductor directed the
+        # README to show the closing chart drawn again,
+        # counted to 2026-12-01; this chart stays in the
+        # tree and on this page.
         lines = text.splitlines()
         section = "\n".join(lines[lines.index(self.HEADING):
                                   lines.index("## Where the project stands")])
@@ -747,6 +752,47 @@ class TestSeventhDrawing(unittest.TestCase):
         for name in (self.OLD_README_CHART, self.OLD_CHART):
             path = os.path.join(REPO, "assets", name)
             self.assertTrue(os.path.isfile(path), name)
+        text = _read(STATISTICS)
+        self.assertIn(self.OLD_CHART, text)
+
+
+class TestEighthDrawing(unittest.TestCase):
+    # The closing chart drawn again, counted to
+    # 2026-12-01, made at the conductor's direction on
+    # that day: the 2 parts counted to 1 December 2026
+    # (the run log at 21,310,773 and everything else at
+    # 16,723,288, the 2 lines of today adding to
+    # 38,034,061), under the closing chart's own frame:
+    # a ceiling for the run log at 21.0 million and a
+    # floor for everything else at 17.9 million, the 2
+    # lines meeting where the whole tree stands at 35.9
+    # million. The gap between them is 4,587,485 on
+    # 1 December 2026, wider than the 3,056,466 of
+    # 24 November, because the run log grew 2.26 million
+    # in the week while everything else grew 0.64
+    # million; from the new gap the closing runs by a
+    # factor of 0.61 a week and reaches 0 in whole
+    # tokens at about week 32. The README shows this
+    # drawing in the first chart bullet, where the
+    # closing chart of 2026-11-20 stood; the older
+    # drawing is not deleted, and it stays on the
+    # statistics page.
+    CHART = "security-tokens-2-lines-that-close-2026-12-01.png"
+    OLD_CHART = "security-tokens-2-lines-that-close-2026-11-20.svg"
+
+    def test_the_readme_shows_the_new_drawing(self):
+        readme = _read(os.path.join(REPO, "README.md"))
+        self.assertIn("the chart itself, drawn again on 2026-12-01:",
+                      readme)
+        self.assertIn("assets/" + self.CHART, readme)
+        self.assertIn("the gap of 4,587,485 between them", readme)
+        self.assertNotIn("assets/" + self.OLD_CHART, readme)
+        path = os.path.join(REPO, "assets", self.CHART)
+        self.assertTrue(os.path.isfile(path), self.CHART)
+
+    def test_the_old_drawing_is_kept(self):
+        path = os.path.join(REPO, "assets", self.OLD_CHART)
+        self.assertTrue(os.path.isfile(path), self.OLD_CHART)
         text = _read(STATISTICS)
         self.assertIn(self.OLD_CHART, text)
 

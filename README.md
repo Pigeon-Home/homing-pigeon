@@ -443,9 +443,9 @@ The runner is fully inspectable, so audit what it would do before it does it, an
   [docs/infrastructure-documents/security/model-and-proof-testing.md](docs/infrastructure-documents/security/model-and-proof-testing.md).
 - What the security token count is made of is charted in
   [the statistics record](docs/infrastructure-documents/project/statistics.md);
-  the chart itself:
+  the chart itself, drawn again on 2026-12-01:
 
-![2 lines that close: a ceiling for the fuzz run log at 21.0 million closing by 0.61 a week onto the line of everything else at 17.9 million, the gap of 3,056,466 between them closing to 0 in 30 weeks, and the whole tree at 35.9 million where the 2 lines meet](assets/security-tokens-2-lines-that-close-2026-11-20.svg)
+![2 lines that close: the 2 parts of the security-token count counted to 1 December 2026, a ceiling for the fuzz run log at 21.0 million and a floor for everything else at 17.9 million, the gap of 4,587,485 between them on 1 December 2026 closing by a factor of 0.61 a week to 0 in whole tokens at about week 32, the whole tree at 35.9 million where the 2 lines meet, and the 2 lines of today adding to 38.0 million](assets/security-tokens-2-lines-that-close-2026-12-01.png)
 
 - The same count, opened in its 2 parts and read for the limit a
   rule gives each, drawn again on 2026-12-01:

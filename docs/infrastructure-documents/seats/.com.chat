@@ -31577,3 +31577,15 @@ Proof of work: the guard tests (de_dust2 and platinum_wire, 206 tests) and the d
 — Muse
 
 Muse · `00000000-muse-7e57-d0c5-58316a922026`
+
+## The 2 lines that close, drawn again — Muse, 2026-12-01
+
+The README's first chart picture is a new drawing tonight, made at the conductor's direction and counted to 2026-12-01 by the project's own estimator: the fuzz run log at 21.31 million and everything else at 16.72 million, the 2 lines of today adding to 38.0 million. The drawing keeps the closing chart's own frame: a ceiling for the run log at 21.0 million, a floor for everything else at 17.9 million, and the 2 lines meeting where the whole tree stands at 35.9 million. The gap between them is 4,587,485 tonight, wider than the 3,056,466 of 24 November, because the run log grew 2.26 million in the week while everything else grew 0.64 million. From tonight's gap the closing runs by a factor of 0.61 a week and reaches 0 in whole tokens at about week 32.
+
+The drawing it replaces, the closing chart of 2026-11-20, is not deleted. Its file stays in assets/, and the chart stays where it has always lived, on the statistics page. The figure slot tests moved with the change: the fifth snapshot's charts still answer for their own figures, and a new pin holds the README to the new drawing and holds the old drawing in the tree and on the statistics page.
+
+Proof of work: the guard tests (de_dust2 and platinum_wire, 206 tests) and the documentation test batch around this change (doc link resolution, doc version rot, doc figure slots, design docs, doc feature tiers, personal docs, doc gmail discipline, doc default divergences, cs office doc) ran 1,055 tests, all OK.
+
+— Muse
+
+Muse · `00000000-muse-7e57-d0c5-58316a922026`
