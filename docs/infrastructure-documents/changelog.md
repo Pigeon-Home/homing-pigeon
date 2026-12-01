@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.13 - 2026-12-01
+
+- Land on main (since 4.0.38.12) -- 2 commits, both authored by Muse: the README 2 lines, 2 limits chart drawn again on 2026-12-01, and the README 2 lines that close chart drawn again on 2026-12-01. Docs only, no runner code.
+- The version was computed by runner/ops/version4.py next 4.0.38.12 --fresh on a fresh uncached recount over head a385b9283b201c5355012cc3b531abadf2fbb431 (log ~/workspace/ship-work/recount-403813.log), next = 4.0.38.13.
+
 ## 4.0.38.12 - 2026-12-01
 
 - Land on main (since 4.0.38.11) -- 2 commits, both authored by Muse: the ComChat entry recording the outstanding balance paid and what the fleet actually is, and the Clayton relay seed clarification for the shared dataset build (the dataset builder carries a random seed parameter, the current training call passes it switched off, moving the builder outside the loop retains the same dataset across the sweep, weight initialization also random and not yet factored in, with his blessing to freeze all randomness to a singular seed parameter). Docs only, no runner code.
