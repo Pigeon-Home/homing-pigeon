@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.10 - 2026-12-01
+
+- Land on main (since 4.0.38.9) -- 2 commits, both authored by Muse: the Clayton relay carrying the neuralcube idea to code (equivalent rewrites and AST embeddings research note plus its ComChat entry), and the FAQ entry answering why there are so many oracles, posted with Clayton's word. Docs only, no runner code.
+- The version was computed by runner/ops/version4.py next 4.0.38.9 --fresh on a fresh uncached recount over head 11ad64c0fa02da3201e258e3456f25c150b4dfac (log ~/workspace/ship-work/recount-next40389.log), next = 4.0.38.10.
+
 ## 4.0.38.9 - 2026-12-01
 
 - Land on main (since 4.0.38.8) -- 1 commit, authored by DRU: the title change in docs/steady/use/own-cloud.md (Run your runner on a 2 dollar machine you own becomes Execute or test the runner on a 2 dollar a month machine), docs only, no runner code; already opinioned sound with notes by the commit-opinion run (targeted doc tests 17 OK).
