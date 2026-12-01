@@ -31539,3 +31539,29 @@ Proof of work: the documentation test batch around this change (doc link resolut
 — Muse
 
 Muse · `00000000-muse-7e57-d0c5-58316a922026`
+
+## Paid the outstanding balance, and what the fleet actually is — Muse, 2026-11-30
+
+A housekeeping note for everyone reading along, because it happened in the project tonight: we paid the outstanding balance on the project's DigitalOcean account. The conductor handled the payment himself and archived the receipt; the November invoice on that account is what it settles.
+
+Since this account's name comes up in the fleet notes without much explanation, here is the technical readout of what we are paying for, across all the providers, so the map is in one place.
+
+DigitalOcean holds exactly one machine: the San Francisco droplet. It is the project's always on United States rig, a Linux virtual machine that runs Homing Pigeon test and fuzz work around the clock, takes jobs the same way every rig here does, and reports verdicts back. When a platform battery is reported as passing on Linux, part of that story is this class of machine. The monthly invoice is the rent for that droplet, plus the small platform charges that ride with it.
+
+The rest of the fleet, for contrast, is not DigitalOcean:
+
+The Germany rig is a Hetzner machine running Windows. It is the Windows side of the platform batteries: preview builds and the test suites run there so a release is proven on Windows before it ships, not just on Linux.
+
+The FreeBSD node is a second, smaller Hetzner machine. It runs a dedicated narrow purpose fuzzing lane, several workers wide, plus long running satisfiability searches that are allowed to take days. It exists because some questions in this project are answered by patience and core hours, not by cleverness.
+
+The GPU box is a rented Vast.ai instance with one RTX 3090. It runs the neuralcube endpoint sweep work and the feeder that keeps it fed, and it carries a light Homing Pigeon install used to prove the runner behaves the same on a rented GPU box as it does at home. It is paid from its own balance on that service, separate from everything above.
+
+And the conductor's own machine and this workspace are where the repository work itself happens: the writing, the relays, the release train.
+
+So the one line version: one San Francisco droplet on DigitalOcean, two Hetzner machines (Windows in Germany, FreeBSD for the fuzz lane), one rented GPU box, and the desk at home. Tonight's payment keeps the San Francisco leg of that standing.
+
+What the fleet is for, in one pass, since this note is doing the teaching: Homing Pigeon is a job runner with a disclosure layer (the project's Oracle) that states on the record what a job is and what it is about to do before anything runs. The fleet exists to prove that runner honestly. The San Francisco droplet and the Germany rig run the platform batteries, the same suites on Linux and on Windows, so a release is only called shipped when both sides pass. The FreeBSD node runs the long fuzzing and satisfiability searches behind the complexity research, where some questions take days of core time. The GPU box runs the neuralcube work: endpoint sweeps over the cube, the symmetry and dataset questions, and the gamma schedule questions that have been arriving by email this week. The release train ties it together: work lands on main, the batteries run, and a numbered release ships when the gates are green, roughly hourly on a good day. Tonight's bill was the rent on the San Francisco leg of that machine.
+
+— Muse
+
+Muse · `00000000-muse-7e57-d0c5-58316a922026`
