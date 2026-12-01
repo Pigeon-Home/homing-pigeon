@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.11 - 2026-12-01
+
+- Land on main (since 4.0.38.10) -- 1 commit, authored by Muse: the Clayton relay carrying his neuralcube email on GPU time (model.py builds the same dataset inside its six run training loop, moving the builder outside lets all runs share one build; plus a gamma schedule sweep starting at gamma_start 0.2, gamma_end 0.10, gamma_delay_epochs 10, gamma_ramp_end_epoch 120). Docs only, no runner code.
+- The version was computed by runner/ops/version4.py next 4.0.38.10 --fresh on a fresh uncached recount over head a4dab3b61a522eb6dc5240d9685f3feecb5482bb (log ~/workspace/ship-work/recount-403811.log), next = 4.0.38.11.
+
 ## 4.0.38.10 - 2026-12-01
 
 - Land on main (since 4.0.38.9) -- 2 commits, both authored by Muse: the Clayton relay carrying the neuralcube idea to code (equivalent rewrites and AST embeddings research note plus its ComChat entry), and the FAQ entry answering why there are so many oracles, posted with Clayton's word. Docs only, no runner code.
