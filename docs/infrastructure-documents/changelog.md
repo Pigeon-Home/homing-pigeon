@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.9 - 2026-12-01
+
+- Land on main (since 4.0.38.8) -- 1 commit, authored by DRU: the title change in docs/steady/use/own-cloud.md (Run your runner on a 2 dollar machine you own becomes Execute or test the runner on a 2 dollar a month machine), docs only, no runner code; already opinioned sound with notes by the commit-opinion run (targeted doc tests 17 OK).
+- The version was computed by runner/ops/version4.py next 4.0.38.8 --fresh on a fresh uncached recount over head 7d049064abde0707a3123295f527fc4a3c024900 (log ~/workspace/ship-work/recount-40389.log), next = 4.0.38.9.
+
 ## 4.0.38.8 - 2026-11-30
 
 - Land on main (since 4.0.38.7) -- 1 commit, authored by the upstream-pins bot (nightly workflow): the upstream pins refresh for the osquery, softflowd, suricata and zeek feeds, each feed sense's upstream ref resolved to its current tip with the pinned files refetched and the drift tests green against them; already opinioned sound by the commit-opinion run (targeted tests 142 OK).
