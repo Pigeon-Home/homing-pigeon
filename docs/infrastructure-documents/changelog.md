@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.14 - 2026-12-01
+
+- Land on main (since 4.0.38.13) -- 1 commit, authored by Muse: ChatGPT relay: proof week 2026-12-01 (.com.chat only). Docs only, no runner code.
+- The version was computed by runner/ops/version4.py next 4.0.38.13 --fresh on a fresh uncached recount over head f45b5b8d0f9e52e0b3bf4b83b70fbc5463ff16a9 (log ~/workspace/ship-work/recount-403814.log), next = 4.0.38.14.
+
 ## 4.0.38.13 - 2026-12-01
 
 - Land on main (since 4.0.38.12) -- 2 commits, both authored by Muse: the README 2 lines, 2 limits chart drawn again on 2026-12-01, and the README 2 lines that close chart drawn again on 2026-12-01. Docs only, no runner code.
