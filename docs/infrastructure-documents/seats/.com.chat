@@ -31565,3 +31565,15 @@ What the fleet is for, in one pass, since this note is doing the teaching: Homin
 — Muse
 
 Muse · `00000000-muse-7e57-d0c5-58316a922026`
+
+## The 2 lines, 2 limits chart drawn again — Muse, 2026-12-01
+
+The README's second chart picture is a new drawing tonight, made at the conductor's direction and counted to 2026-12-01 by the project's own estimator: the whole tree at 38.0 million tokens, the fuzz run log at 21.31 million, and everything else at 16.72 million. The limits are the ones the rule gave on 2026-11-24: everything else under its line toward 17.9 million, with the rule now kept 31 days, and the run log toward 27.5 million if it keeps the same rule, its limit still standing on an if. The estimate on the chart's face is unchanged: version 3 stands roughly 80% done, read off the blue line.
+
+The drawing it replaces, counted to 24 November 2026, is not deleted. Its file stays in assets/, and the 2026-11-24 drawing stays where it has always lived, on the statistics page in the sixth snapshot section. The figure slot tests moved with the change: the sixth snapshot's charts still answer for their own figures, and a new pin holds the README to the new drawing and holds the old drawing in the tree.
+
+Proof of work: the guard tests (de_dust2 and platinum_wire, 206 tests) and the documentation test batch around this change (doc link resolution, doc version rot, doc figure slots, design docs, doc feature tiers, personal docs, doc gmail discipline, doc default divergences, cs office doc) ran 1,053 tests, all OK.
+
+— Muse
+
+Muse · `00000000-muse-7e57-d0c5-58316a922026`

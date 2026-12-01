@@ -705,11 +705,50 @@ class TestSixthSnapshot(unittest.TestCase):
                           "the project's estimate", chart, name)
             self.assertIn("the rest is projection, not count",
                           chart, name)
-        readme = _read(os.path.join(REPO, "README.md"))
-        self.assertIn("assets/" + self.README_CHART, readme)
         chart = self._chart(self.README_CHART)
         self.assertIn("November 24, 2026 · 11:03 p.m. Pacific · "
                       "GitHub main 6aec8f6", chart)
+        # Until 2026-12-01 this test also pinned the README
+        # to this snapshot's README chart. That pin moved to
+        # TestSeventhDrawing when the conductor directed the
+        # README to show the drawing counted to 2026-12-01;
+        # this snapshot's drawing stays on the statistics
+        # page, and both of its chart files stay in the tree.
+
+
+class TestSeventhDrawing(unittest.TestCase):
+    # The drawing counted to 2026-12-01, made at the
+    # conductor's direction on that day: the whole tree at
+    # 38.0 million, the run log at 21.31 million and
+    # everything else at 16.72 million, under the limits
+    # the rule gave on 2026-11-24 (the run log toward
+    # 27.55 million if it keeps the rule, everything else
+    # toward 17.94 million, the rule kept 31 days). The
+    # README shows this drawing in the second chart
+    # bullet, where the sixth snapshot's README chart
+    # stood; the older drawing is not deleted, and the
+    # sixth snapshot's own chart stays on the statistics
+    # page.
+    CHART = "security-tokens-two-limits-readme-2026-12-01.png"
+    OLD_README_CHART = ("security-tokens-two-limits-readme-"
+                        "2026-11-24.svg")
+    OLD_CHART = "security-tokens-two-limits-2026-11-24.svg"
+
+    def test_the_readme_shows_the_new_drawing(self):
+        readme = _read(os.path.join(REPO, "README.md"))
+        self.assertIn("drawn again on 2026-12-01:", readme)
+        self.assertIn("assets/" + self.CHART, readme)
+        self.assertNotIn("assets/" + self.OLD_README_CHART,
+                         readme)
+        path = os.path.join(REPO, "assets", self.CHART)
+        self.assertTrue(os.path.isfile(path), self.CHART)
+
+    def test_the_old_drawing_is_kept(self):
+        for name in (self.OLD_README_CHART, self.OLD_CHART):
+            path = os.path.join(REPO, "assets", name)
+            self.assertTrue(os.path.isfile(path), name)
+        text = _read(STATISTICS)
+        self.assertIn(self.OLD_CHART, text)
 
 
 class TestRecordSlots(unittest.TestCase):
