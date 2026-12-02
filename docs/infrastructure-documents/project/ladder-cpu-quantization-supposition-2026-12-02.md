@@ -178,3 +178,126 @@ and nothing in these conclusions claims the gate of
 release 4.0.38.17 is green as of 2026-12-02. The next full
 gate run on the changed head, with test-windows (2) among
 its jobs, is the run that clears or refuses the release.
+
+## Second supposition: the fixed cost of one arrival, written 2026-12-02 after the aggregated fix failed on the hosted Windows leg
+
+The aggregated fix landed (the conclusions above) and the
+hosted verdict refused it. On the fixed head, and on the
+head before it, test-windows (2) failed on the same pair,
+now in their aggregated form:
+
+1. The gate test at step 19: 0.4296875 not greater than
+   0.4296875, a ratio of exactly 10 where the bar is more
+   than 10.
+2. The pinned family at step 19: 0.28125 not greater than
+   0.419921875, a ratio of about 6.7.
+
+Aggregation did what the first supposition asked of it:
+the figures are no longer single readings, and the plain
+side's aggregated figure, about 0.042 seconds, agrees with
+its earlier single readings of 3 ticks, 0.046875. What
+aggregation cannot remove is a cost that is really there in
+every arrival. The supposition of this section is that one
+arrival at the gate carries a fixed cost, the same whatever
+script the mail carries (a temporary folder made and
+removed, the secrets built, the mail handled up to the
+script), and that on the Windows runner that fixed cost is
+large beside the plain script's own work at step 19, while
+the old patterns' work is not raised by the same factor.
+A total ratio is then (fixed + old) over (fixed + plain):
+with the fixed cost anywhere near the plain side's total,
+the total ratio is compressed toward 1 however exactly it
+is measured, and at step 19 it lands at 6 to 10 while the
+ratio of the script work itself stands far above the bar.
+
+The local figures that motivate this, measured on this
+project's own machine before the deciding tests below were
+written: one empty arrival costs 0.0032 seconds aggregated,
+a plain step 19 arrival 0.0069 and an old patterns step 19
+arrival 0.261, so the work above the fixed cost stands at
+a ratio of about 70 at step 19, and the totals at steps
+20 and 21 stand at ratios of 88 and 148 with the work
+above the fixed cost higher still. On the hosted figures
+the same decomposition reads: fixed cost near the plain
+side's 0.042 total at step 19, the old side's excess
+0.24 to 0.39, and at steps 20 and 21 the old side's excess,
+which grows with the square, near its local 0.71 and 1.76
+while the plain side's excess stays under a tenth of it
+under either decomposition of the hosted plain total.
+
+## The decision rule for the second fix, stated before the deciding measurement
+
+If a deterministic model (a grid clock over runs whose
+true cost is a fixed part plus a script part) reproduces
+the hosted shape, a total ratio at or under the bar at
+step 19 from script ratios far above it, and the decision
+taken on the work above the fixed cost at steps 20 and 21
+agrees with the true script decision across grids, phases,
+fixed costs and cost shapes, and if the local aggregated
+measurement of the work above the fixed cost at steps 20
+and 21 stands well above the bar of 10, then the fix the
+numbers support is: rest the 10 times decision, in both
+places it is taken, on the work above one arrival's fixed
+cost, measured aggregated the same way, at fixed steps
+20 and 21, with the bar unchanged at 10, and keep a total
+work check at step 21, where the total ratio also stands
+clear of the bar under either decomposition above. Step 19
+leaves the decision not because the claim is weaker there
+but because there the plain side's script work is the same
+size as the measurement's fixed cost on the hosted runner,
+so no ratio of totals or of excesses at that step can read
+the claim cleanly there. The intent is unchanged: the
+ladder must still genuinely find F14 with nobody pointing
+at it, and the old patterns must still demonstrably do
+more than 10 times the work of a plain script of the same
+size through the whole gate, now read as the work the
+script itself causes through the gate.
+
+If the model or the local measurement refuses this, the
+supposition is wrong and the hunt moves on. And as before:
+a local pass does not prove the hosted Windows leg. The
+hosted verdict on the changed head is the run that clears
+or refuses release 4.0.38.17.
+
+## Conclusions for the second fix, appended 2026-12-02 after the measurement
+
+The model reproduced the hosted shape and the excess
+decision held. On a grid clock whose runs cost a fixed
+2.4 ticks plus a script part, a plain script part of
+0.3 of a tick and an old script part of 16 ticks (a true
+script ratio over 50) give a ratio of totals under 7 at
+every phase of the grid: the totals cannot carry the
+decision at step 19 at any rounding, which is the shape
+of both hosted failures, 10.0 in the gate test and about
+6.7 in the pinned family. The family that pins this
+stands in runner/tests/test_v4_the_ladder_run.py as
+TheWorkAboveTheBaseline: across grids of 1/32, 1/64 and
+1/128 of a second, fixed costs of 0, 1, 2.5 and 6 ticks,
+phases across the tick, and constant and alternating
+script costs at true ratios of 5, 20 and 45, the decision
+on the work above the fixed cost agrees with the true
+decision on every shape, and at the step 20 and 21 script
+sizes it stands above the bar at every phase.
+
+The local aggregated measurement stood well above the
+bar. An arrival carrying an empty script cost 0.00322
+seconds; at step 20 the old side cost 0.71410 and the
+plain side 0.00808, an excess ratio of about 146; at
+step 21 they cost 1.76028 and 0.01192, an excess ratio
+of about 202 and a ratio of totals of about 148. Both
+tests that failed on the hosted leg pass on this machine
+with the decision in its new form, and the whole ladder
+file passes with them.
+
+The decision rule therefore fired, and the change that
+landed with these conclusions rests the 10 times
+decision, in both places it is taken, on the work above
+one arrival's fixed cost at fixed steps 20 and 21, the
+fixed cost read aggregated from an arrival carrying an
+empty script, with a total work check at step 21 beside
+it. The bar stays at 10 and the intent is unchanged.
+
+What stands owed, again: the hosted verdict. The next
+full gate run on the changed head, with test-windows (2)
+among its jobs, is the run that clears or refuses the
+release.

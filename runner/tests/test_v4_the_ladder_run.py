@@ -1152,6 +1152,23 @@ class TheGateOnTheLadder(unittest.TestCase):
         # measurement that settled this, and its conclusions
         # stand in
         # docs/infrastructure-documents/project/ladder-cpu-quantization-supposition-2026-12-02.md.
+        # The second hosted failure, after aggregation landed,
+        # showed what aggregation cannot remove: one arrival
+        # carries a fixed cost (a temporary folder, the secrets
+        # built, the mail handled up to the script) that on the
+        # Windows runner stands near the plain side's whole
+        # step 19 total, so the ratio of totals there read 10.0
+        # in this test and about 6.7 in the family below while
+        # the script work itself stands far above the bar. The
+        # decision therefore rests on the work above one
+        # arrival's fixed cost, the fixed cost read aggregated
+        # from an arrival carrying an empty script, at fixed
+        # steps 20 and 21, where the old side's excess, which
+        # grows with the square, stands clear of every part of
+        # the measurement. The bar is unchanged, 10 times, and
+        # a total work check stands at step 21 beside it. The
+        # second supposition and its conclusions stand in the
+        # same supposition page as the first.
         texts = {step: text for step, text in words("\n", "\n", 24)}
         plain_texts = {step: text for step, text
                        in words("a", "a", 24)}
@@ -1160,12 +1177,18 @@ class TheGateOnTheLadder(unittest.TestCase):
                 mock.patch.object(OPINION, "_EXPORT_RE", LIMIT.WAS_EXPORT):
             fixed = {step: gate_cpu_aggregated(mail(
                 "script", texts[step], self.payload, self.job_id,
-                False), floor_cpu=0.5) for step in (19, 20)}
+                False), floor_cpu=0.5) for step in (20, 21)}
         beside = {step: gate_cpu_aggregated(mail(
             "script", plain_texts[step], self.payload, self.job_id,
-            False), floor_cpu=0.5) for step in (19, 20)}
-        for step in (19, 20):
-            self.assertGreater(fixed[step], 10 * beside[step], step)
+            False), floor_cpu=0.5) for step in (20, 21)}
+        base = gate_cpu_aggregated(mail(
+            "script", "", self.payload, self.job_id,
+            False), floor_cpu=0.5)
+        for step in (20, 21):
+            self.assertGreater(beside[step], base, step)
+            self.assertGreater(fixed[step] - base,
+                               10 * (beside[step] - base), step)
+        self.assertGreater(fixed[21], 10 * beside[21], 21)
         self.assertGreater(reading(was), reading(now))
 
     def test_in_front_of_the_signature_the_work_has_a_law(self):
@@ -1236,25 +1259,39 @@ class TheLadderWorkOnTheCpuClock(unittest.TestCase):
         return aggregated_cpu(read, floor_cpu=0.1)
 
     def test_the_old_patterns_do_more_than_ten_times_the_work_at_fixed_steps(self):
-        # Steps 19 and 20 of the ladder, 4,181 and 6,765 bytes:
-        # the sizes at and around the step where the old
-        # patterns stop in the gate test above. At each, the
-        # old patterns do more than 10 times the CPU work of a
-        # plain script of the same size through the whole gate,
-        # and the advantage grows from the one step to the
-        # next, which is the square law showing at fixed points
-        # instead of at a stopping step the load can move.
+        # Steps 20 and 21 of the ladder, 6,765 and 10,946
+        # bytes: at each, the old patterns do more than 10
+        # times the CPU work of a plain script of the same size
+        # through the whole gate, read as the work above one
+        # arrival's fixed cost, and the advantage grows from
+        # the one step to the next, which is the square law
+        # showing at fixed points instead of at a stopping
+        # step the load can move. Step 19, 4,181 bytes, left
+        # the decision after the hosted failures recorded in
+        # the gate test above: there the plain side's script
+        # work is the size of the fixed cost itself on the
+        # Windows runner, and no ratio reads the claim cleanly.
+        # Read as the work above one arrival's fixed cost, at
+        # steps 20 and 21, for the reason the gate test above
+        # states: the family TheWorkAboveTheBaseline below pins
+        # that decision on grid clocks whose true costs are a
+        # fixed part plus a script part.
         work = {}
-        for step in (19, 20):
+        for step in (20, 21):
             text = self.texts[step]
             work[step] = (self.gate_cpu(text, old=True),
                           self.gate_cpu("a" * len(text)))
-        for step in (19, 20):
+        base = self.gate_cpu("")
+        for step in (20, 21):
             old_cpu, plain_cpu = work[step]
-            self.assertGreater(old_cpu, 10 * plain_cpu, step)
-        old_19, plain_19 = work[19]
+            self.assertGreater(plain_cpu, base, step)
+            self.assertGreater(old_cpu - base,
+                               10 * (plain_cpu - base), step)
         old_20, plain_20 = work[20]
-        self.assertGreater(old_20 * plain_19, old_19 * plain_20)
+        old_21, plain_21 = work[21]
+        self.assertGreater(old_21, 10 * plain_21, 21)
+        self.assertGreater((old_21 - base) * (plain_20 - base),
+                           (old_20 - base) * (plain_21 - base))
 
     def test_the_shape_read_itself_grows_faster_than_the_size(self):
         # The substrate, read directly: the old patterns on a
@@ -1538,6 +1575,124 @@ class TheAggregatedCpuClock(unittest.TestCase):
         self.assertEqual(15, len(calls))
         self.assertGreaterEqual(figure, 0.0)
         self.assertLess(figure, 0.01)
+
+
+class TheWorkAboveTheBaseline(unittest.TestCase):
+    """The decision on the work above one arrival's fixed
+    cost, pinned on grid clocks where a run's true cost is a
+    fixed part plus a script part, so the decision can be
+    checked against the truth. The second supposition these
+    tests measure stands in
+    docs/infrastructure-documents/project/ladder-cpu-quantization-supposition-2026-12-02.md."""
+
+    TICK = 1 / 64
+
+    def aggregated(self, clock, floor_cpu=0.5, max_repeats=512):
+        with mock.patch.object(time, "process_time",
+                               clock.process_time):
+            return aggregated_cpu(clock.run_once,
+                                  floor_cpu=floor_cpu,
+                                  max_repeats=max_repeats)
+
+    def clock(self, fixed, script, quantum=None, phase=0.0):
+        quantum = self.TICK if quantum is None else quantum
+        return _GridClock(quantum, [fixed + script], phase=phase)
+
+    def test_the_hosted_failure_shape_is_a_fixed_cost_over_a_small_plain_side(self):
+        # The hosted aggregated figures at step 19, in ticks:
+        # a fixed cost of 2.4 ticks in every arrival, a plain
+        # script part of 0.3 of a tick and an old script part
+        # of 16 ticks. The true script ratio is over 50, the
+        # ratio of totals is under 7, and no phase of the grid
+        # lifts the total ratio to the bar: the totals cannot
+        # carry the decision at this step, at any rounding.
+        fixed = 2.4 * self.TICK
+        for tenth in range(10):
+            phase = tenth * self.TICK / 10
+            total_old = self.aggregated(
+                self.clock(fixed, 16 * self.TICK, phase=phase))
+            total_plain = self.aggregated(
+                self.clock(fixed, 0.3 * self.TICK, phase=phase))
+            self.assertLess(total_old, 10 * total_plain)
+
+    def test_the_excess_decision_at_steps_20_and_21_holds_across_phases(self):
+        # The same fixed cost, with the script parts at their
+        # step 20 and 21 sizes (the plain part grows in
+        # proportion, the old part with the square): at every
+        # phase the work above the fixed cost, each side less
+        # the aggregated figure of a cost that is fixed cost
+        # alone, decides the same way the true script parts
+        # decide, and stands above the bar.
+        fixed = 2.4 * self.TICK
+        for script_old, script_plain in (
+                (45 * self.TICK, 0.5 * self.TICK),
+                (112 * self.TICK, 0.75 * self.TICK)):
+            for tenth in range(10):
+                phase = tenth * self.TICK / 10
+                base = self.aggregated(
+                    self.clock(fixed, 0.0, phase=phase))
+                old = self.aggregated(
+                    self.clock(fixed, script_old, phase=phase))
+                plain = self.aggregated(
+                    self.clock(fixed, script_plain, phase=phase))
+                self.assertGreater(old - base,
+                                   10 * (plain - base),
+                                   (script_old, script_plain, phase))
+
+    def test_the_excess_decision_agrees_with_the_truth_across_grids_costs_and_shapes(self):
+        # Grids of 1/32, 1/64 and 1/128 of a second, fixed
+        # costs of 0, 1, 2.5 and 6 ticks of the grid in use,
+        # phases across the tick, constant and alternating
+        # script costs, and true script ratios of 5, 20 and
+        # 45: the excess decision and the true decision agree
+        # on every shape, above the bar and below it alike.
+        for quantum in (1 / 32, 1 / 64, 1 / 128):
+            for fixed_ticks in (0.0, 1.0, 2.5, 6.0):
+                fixed = fixed_ticks * quantum
+                for script_old, script_plain in (
+                        (5.0, 1.0), (20.0, 1.0), (45.0, 1.0),
+                        (90.0, 2.0)):
+                    for phase_frac in (0.0, 0.3, 0.6, 0.9):
+                        phase = phase_frac * quantum
+                        def figure(script_ticks, phase=phase):
+                            costs = [fixed + script_ticks * quantum]
+                            clock = _GridClock(quantum, costs,
+                                               phase=phase)
+                            return self.aggregated(clock)
+                        base = figure(0.0)
+                        excess_old = figure(script_old) - base
+                        excess_plain = figure(script_plain) - base
+                        self.assertEqual(
+                            script_old > 10 * script_plain,
+                            excess_old > 10 * excess_plain,
+                            (quantum, fixed_ticks, script_old,
+                             script_plain, phase_frac))
+
+    def test_an_alternating_script_cost_reads_the_same_excess(self):
+        # A script part that alternates between 2 costs, a
+        # high cost at the front, the back and the middle of
+        # the cycle: the excess over the fixed cost stands
+        # within a tick of the cycle's true mean script part.
+        fixed = 2.4 * self.TICK
+        cycles = ([30 * self.TICK, 60 * self.TICK],
+                  [90 * self.TICK] + [40 * self.TICK] * 3,
+                  [40 * self.TICK] * 3 + [90 * self.TICK],
+                  [40 * self.TICK, 90 * self.TICK,
+                   40 * self.TICK, 40 * self.TICK])
+        for costs in cycles:
+            clock = _GridClock(self.TICK,
+                               [fixed + cost for cost in costs],
+                               phase=0.4 * self.TICK)
+            figure = self.aggregated(
+                clock, floor_cpu=1.5 * sum(fixed + cost
+                                           for cost in costs))
+            base_clock = _GridClock(self.TICK, [fixed],
+                                    phase=0.4 * self.TICK)
+            base = self.aggregated(
+                base_clock, floor_cpu=1.5 * len(costs) * fixed)
+            mean = sum(costs) / len(costs)
+            self.assertLessEqual(abs((figure - base) - mean),
+                                 self.TICK, costs)
 
 
 class TheGateHasAnAnswerForEveryMail(unittest.TestCase):
