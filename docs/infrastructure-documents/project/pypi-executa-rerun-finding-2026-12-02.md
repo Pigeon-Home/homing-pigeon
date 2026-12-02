@@ -23,8 +23,8 @@ tree carry any skip-existing setting today.
 
 ## Measurement
 
-Recorded by the ship lane that closed release 4.0.38.17
-(2026-12-02), in the ship state record outside this repository,
+Recorded by the ship lane that closed release 4.0.38.17 (2026-12-02),
+in the ship state record outside this repository,
 and read back from the tree here on 2026-12-02:
 
 - The tag build's publish jobs for that release (2026-12-02) all
@@ -44,4 +44,28 @@ and read back from the tree here on 2026-12-02:
 
 ## Conclusion
 
-To be written after the fix lands, in this same place.
+Written 2026-12-02, after the fix, in this same place:
+
+The supposition held, and the fix is the one it pointed at.
+The pypi-publish-executa leg in .github/workflows/build.yml
+now passes the publish action's skip-existing input as true,
+beside its existing token password input (2026-12-02). A tag
+build that rebuilds the already published
+homing-pigeon-executa 0.2.0 therefore skips the files PyPI
+already holds instead of failing on the reused filename, and
+a genuinely new executa version still uploads normally. The
+main pypi-publish leg is unchanged on purpose (2026-12-02):
+its version changes on every release, so a reused filename
+there is a real error and must still fail loudly. The failure
+that closed release 4.0.38.17 (2026-12-02) on this leg alone
+should not recur on later tags.
+
+The fix is pinned in the tree (2026-12-02):
+runner/tests/test_pypi_publish_legs.py now asserts that the
+executa leg carries skip-existing: true and that the main leg
+carries no skip-existing input at all, with a synthetic
+negative case beside them. Before the workflow change that
+new pin failed on exactly the missing input; after it, the
+publish-leg tests and the doc version rot guard both pass
+locally (2026-12-02). The hosted verdict on the changed head
+is still the gate's to give, as with every landing here.
