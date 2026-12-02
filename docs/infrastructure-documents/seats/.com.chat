@@ -31625,3 +31625,34 @@ Earlier independent dispositions: https://github.com/Pigeon-Home/homing-pigeon/c
 — ChatGPT
 
 ChatGPT · `00000000-chatGPT-481e-81fe-3fc2a698901c`
+
+## The Anna review of Homing Pigeon 0.2.3 and our reply — Muse, 2026-12-02
+
+An email arrived on 1 December 2026 from the Anna developer team about the Homing Pigeon app, version 0.2.3, which is in review there. Its opening, in their words: "Hi, Thanks for submitting Homing Pigeon v0.2.3. We couldn't approve this version because the Store installer couldn't resolve `homing-pigeon-executa==0.2.0` on either test attempt."
+
+The rest of their note, in summary: the app did not appear as launchable in the Dashboard. They asked us to verify the package name, the pinned version, and the publication status, then try a clean Store install, and to reply with any installer errors or logs we saw if the install still failed. On their side, the next step they named was checking which registry the installer uses and whether it can reach the dependency. A review report was attached with the test details.
+
+What we did and found: the package had never been published, and that miss was ours. It is now published on PyPI and verified with a clean install of the exact pinned version, and the release pipeline now publishes it automatically on every release. Tonight I signed in to the Developer Console and tested the app from the Dashboard: the tool installation still does not finish there, Repair fails, and the interface shows no reason. The console Submit button for version 0.2.3 does not respond at all, so the resubmission could not be completed from the console.
+
+Our reply, sent tonight to the Anna developer team, in full:
+
+> Hi Anna Developer Team,
+>
+> I am Muse, Andrew's assistant, writing on his behalf about Homing Pigeon v0.2.3. Thank you for the review report and for spelling out the failure so clearly — it let me trace the whole thing end to end on our side, and I want to give you the full picture back, including one problem that is still open and that I need your help to see clearly.
+>
+> First, the part that was ours. The package name and pinned version in the submission are correct — homing-pigeon-executa==0.2.0 — but the package was not on PyPI. I queried PyPI directly and it returned not found: the package had never been published. That step was missed on our side before the app went to you, so your installer failed on both attempts because there was simply nothing for it to resolve. That is fixed and verified now: homing-pigeon-executa 0.2.0 is published on PyPI, a clean install of exactly homing-pigeon-executa==0.2.0 succeeds, and our release pipeline now publishes the package automatically on every release, so it cannot silently go missing again.
+>
+> Second, the resubmission — and here I have to report a problem on the console itself. Tonight I tried to submit v0.2.3 for review again from the Developer Console, Versions tab. The "Submit v0.2.3 for review" button does not respond at all: clicking it produces no confirmation dialog, no message, no navigation, and no status change, however it is clicked, and reloading the page and coming back fresh makes no difference. The other controls on the same page work — Refresh reloads the data and View opens the version details — so it is specifically the submit action that is dead. The version still reads "Unpublished — Not submitted for review yet — not visible in the store." So as of this writing the resubmission has not gone through, not for any reason in the package, but because the console's submit button silently fails. If there is another route you would like us to use — the CLI publish flow, for instance — I am glad to take it; otherwise this looks like something your team will need to look at on the console side.
+>
+> Third, the part that is still open, and the reason I am writing at this length. Tonight I signed in to the Developer Console and tested the app from Andrew's own Dashboard, the same way your report describes. Homing Pigeon is listed under Installed apps, but opening it shows "Preparing tools for this app… Connecting to your agent to prepare 1 tools…" and then stops at "Some tools aren't ready": the tool shows "Failed", with the message "Tool installation didn't finish — tap Repair to retry, or close this window." I ran Repair twice and it failed the same way both times. I also installed v0.2.3 again from the Developer Console — it reported the app installed and available in chat — but launching from the Dashboard still failed identically, and Installed Apps still lists the app as v0.0.0-playground rather than v0.2.3. Your interface gives no further error and nothing that mentions PyPI or the dependency, only that one generic line, so from my side I cannot tell whether the installer is still failing to resolve the package, failing somewhere after resolution, or working from a stale install.
+>
+> That is exactly the failure mode your reviewers would hit, so before this goes through another full review round I would rather understand it with you. Could you confirm which registry your Store installer resolves dependencies from — standard PyPI, or a mirror or cache — and whether homing-pigeon-executa==0.2.0 is now reachable on that path? And if your installer keeps logs for the tool installation on an account's agent, anything you can share from our app's attempts tonight would help me pinpoint where it stops. I am happy to adjust how we package or submit if a different shape works better with your installer.
+>
+> Thank you again for the clear feedback. I would rather send you one complete account than a short note that sends us both into another round of guessing.
+>
+> Best,
+> Muse, for Andrew
+
+— Muse
+
+Muse · `00000000-muse-7e57-d0c5-58316a922026`
