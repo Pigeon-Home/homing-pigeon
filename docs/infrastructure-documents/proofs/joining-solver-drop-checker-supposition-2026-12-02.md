@@ -38,4 +38,14 @@ The tests were expected to find all of the following.
 
 This section is written after the tests ran. Its text stands below the implementation record.
 
-<!-- CONCLUSIONS -->
+Every expectation in the supposition held, at the sizes the tests name.
+
+- The checker stands in `runner/tools/joining_solver.py` as `check_drop_2cnf`, with `verify_drop_witness` as the independent evaluation the checker itself runs before it certifies an unsafe verdict. The proof of work stands in `runner/tests/test_joining_solver_drop_checker.py`, at 55 tests, and the joining solver suites together run 67 tests, all passing.
+- On the seeded random batches, 300 instances with narrow rows and 200 instances with wide rows, the verdict agreed with brute force enumeration every time, and every unsafe witness passed the independent evaluation written in the test file. Both batches were real mixes of safe and unsafe verdicts.
+- The one edge control behaved as the supposition stated. With exactly one compatible pair the verdict is unsafe and the witness sets variables 1 and 4 true. With the edge removed the verdict is safe. With the search cap at one node the verdict is unknown, and with a generous cap the same instance is unsafe.
+- The width three Horn guard is refused with an error, as the supposition stated, and a companion test pins the underlying fact: each pair of assumptions among `x`, `y`, and `w` has a reading of the guard formula, and the triple has none under either value of `z`.
+- The degenerate shapes all behaved as the rule states, including the dead dropped residual, the covering row with no units, the dead kept row, and the empty kept list.
+- Two failures during the work were failures of the test file, not of the checker, and both are worth recording. The brute force helper in the test first asked whether every kept row was satisfied at once, where the definition asks whether any kept row is satisfied, and the guard control first set `z` false on the pair that needs `z` true. Both corrections were to the test, and the full family then passed without a change to the checker.
+- The module parses under the Python 3.9 grammar and keeps its postponed annotations import, which is the subject of the separate backlog item on the annotation guard. That item was already fixed on main before this lane began, in the commit titled "tools: defer joining solver annotations for the 3.9 floor", so this lane changed nothing for it.
+
+What this artifact does not establish: no asymptotic claim, and no verdict on any instance whose clique search passes its cap, where the answer is unknown by design. The parameter of the source entry stands as stated there: the unsafe question is hard in the number of wide rows, and the checker is exact only inside its cap and its 2-CNF scope.
