@@ -552,3 +552,55 @@ witness. A receipt at cap 3 covering only the range
 and the IDs 11, 12, 13, and 14 missing, which is the
 receipt form of the same boundary: 11 attempts leave the
 witness unread, and the proposed defeat stays UNKNOWN.
+
+## The receipt controls: the result
+
+The run matched the supposition on every stated number.
+
+The summaries stand as computed from the definitions:
+the true inventory at cap 3 gives count 15, sum 105,
+sum of squares 1015, and XOR 15, and the true inventory
+at cap 8 gives count 511, sum 130305, sum of squares
+44347135, and XOR 511. The honest receipts certify: the
+replayed ranges [0, 5), [5, 10), and [10, 15) at cap 3
+certify with 15 attempts and 15 distinct IDs, a single
+range [0, 15) certifies the same way, and the replayed
+receipt at cap 8 certifies against all 511 IDs. The
+receipt with one retried program certifies with 16
+attempts and 15 distinct IDs and the retried ID named,
+and the cap 8 receipt with its final ID removed fails
+with exactly ID 510 missing.
+
+Both negative controls refuse certification for the
+reasons stated. The overlap control, the ranges
+[0, 5), [4, 9), and [10, 15), holds 15 attempts over
+only 14 distinct IDs: ID 4 is named duplicated, ID 9 is
+named missing, the overlap [4, 5) and the uncovered
+interval [9, 10) are named, and the receipt does not
+certify. The corrupted inventory matches the true
+inventory on all 4 summaries, count 15, sum 105, sum of
+squares 1015, and XOR 15, and still does not certify:
+it covers 11 distinct IDs, with 1, 2, 4, and 7 missing
+and 0, 3, 5, and 6 duplicated. The summaries are
+therefore diagnostics in the code as they are in the
+entry, reported beside the verdict and never deciding
+it. The remaining defects are each named as supposed:
+the short final range leaves the uncovered interval
+[14, 15) with ID 14 missing, an attempted ID 15 at
+cap 3 is named out of range with ID 3 missing, an ID
+attempted in the wrong range is named misplaced even
+when the union of the ranges covers the whole
+inventory, an empty receipt at cap 3 covers nothing,
+and the empty inventory at a negative cap certifies
+vacuously.
+
+The witness pins stand in the receipt family: the
+encoding of (x2) is the 8 bits 01000001, the first
+success of the witness control lands on attempt 12 at
+program ID 11, an allowance of 11 attempts stops the
+search and an allowance of 12 finds the witness, and a
+receipt covering only [0, 11) fails with the uncovered
+interval [11, 15) and the IDs 11, 12, 13, and 14
+missing. The finite map suite now stands at 93 tests,
+all passing, with 14 of them pinning this receipt lane,
+and the guard suites stand at 206 tests, all passing.
