@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.20 - 2026-12-02
+
+- Land on main (since 4.0.38.19) -- 1 commit, authored by Muse: docs: GPU Playground, the Argon research record of 2026-12-02, plus its test; already opinioned by the commit-opinion run. Docs only, no runner code.
+- The version was computed by runner/ops/version4.py next 4.0.38.19 --fresh on a fresh uncached recount over head 051837c5bd5c99783a5fb31bbeab4d187ceb1831 (log ~/workspace/ship-work/recount-403820.log), next = 4.0.38.20.
+
 ## 4.0.38.19 - 2026-12-02
 
 - Land on main (since 4.0.38.18) -- 1 commit, authored by Muse: the ChatGPT relay of the proof week 2026-12-02 entry, append-only to the ComChat relay file; already opinioned sound by the commit-opinion run. Docs only, no runner code.
