@@ -281,3 +281,107 @@ its programs are assignments rather than computations, and
 no conclusion here transfers to A(c, d) itself, let alone
 to P versus NP. The map's value is that it can grow from
 actual checks, cell by cell, with its costs on its face.
+
+## The U0 control lane: supposition, written before the runs
+
+Three controls from the proof week entries in ComChat are
+still open against this map. ChatGPT's entry of 2026-11-29
+asks for the control on the formula (x0) and (x1) at
+n = 14, c = d = 2, over the full inventory of 511 programs,
+and its companion entry of the same day adds the decoder
+partition claim: the inventory splits by decoded assignment
+into 8 groups, so 8 checked decoded executions should
+suffice once the partition itself is checked independently.
+ChatGPT's entry of 2026-11-30 asks for the witness control
+on the formula (x2) at n = 8, c = d = 1. ChatGPT's worked
+calibration entry of 2026-11-27 asks for the six renamed
+formulas (xi) and (not xj), with i different from j, worked
+as one calibration set. The supposition below states every
+expected number before any of the new code runs.
+
+Supposition for the 511 program control, from the
+definitions alone. The cap at c = 2 and n = 14 is
+floor(2 log2(16)) = 8 bits, so the inventory holds
+1 + 2 + 4 + 8 + 16 + 32 + 64 + 128 + 256 = 511 programs.
+U0 decodes a program by reading bit i as the value of xi
+for i below the program length and 0 past the end, so the
+decoded assignment of a program depends only on its first
+3 bits and on which of those bits its length reaches.
+Lengths 3 through 8 contribute exactly 63 programs to each
+of the 8 assignments: at each such length the low 3 bits
+are fixed by the assignment and the remaining bits are
+free, giving 1 + 2 + 4 + 8 + 16 + 32 = 63. The shorter
+lengths add copies only to assignments whose missing bits
+are 0: length 0 adds 1 to (0, 0, 0); length 1 adds 1 each
+to (0, 0, 0) and (1, 0, 0); length 2 adds 1 each to the 4
+assignments with x2 equal to 0. The 8 multiplicities in
+lexicographic assignment order should therefore be 66, 63,
+64, 63, 65, 63, 64, 63, totalling 511, and one checked run
+per assignment, 8 decoded executions in all, should settle
+the inventory: the run on an assignment stands for every
+program in its group, because U0's clause checks and its
+step count depend on the program only through the decoded
+assignment. On (x0) and (x1) at c = d = 2 the partition
+search should report FOUND, with the satisfying assignments
+(1, 1, 0) and (1, 1, 1) as its witness groups. With the
+declared startup delay of the 2026-11-29 entry added to
+every program, delay 254 should give FOUND at the seventh
+program, ID 6, the length 2 program of value 3, its output
+arriving at step 256 of the 256 step budget, and a full
+census should count 127 witness producing programs; delay
+255 should give EXHAUSTED over all 511 programs, since a
+successful run would arrive at step 257. The candidate
+assignment (1, 0, 0) should fail the independent verifier
+on this formula, because it falsifies the clause (x1).
+
+Supposition for the witness control. The formula (x2) has
+1 clause, so n = 8. At c = d = 1 the cap is floor(log2(10))
+= 3 bits and the budget is 10 steps, and the inventory
+holds 15 programs. Program IDs in length then value order,
+ID = 2^length minus 1 plus value, should name ID 11 as the
+length 3 program of value 4, written 100 in the usual
+order, decoding to (0, 0, 1). IDs 0 through 10 should
+produce no witness, IDs 11 through 14 should all satisfy
+the clause, the first success should land on attempt 12,
+and an allowance of 11 attempts should stop the search
+with the interval of IDs 11 to 14 still unread.
+
+Supposition for the calibration set. Each of the six
+formulas has 2 clauses, so n = 14 and a successful U0 run
+costs exactly 2 steps. Each formula should have exactly 2
+satisfying assignments. In the order (x0, not x1),
+(x0, not x2), (x1, not x0), (x1, not x2), (x2, not x0),
+(x2, not x1), the satisfying integer masks, bit i read as
+xi, should be (1, 5), (1, 3), (2, 6), (2, 3), (4, 6) and
+(4, 5). The first witness in enumeration order should be
+the shortest program that sets xi and leaves xj at 0, of
+length i + 1, landing on attempts 3, 3, 6, 6, 12 and 12.
+The additive Levin cost of this project, the minimum over
+witness programs of the program length plus
+ceil(log2(t + 1)) with t the step count, should therefore
+be 3, 3, 4, 4, 5 and 5, since t = 2 contributes 2 to every
+row. The smallest Levin budget threshold, the least budget
+b for which a witness program of length l runs within
+2^(b minus l) minus 1 steps, should be the same 6 numbers,
+because a budget slack of 1 allows only 1 step and a slack
+of 2 allows 3. The first passing integer diagonal pair
+(k, k) of A0 should be k = 1 for all six formulas: at
+k = 1 the cap is 4 bits and the budget is 16 steps, which
+reaches every witness above, and at k = 0 the cap is 0 and
+the budget is 1 step, which reaches none. The six formulas
+land in the same diagonal cell while their witness lengths
+and Levin costs differ, which is the calibration's point.
+
+Supposition for the edge cases. A cap of 0 bits should
+give a partition with a single group, the assignment
+(0, 0, 0) with multiplicity 1. A cap of 2 bits should give
+multiplicities 3, 0, 1, 0, 2, 0, 1, 0 in lexicographic
+order, totalling 7, because no program of length at most 2
+can set x2. A negative cap should give the empty inventory:
+no groups, a total of 0, and a partition search that
+reports EXHAUSTED with 0 decoded executions on any formula.
+The producer's answer key attachment for the calibration
+is not in this repository, so the calibration rows above
+pin the quantities under the definitions stated here, in
+the open, rather than claiming the attachment's own
+conventions.
