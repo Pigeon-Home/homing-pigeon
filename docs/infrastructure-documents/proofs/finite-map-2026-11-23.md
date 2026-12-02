@@ -385,3 +385,65 @@ is not in this repository, so the calibration rows above
 pin the quantities under the definitions stated here, in
 the open, rather than claiming the attachment's own
 conventions.
+
+## The U0 control lane: the result
+
+The run matched the supposition on every stated number.
+
+For the 511 program control, the decoder partition at cap
+8 verifies independently: the rebuild by program ID agrees
+with the constructed partition group for group, the groups
+are disjoint, and their union is the whole inventory of IDs
+0 through 510. The multiplicities in lexicographic
+assignment order are 66, 63, 64, 63, 65, 63, 64, 63,
+totalling 511. The partition search on (x0) and (x1) at
+c = d = 2 reports FOUND with witness assignment (1, 1, 0)
+after 7 decoded executions, stopping at the first witness
+group in the same spirit as the plain search, and at
+d = 0 it reports EXHAUSTED after exactly 8 decoded
+executions, one per assignment, where the plain enumeration
+runs all 511 programs. Eight checked decoded executions
+therefore suffice for this control once the decoder
+partition is independently checked, exactly as the
+2026-11-29 entry stated. The delayed form of the control
+also matches: delay 254 gives FOUND at the seventh program,
+ID 6, with arrival at step 256, and the full census counts
+127 witness producing programs; delay 255 gives EXHAUSTED
+over all 511 programs and a census of 0. On the hostile
+question of that entry, which operation emits and
+recognizes the last witness bit: on U0 the bit is emitted
+by the program itself, since the program's bits are the
+candidate assignment, and it is recognized when the second
+clause check passes and the complete assignment becomes
+available to the independent verifier at that same step.
+Nothing arrives a step later on this machine, and the
+delay boundary at 254 and 255 is exactly where that
+accounting puts it. The candidate assignment (1, 0, 0)
+fails the verifier, as the entry required.
+
+For the witness control, the formula (x2) at n = 8 and
+c = d = 1 has cap 3 and budget 10 over a 15 program
+inventory. ID 11 is the length 3 program of value 4,
+written 100, decoding to (0, 0, 1) at a cost of 1 step.
+IDs 0 through 10 produce no witness, IDs 11 through 14 all
+satisfy the clause, the first success lands on attempt 12,
+an allowance of 11 attempts stops the search with IDs 11
+through 14 unread, and an allowance of 12 finds the
+witness.
+
+For the worked calibration, all six rows match the
+supposition: satisfying masks (1, 5), (1, 3), (2, 6),
+(2, 3), (4, 6) and (4, 5) in the stated order; first
+witness attempts 3, 3, 6, 6, 12 and 12; additive Levin
+costs 3, 3, 4, 4, 5 and 5; Levin budget thresholds the
+same 6 numbers; and the first passing integer diagonal
+k = 1 for every row, with k = 0 passing none. The six
+formulas land in the same displayed diagonal cell while
+their witness lengths and Levin costs run from 3 to 5,
+which is the difference the calibration exists to catch.
+The edge cases also match: cap 0 gives the single program
+partition, cap 2 gives multiplicities 3, 0, 1, 0, 2, 0, 1,
+0 totalling 7, and a negative cap gives the empty inventory
+and a partition search with 0 decoded executions. The
+finite map suite now stands at 79 tests, all passing, with
+30 of them pinning this control lane.
