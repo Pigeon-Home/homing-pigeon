@@ -1213,9 +1213,16 @@ jobs:
       # the secret can be deleted and the same step publishes by
       # OIDC alone, like pypi-publish. An empty secret reads as no
       # password, and the action falls back to OIDC.
+      # skip-existing: the executa version is pinned at 0.2.0, so
+      # every tag rebuilds the same filenames and PyPI refuses a
+      # reused filename with a 400 (the re-run finding of
+      # 2026-12-02). Skipping files that already exist makes a
+      # re-run of an already published 0.2.0 a no-op success; a
+      # genuinely new executa version still uploads normally.
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
         with:
           password: ${{ secrets.PYPI_API_TOKEN }}
+          skip-existing: true
 
   sourceforge:
     # Uploads the install archives, the wheel, the sdist,

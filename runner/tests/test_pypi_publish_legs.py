@@ -155,6 +155,32 @@ class PublishLegShapeTest(unittest.TestCase):
         for job, _artifact, _package in LEGS:
             self.assertIn(PUBLISH_ACTION, _job_block(workflow, job), job)
 
+    # The executa re-run finding of 2026-12-02 (the record stands in
+    # docs/infrastructure-documents/project/
+    # pypi-executa-rerun-finding-2026-12-02.md): the executa version
+    # is pinned at 0.2.0, so every tag rebuilds the same filenames
+    # and PyPI refuses a reused filename with a 400. The executa leg
+    # therefore carries the publish action's skip-existing input,
+    # so a re-run of an already published 0.2.0 is a no-op success
+    # rather than a failed release leg. The main leg must NOT carry
+    # it: its version changes on every release, so a reused filename
+    # there is a real error and must still fail loudly.
+    SKIP_EXISTING_LINE = "skip-existing: true"
+
+    def test_the_executa_leg_skips_existing_files_on_pypi(self):
+        workflow = _workflow()
+        for job, _artifact, package in LEGS:
+            if package == "homing-pigeon-executa":
+                self.assertIn(self.SKIP_EXISTING_LINE,
+                              _job_block(workflow, job), job)
+
+    def test_the_main_leg_does_not_skip_existing_files_on_pypi(self):
+        workflow = _workflow()
+        for job, _artifact, package in LEGS:
+            if package != "homing-pigeon-executa":
+                self.assertNotIn("skip-existing",
+                                 _job_block(workflow, job), job)
+
     def test_every_leg_downloads_its_own_artifact(self):
         workflow = _workflow()
         for job, artifact, _package in LEGS:
@@ -257,6 +283,12 @@ class SyntheticNegativeTest(unittest.TestCase):
 
     def test_a_missing_job_reads_as_an_empty_block(self):
         self.assertEqual("", _job_block(_workflow(), "pypi-publish-nope"))
+
+    def test_a_block_without_skip_existing_fails_the_executa_pin(self):
+        block = ("  pypi-publish-executa:\n"
+                 "        with:\n"
+                 "          password: ${{ secrets.PYPI_API_TOKEN }}\n")
+        self.assertNotIn(PublishLegShapeTest.SKIP_EXISTING_LINE, block)
 
     def test_credential_shapes_are_absent_from_both_real_legs(self):
         workflow = _workflow()
