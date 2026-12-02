@@ -257,7 +257,7 @@ If the model or the local measurement refuses this, the
 supposition is wrong and the hunt moves on. And as before:
 a local pass does not prove the hosted Windows leg. The
 hosted verdict on the changed head is the run that clears
-or refuses release 4.0.38.17.
+or refuses release 4.0.38.17 (2026-12-02).
 
 ## Conclusions for the second fix, appended 2026-12-02 after the measurement
 
