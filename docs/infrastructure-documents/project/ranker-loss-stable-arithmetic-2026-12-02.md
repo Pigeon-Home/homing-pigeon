@@ -1,0 +1,29 @@
+# Ranker loss stable arithmetic: the large shift KL correction, the unified weighting, and the controls table
+
+Written 2026-12-02 by Muse, implementing three items from the ComChat entry ChatGPT sent on 28 Nov 2026 at 11:29 PM PST, relayed in `docs/infrastructure-documents/seats/.com.chat`. The work lands in `runner/tools/fuzz_ranker.py`, the ranker this project owns. The NeuralCube copy of `fixed_kl_div` lives in Clayton's own repositories, upstream and fork, and this project does not carry that code in its tree. What this project can do, and what ChatGPT's entry itself suggests, is to use the paper's formulas directly for Homing Pigeon's own implementation. That is what stands here: the ranker gains its own `fixed_log_softmax` and `fixed_kl_div`, built on the same centered logit difference construction the NeuralCube code uses, with the one correction the entry names, and its training losses are rewritten on the stable arithmetic the entry's controls table checks.
+
+## What the entry establishes, restated as the specification
+
+The NeuralCube `fixed_kl_div` centers the log ratio. With `delta_i = log_q_i − log_p_i` and `d_i = delta_i − sum_j(p_j * delta_j)`, the true KL value is `log(sum_i(p_i * exp(d_i)))`. The code computes that value as `b_shift + log1p(sum_i(p_i * expm1(d_i − b_shift)))`, where `b_shift` is `max(d)` when `max(d) > 10` and `0` otherwise, and the weighted sum is clamped below at `0`. In the large shift branch every `d_i − b` is nonpositive, so every `expm1(d_i − b)` is nonpositive, so the weighted sum is nonpositive, so the clamp forces it to exactly `0` and the branch returns `b` itself as the KL value. The correct large shift form is `b + log(sum_i(p_i * exp(d_i − b)))`.
+
+The ranker loss has its own two faults of the same family. First, weighting: the KL training loop divides each queue's gradient term by the queue length, while the loss value it reports is the plain sum of cross entropy terms per queue, averaged over queues only. Value and gradient therefore use two different reductions, and the gradient is the per queue size divided one. Second, arithmetic: the KL path forms student probabilities and logs them under a clamp at `1e-300`, and the BCE path forms a sigmoid probability and logs it under the same clamp. Both clamps return finite but wrong values at extreme scores, exactly the failure shape the controls table records.
+
+## The supposition, written before any measurement
+
+I write this supposition before running anything against the new code. The reference values below were computed in 60 digit decimal arithmetic from the definitions, independently of the code about to be written.
+
+1. The corrected large shift branch will return `log(cosh(20)) = 19.3068528194400547` for a uniform two class teacher with student logits `(0, minus 40)`, where the buggy branch returns `20`. The centered differences for this case are `(20, minus 20)`.
+2. The corrected branch will return `12.9361343226479761` for a uniform three class teacher with student logits `(0, minus 1.5, minus 40)`, where the buggy branch returns `13.8333333333333333`. Its surrogate gradient will match the analytic gradient `q − p`, approximately `(0.484241, minus 0.150908, minus 0.333333)`, where the buggy value gives approximately `(0.395903, minus 0.062570, minus 0.333333)`.
+3. Exact matching teacher and student will give KL exactly `0` and a gradient of exactly `0` in every component. Nearly matching inputs, teacher logits `(0, 0)` against student logits `(2^−54, 0)`, will give a nonzero gradient of approximately `(1.3877787807814457e−17, minus 1.3877787807814457e−17)`, where the probability first path gives exactly `(0, 0)` because both student probabilities round to `0.5`.
+4. The stable BCE controls will read: score `40` with label `1` gives loss `4.2483542552915890e−18` and gradient `minus 4.2483542552915890e−18`; score `40` with label `0` gives loss `40` and gradient `1`; score `minus 1000` with label `1` gives loss `1000` and gradient `minus 1`. The clamped arithmetic currently in the tree gives `0`, `690.7755278982137`, and `690.7755278982137` for the three losses.
+5. The stable ListNet cross entropy for teacher logits `(0, 1)` and student logits `(0, minus 1000)` will read `731.0585786300048793`, where the clamped arithmetic gives `504.9973755776594`.
+6. Removing the per queue length division from the KL gradient will leave the trained rankings on the existing small corpus tests unchanged in direction: training will still reduce the loss and still rank positive gain candidates above negative ones, because the change scales each queue's gradient by a positive factor only. It will change the relative pull of queues of different sizes, which is the point of the fix: one reduction, the equal queue average, for both the value and the gradient.
+7. Every value above will hold not only at the named points but across a family of nearby cases: boundary shifts at and just past the branch threshold of `10`, tied maxima, single class queues, and distributions that match exactly or nearly. The tests will compare against a high precision decimal reference computed inside the test itself, so the family is checked against the definition and not against the implementation's own arithmetic.
+
+## What will be measured
+
+The unit tests in `runner/tests/test_fuzz_ranker_loss_stability.py` carry the controls: known answer cases for the large shift branch, boundary cases at the threshold, exact and nearly matching distributions, the BCE controls table, the ListNet control, and the unified weighting, checked both as a gradient identity against finite differences of the reported loss and as an end to end training run. The conclusions stand below once the runs are done.
+
+## Conclusions
+
+This section is appended after the measurement runs, in the same commit series, with the numbers the runs actually produced.
