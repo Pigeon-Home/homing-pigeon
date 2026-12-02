@@ -491,3 +491,280 @@ class TestProvenanceAndFigure(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestProgramIds(unittest.TestCase):
+    def test_id_round_trip_over_the_511_inventory(self):
+        for pid in range(511):
+            length, value = TM.program_from_id(pid)
+            self.assertEqual(TM.program_id(length, value), pid)
+
+    def test_known_ids(self):
+        self.assertEqual(TM.program_id(0, 0), 0)
+        self.assertEqual(TM.program_id(2, 3), 6)
+        self.assertEqual(TM.program_id(3, 4), 11)
+        self.assertEqual(TM.program_from_id(11), (3, 4))
+        self.assertEqual(TM.program_from_id(6), (2, 3))
+
+    def test_negative_id_rejected(self):
+        with self.assertRaises(ValueError):
+            TM.program_from_id(-1)
+
+    def test_inventory_sizes(self):
+        self.assertEqual(TM.inventory_size(8), 511)
+        self.assertEqual(TM.inventory_size(3), 15)
+        self.assertEqual(TM.inventory_size(0), 1)
+        self.assertEqual(TM.inventory_size(-1), 0)
+
+
+class TestDecoderPartition(unittest.TestCase):
+    """The decoder partition of ChatGPT's 2026-11-29 trace
+    sharing entry: the 511 program inventory at cap 8 splits
+    by decoded assignment into 8 groups, checked here against
+    an independent rebuild by program ID."""
+
+    def test_the_511_multiplicities(self):
+        check = TM.verify_decoder_partition(8)
+        self.assertTrue(check["verified"])
+        self.assertEqual(check["total_programs"], 511)
+        self.assertEqual(check["groups"], 8)
+        self.assertEqual(check["multiplicities"],
+                         [66, 63, 64, 63, 65, 63, 64, 63])
+        self.assertEqual(sum(check["multiplicities"]), 511)
+
+    def test_groups_are_in_lexicographic_assignment_order(self):
+        partition = TM.decoder_partition(8)
+        self.assertEqual(
+            [group["assignment"] for group in partition],
+            list(itertools.product((0, 1), repeat=3)))
+
+    def test_every_member_decodes_to_its_group(self):
+        for group in TM.decoder_partition(5):
+            for pid in group["program_ids"]:
+                length, value = TM.program_from_id(pid)
+                self.assertEqual(
+                    TM.decoded_assignment(value, length),
+                    group["assignment"])
+
+    def test_partition_verified_at_every_small_cap(self):
+        for cap in range(-1, 9):
+            self.assertTrue(
+                TM.verify_decoder_partition(cap)["verified"], cap)
+
+    def test_single_program_inventory_at_cap_zero(self):
+        partition = TM.decoder_partition(0)
+        self.assertEqual(len(partition), 8)
+        nonempty = [group for group in partition
+                    if group["multiplicity"] > 0]
+        self.assertEqual(len(nonempty), 1)
+        self.assertEqual(nonempty[0]["assignment"], (0, 0, 0))
+        self.assertEqual(nonempty[0]["program_ids"], [0])
+
+    def test_padding_at_short_lengths(self):
+        # No program of length at most 2 can set x2, and the
+        # missing trailing bits read as 0, so the short lengths
+        # add copies only to assignments with trailing zeros.
+        check = TM.verify_decoder_partition(2)
+        self.assertTrue(check["verified"])
+        self.assertEqual(check["total_programs"], 7)
+        self.assertEqual(check["multiplicities"],
+                         [3, 0, 1, 0, 2, 0, 1, 0])
+
+    def test_empty_inventory_at_negative_cap(self):
+        self.assertEqual(TM.decoder_partition(-1), [])
+        check = TM.verify_decoder_partition(-1)
+        self.assertTrue(check["verified"])
+        self.assertEqual(check["total_programs"], 0)
+        self.assertEqual(check["multiplicities"], [])
+
+
+class TestPartitionSearch(unittest.TestCase):
+    def test_the_511_control_is_found_by_decoded_executions(self):
+        result = TM.partition_search(X0_AND_X1, 2, 2)
+        self.assertEqual(result["status"], TM.FOUND)
+        self.assertTrue(result["found"])
+        self.assertEqual(result["witness_assignment"], (1, 1, 0))
+        self.assertEqual(result["total_programs"], 511)
+        self.assertEqual(result["multiplicities"],
+                         [66, 63, 64, 63, 65, 63, 64, 63])
+        self.assertLessEqual(result["decoded_executions"], 8)
+        self.assertEqual(result["witness_group_multiplicity"], 64)
+
+    def test_exhaustion_costs_exactly_8_decoded_executions(self):
+        result = TM.partition_search(X0_AND_X1, 2, 0)
+        self.assertEqual(result["status"], TM.EXHAUSTED)
+        self.assertFalse(result["found"])
+        self.assertEqual(result["decoded_executions"], 8)
+        self.assertEqual(result["total_programs"], 511)
+
+    def test_partition_search_agrees_with_plain_search(self):
+        sample = FORMULAS[::61] + [X0, X2, X0_AND_X1, CONTRADICTION]
+        for formula in sample:
+            for pair in ((2, 2), (2, 0), (1, 1), (0, 2)):
+                self.assertEqual(
+                    TM.partition_search(formula, *pair)["found"],
+                    TM.candidate_search(formula, *pair)["found"],
+                    (TM.formula_name(formula), pair))
+
+    def test_single_program_partition_search(self):
+        found = TM.partition_search(NOT_X0, 0, 2)
+        self.assertTrue(found["found"])
+        self.assertEqual(found["decoded_executions"], 1)
+        self.assertEqual(found["total_programs"], 1)
+        missed = TM.partition_search(X0, 0, 2)
+        self.assertEqual(missed["status"], TM.EXHAUSTED)
+        self.assertEqual(missed["decoded_executions"], 1)
+
+    def test_empty_inventory_partition_search(self):
+        result = TM.partition_search(X0_AND_X1, -1, 1)
+        self.assertEqual(result["status"], TM.EXHAUSTED)
+        self.assertEqual(result["decoded_executions"], 0)
+        self.assertEqual(result["total_programs"], 0)
+
+
+class TestDelayedControl(unittest.TestCase):
+    """ChatGPT's 2026-11-29 control on (x0) and (x1) at
+    n = 14, c = d = 2, with a declared startup delay added
+    to every program. The last witness bit is emitted by the
+    program's own clause run and recognized by the
+    independent verifier only when the complete assignment
+    arrives within the budget: at delay 254 the arrival is
+    step 256, inside the budget, and at delay 255 it is
+    step 257, outside it."""
+
+    def test_delay_254_found_at_step_256(self):
+        result = TM.delayed_candidate_search(X0_AND_X1, 2, 2, 254)
+        self.assertEqual(result["status"], TM.FOUND)
+        self.assertEqual(result["programs_run"], 7)
+        self.assertEqual(result["program_id"], 6)
+        self.assertEqual(result["witness_program_length"], 2)
+        self.assertEqual(result["witness_program_value"], 3)
+        self.assertEqual(result["witness_assignment"], (1, 1, 0))
+        self.assertEqual(result["arrival_step"], 256)
+
+    def test_delay_254_census_counts_127_witness_programs(self):
+        self.assertEqual(
+            TM.delayed_witness_census(X0_AND_X1, 2, 2, 254), 127)
+
+    def test_delay_255_exhausted_over_all_511(self):
+        result = TM.delayed_candidate_search(X0_AND_X1, 2, 2, 255)
+        self.assertEqual(result["status"], TM.EXHAUSTED)
+        self.assertFalse(result["found"])
+        self.assertEqual(result["programs_run"], 511)
+        self.assertEqual(
+            TM.delayed_witness_census(X0_AND_X1, 2, 2, 255), 0)
+
+    def test_the_candidate_100_fails_the_verifier(self):
+        self.assertFalse(TM.verify_witness(X0_AND_X1, (1, 0, 0)))
+
+    def test_zero_delay_matches_the_plain_search(self):
+        delayed = TM.delayed_candidate_search(X0_AND_X1, 2, 2, 0)
+        plain = TM.candidate_search(X0_AND_X1, 2, 2)
+        self.assertEqual(delayed["status"], plain["status"])
+        self.assertEqual(delayed["programs_run"],
+                         plain["programs_run"])
+        self.assertEqual(delayed["arrival_step"], 2)
+
+
+class TestWitnessControlX2(unittest.TestCase):
+    """ChatGPT's 2026-11-30 witness control: the formula
+    (x2) at n = 8, c = d = 1, where ID 11 names the length 3
+    program of value 4 and 12 attempts are needed."""
+
+    def test_the_pair_values(self):
+        self.assertEqual(TM.encoded_length(X2), 8)
+        self.assertEqual(TM.program_cap(X2, 1), 3)
+        self.assertEqual(TM.step_budget(X2, 1), 10)
+        self.assertEqual(TM.inventory_size(3), 15)
+
+    def test_id_11_is_program_100(self):
+        length, value = TM.program_from_id(11)
+        self.assertEqual((length, value), (3, 4))
+        self.assertEqual(format(value, "03b"), "100")
+        output, steps = TM.u0_run(value, length, X2, 10)
+        self.assertEqual(output, (0, 0, 1))
+        self.assertEqual(steps, 1)
+
+    def test_first_success_on_attempt_12(self):
+        result = TM.candidate_search(X2, 1, 1)
+        self.assertEqual(result["status"], TM.FOUND)
+        self.assertEqual(result["programs_run"], 12)
+        self.assertEqual(result["witness_assignment"], (0, 0, 1))
+        self.assertEqual(
+            TM.program_id(result["witness_program_length"],
+                          result["witness_program_value"]), 11)
+
+    def test_ids_before_11_fail_and_11_through_14_succeed(self):
+        for pid in range(15):
+            length, value = TM.program_from_id(pid)
+            output, _steps = TM.u0_run(value, length, X2, 10)
+            if pid < 11:
+                self.assertIsNone(output, pid)
+            else:
+                self.assertIsNotNone(output, pid)
+                self.assertTrue(TM.verify_witness(X2, output))
+
+    def test_allowance_11_stops_and_12_finds(self):
+        stopped = TM.candidate_search(X2, 1, 1, program_allowance=11)
+        self.assertEqual(stopped["status"], TM.STOPPED)
+        self.assertEqual(stopped["programs_run"], 11)
+        found = TM.candidate_search(X2, 1, 1, program_allowance=12)
+        self.assertEqual(found["status"], TM.FOUND)
+        self.assertEqual(found["programs_run"], 12)
+
+
+class TestWorkedCalibration(unittest.TestCase):
+    """The six renamed formulas (xi) and (not xj) of
+    ChatGPT's 2026-11-27 worked calibration, in the order
+    (0, 1), (0, 2), (1, 0), (1, 2), (2, 0), (2, 1)."""
+
+    EXPECTED = [
+        # (i, j, masks, attempts, witness ID, Levin cost,
+        #  budget threshold, first diagonal k)
+        (0, 1, [1, 5], 3, 2, 3, 3, 1),
+        (0, 2, [1, 3], 3, 2, 3, 3, 1),
+        (1, 0, [2, 6], 6, 5, 4, 4, 1),
+        (1, 2, [2, 3], 6, 5, 4, 4, 1),
+        (2, 0, [4, 6], 12, 11, 5, 5, 1),
+        (2, 1, [4, 5], 12, 11, 5, 5, 1),
+    ]
+
+    def test_the_six_rows(self):
+        rows = TM.run_calibration()
+        self.assertEqual(len(rows), 6)
+        for row, expected in zip(rows, self.EXPECTED):
+            (i, j, masks, attempts, witness_id, levin,
+             threshold, diagonal) = expected
+            self.assertEqual((row["i"], row["j"]), (i, j))
+            self.assertEqual(row["satisfying_masks"], masks)
+            self.assertEqual(len(row["satisfying_assignments"]), 2)
+            self.assertEqual(row["attempts"], attempts)
+            self.assertEqual(row["witness_program_id"], witness_id)
+            self.assertEqual(row["levin_cost"], levin)
+            self.assertEqual(row["levin_budget_threshold"], threshold)
+            self.assertEqual(row["first_diagonal_k"], diagonal)
+            self.assertEqual(row["steps"], 2)
+            self.assertEqual(row["encoded_length"], 14)
+
+    def test_the_rows_are_renamings_of_one_shape(self):
+        rows = TM.run_calibration()
+        for row in rows:
+            formula = TM.calibration_formula(row["i"], row["j"])
+            self.assertEqual(len(formula), 2)
+            self.assertEqual(TM.encoded_length(formula), 14)
+            for assignment in row["satisfying_assignments"]:
+                self.assertTrue(TM.verify_witness(formula, assignment))
+                self.assertEqual(assignment[row["i"]], 1)
+                self.assertEqual(assignment[row["j"]], 0)
+
+    def test_no_diagonal_below_1_passes(self):
+        for i in range(3):
+            for j in range(3):
+                if i != j:
+                    self.assertFalse(TM.candidate_search(
+                        TM.calibration_formula(i, j), 0, 0)["found"])
+
+    def test_calibration_pairs_must_be_distinct_and_in_range(self):
+        for bad in ((0, 0), (2, 2), (0, 3), (3, 0), (-1, 0)):
+            with self.assertRaises(ValueError):
+                TM.calibration_formula(*bad)

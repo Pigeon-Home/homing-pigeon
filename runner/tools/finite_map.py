@@ -213,9 +213,7 @@ def u0_run(program_value, program_length, formula, step_limit):
     """Run U0 on one program. Returns (output, steps_used),
     where output is the candidate assignment tuple if U0
     produced one within the step limit, else None."""
-    assignment = tuple(
-        (program_value >> var) & 1 if var < program_length else 0
-        for var in range(VARIABLE_COUNT))
+    assignment = decoded_assignment(program_value, program_length)
     steps = 0
     for clause in formula:
         if steps >= step_limit:
@@ -309,6 +307,300 @@ def candidate_search(formula, c, d, program_allowance=None):
             "programs_run": programs_run,
             "steps_used": steps_used, "witness_program_length": None,
             "witness_program_value": None, "witness_assignment": None}
+
+
+def decoded_assignment(program_value, program_length):
+    """The assignment a program decodes to under U0: bit i of
+    the program is the value of variable x_i, and variables
+    past the end of the program take the value 0. Two programs
+    that decode to the same assignment drive U0 identically on
+    every formula, because U0 reads a program only through
+    this decoding: its clause checks and its step count depend
+    on the program only through the decoded assignment."""
+    return tuple(
+        (program_value >> var) & 1 if var < program_length else 0
+        for var in range(VARIABLE_COUNT))
+
+
+def program_id(program_length, program_value):
+    """The ID of a program in the enumeration order, length
+    ascending then value ascending: the programs of length
+    below L number 2^L - 1 in total, so the ID of a program
+    is 2^length - 1 + value."""
+    return 2 ** program_length - 1 + program_value
+
+
+def program_from_id(pid):
+    """The inverse of program_id: the (length, value) pair a
+    program ID names. Raises ValueError on a negative ID."""
+    if pid < 0:
+        raise ValueError("program ID must be non negative")
+    length = (pid + 1).bit_length() - 1
+    return length, pid - (2 ** length - 1)
+
+
+def inventory_size(cap):
+    """The number of distinct programs of length at most cap,
+    including the empty program: 2^(cap + 1) - 1 for a non
+    negative cap, and 0 for a negative cap, which permits no
+    program at all."""
+    if cap < 0:
+        return 0
+    return 2 ** (cap + 1) - 1
+
+
+def decoder_partition(cap):
+    """The inventory of programs of length at most cap, split
+    by decoded assignment. Returns a list of groups in
+    lexicographic assignment order, one group per assignment
+    of the 3 variables, each a dict with the assignment, its
+    multiplicity, and the sorted program IDs that decode to
+    it. A negative cap permits no program and returns no
+    groups at all: the empty inventory."""
+    if cap < 0:
+        return []
+    groups = {assignment: [] for assignment in
+              itertools.product((0, 1), repeat=VARIABLE_COUNT)}
+    for length in range(cap + 1):
+        for value in range(2 ** length):
+            groups[decoded_assignment(value, length)].append(
+                program_id(length, value))
+    return [{"assignment": assignment,
+             "multiplicity": len(ids),
+             "program_ids": sorted(ids)}
+            for assignment, ids in groups.items()]
+
+
+def verify_decoder_partition(cap):
+    """Independently check the decoder partition at this cap.
+
+    The check takes a different route from the construction:
+    it walks the inventory by program ID alone, recovers each
+    program from its ID by the ID arithmetic, decodes it, and
+    rebuilds the groups from those decodings. It then confirms
+    that the rebuilt groups match the constructed partition
+    exactly, that the groups are pairwise disjoint, that their
+    union is the whole inventory of IDs from 0 up to the
+    inventory size, and that every program listed in a group
+    decodes to that group's assignment. Returns a dict with
+    the verified flag, the total program count, and the
+    multiplicities in lexicographic assignment order."""
+    partition = decoder_partition(cap)
+    total = inventory_size(cap)
+    rebuilt = {}
+    for pid in range(total):
+        length, value = program_from_id(pid)
+        rebuilt.setdefault(decoded_assignment(value, length),
+                           []).append(pid)
+    seen = []
+    verified = True
+    for group in partition:
+        ids = group["program_ids"]
+        if sorted(rebuilt.get(group["assignment"], [])) != ids:
+            verified = False
+        if group["multiplicity"] != len(ids):
+            verified = False
+        for pid in ids:
+            length, value = program_from_id(pid)
+            if decoded_assignment(value, length) != group["assignment"]:
+                verified = False
+        seen.extend(ids)
+    if len(partition) != (0 if cap < 0 else 2 ** VARIABLE_COUNT):
+        verified = False
+    if sorted(seen) != list(range(total)) or len(seen) != len(set(seen)):
+        verified = False
+    if sum(group["multiplicity"] for group in partition) != total:
+        verified = False
+    return {"verified": verified, "total_programs": total,
+            "groups": len(partition),
+            "multiplicities": [group["multiplicity"]
+                               for group in partition]}
+
+
+def partition_search(formula, c, d):
+    """Settle one formula at A0(c, d) by decoded executions.
+
+    The decoder partition at the pair's program cap is
+    verified independently first. One representative program
+    per assignment group is then run under the pair's step
+    budget: 8 decoded executions at most, however large the
+    inventory is. A representative's run certifies its whole
+    group, because U0 reads a program only through its
+    decoded assignment. The result is FOUND when a
+    representative's output verifies, with that assignment
+    named as the witness, and EXHAUSTED when every group of
+    positive multiplicity was run and none produced a
+    verified witness. The multiplicities and the total
+    program count travel with the result, so the saving over
+    the plain enumeration is stated, not implied."""
+    cap = program_cap(formula, c)
+    budget = step_budget(formula, d)
+    check = verify_decoder_partition(cap)
+    if not check["verified"]:
+        raise AssertionError("decoder partition failed its "
+                             "independent check at cap %d" % cap)
+    partition = decoder_partition(cap)
+    executions = 0
+    for group in partition:
+        if group["multiplicity"] == 0:
+            continue
+        length, value = program_from_id(group["program_ids"][0])
+        executions += 1
+        output, _steps = u0_run(value, length, formula, budget)
+        if output is not None and verify_witness(formula, output):
+            return {"status": FOUND, "found": True,
+                    "decoded_executions": executions,
+                    "total_programs": check["total_programs"],
+                    "multiplicities": check["multiplicities"],
+                    "witness_assignment": output,
+                    "witness_group_multiplicity":
+                        group["multiplicity"]}
+    return {"status": EXHAUSTED, "found": False,
+            "decoded_executions": executions,
+            "total_programs": check["total_programs"],
+            "multiplicities": check["multiplicities"],
+            "witness_assignment": None,
+            "witness_group_multiplicity": 0}
+
+
+def delayed_candidate_search(formula, c, d, delay):
+    """The candidate search with a declared startup delay.
+
+    The delay of ChatGPT's 2026-11-29 control: every program
+    pays the same extra delay steps before its clause checks
+    begin, so a run whose output would arrive after the step
+    budget produces no output at all. The enumeration order
+    and the search outcomes are otherwise those of
+    candidate_search. The result names the arrival step of a
+    found witness: the delay plus the clause steps its run
+    used."""
+    cap = program_cap(formula, c)
+    budget = step_budget(formula, d)
+    programs_run = 0
+    for length in range(cap + 1):
+        for value in range(2 ** length):
+            programs_run += 1
+            if delay < budget:
+                output, steps = u0_run(
+                    value, length, formula, budget - delay)
+            else:
+                output, steps = None, 0
+            if output is not None and verify_witness(formula, output):
+                return {"status": FOUND, "found": True,
+                        "programs_run": programs_run,
+                        "program_id": program_id(length, value),
+                        "witness_program_length": length,
+                        "witness_program_value": value,
+                        "witness_assignment": output,
+                        "arrival_step": delay + steps}
+    return {"status": EXHAUSTED, "found": False,
+            "programs_run": programs_run, "program_id": None,
+            "witness_program_length": None,
+            "witness_program_value": None,
+            "witness_assignment": None, "arrival_step": None}
+
+
+def delayed_witness_census(formula, c, d, delay):
+    """The full census of a delayed control: how many of the
+    permitted programs produce a verified witness within the
+    step budget once the declared delay is charged. The whole
+    inventory is enumerated; nothing stops early."""
+    cap = program_cap(formula, c)
+    budget = step_budget(formula, d)
+    witnesses = 0
+    for length in range(cap + 1):
+        for value in range(2 ** length):
+            if delay >= budget:
+                continue
+            output, _steps = u0_run(
+                value, length, formula, budget - delay)
+            if output is not None and verify_witness(formula, output):
+                witnesses += 1
+    return witnesses
+
+
+def calibration_formula(i, j):
+    """One formula of the worked calibration set: the unit
+    clause (xi) together with the unit clause (not xj), for
+    distinct variable indices i and j, in canonical order."""
+    if i == j or not (0 <= i < VARIABLE_COUNT)             or not (0 <= j < VARIABLE_COUNT):
+        raise ValueError("the calibration pairs distinct "
+                         "variable indices in range")
+    positive = tuple(POSITIVE if var == i else ABSENT
+                     for var in range(VARIABLE_COUNT))
+    negative = tuple(NEGATIVE if var == j else ABSENT
+                     for var in range(VARIABLE_COUNT))
+    return tuple(sorted((positive, negative)))
+
+
+def calibration_row(i, j):
+    """One row of the worked calibration: the six renamed
+    formulas (xi) and (not xj) share their semantics up to
+    renaming, and this row derives, for one ordered pair,
+    the satisfying integer masks, the first witness in
+    enumeration order with its attempt count, the step count
+    of a successful run, the additive Levin cost (the minimum
+    over witness programs of the program length plus
+    ceil(log2(t + 1)), with t the step count, the measure of
+    the Levin style example elsewhere in this project), the
+    smallest Levin budget threshold (the least budget b for
+    which some witness program of length l satisfies
+    t at most 2^(b - l) - 1), and the first passing integer
+    diagonal pair (k, k) of A0. Every number is derived by
+    enumeration from U0 itself, not asserted."""
+    formula = calibration_formula(i, j)
+    assignments = satisfying_assignments(formula)
+    masks = sorted(sum(bit << var for var, bit in enumerate(a))
+                   for a in assignments)
+    first = candidate_search(formula, 2, 2)
+    _output, steps = u0_run(first["witness_program_value"],
+                            first["witness_program_length"],
+                            formula, 99)
+    levin_cost = None
+    budget_threshold = None
+    for length in range(9):
+        for value in range(2 ** length):
+            output, t = u0_run(value, length, formula, 99)
+            if output is None or not verify_witness(formula, output):
+                continue
+            cost = length + math.ceil(math.log2(t + 1))
+            if levin_cost is None or cost < levin_cost:
+                levin_cost = cost
+            b = length
+            while t > 2 ** (b - length) - 1:
+                b += 1
+            if budget_threshold is None or b < budget_threshold:
+                budget_threshold = b
+    diagonal = None
+    for k in range(7):
+        if candidate_search(formula, k, k)["found"]:
+            diagonal = k
+            break
+    return {"i": i, "j": j, "formula": formula_name(formula),
+            "encoded_length": encoded_length(formula),
+            "satisfying_masks": masks,
+            "satisfying_assignments": assignments,
+            "witness_program_length": first["witness_program_length"],
+            "witness_program_value": first["witness_program_value"],
+            "witness_program_id": program_id(
+                first["witness_program_length"],
+                first["witness_program_value"]),
+            "attempts": first["programs_run"],
+            "steps": steps,
+            "levin_cost": levin_cost,
+            "levin_budget_threshold": budget_threshold,
+            "first_diagonal_k": diagonal}
+
+
+def run_calibration():
+    """The full worked calibration set: one row per ordered
+    pair of distinct variable indices, in the order (0, 1),
+    (0, 2), (1, 0), (1, 2), (2, 0), (2, 1)."""
+    return [calibration_row(i, j)
+            for i in range(VARIABLE_COUNT)
+            for j in range(VARIABLE_COUNT) if i != j]
+
+
 
 
 def formula_name(formula):
