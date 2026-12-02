@@ -2,7 +2,7 @@
 
 Stdlib only (unittest). Run from the executa folder:
 
-    python3 -m unittest discover -s tests -v
+    python3 -m unittest discover -s ./tests -v
 """
 
 import json

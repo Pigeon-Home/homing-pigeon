@@ -374,6 +374,7 @@ pytest_add_cli_args_test_selection = [
     "runner/tests/test_protocol_examples.py",
     "runner/tests/test_protocol_v2.py",
     "runner/tests/test_protocol_v2_messages.py",
+    "runner/tests/test_pypi_publish_legs.py",
     "runner/tests/test_q101_files_edges.py",
     "runner/tests/test_q102_seen_age.py",
     "runner/tests/test_q103_query_door.py",
