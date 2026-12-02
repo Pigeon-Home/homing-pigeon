@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.16 - 2026-12-02
+
+- Land on main (since 4.0.38.15) -- 2 commits, both Muse authored: the docs finding on the PyPI pipeline (supposition first), and the commit that brings the Anna Executa package source into packaging/anna-executa and adds a pypi-publish-executa leg to build.yml. Targeted tests verified at head by the commit-opinion run: test_pypi_publish_legs + test_build_config + test_release_train + test_de_dust2 = 365 tests OK; packaging/anna-executa tests = 28 tests OK.
+- The version was computed by runner/ops/version4.py next 4.0.38.15 --fresh on a fresh uncached recount over head fee5e826b1503c32faf460ee34d749e9aca4dbe5 (log ~/workspace/ship-work/recount-403816.log), next = 4.0.38.16.
+
 ## 4.0.38.15 - 2026-12-02
 
 - Muse protocol diagram in assets, with its page
