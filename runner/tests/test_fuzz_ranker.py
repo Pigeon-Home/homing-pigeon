@@ -648,6 +648,108 @@ class TestSoftmaxNumericalShape(unittest.TestCase):
                 self.assertLessEqual(max(p), 0.74)
 
 
+class TestKLReductionAtTheTrainingStep(unittest.TestCase):
+    """The KL reduction pinned at the level of the training step
+    itself, complementing the queue level pins in
+    test_fuzz_ranker_loss_stability.py. The documented loss is
+    the equal queue average of the per queue cross entropies,
+    with no division by queue length inside a queue. The
+    relayed entry of 28 Nov 2026 showed the old reduction, which
+    divided each queue's gradient by its length on top of the
+    queue average, can reverse an update's direction; these two
+    tests pin the training step against that example and
+    against finite differences of the loss train() reports."""
+
+    def test_two_queue_example_through_the_training_step(self):
+        # The entry's example, carried through train(). Queue A:
+        # one positive at feature +1, one negative at -1. Queue
+        # B: two positives at -3/2, two negatives at +3/2. The
+        # feature is frac_digit: its raw values below are
+        # 0.5 + 0.25 times the example's feature values, and
+        # standardisation only rescales by a positive factor, so
+        # the printed loss's derivative along this feature is
+        # (0.25 / std) * c/4 with c = (e - 1) / (e + 1) at T = 1,
+        # while the old reduction gives (0.25 / std) * (-c/16).
+        rows = [
+            entry(data="123456ab", target="A", arcs=5),
+            entry(data="12abcdef", target="A", arcs=0),
+            entry(data="1abcdefg", target="B", arcs=5),
+            entry(data="1abcdefg", target="B", arcs=5),
+            entry(data="1234567a", target="B", arcs=0),
+            entry(data="1234567a", target="B", arcs=0),
+        ]
+        fz = FR.Featurizer(rows)
+        vecs = fz.vectors(rows)
+        j = fz.names.index("frac_digit")
+        self.assertEqual([v[j] for v in vecs],
+                         [0.75, 0.25, 0.125, 0.125, 0.875, 0.875])
+        ranker = FR.Ranker(fz.dim)
+        loss = FR.train(ranker, rows, vecs, loss="kl", epochs=1,
+                        lr=1.0, l2=0.0)
+        # At zero weights the student is uniform on each queue,
+        # so the printed loss is the equal queue average of
+        # log 2 (queue A) and log 4 (queue B).
+        self.assertAlmostEqual(loss, 1.5 * math.log(2.0),
+                               delta=1e-12)
+        c = (math.e - 1.0) / (math.e + 1.0)
+        std = math.sqrt(11.0 / 96.0)
+        want = -(0.25 / std) * (c / 4.0)
+        old = -(0.25 / std) * (-c / 16.0)
+        self.assertAlmostEqual(ranker.w[j], want, delta=1e-9)
+        self.assertLess(ranker.w[j], 0.0)
+        # The old reduction steps this weight the other way.
+        self.assertGreater(old, 0.0)
+        self.assertNotAlmostEqual(ranker.w[j], old, delta=1e-3)
+        self.assertAlmostEqual(ranker.b, 0.0, delta=1e-12)
+
+    def test_training_step_gradient_matches_finite_differences(self):
+        # The analytic gradient the training step uses, read off
+        # one lr 1 step with no L2, against the central finite
+        # difference of the loss train() itself reports at zero
+        # learning rate, on a fixed case with unequal queues.
+        rows = []
+        for i in range(4):
+            rows.append(entry(data="sig a%d" % i, target="a",
+                              arcs=3))
+            rows.append(entry(data="plain a%d" % i, target="a"))
+        for i in range(3):
+            rows.append(entry(data="sig b%d" % i, target="b",
+                              arcs=1))
+            rows.append(entry(data="plain b%d" % i, target="b"))
+            rows.append(entry(data="other b%d" % i, target="b"))
+        fz = FR.Featurizer(rows)
+        vecs = fz.vectors(rows)
+        base_w = [0.01 * ((k % 5) - 2) for k in range(fz.dim)]
+        base_b = 0.03
+
+        def loss_at(w, b):
+            r = FR.Ranker(fz.dim)
+            r.w = list(w)
+            r.b = b
+            return FR.train(r, rows, vecs, loss="kl", epochs=1,
+                            lr=0.0, l2=0.0)
+
+        stepped = FR.Ranker(fz.dim)
+        stepped.w = list(base_w)
+        stepped.b = base_b
+        FR.train(stepped, rows, vecs, loss="kl", epochs=1,
+                 lr=1.0, l2=0.0)
+        grad_w = [bw - aw for bw, aw in zip(base_w, stepped.w)]
+        grad_b = base_b - stepped.b
+        h = 1e-6
+        for k in range(fz.dim):
+            wp = list(base_w)
+            wp[k] += h
+            wm = list(base_w)
+            wm[k] -= h
+            fd = (loss_at(wp, base_b)
+                  - loss_at(wm, base_b)) / (2 * h)
+            self.assertAlmostEqual(grad_w[k], fd, delta=1e-6)
+        fd_b = (loss_at(base_w, base_b + h)
+                - loss_at(base_w, base_b - h)) / (2 * h)
+        self.assertAlmostEqual(grad_b, fd_b, delta=1e-6)
+
+
 if __name__ == "__main__":
     unittest.main()
 

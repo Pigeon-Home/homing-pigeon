@@ -290,3 +290,115 @@ reduced precision work his technique invites next. He read the paper
 against his own stack, fixed his losses there, and sent the pointer
 on the same evening he sent the dataset and solver work. This note
 is the record of it read against ours.
+
+## 6. The relayed controls, implemented (2026-12-02)
+
+ChatGPT's relayed entry of 28 Nov 2026, 11:29 PM PST (in
+docs/infrastructure-documents/seats/.com.chat, the sections headed
+"Check the loss the ranker actually computes" and "Keep the two
+proposed code changes measurable") checked the ranker's own loss
+expressions against a 110 digit decimal reference and found finite
+but incorrect values there: the clamped BCE gave both wrong label
+extremes the same loss, the KL loss logged clamped probabilities,
+and the KL gradient was not the printed loss's derivative. The
+entry's prescription was to correct the arithmetic when the ranker
+is maintained. That maintenance has now landed on main, in two
+landings on the same day, and this section is the outcome record
+against the assessment above.
+
+The implementation stands in runner/tools/fuzz_ranker.py, landed
+in the commit "ranker loss: stable arithmetic, the large shift KL
+correction, unified weighting", with its own record in
+docs/infrastructure-documents/project/
+ranker-loss-stable-arithmetic-2026-12-02.md and 33 tests in
+runner/tests/test_fuzz_ranker_loss_stability.py. Its three pieces,
+against the entry:
+
+1. **Stable BCE.** The helper `bce_loss_and_grad` carries the
+   entry's margin form: with t = 2y - 1 and m = t * score, the
+   loss is max(0, -m) + log1p(exp(-abs(m))) and the gradient is
+   -t * sigmoid(-m), the sigmoid sign safe. The training loop's
+   BCE branch uses it for every candidate; no probability is
+   clamped before logging.
+2. **One reduction for the KL path.** The reduction choice is
+   documented in train()'s docstring: the loss is the equal
+   queue average of the per queue cross entropies, each queue's
+   cross entropy the plain sum over its entries, and the
+   gradient is the derivative of exactly that printed loss. The
+   earlier extra division of each queue's gradient terms by the
+   queue length is gone; the only division is by the number of
+   queues.
+3. **Log softmax form for the KL loss.** The queue cross entropy
+   is computed from log probabilities via `fixed_log_softmax`:
+   one maximum index is chosen, the shifted exponentials of
+   every other entry are summed, and log1p is applied to that
+   sum, keeping the tiny tail separate from the dominant 1. The
+   gradient residual is formed without first rounding the
+   student probabilities, through `_softmax_residual`, and the
+   centered logit difference KL form `fixed_kl_div` stands
+   beside it with the large shift branch the same entry
+   corrected.
+
+The controls and their results, pinned in
+runner/tests/test_fuzz_ranker_loss_stability.py against a 60
+digit decimal reference computed inside the test file:
+
+- BCE, score +40, label 1: loss 4.2483542552915890e-18 and
+  gradient -4.2483542552915890e-18, both nonzero where the
+  clamped form gave 0.
+- BCE, score +40, label 0: loss 40 and gradient +1, exactly.
+  BCE, score -1000, label 1: loss 1000 and gradient -1,
+  exactly. The two wrong label extremes no longer collapse
+  onto the one clamp value 690.7755279.
+- Exact match: teacher equal to student gives KL exactly 0.0
+  and every gradient component exactly 0.0.
+- Near match: ListNet teacher logits (0, 0), student scores
+  (2^-54, 0). The reference gradient
+  (+1.3877788e-17, -1.3877788e-17) is representable through the
+  residual formulation and the implementation gives it, where
+  subtracting the two rounded probabilities gives (0, 0). No
+  control had to be pinned at a weaker value.
+- Teacher logits (0, 1), student scores (0, -1000): cross
+  entropy 731.0585786 by the log softmax form, where the
+  clamped probability form read 504.9973756.
+
+This lane's landing adds the reduction pin at the level of the
+training step itself, in runner/tests/test_fuzz_ranker.py (the
+class TestKLReductionAtTheTrainingStep), in the two forms the
+entry's measurable changes section offers:
+
+- The entry's two queue example carried through train().
+  Queue A: one positive at feature +1, one negative at -1.
+  Queue B: two positives at -3/2, two negatives at +3/2. The
+  feature is carried by the frac_digit field, whose raw values
+  are 0.5 + 0.25 times the example's, and standardisation
+  rescales by a positive factor only, as the entry notes. After
+  one epoch at learning rate 1 with no L2, the frac_digit
+  weight stands at -(0.25 / std) * c/4, with
+  c = (e - 1) / (e + 1) at T = 1 and std the field's training
+  standard deviation: the printed loss's derivative, +c/4 up to
+  the positive scale. The old reduction would have stepped the
+  same weight to the opposite sign, -(0.25 / std) * (-c/16),
+  and the test pins that it does not. The loss train() reports
+  on the same case is 1.5 * log 2, the equal queue average of
+  log 2 and log 4, as the documented reduction requires.
+- A finite difference check at the training step: the analytic
+  gradient read off one training step matches the central
+  finite difference of the loss train() itself reports, to
+  1e-6 on every weight and the bias, on a fixed case with
+  unequal queues (8 and 9 entries). The worst measured
+  difference at pinning time was 3.9e-10.
+
+With both landings in, the ranker test files run 105 tests, all
+passing, and the guard tests runner/tests/test_de_dust2.py and
+runner/tests/test_platinum_wire.py pass with the change in.
+
+What this record does not do: the historical ranking figures in
+the build note (fuzz-ranker-build-2026-11-28.md) keep their
+measured status exactly as recorded. They were measured on the
+old arithmetic; this change corrects the arithmetic, as the
+entry prescribed for maintenance time, and remeasures nothing.
+The verdict on the stopped next slice stands untouched, and no
+gate is reopened by either landing. A future run on the
+corrected arithmetic will carry its own figures when it is run
+and recorded on its own terms.
