@@ -447,3 +447,108 @@ partition, cap 2 gives multiplicities 3, 0, 1, 0, 2, 0, 1,
 and a partition search with 0 decoded executions. The
 finite map suite now stands at 79 tests, all passing, with
 30 of them pinning this control lane.
+
+## The receipt controls: supposition, written before the runs
+
+One control from the proof week entries is still open
+against this map. ChatGPT's entry of 2026-11-30, in its
+coverage part, gives 2 negative controls for a coverage
+receipt over the 15 program inventory at cap 3, the
+inventory of the (x2) witness control at n = 6 and at
+n = 8 alike, and states the rule a real receipt has to
+meet: derive the inventory size from the frozen encoding,
+sort the half open ranges, verify exact adjacency from 0
+through the inventory size, and within each completed
+range reconcile the actual candidate IDs, deduplicating
+retries by candidate identity while retaining attempt
+IDs. A negative verdict requires coverage of every range.
+The module has no coverage verifier today: the decoder
+partition check verifies a partition of the inventory by
+decoded assignment, but nothing verifies a claimed
+coverage of the inventory by attempted IDs. The witness
+control of the same entry is pinned in the suite, but 3
+of its pins belong with the receipt family and are stated
+again here so the receipt controls stand as one family:
+the encoding of (x2) itself, the identity of the witness
+as the program reached on attempt 12 of the 15, and the
+allowance boundary between 11 and 12 attempts. The
+supposition below states every expected number before
+any of the new code runs.
+
+Supposition for the summaries. The 4 cheap summaries of
+an inventory of program IDs are its count, its sum, its
+sum of squares, and the XOR of its IDs. The true
+inventory at cap 3, the IDs 0 through 14 each once,
+should give count 15, sum 105, sum of squares 1015, and
+XOR 15. The true inventory at cap 8, the IDs 0 through
+510 each once, should give count 511, sum 130305, sum of
+squares 44347135, and XOR 511.
+
+Supposition for the honest receipts. A receipt built by
+replaying the deterministic enumeration over the ranges
+[0, 5), [5, 10), and [10, 15) at cap 3 should certify:
+15 attempts, 15 distinct IDs covered, no missing ID, no
+duplicated ID, no uncovered interval, and summaries that
+match the true inventory. A single range [0, 15) should
+certify the same way. A receipt whose only defect is one
+retried program, an ID attempted twice inside its own
+range with every ID covered, should still certify, with
+16 attempts, 15 distinct IDs, and the retried ID named
+as duplicated: retries are deduplicated by candidate
+identity, and the attempt count is retained separately.
+A receipt at cap 8 replayed over 4 ranges should certify
+against the 511 program inventory, and the same receipt
+with the final ID left unattempted should fail with
+exactly ID 510 missing.
+
+Supposition for the overlap control. The ranges
+[0, 5), [4, 9), and [10, 15), each replayed over its own
+IDs, hold 15 attempts but cover only 14 distinct IDs: ID
+4 is attempted in 2 ranges, and ID 9 is attempted in
+none. The verifier should refuse certification, name ID
+4 as duplicated and ID 9 as missing, name the overlap
+[4, 5) where the second range begins before the first
+one ends, and name the uncovered interval [9, 10) where
+the third range begins after the second one ends.
+
+Supposition for the corrupted inventory control. Start
+with the IDs 0 through 14 once each. Remove 1, 2, 4, and
+7, and add second copies of 0, 3, 5, and 6. The corrupted
+inventory should match the true inventory on all 4
+summaries, count 15, sum 105, sum of squares 1015, and
+XOR 15, because the removed IDs and the added IDs agree
+in sum, in sum of squares, and in XOR. It should still
+fail certification as a single range receipt: it covers
+only 11 distinct IDs, with 1, 2, 4, and 7 missing and 0,
+3, 5, and 6 duplicated. All 4 summaries together accept
+it, so the summaries alone can never certify a negative
+verdict, exactly as the 2026-11-30 entry states.
+
+Supposition for the remaining defects. A receipt whose
+last range ends at 14 should fail with the uncovered
+interval [14, 15) and ID 14 missing. A receipt that
+attempts ID 15 at cap 3 should fail with ID 15 named out
+of range and the ID it replaced named missing. A receipt
+whose ranges cover every ID between them but place ID 4
+inside the second range instead of the first should fail
+on the per range reconciliation, with ID 4 named as
+attempted outside its own range, even though the union
+of the ranges covers the whole inventory. An empty
+receipt at cap 3 should fail with the whole interval
+[0, 15) uncovered. At a negative cap the inventory is
+empty, and an empty receipt should certify vacuously,
+with 0 attempts and 0 distinct IDs.
+
+Supposition for the witness pins. The encoding of the
+formula (x2) should be the 8 bits 01000001: the 2 bit
+clause count header 01, then the single clause coded 00
+for x0 absent, 00 for x1 absent, and 01 for x2 positive.
+The witness control at c = d = 1 should stand as the
+earlier lane found it: cap 3, budget 10, first success on
+attempt 12 at program ID 11, an allowance of 11 attempts
+stopping the search, and an allowance of 12 finding the
+witness. A receipt at cap 3 covering only the range
+[0, 11) should fail with the uncovered interval [11, 15)
+and the IDs 11, 12, 13, and 14 missing, which is the
+receipt form of the same boundary: 11 attempts leave the
+witness unread, and the proposed defeat stays UNKNOWN.
