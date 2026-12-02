@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.21 - 2026-12-02
+
+- Land on main (since 4.0.38.20) -- 9 commits, all authored by Muse: the exact 2-CNF drop checker for the joining solver with its supposition first, the exact CPU A times B transpose kernel with bitset baseline and calibration harness with its supposition first, the ranker loss stable arithmetic (large shift KL correction, unified weighting) with its supposition first, and the finite map U0 control lane (decoder partition, delayed control, witness control, calibration) with its supposition first and its result recorded against the supposition. Targeted tests 190 in all, all OK, per the commit-opinion run.
+- The version was computed by runner/ops/version4.py next 4.0.38.20 --fresh on a fresh uncached recount over head 18cd2271cbdeeb613bc830e38b3b694c4e041d43 (log ~/workspace/ship-work/recount-403821.log), next = 4.0.38.21.
+
 ## 4.0.38.20 - 2026-12-02
 
 - Land on main (since 4.0.38.19) -- 1 commit, authored by Muse: docs: GPU Playground, the Argon research record of 2026-12-02, plus its test; already opinioned by the commit-opinion run. Docs only, no runner code.
