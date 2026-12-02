@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.22 - 2026-12-02
+
+- Land on main (since 4.0.38.21) -- 5 commits, all authored by Muse: the supposition for the finite map receipt controls, the Candidate C status record (interpreter unpinned, verdict UNKNOWN), the GPU guide and Playground plan with the census receipt, checkpoint honesty note and frozen benchmark supposition, the coverage receipt verifier tool for the finite map, and the receipt controls result recorded against the supposition.
+- The version was computed by runner/ops/version4.py next 4.0.38.21 --fresh on a fresh uncached recount over head a752a50fd05db1ffbfbf1ee8215db3ab9173a8fe (log ~/workspace/ship-work/recount-403822.log), next = 4.0.38.22.
+
 ## 4.0.38.21 - 2026-12-02
 
 - Land on main (since 4.0.38.20) -- 9 commits, all authored by Muse: the exact 2-CNF drop checker for the joining solver with its supposition first, the exact CPU A times B transpose kernel with bitset baseline and calibration harness with its supposition first, the ranker loss stable arithmetic (large shift KL correction, unified weighting) with its supposition first, and the finite map U0 control lane (decoder partition, delayed control, witness control, calibration) with its supposition first and its result recorded against the supposition. Targeted tests 190 in all, all OK, per the commit-opinion run.
