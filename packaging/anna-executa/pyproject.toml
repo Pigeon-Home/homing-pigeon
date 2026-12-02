@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "homing-pigeon-executa"
+version = "0.2.0"
+description = "Anna Executa that wakes the installed Homing Pigeon runner for one bounded poll cycle."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary" }
+dependencies = []
+
+[project.scripts]
+homing-pigeon = "homing_pigeon_executa.plugin:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["homing_pigeon_executa"]
+
+[tool.hatch.build.targets.sdist]
+packages = ["homing_pigeon_executa"]

@@ -1023,6 +1023,15 @@ jobs:
         with:
           name: homing-pigeon-python
           path: dist/*
+      # The Anna Executa package builds beside the runner package
+      # and rides the same tag (pypi-publish-executa below). Its
+      # artifact name stays outside the release job's homing-pigeon-*
+      # merge: the wheel is a PyPI deliverable, not a release asset.
+      - run: python -m build --outdir executa-dist packaging/anna-executa
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: anna-executa-python
+          path: executa-dist/*
 
   release:
     # On a promoted tag build (the scope job's `promote` output: a
@@ -1174,6 +1183,39 @@ jobs:
           github-token: ${{ github.token }}
       - run: rm -f dist/BUILD-PROVENANCE.json
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
+
+  pypi-publish-executa:
+    # The Anna Executa package (packaging/anna-executa) publishes on
+    # the same tag as the runner package: Anna's installer resolves
+    # homing-pigeon-executa from PyPI, and until 2026-12-01 no
+    # release could publish it at all, because its source lived
+    # outside the tree (the finding stands in
+    # docs/infrastructure-documents/project/pypi-pipeline-finding-2026-12-01.md).
+    # The condition reads its needs' results itself, exactly as
+    # pypi-publish does, for the reason stated there.
+    if: startsWith(github.ref, 'refs/tags/v') && !cancelled() && needs.release.result == 'success' && needs.scope.result == 'success'
+    needs: [scope, release]
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: anna-executa-python
+          path: dist
+          run-id: ${{ needs.scope.outputs.promote == 'true' && needs.scope.outputs.promote_run || github.run_id }}
+          github-token: ${{ github.token }}
+      # Two credential routes, both driven from GitHub, never from a
+      # browser sign-in at publish time: while the token secret is
+      # set the publish uses it; once a trusted
+      # publisher for homing-pigeon-executa is registered on PyPI
+      # the secret can be deleted and the same step publishes by
+      # OIDC alone, like pypi-publish. An empty secret reads as no
+      # password, and the action falls back to OIDC.
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
+        with:
+          password: ${{ secrets.PYPI_API_TOKEN }}
 
   sourceforge:
     # Uploads the install archives, the wheel, the sdist,

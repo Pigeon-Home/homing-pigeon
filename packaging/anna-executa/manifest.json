@@ -1,0 +1,129 @@
+{
+  "version": "0.2.0",
+  "description": "Homing Pigeon: wakes the Homing Pigeon runner installed on this machine for one bounded poll cycle. The runner polls its mailbox, verifies the signature on every job, runs signed jobs, and sends signed results back. Nothing runs between poll cycles.",
+  "tools": [
+    {
+      "name": "runner_status",
+      "description": "Report whether the Homing Pigeon runner is installed on this machine: whether its config file and program were found, where they are, and the runner's version string. Read-only; never reads the config's contents.",
+      "parameters": [
+        {
+          "name": "config_path",
+          "type": "string",
+          "description": "Optional explicit path to the runner's config file. Defaults to the HOMING_PIGEON_CONFIG environment variable, then the standard install location.",
+          "required": false
+        }
+      ],
+      "timeout": 60
+    },
+    {
+      "name": "run_poll_cycle",
+      "description": "Start the installed Homing Pigeon runner for one bounded poll cycle: it polls its mailbox, verifies signatures, runs any signed jobs waiting there, and sends signed results. Returns the exit code and the tails of the runner's output. If the runner or its config is not installed, returns success=false with an explanation instead of raising.",
+      "parameters": [
+        {
+          "name": "drain_jobs",
+          "type": "integer",
+          "description": "Optional cap on how many jobs this cycle may drain, 0 to 100. 0 (the default) means no explicit cap is passed.",
+          "required": false
+        },
+        {
+          "name": "drain_seconds",
+          "type": "integer",
+          "description": "Optional cap on how many seconds this cycle may spend draining, 0 to 3600. 0 (the default) means no explicit cap is passed.",
+          "required": false
+        },
+        {
+          "name": "dry_run",
+          "type": "boolean",
+          "description": "Optional. When true, the runner performs a dry run: it checks the mailbox without executing jobs.",
+          "required": false
+        },
+        {
+          "name": "timeout_seconds",
+          "type": "integer",
+          "description": "How long to let the poll cycle run before stopping it, 30 to 3600 seconds. Default 600.",
+          "required": false
+        }
+      ],
+      "timeout": 3600
+    },
+    {
+      "name": "runner_posture",
+      "description": "Return the runner's read-only posture report (--posture): its security posture as the runner itself states it. Needs no mailbox.",
+      "parameters": [
+        {
+          "name": "config_path",
+          "type": "string",
+          "description": "Optional explicit path to the runner's config file. Defaults to the HOMING_PIGEON_CONFIG environment variable, then the standard install location.",
+          "required": false
+        }
+      ],
+      "timeout": 60
+    },
+    {
+      "name": "dispatch_job",
+      "description": "Dispatch a job to the user's own runner through the hosted Canoe bridge: the bridge composes and signs the job server side and queues it for the runner. kind is 'ping', 'clock', or 'exec' (exec needs a script the user supplied). Returns only a job_id and state 'queued': a job is asynchronous, no result is promised synchronously, ever. Use check_jobs to learn the outcome.",
+      "parameters": [
+        {
+          "name": "kind",
+          "type": "string",
+          "description": "One of 'ping', 'clock', 'exec'.",
+          "required": true
+        },
+        {
+          "name": "script",
+          "type": "string",
+          "description": "The script to run; required for kind 'exec', ignored otherwise.",
+          "required": false
+        },
+        {
+          "name": "timeout_sec",
+          "type": "integer",
+          "description": "Optional job timeout in seconds, 1 to 3600.",
+          "required": false
+        }
+      ],
+      "timeout": 60
+    },
+    {
+      "name": "check_jobs",
+      "description": "Check jobs dispatched through the bridge. With a job_id, returns that job's state and, when done, the verified result view the bridge computed (attested by default for exec jobs; the full reading for ping and clock jobs, also rendered verbatim in a _display block). Without a job_id, lists the user's dispatched jobs and their states. A job that has not finished is reported as queued; never invent a result or a clock reading.",
+      "parameters": [
+        {
+          "name": "job_id",
+          "type": "string",
+          "description": "Optional job id from dispatch_job.",
+          "required": false
+        }
+      ],
+      "timeout": 60
+    },
+    {
+      "name": "ask_oracle",
+      "description": "Ask one declared Oracle query about a finished job's verified result (for example 'attest:exit_zero'). The bridge answers with an HMAC signed attestation, filtered to the job's result view: under the attested view, grep and tail queries are refused.",
+      "parameters": [
+        {
+          "name": "job_id",
+          "type": "string",
+          "description": "The job id from dispatch_job.",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "description": "A declared query: attest:PREDICATE, tail[:N], or grep:PATTERN.",
+          "required": true
+        }
+      ],
+      "timeout": 60
+    }
+  ],
+  "credentials": [
+    {
+      "name": "HOMING_PIGEON_CANOE_KEY",
+      "description": "The user's Canoe credential for the Homing Pigeon bridge. Injected per invoke; never a tool argument, never shown to the model.",
+      "sensitive": true,
+      "required": false
+    }
+  ],
+  "host_capabilities": []
+}

@@ -91,3 +91,20 @@ package is current at 4.0.38.15.
   to him in plain words.
 - Anna email: HELD, per the conductor's updated instruction. The
   updated draft stands outside the repository.
+
+## Outcome addendum (same night, with the fix commit)
+
+- The first publish is DONE: homing-pigeon-executa 0.2.0 (wheel
+  and sdist) was uploaded on 2026-12-01 with a token the conductor
+  supplied for the purpose, used transiently and never stored;
+  PyPI reports the release live and a clean install and import
+  check passed. Anna's installer can now resolve the pin.
+- The permanent leg (pypi-publish-executa in build.yml) carries
+  both credential routes, each driven from GitHub with no browser
+  sign-in at publish time: a PYPI_API_TOKEN repo secret while one
+  is set (the secret itself is set through the GitHub API), and
+  OIDC trusted publishing once a trusted publisher for
+  homing-pigeon-executa is registered on PyPI, after which the
+  secret can be deleted. Registering that publisher is the one
+  remaining one-time step that PyPI offers only in its web
+  settings; until it is done, the token route carries the leg.

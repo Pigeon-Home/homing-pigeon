@@ -636,6 +636,7 @@ def latent_warning(root=ROOT):
 
 _MIRROR_PATTERNS = {
     "pypi-publish": [r"https://pypi\.org/project/[^\s]+", r"Uploading [^\s]+\.(?:whl|tar\.gz)"],
+    "pypi-publish-executa": [r"https://pypi\.org/project/[^\s]+", r"Uploading [^\s]+\.(?:whl|tar\.gz)"],
     "sourceforge": [r'"name": "([^"]+)", "path": "/v[^"]+"', r"default \w+ -> \S+", r"source mirrored to SourceForge git",
                     r"\* \[new tag\]\s+\S+ -> \S+"],
     "gitlab": [r"^uploaded \S+", r"gitlab release \S+ created"],
@@ -905,7 +906,7 @@ def cmd_cut(args, sha=None):
 def watch_tag_build(version, limit):
     """Wait for the tag build of v<version>; report its publish jobs
     and the mirrors' own words from their logs."""
-    publish = ("release", "pypi-publish", "sourceforge", "gitlab")
+    publish = ("release", "pypi-publish", "pypi-publish-executa", "sourceforge", "gitlab")
 
     def tag_probe():
         # The verdict is the publish jobs', not the whole run's: an
@@ -1153,7 +1154,7 @@ def cycle_clock(version, since=None):
         tr = tag_runs[0]
         rows.append(("tag build %s started" % tr["id"], _ts(tr.get("run_started_at") or tr.get("created_at"))))
         jobs = run_jobs(tr["id"])
-        for name in ("release", "pypi-publish", "sourceforge", "gitlab"):
+        for name in ("release", "pypi-publish", "pypi-publish-executa", "sourceforge", "gitlab"):
             j = jobs.get(name) or {}
             state = j.get("conclusion") or j.get("status") or (
                 "pending" if tr.get("status") != "completed" else "absent")

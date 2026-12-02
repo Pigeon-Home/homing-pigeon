@@ -370,7 +370,8 @@ class MutationGateTest(unittest.TestCase):
                     "build-macos", "build-macos-x86_64", "build-windows",
                     "build-windows-arm64", "build-python", "build-pi-light",
                     "test", "test-macos", "test-windows",
-                    "release", "pypi-publish", "sourceforge", "gitlab"):
+                    "release", "pypi-publish", "pypi-publish-executa",
+                    "sourceforge", "gitlab"):
             block = _job_block(workflow, job)
             self.assertNotIn("continue-on-error", block,
                              "%s must stay a real gate" % job)
@@ -593,6 +594,9 @@ class PipelineLiftsTest(unittest.TestCase):
         self.assertEqual({("id-token", "write"), ("actions", "read")},
                          _perm_entries(_job_block(workflow,
                                                   "pypi-publish")))
+        self.assertEqual({("id-token", "write"), ("actions", "read")},
+                         _perm_entries(_job_block(workflow,
+                                                  "pypi-publish-executa")))
 
     def test_the_other_workflows_grants_are_exact(self):
         docker = self._wf("docker.yml")

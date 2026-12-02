@@ -683,7 +683,7 @@ class CiScopeTest(unittest.TestCase):
         # the publish jobs read the release job's result themselves:
         # the default success() over the whole upstream chain skipped
         # all three on the first promoted tag build (v3.16.21.6)
-        for job in ("pypi-publish", "sourceforge", "gitlab"):
+        for job in ("pypi-publish", "pypi-publish-executa", "sourceforge", "gitlab"):
             self.assertIn("!cancelled() && needs.release.result == 'success'", block(job), job)
         self.assertIn("needs.scope.result == 'success'", block("pypi-publish"))
         self.assertIn("mv artifacts/test-output*.log ci/", rel)

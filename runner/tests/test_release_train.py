@@ -325,7 +325,7 @@ class PromoteCheckTest(unittest.TestCase):
 class WatchTest(unittest.TestCase):
     def test_the_publish_jobs_are_the_verdict_while_an_advisory_suite_still_runs(self):
         jobs = [{"name": n, "id": i, "status": "completed", "conclusion": "success"}
-                for i, n in enumerate(("release", "pypi-publish", "sourceforge", "gitlab"))]
+                for i, n in enumerate(("release", "pypi-publish", "pypi-publish-executa", "sourceforge", "gitlab"))]
         jobs.append({"name": "test-macos", "id": 9, "status": "in_progress", "conclusion": None})
 
         def fake_api(path, method="GET", body=None, raw=False):
@@ -1209,7 +1209,7 @@ class PollIntervalTest(unittest.TestCase):
     def test_the_watch_polls_the_tag_build_at_20(self):
         waits = []
         jobs = [{"name": n, "id": i, "status": "completed", "conclusion": "success"}
-                for i, n in enumerate(("release", "pypi-publish", "sourceforge", "gitlab"))]
+                for i, n in enumerate(("release", "pypi-publish", "pypi-publish-executa", "sourceforge", "gitlab"))]
 
         def fake_api(path, method="GET", body=None, raw=False):
             if "/build.yml/runs?branch=" in path:
