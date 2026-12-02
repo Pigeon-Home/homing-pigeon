@@ -123,3 +123,56 @@ What this does not claim: a local pass on a fine grained
 clock does not prove the hosted Windows leg. The hosted
 verdict is owed by the next gate run on the changed head,
 and it is that run, not this page, that clears the release.
+
+## Conclusions, appended 2026-12-02 after the measurement
+
+The model clock reproduced the failure shape. A clock that
+rounds cumulative CPU time down to a grid of 1/64 of a
+second, fed an old side whose true cost is 26.5 ticks and a
+plain side whose true cost is 2.5 ticks, reports single
+readings of exactly 26 ticks and 3 ticks for the starting
+phases the failures imply: the rerun pair, 0.40625 against
+a bar of 0.46875, from a true ratio of 10.6. Fed an old
+side of 29.5 true ticks it reports exactly 30 ticks
+against the same 3 tick plain side: the first failure pair,
+0.46875 not greater than 0.46875, from a true ratio of 11.8.
+Across every tenth of a tick of starting phase the single
+reading ratio for the first pair of true costs takes values
+on both sides of the bar of 10, while the aggregated ratio
+stays on the true side at every phase. The model family
+that pins this stands in runner/tests/test_v4_the_ladder_run.py
+as TheAggregatedCpuClock, with the tick counts at and
+around the bar read the same way.
+
+The aggregated measurement on this machine held the ratio
+well above 10 at both steps. With arrivals repeated in
+batches under one pair of clock readings until the batch
+passed a floor of 0.5 seconds of CPU time, the per arrival
+figures at step 19 were 0.29341 seconds for the old side
+and 0.00645 seconds for the plain side, a ratio of 45.5,
+and at step 20 they were 0.72016 and 0.00799, a ratio of
+90.1. A first pass over the same steps read 47.8 and 72.5.
+The single readings taken beside the second pass read 31.0
+and 98.2: the noisier figures, as the supposition said. The
+step 19 aggregated ratio stands close to the 45.0 recorded
+in 2025-11 on a fine grained clock.
+
+The decision rule therefore fired, and the change the
+numbers support is the change that landed with these
+conclusions. The 10 times decision now rests, in both
+places it is taken, on CPU time aggregated over repeated
+arrivals of the same mail: arrivals repeat in batches until
+their summed CPU time passes a floor well above one tick,
+and the per arrival figure is the batch total divided by
+its count of arrivals. The aggregated figure also replaced
+the best of 3 figure inside the family that pins this
+decision, including its shape read. The bar stays at 10
+and the intent is unchanged, and every other assertion in
+the gate test stands as it stood.
+
+What stands owed: the hosted verdict. A local pass on a
+fine grained clock does not prove the hosted Windows leg,
+and nothing in these conclusions claims the gate of
+release 4.0.38.17 is green. The next full gate run on the
+changed head, with test-windows (2) among its jobs, is the
+run that clears or refuses the release.

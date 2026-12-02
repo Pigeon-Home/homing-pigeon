@@ -428,6 +428,47 @@ def inside_the_gate(raw, repeats=3):
     return best_wall, best_cpu, counts, len(out.executed) == 1
 
 
+def aggregated_cpu(run_once, floor_cpu=0.25, max_repeats=512):
+    """The process CPU seconds of one run of `run_once`, read
+    in a way a coarse clock cannot spoil. The runs repeat in
+    batches under one pair of clock readings: a batch runs,
+    and while the batch's whole CPU time stands under
+    `floor_cpu` the batch doubles, up to `max_repeats` runs in
+    one batch. The figure returned is the batch's CPU time
+    divided by its count of runs. A clock whose readings land
+    on a grid can misread the batch's total by about one tick
+    of the grid, however many runs the batch holds, where the
+    same clock misreads one run by about one tick of a figure
+    that may itself be only a few ticks. The supposition and
+    the measurement that settled this stand in
+    docs/infrastructure-documents/project/ladder-cpu-quantization-supposition-2026-12-02.md."""
+    repeats = 1
+    while True:
+        cpu_began = time.process_time()
+        for _run in range(repeats):
+            run_once()
+        cpu = time.process_time() - cpu_began
+        if cpu >= floor_cpu or repeats >= max_repeats:
+            return cpu / repeats
+        repeats = min(repeats * 2, max_repeats)
+
+
+def one_gate_arrival(raw):
+    """One arrival at the real gate, with the execution a
+    stub, untimed: the run that gate_cpu_aggregated times."""
+    with tempfile.TemporaryDirectory() as folder:
+        return PRE.arrive(raw, folder)
+
+
+def gate_cpu_aggregated(raw, floor_cpu=0.25, max_repeats=512):
+    """The process CPU seconds of one arrival of `raw` at the
+    gate, aggregated over repeated arrivals so a quantized
+    CPU clock cannot move the figure by a tick of itself."""
+    return aggregated_cpu(lambda: one_gate_arrival(raw),
+                          floor_cpu=floor_cpu,
+                          max_repeats=max_repeats)
+
+
 def gate_ladder(place, first, second, top, payload, job_id,
                 turned=False, budget=2.0, clock="wall"):
     """Climb 1 family through the gate. At each step: the data
@@ -1088,23 +1129,43 @@ class TheGateOnTheLadder(unittest.TestCase):
         # the same day on a loaded machine, stood at 104.6.
         # A fixed step holds the size the same on every
         # machine, where the stopping step of a climb can be
-        # moved by the load around it. The plain side of each
-        # fixed step is the plain climb's own row there; the
-        # old side is one arrival at that step under the old
-        # patterns. The family below, TheLadderWorkOnTheCpuClock,
-        # pins the same decision and the clock property it
-        # rests on.
+        # moved by the load around it. The family below,
+        # TheLadderWorkOnTheCpuClock, pins the same decision
+        # and the clock property it rests on.
+        # The figures the decision rests on are not single
+        # arrivals any more. On the Windows runner the CPU
+        # clock's readings land on a grid of 1/64 of a second,
+        # and the plain side at step 19 is a few ticks of that
+        # grid: the gate of release 4.0.38.17 failed 3 times
+        # there on ratios of single readings, among them
+        # 0.40625 against a bar of 0.46875 and 0.46875 against
+        # the same bar, on ranges touching no ladder code. So
+        # each side is read aggregated over repeated arrivals
+        # of the same mail, the per arrival figure being the
+        # batch's CPU time divided by its count of arrivals,
+        # which bounds the grid's error at about one tick of
+        # the whole batch instead of one tick of one arrival.
+        # The plain side of each fixed step is the plain
+        # climb's own text there, read the same aggregated
+        # way. The bar is unchanged, 10 times, and so is the
+        # claim. The supposition, stated before the
+        # measurement that settled this, and its conclusions
+        # stand in
+        # docs/infrastructure-documents/project/ladder-cpu-quantization-supposition-2026-12-02.md.
         texts = {step: text for step, text in words("\n", "\n", 24)}
+        plain_texts = {step: text for step, text
+                       in words("a", "a", 24)}
         with mock.patch.object(OPINION, "_BASH_ONLY_RE",
                                LIMIT.WAS_BASH_ONLY), \
                 mock.patch.object(OPINION, "_EXPORT_RE", LIMIT.WAS_EXPORT):
-            fixed = {step: inside_the_gate(mail(
+            fixed = {step: gate_cpu_aggregated(mail(
                 "script", texts[step], self.payload, self.job_id,
-                False))[1] for step in (19, 20)}
+                False), floor_cpu=0.5) for step in (19, 20)}
+        beside = {step: gate_cpu_aggregated(mail(
+            "script", plain_texts[step], self.payload, self.job_id,
+            False), floor_cpu=0.5) for step in (19, 20)}
         for step in (19, 20):
-            beside = next(row for row in plain
-                          if row["step"] == step)
-            self.assertGreater(fixed[step], 10 * beside["cpu"], step)
+            self.assertGreater(fixed[step], 10 * beside[step], step)
         self.assertGreater(reading(was), reading(now))
 
     def test_in_front_of_the_signature_the_work_has_a_law(self):
@@ -1147,28 +1208,32 @@ class TheLadderWorkOnTheCpuClock(unittest.TestCase):
         cls.texts = {step: text for step, text in words("\n", "\n", 24)}
 
     def gate_cpu(self, text, old=False):
+        # Aggregated over repeated arrivals, for the reason
+        # the gate test above states: a single arrival's CPU
+        # figure on a quantized clock is a few ticks of the
+        # grid, and a ratio of 2 such figures is a ratio of
+        # roundings. The family TheAggregatedCpuClock below
+        # pins the aggregation itself.
         raw = mail("script", text, self.payload, self.job_id, False)
         if old:
             with mock.patch.object(OPINION, "_BASH_ONLY_RE",
                                    LIMIT.WAS_BASH_ONLY), \
                     mock.patch.object(OPINION, "_EXPORT_RE",
                                       LIMIT.WAS_EXPORT):
-                return inside_the_gate(raw)[1]
-        return inside_the_gate(raw)[1]
+                return gate_cpu_aggregated(raw, floor_cpu=0.5)
+        return gate_cpu_aggregated(raw, floor_cpu=0.5)
 
     def shape_cpu(self, text, old=False):
         def read():
-            began = time.process_time()
             OPINION.script_shape(text)
-            return time.process_time() - began
 
         if old:
             with mock.patch.object(OPINION, "_BASH_ONLY_RE",
                                    LIMIT.WAS_BASH_ONLY), \
                     mock.patch.object(OPINION, "_EXPORT_RE",
                                       LIMIT.WAS_EXPORT):
-                return min(read() for _repeat in range(3))
-        return min(read() for _repeat in range(3))
+                return aggregated_cpu(read, floor_cpu=0.1)
+        return aggregated_cpu(read, floor_cpu=0.1)
 
     def test_the_old_patterns_do_more_than_ten_times_the_work_at_fixed_steps(self):
         # Steps 19 and 20 of the ladder, 4,181 and 6,765 bytes:
@@ -1251,6 +1316,228 @@ class TheLadderWorkOnTheCpuClock(unittest.TestCase):
                  "counts": {}, "ran": True, "stopped": ""}]
         self.assertIsNone(reading(rows))
         self.assertIsNone(reading_cpu(rows))
+
+
+class _GridClock:
+    """A process CPU clock whose readings land on a grid of
+    `quantum` seconds, over runs whose true costs cycle
+    through `costs`. The shape of the Windows runner's clock
+    at a grid of 1/64 of a second, made deterministic: a
+    reading is the true time rounded down to the grid, so one
+    run's measured cost is its true cost moved by up to one
+    tick, and the move depends on where the run started on
+    the grid."""
+
+    def __init__(self, quantum, costs, phase=0.0):
+        self.quantum = quantum
+        self.costs = itertools.cycle(costs)
+        self.true_now = phase
+        self.runs = 0
+
+    def process_time(self):
+        return int(self.true_now / self.quantum) * self.quantum
+
+    def run_once(self):
+        self.true_now += next(self.costs)
+        self.runs += 1
+
+    def single(self):
+        """One run read on its own pair of readings, the way
+        inside_the_gate reads one arrival."""
+        began = self.process_time()
+        self.run_once()
+        return self.process_time() - began
+
+
+class TheAggregatedCpuClock(unittest.TestCase):
+    """The aggregated CPU figure the 10 times decision now
+    rests on, pinned on grid clocks where the true costs are
+    known exactly, so the figure can be checked against the
+    truth and not only against itself. The supposition these
+    tests measure stands in
+    docs/infrastructure-documents/project/ladder-cpu-quantization-supposition-2026-12-02.md."""
+
+    TICK = 1 / 64
+
+    def aggregated(self, clock, floor_cpu=0.25, max_repeats=512):
+        with mock.patch.object(time, "process_time",
+                               clock.process_time):
+            return aggregated_cpu(clock.run_once,
+                                  floor_cpu=floor_cpu,
+                                  max_repeats=max_repeats)
+
+    def test_the_rerun_failure_pair_is_a_rounding_of_a_ratio_above_the_bar(self):
+        # The rerun that failed the gate of release 4.0.38.17
+        # read 26 ticks against a bar of 30 ticks at step 19:
+        # the old side at 0.40625 and the plain side at
+        # 0.046875, 3 ticks. A grid clock reports exactly
+        # those readings for an old side whose true cost is
+        # 26.5 ticks starting 0.4 of a tick into the grid and
+        # a plain side whose true cost is 2.5 ticks starting
+        # 0.6 of a tick in: each single reading is moved by
+        # up to a tick, the small side by the larger share.
+        # The true ratio is 10.6, above the bar; the single
+        # readings fail it; the aggregated figures, from the
+        # same clocks, stand above it.
+        old = _GridClock(self.TICK, [26.5 * self.TICK],
+                         phase=0.4 * self.TICK)
+        plain = _GridClock(self.TICK, [2.5 * self.TICK],
+                           phase=0.6 * self.TICK)
+        single_old = old.single()
+        single_plain = plain.single()
+        self.assertEqual((0.40625, 0.046875),
+                         (single_old, single_plain))
+        self.assertLess(single_old, 10 * single_plain)
+        old = _GridClock(self.TICK, [26.5 * self.TICK],
+                         phase=0.4 * self.TICK)
+        plain = _GridClock(self.TICK, [2.5 * self.TICK],
+                           phase=0.6 * self.TICK)
+        agg_old = self.aggregated(old, floor_cpu=0.5)
+        agg_plain = self.aggregated(plain, floor_cpu=0.5)
+        self.assertLessEqual(abs(agg_old - 26.5 * self.TICK),
+                             self.TICK)
+        self.assertLessEqual(abs(agg_plain - 2.5 * self.TICK),
+                             self.TICK / 4)
+        self.assertGreater(agg_old, 10 * agg_plain)
+
+    def test_the_first_failure_pair_is_a_rounding_at_the_bar_itself(self):
+        # The first 4.0.38.17 failure read 0.46875 not
+        # greater than 0.46875: 30 ticks against a bar of 30.
+        # A grid clock reports exactly that pair for an old
+        # side of 29.5 true ticks starting 0.6 of a tick in
+        # and the same plain side as above. The true ratio is
+        # 11.8; the single readings land exactly on the bar,
+        # which a greater than decision fails, and the
+        # aggregated figures stand clear of it.
+        old = _GridClock(self.TICK, [29.5 * self.TICK],
+                         phase=0.6 * self.TICK)
+        plain = _GridClock(self.TICK, [2.5 * self.TICK],
+                           phase=0.6 * self.TICK)
+        self.assertEqual(0.46875, old.single())
+        self.assertEqual(0.046875, plain.single())
+        old = _GridClock(self.TICK, [29.5 * self.TICK],
+                         phase=0.6 * self.TICK)
+        plain = _GridClock(self.TICK, [2.5 * self.TICK],
+                           phase=0.6 * self.TICK)
+        self.assertGreater(self.aggregated(old, floor_cpu=0.5),
+                           10 * self.aggregated(plain,
+                                                floor_cpu=0.5))
+
+    def test_single_readings_straddle_the_bar_across_phases(self):
+        # The same true costs read at every tenth of a tick
+        # of starting phase: the single reading ratio takes
+        # values on both sides of the bar of 10, while every
+        # aggregated ratio stays on the true side of it.
+        singles, aggregateds = [], []
+        for tenth in range(10):
+            phase = tenth * self.TICK / 10
+            old = _GridClock(self.TICK, [26.5 * self.TICK],
+                             phase=phase)
+            plain = _GridClock(self.TICK, [2.5 * self.TICK],
+                               phase=phase)
+            singles.append(old.single() / plain.single())
+            old = _GridClock(self.TICK, [26.5 * self.TICK],
+                             phase=phase)
+            plain = _GridClock(self.TICK, [2.5 * self.TICK],
+                               phase=phase)
+            aggregateds.append(
+                self.aggregated(old, floor_cpu=0.5)
+                / self.aggregated(plain, floor_cpu=0.5))
+        self.assertLess(min(singles), 10)
+        self.assertGreater(max(singles), 10)
+        self.assertTrue(all(ratio > 10 for ratio in aggregateds))
+
+    def test_aggregation_recovers_the_mean_across_grids_and_shapes(self):
+        # Constant costs, alternating costs, a high cost at
+        # the front, at the back and in the middle of the
+        # cycle, and a cycle of one repeated cost: on grids of
+        # 1/32, 1/64 and 1/128 of a second, and at phases of
+        # 0, 0.3 and 0.7 of a tick, the aggregated figure
+        # stands within one tick of the true mean, and within
+        # a tenth of it whenever the mean is at least 4 ticks.
+        tick = self.TICK
+        shapes = (
+            [4 * tick],
+            [2 * tick, 6 * tick],
+            [9 * tick] + [3 * tick] * 7,
+            [3 * tick] * 7 + [9 * tick],
+            [3 * tick] * 4 + [9 * tick] + [3 * tick] * 3,
+            [5 * tick, 5 * tick, 2 * tick, 8 * tick],
+        )
+        for quantum in (1 / 32, 1 / 64, 1 / 128):
+            scale = quantum / tick
+            for costs in shapes:
+                costs = [cost * scale for cost in costs]
+                mean = sum(costs) / len(costs)
+                for phase in (0.0, 0.3 * quantum, 0.7 * quantum):
+                    clock = _GridClock(quantum, costs, phase=phase)
+                    # The floor stands above one whole cycle of
+                    # the costs, so the batch that clears it
+                    # holds whole cycles and its mean is the
+                    # cycle's mean, not one run's cost.
+                    figure = self.aggregated(
+                        clock, floor_cpu=1.5 * sum(costs))
+                    self.assertLessEqual(
+                        abs(figure - mean), quantum,
+                        (quantum, costs, phase))
+                    if mean >= 4 * quantum:
+                        self.assertLessEqual(
+                            abs(figure - mean), 0.1 * mean,
+                            (quantum, costs, phase))
+
+    def test_tick_counts_near_the_bar_read_true_in_aggregate(self):
+        # Pairs of true tick counts at and around the bar: at
+        # each pair the aggregated figure for each side stands
+        # within one tick of its true count, so the aggregated
+        # decision and the true decision agree on every pair,
+        # including the pairs a single reading gets wrong.
+        for old_ticks, plain_ticks in ((26.5, 2.5), (29.5, 2.5),
+                                       (30.5, 3.0), (20.5, 2.0),
+                                       (21.5, 2.0), (11.5, 1.0),
+                                       (19.5, 2.0), (45.5, 4.0),
+                                       (90.5, 2.0)):
+            for phase in (0.0, 0.4 * self.TICK, 0.6 * self.TICK):
+                old = _GridClock(self.TICK, [old_ticks * self.TICK],
+                                 phase=phase)
+                plain = _GridClock(self.TICK,
+                                   [plain_ticks * self.TICK],
+                                   phase=phase)
+                agg_old = self.aggregated(old, floor_cpu=0.5)
+                agg_plain = self.aggregated(plain, floor_cpu=0.5)
+                self.assertLessEqual(
+                    abs(agg_old - old_ticks * self.TICK), self.TICK,
+                    (old_ticks, plain_ticks, phase))
+                self.assertEqual(old_ticks > 10 * plain_ticks,
+                                   agg_old > 10 * agg_plain,
+                                   (old_ticks, plain_ticks, phase))
+
+    def test_aggregation_stops_at_the_floor_and_at_the_cap(self):
+        # A run whose batch already passes the floor is read
+        # once. A run that never reaches the floor is read up
+        # to the cap and no further: the batches are 1, 2, 4
+        # and 8 runs, 15 runs in all, and the figure is the
+        # capped batch's own.
+        clock = _GridClock(self.TICK, [0.4])
+        self.assertAlmostEqual(0.4, self.aggregated(clock),
+                               delta=self.TICK)
+        self.assertEqual(1, clock.runs)
+        clock = _GridClock(self.TICK, [0.001])
+        figure = self.aggregated(clock, floor_cpu=0.25,
+                                 max_repeats=8)
+        self.assertEqual(15, clock.runs)
+        self.assertEqual(0.0, figure)
+
+    def test_a_costless_run_reads_near_zero_and_stops(self):
+        calls = []
+
+        def run_once():
+            calls.append(1)
+
+        figure = aggregated_cpu(run_once, floor_cpu=0.25,
+                                max_repeats=8)
+        self.assertEqual(15, len(calls))
+        self.assertGreaterEqual(figure, 0.0)
+        self.assertLess(figure, 0.01)
 
 
 class TheGateHasAnAnswerForEveryMail(unittest.TestCase):
