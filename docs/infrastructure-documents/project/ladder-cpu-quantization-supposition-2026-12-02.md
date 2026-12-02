@@ -6,8 +6,9 @@ same place, and the change the numbers support follows it.
 
 ## What stands
 
-Release 4.0.38.17 is in flight and its gate has failed 3 times
-in a row on one job only, test-windows (2), on one test only:
+Release 4.0.38.17 is in flight (2026-12-02) and its gate has
+failed 3 times in a row on one job only, test-windows (2),
+on one test only:
 test_the_ladder_finds_f14_with_nobody_pointing_at_it in
 runner/tests/test_v4_the_ladder_run.py. Every other leg is
 green on the same head: the Linux test leg, the macOS test
@@ -21,8 +22,8 @@ the process CPU work of a plain script of the same size,
 4,181 bytes, through the whole gate. The 3 failures read:
 
 1. On the 4.0.38.16 head, at step 19, with different values.
-2. On the 4.0.38.17 head: 0.46875 not greater than 0.46875,
-   the ratio exactly at the bar of 10.
+2. On the 4.0.38.17 head (2026-12-02): 0.46875 not greater
+   than 0.46875, the ratio exactly at the bar of 10.
 3. On the rerun of that job: 0.40625 not greater than
    0.46875, a ratio of about 8.7 where the bar is 10.
 
@@ -56,8 +57,9 @@ quantized, and one tick is 0.015625 seconds. Read on that
 grid, the rerun failure says the old side measured 26 ticks
 (0.40625) and the plain side measured 3 ticks (0.046875),
 and 10 times 3 ticks is 30 ticks, above the 26 the old side
-showed. The first 4.0.38.17 failure is the same shape one
-tick over: the old side at 30 ticks against a bar of 30.
+showed. The first 4.0.38.17 failure (2026-12-02) is the
+same shape one tick over: the old side at 30 ticks against
+a bar of 30.
 
 The plain script's true work at step 19 is small, a few
 ticks at most. A single quantized reading of a few ticks
@@ -173,6 +175,6 @@ the gate test stands as it stood.
 What stands owed: the hosted verdict. A local pass on a
 fine grained clock does not prove the hosted Windows leg,
 and nothing in these conclusions claims the gate of
-release 4.0.38.17 is green. The next full gate run on the
-changed head, with test-windows (2) among its jobs, is the
-run that clears or refuses the release.
+release 4.0.38.17 is green as of 2026-12-02. The next full
+gate run on the changed head, with test-windows (2) among
+its jobs, is the run that clears or refuses the release.
