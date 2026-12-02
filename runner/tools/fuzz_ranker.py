@@ -454,11 +454,31 @@ class Ranker(object):
         return [self.score(v) for v in vectors]
 
 
+def fixed_log_softmax(scores):
+    """Log softmax in the stable form the softmax fix paper gives:
+    choose one maximum index, hold that component's shifted value
+    at exactly 0, sum the shifted exponentials of every other
+    entry, and take log1p of that sum. The tiny tail stays separate
+    from the dominant 1, so a probability that would underflow if
+    it were formed and then logged keeps its exact logarithm here.
+    Tied maxima still contribute exp(0) = 1 each through the sum,
+    because only the one chosen index is held out of it."""
+    top_i = 0
+    for i in range(1, len(scores)):
+        if scores[i] > scores[top_i]:
+            top_i = i
+    top = scores[top_i]
+    rest = 0.0
+    for i, s in enumerate(scores):
+        if i != top_i:
+            rest += math.exp(s - top)
+    tail = math.log1p(rest)
+    return [(0.0 if i == top_i else s - top) - tail
+            for i, s in enumerate(scores)]
+
+
 def _softmax(scores):
-    top = max(scores)
-    exps = [math.exp(s - top) for s in scores]
-    total = sum(exps)
-    return [v / total for v in exps]
+    return [math.exp(v) for v in fixed_log_softmax(scores)]
 
 
 def teacher_distribution(gains, temperature):
@@ -466,6 +486,99 @@ def teacher_distribution(gains, temperature):
     exp(gain_i / T). Sums to 1."""
     scaled = [g / temperature for g in gains]
     return _softmax(scaled)
+
+
+def _softmax_residual(p, scores):
+    """The gradient q - p of the queue cross entropy with respect
+    to the student scores, computed without forming q first.
+
+    Writing q_i = (1 + u_i) / Z with u_i = expm1(s_i - top) and
+    Z = n + sum(u) keeps the small part of each shifted exponential
+    in its own term: q_i - p_i is grouped as
+    ((1 - p_i * n) + u_i - p_i * sum(u)) / Z, so a student that
+    nearly matches the teacher still yields its tiny nonzero
+    gradient instead of two probabilities that both round to the
+    same value and subtract to zero."""
+    top = max(scores)
+    u = [math.expm1(s - top) for s in scores]
+    big_u = sum(u)
+    z = len(scores) + big_u
+    return [((1.0 - pi * len(scores)) + ui - pi * big_u) / z
+            for pi, ui in zip(p, u)]
+
+
+def fixed_kl_div(scores, log_p, log_q=None):
+    """Forward KL from a teacher to a student over one queue, in
+    the centered logit difference form, with its gradient.
+
+    scores are the student logits; log_p is the teacher's log
+    distribution (it is renormalized here, as in the NeuralCube
+    original). Returns (value, gradient), the gradient being the
+    analytic q - p with respect to the student scores, computed by
+    _softmax_residual when log_q is derived from the scores here.
+
+    The value goes through the centered differences
+    d_i = (log_q_i - log_p_i) - sum_j(p_j * (log_q_j - log_p_j)),
+    under which the KL value is log(sum_i(p_i * exp(d_i))). The
+    near branch evaluates that as log1p(sum_i(p_i * expm1(d_i))).
+    The large shift branch, when max(d) > 10, evaluates it as
+    max(d) + log(sum_i(p_i * exp(d_i - max(d)))). That branch is
+    the one correction the 28 Nov 2026 ComChat review named: the
+    form that shifts by max(d) inside the expm1 sum and clamps the
+    sum below at 0 always returns max(d) itself there, because
+    every expm1(d_i - max(d)) is nonpositive, and the corrected
+    shifted expression above is the value the branch must give."""
+    derived = log_q is None
+    if derived:
+        log_q = fixed_log_softmax(scores)
+    raw = [math.exp(v) for v in log_p]
+    total = sum(raw)
+    p = [v / total for v in raw]
+    delta = [lq - lp for lp, lq in zip(log_p, log_q)]
+    mean = sum(pi * di for pi, di in zip(p, delta))
+    d = [di - mean for di in delta]
+    b = max(d)
+    if b > 10.0:
+        kl = b + math.log(sum(pi * math.exp(di - b)
+                              for pi, di in zip(p, d)))
+    else:
+        kl = math.log1p(sum(pi * math.expm1(di)
+                            for pi, di in zip(p, d)))
+    if log_q == list(log_p):
+        grad = [0.0] * len(p)
+    elif derived:
+        grad = _softmax_residual(p, scores)
+    else:
+        q = [math.exp(v) for v in log_q]
+        grad = [qi - pi for qi, pi in zip(q, p)]
+    return kl, grad
+
+
+def _sigmoid(x):
+    """The logistic function with a sign safe branch: the
+    exponential's argument is never positive, so no overflow, and
+    the small tail is kept rather than rounded away."""
+    if x >= 0.0:
+        return 1.0 / (1.0 + math.exp(-x))
+    ex = math.exp(x)
+    return ex / (1.0 + ex)
+
+
+def bce_loss_and_grad(score, y):
+    """Binary cross entropy for one candidate and its gradient
+    with respect to the score, in stable form. With t = 2y - 1 and
+    the signed margin m = t * score, the loss is
+    max(0, -m) + log1p(exp(-abs(m))) and the gradient is
+    -t * sigmoid(-m). No probability is formed and logged under a
+    clamp, so a wrong label at score 40 reads a loss of 40 and at
+    score -1000 a loss of 1000, instead of both collapsing onto
+    the same clamp value, and a correct label at score 40 keeps
+    its small representable gradient."""
+    t = 2.0 * y - 1.0
+    m = t * score
+    loss = max(0.0, -m) + math.log1p(math.exp(-abs(m)))
+    grad = -t * _sigmoid(-m)
+    return loss, grad
 
 
 def _fit_standardizer(ranker, vectors):
@@ -493,7 +606,17 @@ def train(ranker, entries, vectors, loss="kl",
           lr=DEFAULT_LR, l2=DEFAULT_L2):
     """Train on the training split. Groups are the per target
     queues for the KL loss; the BCE loss reads candidates one by
-    one. Returns the final training loss."""
+    one. Returns the final training loss.
+
+    One reduction governs each loss, for the value and for the
+    gradient alike: the KL loss is the equal queue average (each
+    queue's cross entropy counts once, and each queue's gradient
+    is its unscaled residual q - p, averaged over queues only,
+    never divided by the queue length), and the BCE loss is the
+    plain mean over candidates. The record of the weighting fix
+    and the stable arithmetic controls stands in
+    docs/infrastructure-documents/project/ranker-loss-stable-
+    arithmetic-2026-12-02.md."""
     if not vectors:
         return None
     _fit_standardizer(ranker, vectors)
@@ -516,10 +639,11 @@ def train(ranker, entries, vectors, loss="kl",
                           for i in idx]
                 p = teacher_distribution([gains[i] for i in idx],
                                          temperature)
-                q = _softmax(scores)
+                log_q = fixed_log_softmax(scores)
+                resid = _softmax_residual(p, scores)
                 for k, i in enumerate(idx):
-                    total_loss -= p[k] * math.log(max(q[k], 1e-300))
-                    d = (q[k] - p[k]) / len(idx)
+                    total_loss -= p[k] * log_q[k]
+                    d = resid[k]
                     for j in range(len(ranker.w)):
                         grad_w[j] += d * xs[i][j]
                     grad_b += d
@@ -532,12 +656,9 @@ def train(ranker, entries, vectors, loss="kl",
             for i in range(n):
                 s = ranker.b + sum(ranker.w[j] * xs[i][j]
                                    for j in range(len(ranker.w)))
-                q = 1.0 / (1.0 + math.exp(-s)) if s > -700 else 0.0
-                y = gains[i]
-                total_loss -= (y * math.log(max(q, 1e-300))
-                               + (1 - y) * math.log(max(1 - q,
-                                                       1e-300)))
-                d = (q - y) / n
+                loss_i, grad_i = bce_loss_and_grad(s, gains[i])
+                total_loss += loss_i
+                d = grad_i / n
                 for j in range(len(ranker.w)):
                     grad_w[j] += d * xs[i][j]
                 grad_b += d
