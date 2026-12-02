@@ -4,6 +4,12 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.18 - 2026-12-02
+
+- Executa PyPI re-run failure: the supposition, the measurement and the conclusion are recorded in the finding record dated 2026-12-02.
+- Fix: the pypi-publish-executa leg now passes skip-existing as true, so re-running an already published homing-pigeon-executa 0.2.0 is a no-op success; the main pypi-publish leg is unchanged, so a reused filename there still fails loudly.
+- The doc version rot fix dates the executa finding line and writes its conclusion.
+
 ## 4.0.38.17 - 2026-12-02
 
 - Land on main (since the published 4.0.38.15) -- the PyPI pipeline finding doc (supposition first), the Anna Executa package source in packaging/anna-executa with a pypi-publish-executa leg in build.yml, and the unpublished 4.0.38.16 release commit.
