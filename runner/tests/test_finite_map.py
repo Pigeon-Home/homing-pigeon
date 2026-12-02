@@ -768,3 +768,172 @@ class TestWorkedCalibration(unittest.TestCase):
         for bad in ((0, 0), (2, 2), (0, 3), (3, 0), (-1, 0)):
             with self.assertRaises(ValueError):
                 TM.calibration_formula(*bad)
+
+
+class TestCoverageReceipt(unittest.TestCase):
+    """The receipt controls of ChatGPT's 2026-11-30 proof
+    week entry. A coverage receipt over an inventory of
+    program IDs certifies exhaustion only when the sorted
+    half open ranges are exactly adjacent from 0 through
+    the inventory size and the IDs of every range were
+    actually attempted within that range, with retries
+    deduplicated by candidate identity and the attempt
+    count retained separately. The 4 cheap summaries of an
+    inventory, its count, its sum, its sum of squares, and
+    the XOR of its IDs, are diagnostics only: the corrupted
+    inventory below matches the true inventory on all 4
+    and still covers only 11 of its 15 IDs."""
+
+    CORRUPTED = [0, 0, 3, 3, 5, 5, 6, 6,
+                 8, 9, 10, 11, 12, 13, 14]
+
+    def test_the_true_inventory_summaries(self):
+        self.assertEqual(
+            TM.expected_inventory_summaries(3),
+            {"count": 15, "sum": 105,
+             "sum_of_squares": 1015, "xor": 15})
+        self.assertEqual(
+            TM.inventory_summaries(range(15)),
+            TM.expected_inventory_summaries(3))
+        self.assertEqual(
+            TM.expected_inventory_summaries(8),
+            {"count": 511, "sum": 130305,
+             "sum_of_squares": 44347135, "xor": 511})
+
+    def test_encode_x2_is_the_stated_8_bits(self):
+        self.assertEqual(TM.encode(X2), "01000001")
+        self.assertEqual(TM.decode("01000001"), X2)
+        self.assertEqual(TM.encoded_length(X2), 8)
+
+    def test_a_replayed_receipt_certifies(self):
+        receipt = TM.replay_coverage_receipt(
+            3, [(0, 5), (5, 10), (10, 15)])
+        verdict = TM.verify_coverage_receipt(3, receipt)
+        self.assertTrue(verdict["certified"])
+        self.assertEqual(verdict["inventory_size"], 15)
+        self.assertEqual(verdict["attempts"], 15)
+        self.assertEqual(verdict["distinct_covered"], 15)
+        self.assertEqual(verdict["missing_ids"], [])
+        self.assertEqual(verdict["duplicated_ids"], [])
+        self.assertEqual(verdict["uncovered_intervals"], [])
+        self.assertTrue(verdict["summaries_match"])
+
+    def test_a_single_range_receipt_certifies(self):
+        verdict = TM.verify_coverage_receipt(
+            3, TM.replay_coverage_receipt(3, [(0, 15)]))
+        self.assertTrue(verdict["certified"])
+        self.assertEqual(verdict["attempts"], 15)
+
+    def test_a_retry_is_deduplicated_and_still_certifies(self):
+        receipt = [{"start": 0, "end": 15,
+                    "attempted_ids": list(range(15)) + [7]}]
+        verdict = TM.verify_coverage_receipt(3, receipt)
+        self.assertTrue(verdict["certified"])
+        self.assertEqual(verdict["attempts"], 16)
+        self.assertEqual(verdict["distinct_covered"], 15)
+        self.assertEqual(verdict["duplicated_ids"], [7])
+
+    def test_the_511_receipt_and_its_missing_last_id(self):
+        bounds = [(0, 128), (128, 256), (256, 384), (384, 511)]
+        verdict = TM.verify_coverage_receipt(
+            8, TM.replay_coverage_receipt(8, bounds))
+        self.assertTrue(verdict["certified"])
+        self.assertEqual(verdict["distinct_covered"], 511)
+        receipt = TM.replay_coverage_receipt(8, bounds)
+        receipt[-1]["attempted_ids"] = \
+            receipt[-1]["attempted_ids"][:-1]
+        verdict = TM.verify_coverage_receipt(8, receipt)
+        self.assertFalse(verdict["certified"])
+        self.assertEqual(verdict["missing_ids"], [510])
+
+    def test_the_overlap_control_cannot_certify(self):
+        receipt = TM.replay_coverage_receipt(
+            3, [(0, 5), (4, 9), (10, 15)])
+        verdict = TM.verify_coverage_receipt(3, receipt)
+        self.assertFalse(verdict["certified"])
+        self.assertEqual(verdict["attempts"], 15)
+        self.assertEqual(verdict["distinct_covered"], 14)
+        self.assertEqual(verdict["duplicated_ids"], [4])
+        self.assertEqual(verdict["missing_ids"], [9])
+        self.assertEqual(verdict["overlapping_intervals"], [[4, 5]])
+        self.assertEqual(verdict["uncovered_intervals"], [[9, 10]])
+
+    def test_the_corrupted_inventory_passes_every_summary(self):
+        receipt = [{"start": 0, "end": 15,
+                    "attempted_ids": list(self.CORRUPTED)}]
+        verdict = TM.verify_coverage_receipt(3, receipt)
+        self.assertTrue(verdict["summaries_match"])
+        self.assertEqual(
+            verdict["claimed_summaries"],
+            {"count": 15, "sum": 105,
+             "sum_of_squares": 1015, "xor": 15})
+        self.assertFalse(verdict["certified"])
+        self.assertEqual(verdict["distinct_covered"], 11)
+        self.assertEqual(verdict["missing_ids"], [1, 2, 4, 7])
+        self.assertEqual(verdict["duplicated_ids"], [0, 3, 5, 6])
+
+    def test_a_short_final_range_leaves_an_uncovered_interval(self):
+        verdict = TM.verify_coverage_receipt(
+            3, TM.replay_coverage_receipt(
+                3, [(0, 5), (5, 10), (10, 14)]))
+        self.assertFalse(verdict["certified"])
+        self.assertEqual(verdict["uncovered_intervals"], [[14, 15]])
+        self.assertEqual(verdict["missing_ids"], [14])
+
+    def test_an_id_outside_the_inventory_is_named(self):
+        attempted = list(range(15))
+        attempted[3] = 15
+        verdict = TM.verify_coverage_receipt(
+            3, [{"start": 0, "end": 15,
+                 "attempted_ids": attempted}])
+        self.assertFalse(verdict["certified"])
+        self.assertEqual(verdict["out_of_range_ids"], [15])
+        self.assertEqual(verdict["missing_ids"], [3])
+
+    def test_an_id_attempted_in_the_wrong_range_is_named(self):
+        receipt = [
+            {"start": 0, "end": 5,
+             "attempted_ids": [0, 1, 2, 3]},
+            {"start": 5, "end": 15,
+             "attempted_ids": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]},
+        ]
+        verdict = TM.verify_coverage_receipt(3, receipt)
+        self.assertFalse(verdict["certified"])
+        self.assertEqual(verdict["distinct_covered"], 15)
+        self.assertEqual(verdict["missing_ids"], [])
+        self.assertEqual(verdict["misplaced_ids"], [4])
+
+    def test_an_empty_receipt_covers_nothing(self):
+        verdict = TM.verify_coverage_receipt(3, [])
+        self.assertFalse(verdict["certified"])
+        self.assertEqual(verdict["uncovered_intervals"], [[0, 15]])
+        self.assertEqual(verdict["distinct_covered"], 0)
+        self.assertEqual(verdict["missing_ids"], list(range(15)))
+
+    def test_the_empty_inventory_certifies_vacuously(self):
+        verdict = TM.verify_coverage_receipt(-1, [])
+        self.assertTrue(verdict["certified"])
+        self.assertEqual(verdict["inventory_size"], 0)
+        self.assertEqual(verdict["attempts"], 0)
+        self.assertEqual(verdict["distinct_covered"], 0)
+
+    def test_the_witness_boundary_in_receipt_form(self):
+        # 11 attempts leave the IDs 11 through 14 unread: the
+        # receipt form of the allowance boundary pinned for
+        # the search itself in TestWitnessControlX2.
+        verdict = TM.verify_coverage_receipt(
+            3, TM.replay_coverage_receipt(3, [(0, 11)]))
+        self.assertFalse(verdict["certified"])
+        self.assertEqual(verdict["uncovered_intervals"], [[11, 15]])
+        self.assertEqual(verdict["missing_ids"], [11, 12, 13, 14])
+        result = TM.candidate_search(X2, 1, 1)
+        self.assertEqual(result["programs_run"], 12)
+        self.assertEqual(
+            TM.program_id(result["witness_program_length"],
+                          result["witness_program_value"]), 11)
+        stopped = TM.candidate_search(
+            X2, 1, 1, program_allowance=11)
+        self.assertEqual(stopped["status"], TM.STOPPED)
+        found = TM.candidate_search(
+            X2, 1, 1, program_allowance=12)
+        self.assertEqual(found["status"], TM.FOUND)

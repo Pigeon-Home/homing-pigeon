@@ -94,6 +94,21 @@ fixed. So a counterexample at a stronger pair defeats every
 weaker pair, and a success at a weaker pair persists at
 every stronger pair. The grid is a discrete monotone
 staircase, with UNKNOWN cells where work is incomplete.
+
+The receipt controls, from the same proof week: a claim
+that an inventory of programs was exhausted is a receipt,
+a list of half open ranges with the candidate IDs
+attempted in each, and this module verifies such a
+receipt exactly. The ranges must be adjacent from 0
+through the inventory size with no gap and no overlap,
+and every ID must have been attempted inside its own
+range, with retries deduplicated by candidate identity.
+The cheap summaries of a claimed inventory, its count,
+its sum, its sum of squares, and the XOR of its IDs, are
+carried only as diagnostics: the corrupted control of
+the 2026-11-30 entry matches the true inventory on all
+4 while covering only 11 of its 15 IDs, so summaries
+alone can never certify a negative verdict.
 """
 
 import hashlib
@@ -461,6 +476,141 @@ def partition_search(formula, c, d):
             "multiplicities": check["multiplicities"],
             "witness_assignment": None,
             "witness_group_multiplicity": 0}
+
+
+def inventory_summaries(program_ids):
+    """The 4 cheap summaries of a claimed inventory of
+    program IDs: the count, the sum, the sum of squares,
+    and the XOR of the IDs. These are diagnostics only.
+    The coverage control of ChatGPT's 2026-11-30 entry
+    exhibits a corrupted inventory of the 15 program
+    inventory at cap 3 that matches the true inventory on
+    all 4 summaries while covering only 11 of its 15 IDs,
+    so the summaries alone never certify coverage. A
+    receipt is certified by the exact check in
+    verify_coverage_receipt, never by its summaries."""
+    ids = list(program_ids)
+    xor = 0
+    for pid in ids:
+        xor ^= pid
+    return {"count": len(ids), "sum": sum(ids),
+            "sum_of_squares": sum(pid * pid for pid in ids),
+            "xor": xor}
+
+
+def expected_inventory_summaries(cap):
+    """The summaries of the true inventory at this cap:
+    the IDs 0 through inventory_size(cap) - 1, each once."""
+    return inventory_summaries(range(inventory_size(cap)))
+
+
+def replay_coverage_receipt(cap, bounds):
+    """Build a coverage receipt by replaying the
+    deterministic enumeration. bounds is a list of
+    (start, end) half open ranges over the inventory at
+    this cap, and each range's attempted IDs are exactly
+    the IDs of that range in enumeration order, which is
+    ID order by the construction of program_id. The
+    receipt this returns is still only a claim: a reader
+    checks it with verify_coverage_receipt, because the
+    replay is what certifies a range, and the receipt is
+    the record that the replay is checked against."""
+    return [{"start": start, "end": end,
+             "attempted_ids": list(range(start, end))}
+            for start, end in bounds]
+
+
+def verify_coverage_receipt(cap, ranges):
+    """Verify a coverage receipt over the inventory at
+    this cap, the receipt control of ChatGPT's
+    2026-11-30 entry.
+
+    A receipt is a list of ranges, each a dict with a
+    start, an end, and the attempted IDs recorded for
+    that range: the candidate program IDs a worker says
+    it attempted in the half open interval from start to
+    end, in attempt order, retries included. The
+    inventory size is derived from the cap by
+    inventory_size, never taken from the receipt. The
+    check sorts the ranges and verifies exact adjacency
+    from 0 through the inventory size: the first range
+    starts at 0, each later range starts where the one
+    before it ended, and the last range ends at the
+    inventory size. It then reconciles the attempted
+    IDs: every ID of the inventory must be attempted at
+    least once, and every attempted ID must lie inside
+    the range that records it. Retries are deduplicated
+    by candidate identity, so a program attempted twice
+    inside its own range still certifies, with the
+    attempt count retained separately from the distinct
+    coverage. The result names every defect it finds:
+    the missing IDs never attempted, the duplicated IDs
+    attempted more than once, the IDs attempted outside
+    their own range or outside the inventory, the
+    uncovered and overlapping intervals of the range
+    walk, and any malformed range. The 4 cheap summaries
+    of the claimed inventory travel with the result
+    beside the true inventory's summaries, and whether
+    they match is reported as a diagnostic: matching
+    summaries never certify. Only a receipt with no
+    defect at all is certified, and only a certified
+    receipt can ground a negative verdict over the
+    inventory. An uncertified receipt leaves the outcome
+    UNKNOWN, never a defeat."""
+    total = inventory_size(cap)
+    ordered = sorted(
+        ranges, key=lambda entry: (entry["start"], entry["end"]))
+    invalid = []
+    uncovered = []
+    overlapping = []
+    frontier = 0
+    for entry in ordered:
+        start, end = entry["start"], entry["end"]
+        if start < 0 or end < start or end > total:
+            invalid.append([start, end])
+        if start > frontier:
+            uncovered.append([frontier, start])
+        elif start < frontier:
+            overlapping.append([start, min(end, frontier)])
+        frontier = max(frontier, end)
+    if frontier < total:
+        uncovered.append([frontier, total])
+    attempts = 0
+    counts = {}
+    misplaced = set()
+    for entry in ordered:
+        for pid in entry["attempted_ids"]:
+            attempts += 1
+            counts[pid] = counts.get(pid, 0) + 1
+            if 0 <= pid < total and not (
+                    entry["start"] <= pid < entry["end"]):
+                misplaced.add(pid)
+    covered = set(counts)
+    in_range = {pid for pid in covered if 0 <= pid < total}
+    missing = sorted(set(range(total)) - covered)
+    duplicated = sorted(
+        pid for pid, count in counts.items() if count > 1)
+    out_of_range = sorted(covered - in_range)
+    claimed = inventory_summaries(
+        pid for entry in ordered for pid in entry["attempted_ids"])
+    expected = expected_inventory_summaries(cap)
+    certified = (not invalid and not uncovered
+                 and not overlapping and not missing
+                 and not misplaced and not out_of_range)
+    return {"certified": certified,
+            "inventory_size": total,
+            "attempts": attempts,
+            "distinct_covered": len(in_range),
+            "missing_ids": missing,
+            "duplicated_ids": duplicated,
+            "misplaced_ids": sorted(misplaced),
+            "out_of_range_ids": out_of_range,
+            "uncovered_intervals": uncovered,
+            "overlapping_intervals": overlapping,
+            "invalid_ranges": invalid,
+            "summaries_match": claimed == expected,
+            "claimed_summaries": claimed,
+            "expected_summaries": expected}
 
 
 def delayed_candidate_search(formula, c, d, delay):
