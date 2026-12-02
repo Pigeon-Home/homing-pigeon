@@ -22,4 +22,10 @@ Case D and case S, dense and sparse cuts. A dense synthetic cut, where most clau
 
 ## Conclusions
 
-To be filled in after the calibration runs, in this same place.
+The calibration ran on the CPU reference backend only. No GPU was run and no money was spent. Every supposition above held exactly.
+
+Case U gave the count matrix [[2, 1], [1, 0]] and case X gave [[1, 2, 0, 1], [0, 1, 0, 1]], matching the hand worked matrices entry for entry. Case E gave the row and the column [2, 1, 1, 0] as supposed. Case W reported exactly 100000 for the all violating pair, with 17 minimum accumulator bits and a selected width of 32 bits. Cases D and S passed the final exact dependence check: the kernel product, the CPU bitset baseline, and a direct evaluation of every pair agreed on all 64 dense pairs and all 256 sparse pairs. The dense case had exactly 1 satisfying pair and a maximum count of 6. The sparse case had no satisfying pair and a maximum count of 12, which is a property of that fixed seed formula and not a defect, since the direct evaluation confirms every count.
+
+The harness charges encoding and transfer on every case. The dense case encoded 384 bytes and the sparse case encoded 768 bytes, with modeled transfer times under a tenth of a microsecond at the stated nominal rate, while the measured kernel and baseline times stood in the tenth of a millisecond to two millisecond range at these sizes. At calibration sizes the encoding and kernel work dominate and the modeled transfer charge is negligible, which is exactly the accounting a later GPU backend must beat honestly at larger sizes before any throughput claim is made.
+
+The proof of work is the unit suite at runner/tests/test_abt_kernel.py, 23 tests, all passing, covering the known answer matrices, the empty prefix and empty suffix halves, the bitset baseline and selected pivot recomputations, the dense and sparse synthetic cuts, the accumulator width edges, and the harness cost accounting fields.
