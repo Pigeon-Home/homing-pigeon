@@ -4,6 +4,12 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.17 - 2026-12-02
+
+- Land on main (since the published 4.0.38.15) -- the PyPI pipeline finding doc (supposition first), the Anna Executa package source in packaging/anna-executa with a pypi-publish-executa leg in build.yml, and the unpublished 4.0.38.16 release commit.
+- Guard fix on top: the mutation oracle recorded selection in pyproject.toml now records runner/tests/test_pypi_publish_legs.py (derived 405 modules, verified with runner/tools/mutation_oracle.py --check), and the executa plugin test docstring no longer names a retired discovery path (layout stale path test passes). The 4.0.38.16 cut was blocked at the gate by those 2 red guards on its head; this re-cut carries the fix.
+- The version was computed by runner/ops/version4.py next 4.0.38.16 --fresh on a fresh uncached recount over head 6da3822c7f50765e597429a478bef8b3dd39f0ba (log ~/workspace/ship-work/recount-403817.log), next = 4.0.38.17.
+
 ## 4.0.38.16 - 2026-12-02
 
 - Land on main (since 4.0.38.15) -- 2 commits, both Muse authored: the docs finding on the PyPI pipeline (supposition first), and the commit that brings the Anna Executa package source into packaging/anna-executa and adds a pypi-publish-executa leg to build.yml. Targeted tests verified at head by the commit-opinion run: test_pypi_publish_legs + test_build_config + test_release_train + test_de_dust2 = 365 tests OK; packaging/anna-executa tests = 28 tests OK.
