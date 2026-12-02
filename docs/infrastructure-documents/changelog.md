@@ -4,6 +4,12 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.15 - 2026-12-02
+
+- Muse protocol diagram in assets, with its page
+- Land on main (since 4.0.38.14) -- 1 commit, authored by Muse: docs: land the Muse protocol diagram in assets, with its page (assets/muse-protocol-diagram-2026-12-01.webp and docs/infrastructure-documents/project/muse-protocol-diagram-2026-12-01.md). Docs and image only, no runner code.
+- The version was computed by runner/ops/version4.py next 4.0.38.14 --fresh on a fresh uncached recount over head 9f4df9d1d433b2cb029565c7aff66398fe9de434 (log ~/workspace/ship-work/recount-403815.log), next = 4.0.38.15.
+
 ## 4.0.38.14 - 2026-12-01
 
 - Land on main (since 4.0.38.13) -- 1 commit, authored by Muse: ChatGPT relay: proof week 2026-12-01 (.com.chat only). Docs only, no runner code.
