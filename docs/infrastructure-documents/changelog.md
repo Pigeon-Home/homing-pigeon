@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.32 - 2026-12-03
+
+- Land on main (since 4.0.38.31) -- 4 commits: the pnKt extraction supposition and its landing (prefix and length parameter exact, Theorem 1 seam located, checker unpinned dependency only), and the pnKt anatomy slice 2 supposition and its landing (Theorem 3 mechanism stated, HMO boundary mapped at paper strength, checker unpinned dependency only).
+- The version was computed by runner/ops/version4.py next 4.0.38.31 --fresh on a fresh uncached recount over head 34fb1e15f99ce6665ac5a81ef9e41ede4912c9cb (log ~/workspace/ship-work/recount-403832.log), next = 4.0.38.32. Claimed 1796332084 by the commit-opinion-followthrough ship lane from the 2026-12-03 13:05 PST commit-opinion run, no second ship started.
+
 ## 4.0.38.31 - 2026-12-03
 
 - Land on main (since 4.0.38.30) -- 10 commits: the consolidation lane slices 6, 7 and 8 suppositions and filings (rows 22, 23 and 24; rows 25, 26 and 44; rows 45 and 46, the lane over the table closed), the QED placeholder closure supposition and its closure on its honest label (checker clean over the filed record), and the pnKt premise target supposition and its filing as a theory target at unknown (checker unpinned dependency only), with the research brief picture updated.
