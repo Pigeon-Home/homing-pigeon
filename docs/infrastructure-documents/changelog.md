@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.29 - 2026-12-03
+
+- Land on main (since 4.0.38.28) -- 3 commits: the consolidation lane slice 1 supposition (rows 1, 3 and 4), the slice 1 run record (rows 1, 3 and 4 sound with notes, checker 3 records clean), and the slice 2 supposition (rows 7, 8 and 11), docs only.
+- The version was computed by runner/ops/version4.py next 4.0.38.28 --fresh on a fresh uncached recount over head 7d5f061307aaea65ee317604524f013544af3343 (log ~/workspace/ship-work/recount-403829.log), next = 4.0.38.29. Claimed 1796307961 by the commit-opinion-followthrough ship lane from the 2026-12-03 06:17 PST commit-opinion run, no second ship started.
+
 ## 4.0.38.28 - 2026-12-03
 
 - Land on main (since 4.0.38.27) -- 1 commit: the version 3 recount 2 record (everything else 16,956,835 at 94.5 percent, the 95 percent mark 89,522 away, gates red noted in the record), with its statistics and research brief updates and the recount tests.
