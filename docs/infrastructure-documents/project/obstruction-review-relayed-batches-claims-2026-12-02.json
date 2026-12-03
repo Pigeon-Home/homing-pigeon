@@ -92,7 +92,7 @@
  {
   "barrier_notes": {
    "finite_to_general": "The engine checks the construction at m up to 6; optimality at each m and the values at 7 and 8 pairs rest on the relayed lower bound arguments, with the construction arithmetic pinned separately in batch 32.",
-   "prior_work": "No literature check stands on this batch record; the relay records that literature priority for the diagram results is unverified."
+   "prior_work": "Literature pass slice 2, 2 December 2026. Negative search, logged as run: searches on the exact sequence 4, 7, 11, 17, 25, 37 as a decision diagram size sequence, on auxiliary bit OBDD sizes for a paired relation, and on exact grouped order tables for an equality like pair relation and the sequence queried in its OEIS facing form, which returned only unrelated sequences, returned no source stating these sizes for this relation under this order. The method and the neighbouring families are classical: Bryant 1986 introduces OBDDs and their canonicity for a fixed order; Bryant 1991 proves exponential OBDD size for the hidden weighted bit function; Bollig, Loebbing, Sauerhoff and Wegener 1999 give asymptotic bounds for that function only; Wegener 2000 is the standard monograph for the subfunction counting method (Sieling and Wegener 1993: the node count of an OBDD for an order equals the number of distinct essentially dependent subfunctions); Bollig, Range and Wegener 2007 determine exact OBDD sizes for the multiplexer or direct storage access function and for addition, the closest exact size precedent, and state that few functions have even asymptotically exact sizes. None of those sources defines R_m, a grouped order with one auxiliary bit, or the sequence in this statement. Classification: classical method and families, the exact sizes unfound. The verdict stays sound with obstruction in prose, following the batch 28 handling in slice 1: the construction counts are pinned by the project engine, and exactness rests on the relayed lower bound arguments, which no source checked in this pass supplies."
   },
   "barriers_considered": [
    "finite_to_general",
@@ -101,9 +101,15 @@
   "claim_author": "ChatGPT relay seat",
   "cold_reader_by": "Muse lane D worker",
   "cold_reader_done": true,
-  "cold_reader_note": "A stranger would separate the construction counts, now pinned, from the optimality claims, which remain relayed arguments.",
-  "prior_work_checked": false,
-  "prior_work_sources": [],
+  "cold_reader_note": "A stranger would separate the construction counts, now pinned, from the optimality claims, which remain relayed arguments. Literature pass slice 2 cold reader pass, 2 December 2026: the unfound exact numbers stay unfound on the record, no classical source is read as stating them, and the cleared literature flag is not read as a verified lower bound.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Bryant 1986, Graph-Based Algorithms for Boolean Function Manipulation, IEEE Transactions on Computers C-35(8), 677-691",
+   "Bryant 1991, On the Complexity of VLSI Implementations and Graph Representations of Boolean Functions with Application to Integer Multiplication, IEEE Transactions on Computers 40(2), 205-213",
+   "Bollig, Loebbing, Sauerhoff and Wegener 1999, On the Complexity of the Hidden Weighted Bit Function for Various BDD Models, RAIRO Theoretical Informatics and Applications 33(2), 103-115",
+   "Wegener 2000, Branching Programs and Binary Decision Diagrams, SIAM",
+   "Bollig, Range and Wegener 2007, Exact OBDD Bounds for Some Fundamental Functions, ECCC TR07-049"
+  ],
   "relayed_argument": true,
   "scope_checked": "A residual counting engine over truth tables reproduced the no auxiliary grouped count 3 times 2^m minus 2 and the adjacent count 2m + 1, and reproduced the one auxiliary selector construction counts 4, 7, 11, 17, 25, 37 for m from 1 to 6 with the projection back to R_m verified entry by entry, in runner/tests/test_v4_relayed_batches.py.",
   "statement": "With one auxiliary bit, the exact decision diagram sizes for small pair counts under the grouped order are 25 nodes at five pairs and 37 at six pairs, with the full sequence 4, 7, 11, 17, 25, 37, 53, 77 for one to eight pairs.",
@@ -145,7 +151,7 @@
  {
   "barrier_notes": {
    "finite_to_general": "The construction side is pinned; the matching lower bounds at 8 and 9 pairs rest on the relayed support counting arguments.",
-   "prior_work": "No literature check stands on this batch record."
+   "prior_work": "Literature pass slice 2, 2 December 2026. Negative search, logged as run: searches on 77 and 109 as OBDD node counts, and on the predecessor sequence 4, 7, 11, 17, 25, 37 whose extension would predict them, returned no source stating 77 nodes at eight pairs or 109 nodes at nine pairs for any function under any split. The classical standard for an exact size claim stands in Bollig, Range and Wegener 2007: an exact size needs a construction for an order plus a matching lower bound over every order, proved there for the multiplexer or direct storage access function and for addition by subfunction counting. A construction count at a given split, 4 plus 4 giving 77 and 4 plus 5 giving 109, is by that standard an upper bound for that order only. No source checked in this pass supplies the matching all orders lower bound for this relation. Classification: classical exact size method, the two numbers unfound. The verdict stays sound with obstruction in prose, as with row 30 in this slice: the construction arithmetic is pinned, and exactness rests on the relayed support counting arguments."
   },
   "barriers_considered": [
    "finite_to_general",
@@ -154,9 +160,11 @@
   "claim_author": "ChatGPT relay seat",
   "cold_reader_by": "Muse lane D worker",
   "cold_reader_done": true,
-  "cold_reader_note": "A stranger would say exact means an upper bound from a construction plus a lower bound from an argument, and only the construction side is pinned by a project test.",
-  "prior_work_checked": false,
-  "prior_work_sources": [],
+  "cold_reader_note": "A stranger would say exact means an upper bound from a construction plus a lower bound from an argument, and only the construction side is pinned by a project test. Literature pass slice 2 cold reader pass, 2 December 2026: the unfound exact numbers stay unfound on the record, no classical source is read as stating them, and the cleared literature flag is not read as a verified lower bound.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Bollig, Range and Wegener 2007, Exact OBDD Bounds for Some Fundamental Functions, ECCC TR07-049"
+  ],
   "relayed_argument": true,
   "scope_checked": "The group selector construction arithmetic verified for every pair count from 2 to 9, giving 77 at the 4 plus 4 split and 109 at the 4 plus 5 split as construction upper bounds, and the same construction verified by the residual engine for m from 1 to 6 in batch 30, in runner/tests/test_v4_relayed_batches.py.",
   "statement": "The one bit diagram size at eight pairs is exactly 77 nodes and at nine pairs is exactly 109 nodes, the nine pair value witnessed twice independently.",
@@ -396,7 +404,7 @@
  {
   "barrier_notes": {
    "finite_to_general": "The small controls are pinned; the 4n - 13 family formula for n of 7 and up rests on the relayed mask counting argument.",
-   "prior_work": "No literature check stands on this batch record."
+   "prior_work": "Literature pass slice 2, 2 December 2026. Negative search, logged as run: searches on 4n - 13 as an OBDD size, on exact minimum OBDD size for a cycle graph relation, on cycle relation OBDD and BDD, and on exact permutation function OBDD size returned no source stating 4n - 13 for n of 7 and up, or the controls 9 at n equals 5 and 12 at n equals 6, for a cycle relation with or without a z variable. The shape of the claim is classical: Bollig, Range and Wegener 2007 prove an exact linear formula of the same shape for addition, OBDD size 9n - 5 for n of 2 and up, the upper bound already in Wegener 2000, with a matching lower bound over all orders, which sets the proof standard a formula of this shape must meet. That source contains no cycle or graph relation. The general graph literature cuts the other way and cannot be invoked in support: Bollig 2010 proves exponential space for OBDD based reachability and an exponential lower bound for OBDDs of all connected node pairs, a statement about transitive closure on general graphs, not about one cycle relation; Nunkesser and Woelfel 2005 give bounds for OBDD representations of named graph classes, with no cycle relation exact minimum. The sources list for this record includes Bollig 2010 and Nunkesser and Woelfel 2005 as contrast sources, named here as cutting the other way, not as support. Classification: classical linear formula precedent and method, the cycle formula unfound. The verdict stays sound with obstruction, and the unpinned dependency on the missing z placement total stands untouched by this pass."
   },
   "barriers_considered": [
    "finite_to_general",
@@ -405,9 +413,14 @@
   "claim_author": "ChatGPT relay seat",
   "cold_reader_by": "Muse lane D worker",
   "cold_reader_done": true,
-  "cold_reader_note": "A stranger would find the exact z placement total missing from the record and would file that part of the batch as unreadable until the formula is supplied.",
-  "prior_work_checked": false,
-  "prior_work_sources": [],
+  "cold_reader_note": "A stranger would find the exact z placement total missing from the record and would file that part of the batch as unreadable until the formula is supplied. Literature pass slice 2 cold reader pass, 2 December 2026: the unfound exact numbers stay unfound on the record, no classical source is read as stating them, and the cleared literature flag is not read as a verified lower bound.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Bollig, Range and Wegener 2007, Exact OBDD Bounds for Some Fundamental Functions, ECCC TR07-049",
+   "Wegener 2000, Branching Programs and Binary Decision Diagrams, SIAM",
+   "Bollig 2010, Symbolic OBDD-Based Reachability Analysis Needs Exponential Space, SOFSEM 2010, LNCS 5901, 224-234",
+   "Nunkesser and Woelfel 2005, Representation of Graphs by OBDDs, ISAAC 2005"
+  ],
   "relayed_argument": true,
   "scope_checked": "The minimum over all variable orders verified by exhaustive order search at n = 5 and 6, giving exactly 9 and 12, and one point on the 4n - 13 line verified at n = 7 under the relay attaining order 1, 2, 4, 3, 6, 5, 7, giving exactly 15, in runner/tests/test_v4_relayed_batches.py. The z placement formula itself is absent from the relay text as committed; the sentence announcing it is followed directly by its justification.",
   "statement": "The cycle relation without z has exact minimum OBDD size 4n - 13 for n of 7 and up, with small controls of 9 nodes at C_5 and 12 at C_6, and the exact placement cost of z is determined by the live mask count at its cut.",
