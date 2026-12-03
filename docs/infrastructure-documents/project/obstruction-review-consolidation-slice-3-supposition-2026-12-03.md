@@ -1,0 +1,18 @@
+# Obstruction lane over the consolidation table, slice 3: supposition
+
+This supposition is stated before the claim records are filed and before the checker runs. It covers rows 12, 14 and 15 of the proof status consolidation of 24 November 2026, the third slice of the obstruction lane over the consolidation claim table itself, one claim record per row, continuing the lane slices 1 and 2 opened over rows 1, 3 and 4 and rows 7, 8 and 11.
+
+The supposition, in four points:
+
+1. Row 12 will pass the lane at sound with obstruction if no printed general argument for the probe procedure is found on the project pages, because its evidence as tabled is exhaustive matching against exact entailment at m from 1 to 4 plus three named cases at m equal to 256, and the claim as stated is about the 62 auxiliary selector grid at m equal to 256, a fixed finite object whose visible partial assignments are far too many to enumerate, so three named cases at that size do not verify the claim across all of its assignments. The missing field on that branch is a general argument that one parallel round of failed literal probes followed by unit propagation derives every visible consequence on that grid. It will pass at sound with notes only if the round two review prints that argument.
+2. Row 14 will split on its composition step. It will pass at sound with notes if the per block prime implicate argument together with a printed composition argument carry the general statement, or if the project pages verify that the block intersection structure satisfies the exact hypotheses of the gluing result identified at row 45, Gwynne and Kullmann 2014, with that published source cited as the carrier. A bare citation without the hypothesis check is not a carrier. It will pass at sound with obstruction if the composition is left implicit after the finite checks, with the missing field named as the composition argument at general m and general width.
+3. Row 15 will pass the lane at sound with notes, because its statement is scoped exactly to its checked content: one built grid at m equal to 256 with exact counts of 60 auxiliaries and 545 clauses, its witnesses checked, its forbidden choices in conflict, and a template minimum enumerated over the full stated range of group sizes 1 to 40, attained only at 13 by 20 and 20 by 13. The row 16 finding, that this same grid is not visibly unit refutation complete, rides on this record as a scope note and not as an obstruction, because row 15 claims encoding correctness and template optimality only and asserts no propagation strength; row 16 keeps its own lane record for a later slice and is not prejudged here.
+4. The checker will return no codes for records whose barrier pass, cold reader, prior work check and scope fields are complete, whatever verdict each row earns.
+
+The analytic proof rule of slices 1 and 2 governs the verdicts: a printed analytic proof that survives the cold reader earns sound with notes, and finite evidence alone earns an obstruction with the missing field named.
+
+The Argon refinements, adopted before filing: on row 12 the record distinguishes the two gaps, unproved for general m and unproved across all partial assignments of the fixed m equal to 256 grid, and the obstruction names the second as the operative one because the claim is stated on that grid; on row 14 the composition branch test is the hypothesis check stated in point 2; on row 15 the row 16 warning stands in the scope and the cold reader fields of the record, stated prominently, without adjudicating row 16 itself.
+
+Money first: no spend this cycle, no GPU action. The only billed calls are the Argon reviews on the existing billed Gemini route.
+
+<!-- Agent-Stamp: 00000000-muse-7e57-d0c5-58316a922026 -->
