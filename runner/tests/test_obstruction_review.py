@@ -1,0 +1,176 @@
+"""Tests for the obstruction review checker.
+
+Agent-Stamp: 00000000-muse-7e57-d0c5-58316a922026
+
+The protocol lives in
+docs/infrastructure-documents/project/obstruction-review-2026-12-02.md.
+These tests pin each obstruction code the checker returns, the
+clean record that returns none, and the worked shapes drawn
+from the findings the outside readers brought to this project:
+a finite control read toward a real machine, a true lemma
+framed as new, a relayed argument quoted as verified, and a
+plain sound verdict filed over an open obstruction.
+"""
+import unittest
+
+from runner.tools import obstruction_review as OR
+
+
+def clean_record(**overrides):
+    record = {
+        "statement": "The block construction encodes R_m with 2m clauses.",
+        "scope_checked": "Construction built and projected for m = 1 to 7.",
+        "touches_p_vs_np": False,
+        "barriers_considered": [],
+        "barrier_notes": {},
+        "transfers_from_finite": False,
+        "transfer_field": "",
+        "prior_work_checked": True,
+        "cold_reader_done": True,
+        "cold_reader_note": "A stranger would ask for the clause count at m = 8.",
+        "verdict": "sound_with_notes",
+    }
+    record.update(overrides)
+    return record
+
+
+def pnp_record(**overrides):
+    notes = {b: "considered; does not apply, reason recorded" for b in OR.BARRIERS}
+    record = clean_record(
+        statement="The finite map settles Candidate C.",
+        touches_p_vs_np=True,
+        barriers_considered=list(OR.BARRIERS),
+        barrier_notes=notes,
+    )
+    record.update(overrides)
+    return record
+
+
+class CleanRecordTest(unittest.TestCase):
+    def test_clean_record_has_no_obstructions(self):
+        self.assertEqual(OR.audit_claim(clean_record()), [])
+
+    def test_clean_pnp_record_has_no_obstructions(self):
+        self.assertEqual(OR.audit_claim(pnp_record()), [])
+
+    def test_non_pnp_claim_needs_no_barrier_pass(self):
+        self.assertNotIn(OR.BARRIER_PASS_INCOMPLETE, OR.audit_claim(clean_record()))
+
+
+class ScopeTest(unittest.TestCase):
+    def test_missing_scope_is_flagged(self):
+        self.assertIn(OR.NO_SCOPE, OR.audit_claim(clean_record(scope_checked="")))
+
+    def test_whitespace_scope_is_flagged(self):
+        self.assertIn(OR.NO_SCOPE, OR.audit_claim(clean_record(scope_checked="   ")))
+
+    def test_missing_statement_is_flagged_alone(self):
+        self.assertEqual(OR.audit_claim(clean_record(statement="")), [OR.STATEMENT_MISSING])
+
+
+class BarrierPassTest(unittest.TestCase):
+    def test_pnp_claim_with_no_barriers_is_flagged(self):
+        codes = OR.audit_claim(clean_record(touches_p_vs_np=True))
+        self.assertIn(OR.BARRIER_PASS_INCOMPLETE, codes)
+
+    def test_each_missing_barrier_keeps_the_flag(self):
+        for missing in OR.BARRIERS:
+            considered = [b for b in OR.BARRIERS if b != missing]
+            notes = {b: "reason recorded" for b in considered}
+            codes = OR.audit_claim(pnp_record(barriers_considered=considered, barrier_notes=notes))
+            self.assertIn(OR.BARRIER_PASS_INCOMPLETE, codes, missing)
+
+    def test_barrier_without_a_note_is_flagged(self):
+        notes = {b: "reason recorded" for b in OR.BARRIERS}
+        notes["relativization"] = ""
+        self.assertIn(OR.BARRIER_NOTE_MISSING, OR.audit_claim(pnp_record(barrier_notes=notes)))
+
+    def test_unknown_barrier_names_do_not_complete_the_pass(self):
+        codes = OR.audit_claim(pnp_record(barriers_considered=["luck"], barrier_notes={"luck": "x"}))
+        self.assertIn(OR.BARRIER_PASS_INCOMPLETE, codes)
+
+
+class TransferTest(unittest.TestCase):
+    def test_finite_transfer_without_a_field_is_flagged(self):
+        codes = OR.audit_claim(clean_record(transfers_from_finite=True, transfer_field=""))
+        self.assertIn(OR.TRANSFER_WITHOUT_FIELD, codes)
+
+    def test_finite_transfer_with_a_field_is_clean(self):
+        codes = OR.audit_claim(clean_record(
+            transfers_from_finite=True,
+            transfer_field="No transfer is claimed; the finite result stands at its own scope."))
+        self.assertNotIn(OR.TRANSFER_WITHOUT_FIELD, codes)
+
+    def test_candidate_c_shape(self):
+        # The U0 controls quoted as settling the real machine:
+        # the exact shape the independent reader refused.
+        record = clean_record(
+            statement="The U0 controls settle Candidate C on the real interpreter.",
+            scope_checked="U0 controls at n = 8, c = d = 1.",
+            touches_p_vs_np=True,
+            transfers_from_finite=True,
+            transfer_field="",
+            verdict="sound_with_obstruction")
+        codes = OR.audit_claim(record)
+        self.assertIn(OR.TRANSFER_WITHOUT_FIELD, codes)
+        self.assertIn(OR.BARRIER_PASS_INCOMPLETE, codes)
+
+
+class PriorWorkTest(unittest.TestCase):
+    def test_unchecked_prior_work_is_flagged(self):
+        self.assertIn(OR.PRIOR_WORK_UNCHECKED, OR.audit_claim(clean_record(prior_work_checked=False)))
+
+    def test_gluing_lemma_shape(self):
+        # A true statement framed as a project result with the
+        # literature unchecked: the novelty obstruction.
+        record = clean_record(
+            statement="The gluing lemma is a new project result.",
+            prior_work_checked=False, verdict="sound_with_obstruction")
+        self.assertIn(OR.PRIOR_WORK_UNCHECKED, OR.audit_claim(record))
+
+
+class ColdReaderTest(unittest.TestCase):
+    def test_missing_cold_reader_pass_is_flagged(self):
+        self.assertIn(OR.COLD_READER_MISSING, OR.audit_claim(clean_record(cold_reader_done=False)))
+
+    def test_cold_reader_pass_without_a_note_is_flagged(self):
+        self.assertIn(OR.COLD_READER_MISSING, OR.audit_claim(clean_record(cold_reader_note="")))
+
+
+class VerdictTest(unittest.TestCase):
+    def test_plain_sound_over_an_obstruction_is_overstated(self):
+        codes = OR.audit_claim(clean_record(scope_checked="", verdict="sound"))
+        self.assertIn(OR.VERDICT_OVERSTATED, codes)
+
+    def test_sound_with_obstruction_is_accepted(self):
+        codes = OR.audit_claim(clean_record(scope_checked="", verdict="sound_with_obstruction"))
+        self.assertNotIn(OR.VERDICT_OVERSTATED, codes)
+        self.assertIn(OR.NO_SCOPE, codes)
+
+    def test_plain_sound_on_a_clean_record_is_accepted(self):
+        self.assertEqual(OR.audit_claim(clean_record(verdict="sound")), [])
+
+
+class ReviewTest(unittest.TestCase):
+    def test_review_reports_only_flagged_statements(self):
+        results = OR.audit_review([clean_record(), clean_record(statement="B.", scope_checked="")])
+        self.assertEqual(list(results), ["B."])
+
+    def test_empty_review_is_clean(self):
+        self.assertEqual(OR.audit_review([]), {})
+
+    def test_relayed_argument_shape(self):
+        # A relayed general statement quoted as a project
+        # result: no scope, no prior work, no cold reader.
+        record = clean_record(
+            statement="Exact rectangle covers settle the projection counts.",
+            scope_checked="", prior_work_checked=False,
+            cold_reader_done=False, cold_reader_note="",
+            verdict="sound_with_obstruction")
+        codes = OR.audit_claim(record)
+        for code in (OR.NO_SCOPE, OR.PRIOR_WORK_UNCHECKED, OR.COLD_READER_MISSING):
+            self.assertIn(code, codes)
+
+
+if __name__ == "__main__":
+    unittest.main()
