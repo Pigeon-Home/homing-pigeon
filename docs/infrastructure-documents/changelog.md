@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.28 - 2026-12-03
+
+- Land on main (since 4.0.38.27) -- 1 commit: the version 3 recount 2 record (everything else 16,956,835 at 94.5 percent, the 95 percent mark 89,522 away, gates red noted in the record), with its statistics and research brief updates and the recount tests.
+- The version was computed by runner/ops/version4.py next 4.0.38.27 --fresh on a fresh uncached recount over head 91d557b744408e1533bafdba5b4d967a4c342138 (log ~/workspace/ship-work/recount-403828.log), next = 4.0.38.28. Claimed 1796304987 by the commit-opinion-followthrough ship lane from the 2026-12-03 05:28 PST commit-opinion run, no second ship started.
+
 ## 4.0.38.27 - 2026-12-03
 
 - Land on main (since 4.0.38.26) -- 2 commits: the row 13 reproof run record (the assembled hierarchy statement reproved, row 6 attaining half closed as its corollary, checker 2 records clean), and the version 3 recount 2 supposition (stated before the measurement).
