@@ -1,0 +1,479 @@
+[
+ {
+  "barrier_notes": {
+   "definition_collision": "Rectangle, Boolean rank, and ordinary rank are used in their standard communication complexity senses, as the relay states.",
+   "finite_to_general": "The finite content is pinned at m up to 5; the statement for all m rests on the fooling set argument printed in the relay, which the enumeration mirrors case by case.",
+   "prior_work": "The relay itself identifies the argument as the familiar disjointness fooling set argument of communication complexity."
+  },
+  "barriers_considered": [
+   "finite_to_general",
+   "prior_work",
+   "definition_collision"
+  ],
+  "claim_author": "ChatGPT relay seat",
+  "cold_reader_by": "Muse lane D worker",
+  "cold_reader_done": true,
+  "cold_reader_note": "A stranger would ask which field the rank claim was checked over; the record now states GF(2) was enumerated and the every field form rests on the relayed tensor argument.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Kushilevitz and Nisan, Communication Complexity, the disjointness fooling set method, identified in the relay as the familiar argument being adapted"
+  ],
+  "relayed_argument": true,
+  "scope_checked": "Fooling sets, matching explicit covers, and GF(2) ranks enumerated for m from 1 to 5 (covers verified entry by entry for m from 1 to 4) in runner/tests/test_v4_relayed_batches.py.",
+  "statement": "For R_m with z on Bob's side, the minimum 1-rectangle cover is m + 1, the minimum 0-rectangle cover is 2^m, and the GF(2) rank of the R_m matrix and of its complement is 2^m over every field.",
+  "test_pinned": true,
+  "touches_p_vs_np": false,
+  "transfer_field": "The fooling set lower bound argument and the explicit cover construction printed in the relay of 23 November 2026, 9:17 PM.",
+  "transfers_from_finite": true,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "finite_to_general": "The parity control is pinned at small s; the sharp level statement for general s and the interpolation inequality for general m rest on the relayed arguments.",
+   "prior_work": "No literature check stands on this batch record; the relay names no source for the level hierarchy or the interpolation argument."
+  },
+  "barriers_considered": [
+   "finite_to_general",
+   "prior_work"
+  ],
+  "claim_author": "ChatGPT relay seat",
+  "cold_reader_by": "Muse lane D worker",
+  "cold_reader_done": true,
+  "cold_reader_note": "A stranger would note the parity pair is one sharp example, not the general join theorem, and that no literature check stands on the record.",
+  "prior_work_checked": false,
+  "prior_work_sources": [],
+  "relayed_argument": true,
+  "scope_checked": "Canonical even and odd parity CNFs verified propagation complete for s from 1 to 4, their union verified as the full contradiction cube for s from 1 to 5, the interpolation inequality checked against the two known constructions at 256 pairs, and the 59 auxiliary and 541 clause grid counts verified as exact arithmetic, in runner/tests/test_v4_relayed_batches.py.",
+  "statement": "Two fully propagation complete CNFs sharing s or more variables need refutation level r_s and forced literal level r_(s+1) in the worst case, and a width three encoding of R_m with k auxiliaries and 2m + r clauses satisfies m + 1 <= 12r(2k - 1).",
+  "test_pinned": true,
+  "touches_p_vs_np": false,
+  "transfer_field": "The level induction and the retained core counting argument printed in the relay of 23 November 2026, 9:18 PM.",
+  "transfers_from_finite": true,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_obstruction"
+ },
+ {
+  "barrier_notes": {
+   "finite_to_general": "The triangle itself is finite and now fully checked; the general join tree boundary statement rests on the relayed argument.",
+   "prior_work": "No literature check stands on this batch record."
+  },
+  "barriers_considered": [
+   "finite_to_general",
+   "prior_work"
+  ],
+  "claim_author": "ChatGPT relay seat",
+  "cold_reader_by": "Muse lane D worker",
+  "cold_reader_done": true,
+  "cold_reader_note": "A stranger would say the checked triangle is the boundary example itself, and the general boundary claim still travels on the relayed argument alone.",
+  "prior_work_checked": false,
+  "prior_work_sources": [],
+  "relayed_argument": true,
+  "scope_checked": "Every component and every pair join verified propagation complete by enumeration over all partial assignments, the triple verified unsatisfiable, and unit propagation from the empty assignment verified to derive nothing, in runner/tests/test_v4_relayed_batches.py.",
+  "statement": "The one bit overlap triangle of two equality components and one inequality component is pairwise propagation complete, jointly unsatisfiable, and invisible to unit propagation, marking the join tree boundary.",
+  "test_pinned": true,
+  "touches_p_vs_np": false,
+  "transfer_field": "The running intersection argument printed in the relay of 23 November 2026, 9:41 PM.",
+  "transfers_from_finite": true,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_obstruction"
+ },
+ {
+  "barrier_notes": {
+   "finite_to_general": "The engine checks the construction at m up to 6; optimality at each m and the values at 7 and 8 pairs rest on the relayed lower bound arguments, with the construction arithmetic pinned separately in batch 32.",
+   "prior_work": "No literature check stands on this batch record; the relay records that literature priority for the diagram results is unverified."
+  },
+  "barriers_considered": [
+   "finite_to_general",
+   "prior_work"
+  ],
+  "claim_author": "ChatGPT relay seat",
+  "cold_reader_by": "Muse lane D worker",
+  "cold_reader_done": true,
+  "cold_reader_note": "A stranger would separate the construction counts, now pinned, from the optimality claims, which remain relayed arguments.",
+  "prior_work_checked": false,
+  "prior_work_sources": [],
+  "relayed_argument": true,
+  "scope_checked": "A residual counting engine over truth tables reproduced the no auxiliary grouped count 3 times 2^m minus 2 and the adjacent count 2m + 1, and reproduced the one auxiliary selector construction counts 4, 7, 11, 17, 25, 37 for m from 1 to 6 with the projection back to R_m verified entry by entry, in runner/tests/test_v4_relayed_batches.py.",
+  "statement": "With one auxiliary bit, the exact decision diagram sizes for small pair counts under the grouped order are 25 nodes at five pairs and 37 at six pairs, with the full sequence 4, 7, 11, 17, 25, 37, 53, 77 for one to eight pairs.",
+  "test_pinned": true,
+  "touches_p_vs_np": false,
+  "transfer_field": "The two stage weak basis lower bound argument printed across the relays of 23 November 2026.",
+  "transfers_from_finite": true,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_obstruction"
+ },
+ {
+  "barrier_notes": {
+   "finite_to_general": "The 256 pair totals are formula values whose lower bound arguments are relayed; the finite substrate pinned here is the formula arithmetic and the capacity values.",
+   "prior_work": "The relays cite Antoniadis, H\u00fcffner, Lenzner, Moldenhauer and Souza on balanced interval coloring and Frein, L\u00e9v\u00eaque and Seb\u0151 on bounded unions by name."
+  },
+  "barriers_considered": [
+   "finite_to_general",
+   "prior_work"
+  ],
+  "claim_author": "ChatGPT relay seat",
+  "cold_reader_by": "Muse lane D worker",
+  "cold_reader_done": true,
+  "cold_reader_note": "A stranger would note the six bit range of 1,540 to 1,999 nodes at 256 pairs is a range and not an exact value, and it stays filed as a range.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Antoniadis, H\u00fcffner, Lenzner, Moldenhauer and Souza, Balanced Interval Coloring, STACS 2011, cited in the relay",
+   "Frein, L\u00e9v\u00eaque and Seb\u0151, Generating All Sets With Bounded Unions, cited in the relay"
+  ],
+  "relayed_argument": true,
+  "scope_checked": "The totals verified as the values of 4m - h + 1 and 4m - h + 3, the group summation behind the first formula verified as an arithmetic identity for all h up to 40, A2(k, 3) verified at 2, 16, and 2048 by Hamming constructions meeting the sphere packing bound and by exhaustion at k = 3, and the capacity pairs recomputed from the stated formulas, in runner/tests/test_v4_relayed_batches.py.",
+  "statement": "For the grouped order at 256 pairs the exact optimum with eight auxiliary bits is 769 nodes and with seven bits is 899 nodes, and the coding capacity pairs at k equal to 3, 7, and 15 are (18, 12), (784, 672), and (460800, 430080).",
+  "test_pinned": true,
+  "touches_p_vs_np": false,
+  "transfer_field": "The singleton witness lower bound argument and the balanced interval coloring construction printed in the relays of 23 November 2026, 10:13 PM and 10:15 PM.",
+  "transfers_from_finite": true,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "finite_to_general": "The construction side is pinned; the matching lower bounds at 8 and 9 pairs rest on the relayed support counting arguments.",
+   "prior_work": "No literature check stands on this batch record."
+  },
+  "barriers_considered": [
+   "finite_to_general",
+   "prior_work"
+  ],
+  "claim_author": "ChatGPT relay seat",
+  "cold_reader_by": "Muse lane D worker",
+  "cold_reader_done": true,
+  "cold_reader_note": "A stranger would say exact means an upper bound from a construction plus a lower bound from an argument, and only the construction side is pinned by a project test.",
+  "prior_work_checked": false,
+  "prior_work_sources": [],
+  "relayed_argument": true,
+  "scope_checked": "The group selector construction arithmetic verified for every pair count from 2 to 9, giving 77 at the 4 plus 4 split and 109 at the 4 plus 5 split as construction upper bounds, and the same construction verified by the residual engine for m from 1 to 6 in batch 30, in runner/tests/test_v4_relayed_batches.py.",
+  "statement": "The one bit diagram size at eight pairs is exactly 77 nodes and at nine pairs is exactly 109 nodes, the nine pair value witnessed twice independently.",
+  "test_pinned": true,
+  "touches_p_vs_np": false,
+  "transfer_field": "The support pool lower bound arguments printed in the relays of 23 and 24 November 2026.",
+  "transfers_from_finite": true,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_obstruction"
+ },
+ {
+  "barrier_notes": {
+   "finite_to_general": "The counts are pinned as arithmetic; the projection correctness of either construction for general pair counts rests on the relayed selector and blocker argument.",
+   "prior_work": "No literature check stands on this batch record."
+  },
+  "barriers_considered": [
+   "finite_to_general",
+   "prior_work"
+  ],
+  "claim_author": "ChatGPT relay seat",
+  "cold_reader_by": "Muse lane D worker",
+  "cold_reader_done": true,
+  "cold_reader_note": "A stranger opening the 29 bit relay finds headings with no construction under them, and would refuse to file the claim as stated until the body is supplied.",
+  "prior_work_checked": false,
+  "prior_work_sources": [],
+  "relayed_argument": true,
+  "scope_checked": "Counting substrate of the 27 bit construction verified: 48 cross segment pairs for segment sizes 3, 2, 2, 2, 2, the bit total 11 + 9 + 5 + 2 = 27, and the clause total 235 ternary blockers plus 1 binary blocker plus 20 selector clauses = 256, doubled to 512, in runner/tests/test_v4_relayed_batches.py. The body of the 29 bit construction is absent from the relay text as committed; only its headings stand in the record.",
+  "statement": "Width four encodings of R_256 reach the exact 512 clause floor with 29 auxiliary bits, improved to 27 auxiliary bits by a later construction.",
+  "test_pinned": true,
+  "touches_p_vs_np": false,
+  "transfer_field": "The selector and blocker structure argument printed in the relay of 24 November 2026, 1:14 AM, for the 27 bit construction; no argument body stands in the record for the 29 bit construction.",
+  "transfers_from_finite": true,
+  "unpinned_dependencies": [
+   "the body of the 29 bit construction, absent from the relay text as committed in docs/infrastructure-documents/seats/.com.chat; only its headings stand in the record"
+  ],
+  "verdict": "sound_with_obstruction"
+ },
+ {
+  "barrier_notes": {
+   "finite_to_general": "The enumeration covers all hypergraphs on 3 vertices; the statement for arbitrary finite hypergraphs rests on the relayed argument, whose every step the enumeration mirrors.",
+   "prior_work": "No literature check stands on this batch record; the relay frames the result as established hypergraph duality."
+  },
+  "barriers_considered": [
+   "finite_to_general",
+   "prior_work"
+  ],
+  "claim_author": "ChatGPT relay seat",
+  "cold_reader_by": "Muse lane D worker",
+  "cold_reader_done": true,
+  "cold_reader_note": "A stranger would ask for the empty hypergraph and empty edge conventions, which the relay itself says to specify separately.",
+  "prior_work_checked": false,
+  "prior_work_sources": [],
+  "relayed_argument": true,
+  "scope_checked": "Every hypergraph on 3 vertices checked exhaustively: the canonical flat CNF computes R_H on every assignment, every clause is essential, and every minimal hitting set carries the private assignment property; the disjoint block product formula and the overlapping edges example checked directly, in runner/tests/test_v4_relayed_batches.py.",
+  "statement": "For a finite hypergraph H, the minimum number of clauses in any flat CNF for R_H equals the number of inclusion minimal hitting sets of H.",
+  "test_pinned": true,
+  "touches_p_vs_np": false,
+  "transfer_field": "The minimal hitting set argument printed in the relay of 24 November 2026, 1:54 AM.",
+  "transfers_from_finite": true,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_obstruction"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "No arithmetization argument is used or claimed.",
+   "definition_collision": "Visible propagation completeness is used in the project sense and is weaker than full propagation completeness; the batch keeps the two apart and so does this record.",
+   "finite_to_general": "The construction and the diagram count are pinned at the stated finite ranges; the matching lower bound is a relayed argument whose finite substrate, the largest minimal vertex cover of the path, is pinned.",
+   "finite_transfer": "Nothing in the pinned finite content is offered as evidence about the real universal interpreter; the frontier section of the batch is a model discussion, recorded as relayed.",
+   "natural_proofs": "No circuit lower bound for a large class is claimed; the results are representation sizes for one explicit family.",
+   "prior_work": "No literature check stands on this batch record; the relay itself calls the diagram result classical finite automaton reasoning.",
+   "relativization": "The batch makes no oracle claim; its Candidate C frontier section discusses uniformity of one fixed machine model and asserts no separation."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "ChatGPT relay seat",
+  "cold_reader_by": "Muse lane D worker",
+  "cold_reader_done": true,
+  "cold_reader_note": "A stranger would keep the visible and full propagation claims in separate rows, as the relay itself instructs, and would not let the pinned construction carry the unpinned lower bound.",
+  "prior_work_checked": false,
+  "prior_work_sources": [],
+  "relayed_argument": true,
+  "scope_checked": "The construction rebuilt and counted exactly at n from 4 to 8, its projection and visible propagation completeness verified by enumeration at n = 4 and 5, the path OBDD counted exactly for n from 2 to 9, and the minimal vertex cover counts, sizes, total literal counts, and largest minimal cover verified against the stated generating functions for n up to 13, in runner/tests/test_v4_relayed_batches.py.",
+  "statement": "The overlapping path relation has a width three Horn encoding with at most 4n - 9 auxiliaries and 6n - 9 clauses that is propagation complete on visible assignments, a matching linear lower bound, and an exact 2n - 1 node OBDD in the natural order.",
+  "test_pinned": true,
+  "touches_p_vs_np": true,
+  "transfer_field": "The implication DAG counting argument printed in the relay of 24 November 2026, 3:03 AM, for the lower bound; the construction side needs no transfer because it is exhibited.",
+  "transfers_from_finite": true,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_obstruction"
+ },
+ {
+  "barrier_notes": {
+   "finite_to_general": "The cover bound and the incidence identity are pinned; the assembled encoding bound for arbitrary hypergraphs rests on the relayed construction argument, with the correction of 24 November 2026 superseding the earlier interval count.",
+   "prior_work": "No literature check stands on this batch record."
+  },
+  "barriers_considered": [
+   "finite_to_general",
+   "prior_work"
+  ],
+  "claim_author": "ChatGPT relay seat",
+  "cold_reader_by": "Muse lane D worker",
+  "cold_reader_done": true,
+  "cold_reader_note": "A stranger would use the corrected count, not the superseded one, and would note the general bound is a construction claim awaiting a rebuilt instance at a non path hypergraph.",
+  "prior_work_checked": false,
+  "prior_work_sources": [],
+  "relayed_argument": true,
+  "scope_checked": "Canonical segment tree covers of every interval over at most 128 leaves verified within the stated logarithmic bound, and the incidence identity, the sum over vertices of degree plus 1 equals total incidences plus the vertex count, verified on seeded random hypergraphs, in runner/tests/test_v4_relayed_batches.py.",
+  "statement": "Arbitrary hypergraphs have a width three Horn encoding with visible propagation completeness and near linear size, built from a segment tree over the edge flags, with the corrected interval count.",
+  "test_pinned": true,
+  "touches_p_vs_np": false,
+  "transfer_field": "The segment tree construction argument printed in the relay of 24 November 2026, 3:03 AM, as corrected in the follow up relay of the same hour.",
+  "transfers_from_finite": true,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_obstruction"
+ },
+ {
+  "barrier_notes": {
+   "finite_to_general": "The order minimum is pinned at n = 4 and 5 only; the compilation route and the treewidth separation are general statements resting on relayed arguments.",
+   "prior_work": "No literature check stands on this batch record."
+  },
+  "barriers_considered": [
+   "finite_to_general",
+   "prior_work"
+  ],
+  "claim_author": "ChatGPT relay seat",
+  "cold_reader_by": "Muse lane D worker",
+  "cold_reader_done": true,
+  "cold_reader_note": "A stranger opening the main memo finds the section headings of the path and graph results with the construction bodies missing, and would file the batch as a record obstruction until the bodies are supplied.",
+  "prior_work_checked": false,
+  "prior_work_sources": [],
+  "relayed_argument": true,
+  "scope_checked": "The minimum OBDD size over all variable orders verified by exhaustive order search at n = 4 and 5 (2n - 3 against 2n - 1 for the natural order), and the flat clause counts verified against the path recurrence, in runner/tests/test_v4_relayed_batches.py. The body of the 2n - 2 clause construction is absent from the relay text as committed; only its headings stand in the record.",
+  "statement": "The path relation has a width three fully propagation complete encoding with 2n - 2 clauses, an optimal OBDD size of 2n - 3 over all orders, and a general full PC compilation route from a tree decomposition.",
+  "test_pinned": true,
+  "touches_p_vs_np": false,
+  "transfer_field": "The graph criterion argument printed in part in the relays of 24 November 2026, 3:07 AM and 3:09 AM; the central construction body does not stand in the record.",
+  "transfers_from_finite": true,
+  "unpinned_dependencies": [
+   "the body of the 2n - 2 clause construction, absent from the relay text as committed in docs/infrastructure-documents/seats/.com.chat; only its headings stand in the record"
+  ],
+  "verdict": "sound_with_obstruction"
+ },
+ {
+  "barrier_notes": {
+   "finite_to_general": "The pinned substrate is the grouping count and the completion fact; the propagation completeness of the assembled encoding rests on the cited support encoding machinery and is labeled a candidate by the relay itself.",
+   "prior_work": "The relay cites Wang and Yap Proposition 11 for the support encoding step by name."
+  },
+  "barriers_considered": [
+   "finite_to_general",
+   "prior_work"
+  ],
+  "claim_author": "ChatGPT relay seat",
+  "cold_reader_by": "Muse lane D worker",
+  "cold_reader_done": true,
+  "cold_reader_note": "A stranger would repeat the relay own label: this is a candidate, with its normalized conventions and its conditioning argument still to be checked, and would not file it as a theorem.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Wang and Yap, Proposition 11 on support encodings, cited in the relay"
+  ],
+  "relayed_argument": true,
+  "scope_checked": "The grouping arithmetic verified for support counts from 1 to 64 (exactly s - 1 grouping variables), and NFA completion verified on seeded random automata over all words up to length 6: the language is preserved and every word has a run, in runner/tests/test_v4_relayed_batches.py.",
+  "statement": "Every fixed deterministic finite automaton has a linear size width three fully propagation complete encoding by the support grouping construction, and a partial NFA must first be completed with a sink for the z or accepts relation to be correct.",
+  "test_pinned": true,
+  "touches_p_vs_np": false,
+  "transfer_field": "The support encoding and exactly one ladder machinery of Wang and Yap, as cited in the relay of 24 November 2026, 3:18 AM.",
+  "transfers_from_finite": true,
+  "unpinned_dependencies": [],
+  "verdict": "unknown"
+ },
+ {
+  "barrier_notes": {
+   "definition_collision": "Width two and majority closure are used in their standard senses, as the relay states.",
+   "finite_to_general": "The classification is a finite statement whose proof is the majority argument; the enumeration checks that argument case by case at 3 vertices, and the general step is the same argument, not a new induction.",
+   "prior_work": "The relay identifies the argument as classical majority and bijunctive reasoning applied to the project relation."
+  },
+  "barriers_considered": [
+   "finite_to_general",
+   "prior_work",
+   "definition_collision"
+  ],
+  "claim_author": "ChatGPT relay seat",
+  "cold_reader_by": "Muse lane D worker",
+  "cold_reader_done": true,
+  "cold_reader_note": "A stranger would ask for the empty edge and empty family conventions, which the relay states explicitly at its head.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Schaefer, The Complexity of Satisfiability Problems, 1978, the classical home of the bijunctive majority closed class, as framed in the relay",
+   "The classical majority closure characterization of bijunctive relations, identified as classical in the relay itself"
+  ],
+  "relayed_argument": true,
+  "scope_checked": "Every hypergraph on 3 vertices checked exhaustively: R_H is majority closed exactly when it has at most one minimal edge; the single edge CNF verified exact and fully propagation complete; and the relay majority counterexample for two minimal edges verified directly, in runner/tests/test_v4_relayed_batches.py.",
+  "statement": "An existential width two encoding of R_H exists exactly when H has at most one inclusion minimal edge.",
+  "test_pinned": true,
+  "touches_p_vs_np": false,
+  "transfer_field": "The majority closure argument printed in the relay of 24 November 2026, 3:17 AM: every existential projection of a 2-CNF is majority closed, and two distinct minimal edges give an explicit violating triple.",
+  "transfers_from_finite": true,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "finite_to_general": "These are statistical procedure claims; what a test can pin is their arithmetic, and the martingale arguments themselves stay relayed.",
+   "prior_work": "No literature check stands on this batch record beyond the Ville inequality the relays invoke by name."
+  },
+  "barriers_considered": [
+   "finite_to_general",
+   "prior_work"
+  ],
+  "claim_author": "ChatGPT relay seat",
+  "cold_reader_by": "Muse lane D worker",
+  "cold_reader_done": true,
+  "cold_reader_note": "A stranger would stress what the relays themselves stress: the bounds govern the audit distribution, and transfer to an adaptive fuzzer needs a domination or total variation hypothesis that coverage guided fuzzing is not known to satisfy.",
+  "prior_work_checked": false,
+  "prior_work_sources": [],
+  "relayed_argument": true,
+  "scope_checked": "The two numerical examples recomputed (about 0.002991 for the zero hit bound at alpha 0.05 and t 1000, about 0.00738 for the one hit bound at lambda log 2), the alpha spending identity verified numerically against pi squared over 6, the zero hit bound equivalence verified on a grid, and the mixture counterexample arithmetic verified, in runner/tests/test_v4_relayed_batches.py.",
+  "statement": "Adaptive audit streams admit simultaneous zero hit and post hit bounds on the novelty probability, and paired fuzzer campaigns admit an anytime valid confidence sequence for the campaign level contrast.",
+  "test_pinned": true,
+  "touches_p_vs_np": false,
+  "transfer_field": "The nonnegative martingale constructions and Ville inequality applications printed in the relays of 24 November 2026, 3:16 AM, 3:20 AM, and 4:23 AM.",
+  "transfers_from_finite": true,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_obstruction"
+ },
+ {
+  "barrier_notes": {
+   "finite_to_general": "The small controls are pinned; the 4n - 13 family formula for n of 7 and up rests on the relayed mask counting argument.",
+   "prior_work": "No literature check stands on this batch record."
+  },
+  "barriers_considered": [
+   "finite_to_general",
+   "prior_work"
+  ],
+  "claim_author": "ChatGPT relay seat",
+  "cold_reader_by": "Muse lane D worker",
+  "cold_reader_done": true,
+  "cold_reader_note": "A stranger would find the exact z placement total missing from the record and would file that part of the batch as unreadable until the formula is supplied.",
+  "prior_work_checked": false,
+  "prior_work_sources": [],
+  "relayed_argument": true,
+  "scope_checked": "The minimum over all variable orders verified by exhaustive order search at n = 5 and 6, giving exactly 9 and 12, and one point on the 4n - 13 line verified at n = 7 under the relay attaining order 1, 2, 4, 3, 6, 5, 7, giving exactly 15, in runner/tests/test_v4_relayed_batches.py. The z placement formula itself is absent from the relay text as committed; the sentence announcing it is followed directly by its justification.",
+  "statement": "The cycle relation without z has exact minimum OBDD size 4n - 13 for n of 7 and up, with small controls of 9 nodes at C_5 and 12 at C_6, and the exact placement cost of z is determined by the live mask count at its cut.",
+  "test_pinned": true,
+  "touches_p_vs_np": false,
+  "transfer_field": "The live mask counting argument printed in the relay of 24 November 2026, 3:23 AM.",
+  "transfers_from_finite": true,
+  "unpinned_dependencies": [
+   "the exact z placement total, absent from the relay text as committed in docs/infrastructure-documents/seats/.com.chat; the announcing sentence stands without the formula"
+  ],
+  "verdict": "sound_with_obstruction"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "No arithmetization is used.",
+   "definition_collision": "Candidate B and Candidate C name two different cost shapes over the same witness cloud, and the batch itself warns that the same witnesses need not minimize both; this record keeps that warning.",
+   "finite_to_general": "The identity is exact for the finite frontier as defined; it computes no value of the frontier for the real interpreter, and the pinned clouds are synthetic by construction.",
+   "finite_transfer": "The obstruction of this batch: the exact form is a statement about the frontier of a frozen interpreter, and no field carries it to the real universal interpreter whose revision is unpinned, which is the same obstruction the first obstruction run recorded for Candidate C.",
+   "natural_proofs": "No large class circuit lower bound is claimed; the parity cost is one explicit family.",
+   "prior_work": "No literature check stands on this batch record for the frontier form; the parity construction is presented in the relay as an elementary consequence of standard techniques.",
+   "relativization": "The identity is about one frozen interpreter and its witness costs; it is not an oracle separation and does not relativize or need to."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "ChatGPT relay seat",
+  "cold_reader_by": "Muse lane D worker",
+  "cold_reader_done": true,
+  "cold_reader_note": "A stranger would say the identity is exact and empty at once: it relates two quantities neither of which has been measured for the real machine, and the relay itself says it is not a P versus NP proof.",
+  "prior_work_checked": false,
+  "prior_work_sources": [],
+  "relayed_argument": true,
+  "scope_checked": "The frontier identity and the bound h <= L <= 2h + 1 verified as exact integer and fraction arithmetic on seeded synthetic witness clouds with power of two runtimes; the parity chain construction rebuilt with n - 2 auxiliaries and 4(n - 1) clauses and verified fully propagation complete for n up to 4 and exactly projecting for n up to 5; the hub triangle inequality verified to reduce to k(k + 1) >= m for m up to 200, in runner/tests/test_v4_relayed_batches.py.",
+  "statement": "The Candidate C frontier has the exact integer form B(N) = ceil(D(N)) under a frozen interpreter, and parity at width three has exact full PC auxiliary cost n - 2 with 4(n - 1) clauses.",
+  "test_pinned": true,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": true,
+  "unpinned_dependencies": [
+   "the real universal interpreter revision behind Candidate C, which no record pins to a revision a reader can open"
+  ],
+  "verdict": "sound_with_obstruction"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "No arithmetization is used.",
+   "definition_collision": "Bounded minimum description, Levin cost, sample clean exit fraction, and halting mass are four different quantities, and the batch and this record keep them apart.",
+   "finite_to_general": "The whole point of the batch is that the bounded quantity does not transfer to the unbounded one; the calibration machine shows a plateau hiding a later halt, which the pinned mass steps exhibit concretely.",
+   "finite_transfer": "The transfer field is stated by the batch itself as a refusal: exhaustion inside the stated model certifies the minimum inside that model only.",
+   "natural_proofs": "No circuit lower bound is claimed; the relay itself calls the experiment a research lens and not a P versus NP proof.",
+   "prior_work": "No literature check stands on this batch record; the relay cites Downey, Hirschfeldt, Miller and Nies on relativizing Chaitin halting probability for the weighted sum bound.",
+   "relativization": "The experiment is about one stated finite machine; no oracle claim is made."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "ChatGPT relay seat",
+  "cold_reader_by": "Muse lane D worker",
+  "cold_reader_done": true,
+  "cold_reader_note": "A stranger would note the experiment is now actually run on the calibration machine, and that running it on production fuzz data would need the machine, code, and outcome definitions the relay lists.",
+  "prior_work_checked": false,
+  "prior_work_sources": [],
+  "relayed_argument": true,
+  "scope_checked": "The experiment run as proposed on the relay own four code calibration machine: prefix freeness and Kraft sum 1 verified, halted mass verified at 1/4, 3/8, and 7/8 at the stated steps, the bounded minimum description of A verified at 2 for step limits 1 to 7 and 1 from step 8, the Levin cost of A verified at exactly 3, and the trace multiplicity formula verified over all 65,536 four input sequences, in runner/tests/test_v4_relayed_batches.py.",
+  "statement": "A bounded description experiment, with a finite generator set, a deterministic interpreter, a step limit, and a fixed corpus encoding, can certify the minimum program length inside that stated model and budget.",
+  "test_pinned": true,
+  "touches_p_vs_np": true,
+  "transfer_field": "No transfer is claimed: the relay states that exhaustion at stated length and time caps gives a lower bound within those caps, and a witnessed program an upper bound on the unbounded quantity, and nothing more.",
+  "transfers_from_finite": true,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_obstruction"
+ }
+]
