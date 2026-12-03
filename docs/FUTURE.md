@@ -1,6 +1,2 @@
-- Email agenda to info@abdulforsenate.com finalize ask/earn endorsement - Show and Tell (display my super-secret ChatGPT emails post medical stuff) my research/campaign/stances on mental-health-issues and AI | He played LACROSSE, lmfao. Hope he played D, I played attack. Share History of Lacrosse essay conclusion.
-- https://slashdot.org/story/21/11/15/220255/nyc-passes-bill-requiring-bias-audits-of-ai-hiring-tech
-- https://regulations.ai/regulations/RAI-US-NY-S1169A0-2025 (CC https://ag.ny.gov/contact-ag)
-- Repository legal notice: entities serving AI and major SI vendors (Update WAR with app store "requirement" re: reqs-for-corps) clone history SDT
-- de_militia HLTP - SI write and execute NEXT ITERATION (fingers crossed)
+- Follow up info@abdulforsenate.com
 - Anna AI OS Founding Builder Program 2026 research (https://luma.com/kmc1ddf9) [funding secured] Registration confirmed!
