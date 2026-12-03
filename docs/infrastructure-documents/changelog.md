@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.33 - 2026-12-03
+
+- Land on main (since 4.0.38.32) -- 5 commits: the pnKt anatomy slice 3 supposition and its landing (HMO construction read directly, no explicit pair, estimator route does not transfer verbatim, tester pinch named), the Clayton Anthropic logic bug study pointer incorporated, and the pnKt anatomy slice 4 supposition and its landing (comparative anatomy closed at the estimator level joint, checker unpinned dependency only).
+- The version was computed by runner/ops/version4.py next 4.0.38.32 --fresh on a fresh uncached recount over head 0a137065bb98152925015937ee918f12f911f62f (log ~/workspace/ship-work/recount-403833.log), next = 4.0.38.33. Claimed 1796335483 by the commit-opinion-followthrough ship lane from the 2026-12-03 13:58 PST commit-opinion run, no second ship started.
+
 ## 4.0.38.32 - 2026-12-03
 
 - Land on main (since 4.0.38.31) -- 4 commits: the pnKt extraction supposition and its landing (prefix and length parameter exact, Theorem 1 seam located, checker unpinned dependency only), and the pnKt anatomy slice 2 supposition and its landing (Theorem 3 mechanism stated, HMO boundary mapped at paper strength, checker unpinned dependency only).
