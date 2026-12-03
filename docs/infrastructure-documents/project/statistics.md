@@ -851,6 +851,54 @@ alone; the squeeze stands on the candidates page only,
 summarised at the foot of this page. The closing chart
 above stands exactly as it was.
 
+## The 2 lines read again: a seventh snapshot as of 2026-12-02
+
+The 2 limits chart of the sixth snapshot was drawn again in
+count on 2026-12-02, Pacific, by the recount lane of the
+version 3 plan, at the head of main that carries the recount
+supposition itself, commit f15f9c22b0. The count was taken
+the way the sixth snapshot's daily rows were taken: the
+estimator's rule of runner/ops/version4.py run as a measure
+over the whole tree at that head, the run log counted by the
+same rule on its own, and everything else taken as the
+difference.
+
+| Counted at | Security tokens | In the run log | In everything else |
+|------------|-----------------|----------------|--------------------|
+| commit f15f9c22b0, 2026-12-02 | 38,207,078 | 21,310,773 | 16,896,305 |
+
+Against the standing limit for everything else, 17,943,534,
+read off the counts of the sixth snapshot by the project
+rule, the counted line stands at 94.2 percent, and the
+remaining gap is 1,047,229. The limit is carried as the
+standing limit here: it was read off the counts of
+2026-11-24, and the statistics record's own warning stands,
+that 1 coming count can show a limit wrong. This snapshot
+adds 1 new counted day, not a new daily series, so it does
+not by itself restate the rule's reading; if a fuller series
+restates the limit, the share is restated with it.
+
+The supposition the recount ran under, committed before the
+count at docs/infrastructure-documents/project/version-3-recount-supposition-2026-12-02.md,
+predicted everything else between 16,980,000 and 17,772,000.
+The count of 16,896,305 falls below that band by 83,695, and
+the record says so plainly: the band's low end rested on 9
+days at 100,000 a day, and the count came after about 8 days
+at about 102,000 a day, so this interval's counted pace sits
+close to the pace the band assumed at its low end, and the
+band missed mostly on its day count. The 95 percent mark of
+the version 3 plan, 17,046,357, stands 150,052 above the
+counted line. At the counted pace of about 102,000 a day the
+gap of 1,047,229 closes in about 10 days, near 2026-12-12,
+as conditional arithmetic on this 1 interval's pace. The
+plan's 2 gates read separately on these figures: the
+required rate gate, the gap over the 5 days to 2026-12-07
+at about 209,000 a day, reads yellow at the top of the
+yellow band, and the velocity gate reads red, the counted
+velocity trailing the required rate by about half. The full
+record of this recount, with its Argon peer review, stands
+at docs/infrastructure-documents/project/version-3-recount-run-2026-12-02.md.
+
 ## Where the project stands
 
 The longer series changes what the shape can say. Across the
