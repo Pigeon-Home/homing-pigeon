@@ -1,0 +1,119 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The claim is a statement about residuals of one explicit equality family under two named variable orders. The claim asserts no separation of complexity classes and performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+   "definition_collision": "A residual at a cut is the set of completions of the unread variables satisfying the family given one fixed prefix; two prefixes with the same completion set have the same residual. The claim must not be quoted as a representation free or order free lower bound: the source page scopes the lesson to explicit width, in that order, with that exact observation.",
+   "finite_to_general": "No seam is crossed in the record as scoped. The finite pins are exact at m = 1, 2, 3, and the general statement is carried by the short printed analytic argument on the source page, section 1: grouped prefixes leave distinct singleton y strings, and an interleaved prefix is either dead or owes exactly one y value, 0 or 1. The enumeration is the checked small case, not the proof.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used. The general statement rests on the printed argument named in the finite to general note, not on the enumerations.",
+   "natural_proofs": "The claim is a statement about residuals of one explicit equality family under two named variable orders. The claim asserts no separation of complexity classes and performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+   "prior_work": "The constructions on the source page arrived by email on 23 November 2026 and stand relayed in ComChat; the page states none of them is a result of this project. What the project adds is the statement, the mechanism, the checked cases and the argument, each labelled. No published statement of these residual counts was found.",
+   "relativization": "The claim is a statement about residuals of one explicit equality family under two named variable orders. The claim asserts no separation of complexity classes and performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, consolidation lane slice 5, 3 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 15 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader confirmed a printed analytic argument exists on the source page, section 1, complete and uniform in m, and the tests are corroboration at m = 1, 2, 3. Pin limits carried in this record: the fall past the grouped cut (5, 3, 2 at m = 3) is computed but not asserted by any test and is not part of the claim; the step from distinct residuals to states in an explicit decision diagram is definitional on the page and not separately tested; the last cut sanity pin is at most 2, not exactly 1. No missing field and no defect found.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+   "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+   "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "For the equality family F, the conjunction of (x_i if and only if y_i) over i in range(m), at m in {1, 2, 3} only: under the grouped order, every x before every y, the count at cut k along the x block is 2^k and the cut after the x block holds 2^m residuals, giving 2, then 4, then 8 at m = 1, 2, 3; under the interleaved order x_0, y_0, x_1, y_1 and so on, the maximum residual count over all cuts is at most 3, with exact interleaved maxima 2 at m = 1 and 3 at m = 2 and m = 3, the dead state included. Pinned in runner/tests/test_v4_the_examples.py, EqualityFamilyTest, five tests.",
+  "statement": "At m in {1, 2, 3}, the equality family residuals: the grouped order holds 2, then 4, then 8 residuals, and the interleaved order never passes 3 at any cut",
+  "test_pinned": true,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "The claim bundles two finite arithmetic facts from two separate constructions on one page. The claim asserts no separation of complexity classes and performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+   "definition_collision": "The row heading in the consolidation, Levin style counting, is a labelling defect recorded by the cold reader: the Levin measure is section 2 of the source page, a different construction whose pins are not part of this row. The counting half belongs to the hard truth table construction of section 4, and the contraction half belongs to Improve in section 3. The two halves have no logical connection beyond appearing on the same page, and neither half evidences a polynomial Improve, which on the page exists if and only if P = NP.",
+   "finite_to_general": "No seam is crossed in the record as scoped. The counting inequality is checked at every m in {8, ..., 24} under one concrete scheme, and a printed general counting argument stands in section 4 of the source page, with its padding step in prose only. The contraction is exact integer iteration from one named start and needs no analytic argument.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used. The counting fact proves existence of a hard table only and names no table; the contraction fact is arithmetic about a stipulated map only.",
+   "natural_proofs": "The claim bundles two finite arithmetic facts from two separate constructions on one page. The claim asserts no separation of complexity classes and performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+   "prior_work": "The constructions on the source page arrived by email on 23 November 2026 and stand relayed in ComChat; the page states none of them is a result of this project. The counting argument shape is the classical counting argument for hard truth tables, framed as such.",
+   "relativization": "The claim bundles two finite arithmetic facts from two separate constructions on one page. The claim asserts no separation of complexity classes and performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, consolidation lane slice 5, 3 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 15 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader confirmed both finite facts exact as tabled and found one labelling defect in the consolidation row itself, recorded in the definition collision note: the Levin heading conflates two constructions and the Levin construction proper is outside this row. Pin limits carried in this record: the counting inequality is not checked below m = 8 or above m = 24, where at small m the scheme is trivial with S = 0; the pinned numbers are scheme specific, 4 bits for the gate type being a basis of at most 16 operations; the m = 20 figure of 12,586 bits stands in the page prose, the test asserting the inequality at every m in the range rather than that one number literally; the padding step of the general counting argument is prose only, untested.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+   "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+   "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Two facts. Counting: for every m in {8, ..., 24}, at S = floor(N / (100m)) with N = 2^m, a circuit description under the concrete scheme of S times (4 + 2 times ceil(log2(m + S))) plus ceil(log2(m + S)) bits, each gate costing 4 bits for its type plus two wire indices of ceil(log2(m + S)) bits each and the output wire named once, takes fewer than N bits; at m = 20, S = 524 and the description is 12,586 bits against N = 1,048,576. Contraction: the map g to floor(0.61g), computed exactly as 61 times g floor divided by 100, from the starting value 3,393,230 reaches 0 in exactly 30 rounds, that figure for the one named start only. Pinned in runner/tests/test_v4_the_examples.py, HardTableTest and ImproveTest.",
+  "statement": "At m in {8, ..., 24}, the counting at S = floor(N / (100m)) with N = 2^m takes fewer than N bits under the named encoding, and the contraction g to floor(0.61g) from 3,393,230 reaches 0 in 30 rounds",
+  "test_pinned": true,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "The claim is a finite statement about one smallest case, exhaustively enumerated. The claim asserts no separation of complexity classes and performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+   "definition_collision": "The claim is basis dependent, and neither the claim cell nor the scope cell of row 21 in the consolidation names the basis. The basis is the test basis of four operations, and, or, xor and nand, with the two input tables themselves computable at 0 gates, and the truth table ordering is (0, 0), (0, 1), (1, 0), (1, 1). The page states the 4 operation basis; the consolidation row does not. That missing field in the row is the obstruction this record carries.",
+   "finite_to_general": "The seam stands open by design and is named on the page. Behind the finite case, section 4 of the source page prints a general prefix extension construction conditional on P = NP; no part of that construction is tested or claimed by this row, brute force enumeration standing in for the assumed polynomial queries in the test. The missing field is the basis named in the consolidation row itself, without which the counts 9 computable and 7 hard and the identity of the first hard table are not reproducible from the consolidation alone.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used. The finite claim is exhaustively checked at its stated case; the general conditional construction rests on its printed argument, not on this enumeration.",
+   "natural_proofs": "The claim is a finite statement about one smallest case, exhaustively enumerated. The claim asserts no separation of complexity classes and performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+   "prior_work": "The constructions on the source page arrived by email on 23 November 2026 and stand relayed in ComChat; the page states none of them is a result of this project. The counting argument shape behind the row is classical, framed as such.",
+   "relativization": "The claim is a finite statement about one smallest case, exhaustively enumerated. The claim asserts no separation of complexity classes and performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, consolidation lane slice 5, 3 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 15 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader graded this row sound with obstruction: the finite claim is exact and exhaustively checked at m = 2, S = 1 over the test basis, and the obstruction is the missing basis field in the consolidation row, with two scope notes carried in this record. First, S = 1 at m = 2 is a hand chosen smallest nontrivial case, not an instance of the row 20 schedule, which gives S = 0 at m = 2; the row illustrates the shape of the construction and is not a checked instance of the asymptotic regime. Second, no test asserts the literal tuple (0, 0, 1, 0); the extension test asserts the result is not computable and equals the minimum of the hard set, and the tuple identity stands in the page prose supported by the computable counts of 2 at 0 gates and 9 at 1 gate. The historical pooled wires defect, 164 against the true 78 at m = 3 and at most 2 gates, is fixed and regression pinned and did not affect the m = 2, at most 1 gate counts.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+   "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+   "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Smallest case only: at m = 2 and S = 1, over the basis and, or, xor and nand with inputs free at 0 gates and the assignment ordering (0, 0), (0, 1), (1, 0), (1, 1), prefix extension returns the lexicographically first hard truth table, the tuple (0, 0, 1, 0), the table that is 1 only on the assignment (1, 0); compared against brute force over all 16 tables, of which 2 are computable with 0 gates, 9 are computable with at most 1 gate and 7 are hard. The same agreement holds at S = 0. Pinned in runner/tests/test_v4_the_examples.py, HardTableTest, with the tuple identity standing in the source page prose supported by those counts.",
+  "statement": "Prefix extension at m = 2 and S = 1 returns the lexicographically first hard truth table, the table that is 1 only on the assignment (1, 0)",
+  "test_pinned": true,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_obstruction"
+ }
+]
