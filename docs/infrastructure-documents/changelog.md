@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.35 - 2026-12-03
+
+- Land on main (since 4.0.38.34) -- 1 commit: the pnKt section 6.1 inspection supposition, Claim 64 companion statement, stated before the record is filed (docs only, no runner code).
+- The version was computed by runner/ops/version4.py next 4.0.38.34 --fresh on a fresh uncached recount over head 8fd31318742ffe6b170ed2cb0e6f34a2ab7a9c50 (log ~/workspace/ship-work/recount-403835.log), next = 4.0.38.35. Claimed 1796338490 by the commit-opinion-followthrough ship lane from the 2026-12-03 14:50 PST commit-opinion run, no second ship started.
+
 ## 4.0.38.34 - 2026-12-03
 
 - Land on main (since 4.0.38.33) -- 1 commit: the pnKt directed implication and boundary graph supposition, stated before the record is filed (docs only, no runner code).
