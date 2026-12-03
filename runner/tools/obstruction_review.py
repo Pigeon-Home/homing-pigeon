@@ -35,10 +35,28 @@ carries. A claim record is a JSON object with these fields:
   the empty string. A transfer with no field is an obstruction.
 - prior_work_checked: true if the published literature was
   checked for this statement before it was framed as a result.
+- prior_work_sources: the sources that literature check
+  actually searched, named one by one. A check with no named
+  sources is not a check this checker accepts: prior work
+  cannot be verified from a reviewer memory alone.
 - cold_reader_done: true if the claim was read once with no
   prior verdicts in context, as a stranger would meet it.
 - cold_reader_note: what the stranger would say is missing, or
   the empty string if the pass was not run.
+- claim_author: the worker or seat that authored the claim.
+- cold_reader_by: the worker that ran the cold reader pass.
+  The Argon peer review of 2 December 2026 named the flaw this
+  field exists to stop: a cold reader pass filled in by the
+  same run that authored the claim is theatre, not a pass.
+  The two fields must name different workers.
+- unpinned_dependencies: external state the claim relies on
+  that is not pinned to a revision the reader can open, named
+  one by one. The Candidate C interpreter revision is the
+  type case.
+- relayed_argument: true if the statement arrived as another
+  seat argument rather than as a project construction.
+- test_pinned: true if a committed project test pins the
+  finite content of the statement.
 - verdict: the review verdict for the landing, one of
   VERDICTS. Plain "sound" over an open obstruction is refused
   by this checker: the verdict must carry the obstruction.
@@ -81,6 +99,9 @@ BARRIER_NOTE_MISSING = "BARRIER_NOTE_MISSING"
 TRANSFER_WITHOUT_FIELD = "TRANSFER_WITHOUT_FIELD"
 PRIOR_WORK_UNCHECKED = "PRIOR_WORK_UNCHECKED"
 COLD_READER_MISSING = "COLD_READER_MISSING"
+COLD_READER_NOT_ISOLATED = "COLD_READER_NOT_ISOLATED"
+UNPINNED_DEPENDENCY = "UNPINNED_DEPENDENCY"
+UNPINNED_BY_TEST = "UNPINNED_BY_TEST"
 VERDICT_OVERSTATED = "VERDICT_OVERSTATED"
 STATEMENT_MISSING = "STATEMENT_MISSING"
 
@@ -110,10 +131,20 @@ def audit_claim(record):
                 break
     if record.get("transfers_from_finite") and not _text(record, "transfer_field"):
         found.append(TRANSFER_WITHOUT_FIELD)
-    if not record.get("prior_work_checked"):
+    sources = record.get("prior_work_sources") or []
+    if not record.get("prior_work_checked") or not sources:
         found.append(PRIOR_WORK_UNCHECKED)
     if not record.get("cold_reader_done") or not _text(record, "cold_reader_note"):
         found.append(COLD_READER_MISSING)
+    else:
+        author = _text(record, "claim_author")
+        reader = _text(record, "cold_reader_by")
+        if not reader or (author and author == reader):
+            found.append(COLD_READER_NOT_ISOLATED)
+    if record.get("unpinned_dependencies"):
+        found.append(UNPINNED_DEPENDENCY)
+    if record.get("relayed_argument") and not record.get("test_pinned"):
+        found.append(UNPINNED_BY_TEST)
     verdict = _text(record, "verdict")
     if verdict == "sound" and found:
         found.append(VERDICT_OVERSTATED)

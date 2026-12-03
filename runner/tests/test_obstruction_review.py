@@ -26,8 +26,14 @@ def clean_record(**overrides):
         "transfers_from_finite": False,
         "transfer_field": "",
         "prior_work_checked": True,
+        "prior_work_sources": ["the project proof pages", "the published SAT representations literature"],
         "cold_reader_done": True,
         "cold_reader_note": "A stranger would ask for the clause count at m = 8.",
+        "claim_author": "worker-a",
+        "cold_reader_by": "worker-b",
+        "unpinned_dependencies": [],
+        "relayed_argument": False,
+        "test_pinned": True,
         "verdict": "sound_with_notes",
     }
     record.update(overrides)
@@ -149,6 +155,49 @@ class VerdictTest(unittest.TestCase):
 
     def test_plain_sound_on_a_clean_record_is_accepted(self):
         self.assertEqual(OR.audit_claim(clean_record(verdict="sound")), [])
+
+
+class ArgonPeerReviewTest(unittest.TestCase):
+    """Pins from the Argon peer review of 2 December 2026."""
+
+    def test_cold_reader_by_the_claim_author_is_not_isolated(self):
+        codes = OR.audit_claim(clean_record(cold_reader_by="worker-a"))
+        self.assertIn(OR.COLD_READER_NOT_ISOLATED, codes)
+
+    def test_cold_reader_with_no_named_reader_is_not_isolated(self):
+        codes = OR.audit_claim(clean_record(cold_reader_by=""))
+        self.assertIn(OR.COLD_READER_NOT_ISOLATED, codes)
+
+    def test_cold_reader_by_another_worker_is_isolated(self):
+        codes = OR.audit_claim(clean_record(cold_reader_by="worker-c"))
+        self.assertNotIn(OR.COLD_READER_NOT_ISOLATED, codes)
+
+    def test_unpinned_dependency_is_flagged(self):
+        codes = OR.audit_claim(clean_record(
+            unpinned_dependencies=["the interpreter revision the reader opened"]))
+        self.assertIn(OR.UNPINNED_DEPENDENCY, codes)
+
+    def test_candidate_c_status_shape(self):
+        # The honest status record: verdict UNKNOWN, and the
+        # one unpinned field named. The lane flags the field.
+        codes = OR.audit_claim(clean_record(
+            statement="Candidate C stands at UNKNOWN.",
+            unpinned_dependencies=["the interpreter revision the reader opened"],
+            verdict="unknown"))
+        self.assertIn(OR.UNPINNED_DEPENDENCY, codes)
+        self.assertNotIn(OR.VERDICT_OVERSTATED, codes)
+
+    def test_relayed_argument_without_a_test_pin_is_flagged(self):
+        codes = OR.audit_claim(clean_record(relayed_argument=True, test_pinned=False))
+        self.assertIn(OR.UNPINNED_BY_TEST, codes)
+
+    def test_relayed_argument_with_a_test_pin_is_clean(self):
+        codes = OR.audit_claim(clean_record(relayed_argument=True, test_pinned=True))
+        self.assertNotIn(OR.UNPINNED_BY_TEST, codes)
+
+    def test_prior_work_without_named_sources_is_flagged(self):
+        codes = OR.audit_claim(clean_record(prior_work_sources=[]))
+        self.assertIn(OR.PRIOR_WORK_UNCHECKED, codes)
 
 
 class ReviewTest(unittest.TestCase):
