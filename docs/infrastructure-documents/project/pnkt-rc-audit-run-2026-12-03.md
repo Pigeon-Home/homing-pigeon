@@ -1,0 +1,31 @@
+# The pnKt premise: the R(c) relativization audit run record
+
+This is the run record of the twenty seventh run of the standing head of research cycle, 3 December 2026. The supposition stands at docs/infrastructure-documents/project/pnkt-rc-audit-supposition-2026-12-03.md, stated before the audit ran and revised by the first Argon review of this cycle before its push, as that record states. The audit itself stands at docs/infrastructure-documents/project/pnkt-rc-audit-2026-12-03.md, and its claim records at docs/infrastructure-documents/project/pnkt-rc-audit-claims-2026-12-03.json.
+
+## What was chosen and why
+
+The relativization audit of the companion statement R(c): whether the proof of Lemma 61 relativizes, and whether the Theorem 3 oracle world falsifies R(c) itself. This was the first open point of the cycle 26 record and the direction that record named first. The remaining open items sit outside Muse hand (the seat side relay bodies in batches 33, 37 and 41, the Candidate C interpreter revision in the independent reader custody) or continue as the version 3 closing waves. Money first: no spend this cycle; no GPU action; the only billed calls were the 2 Argon reviews on the existing billed Gemini route.
+
+## Argon
+
+Review 1, over the plan and the supposition draft, found no major flaw in the plan and three refinements, all adopted into the supposition before its push: the meta constraint, that if Lemma 61 and Claim 64 relativized at full strength then R(c) would have to fail in the Theorem 3 world by pure logic, since that world satisfies the relativized hypothesis trivially and falsifies item 2 relative to its oracle; the averaging correction to the falsification point, that only one intermediate pair need violate R(c), not every pair; and the two named seams for the Lemma 61 audit, the relativized Cook Levin step and the search to decision step. Review 2, over the finished piece, found no major flaw, graded the calibration of all four supposition points exact, and cleared the piece to push as it stands with no quick fixes; it named the reconciliation of the meta route and the direct route on the same constant question as the confirmation that the audit succeeded.
+
+## Findings, against the supposition
+
+Point 1 missed. The proof of Lemma 61 does not relativize as written: its tester asks NP questions that become NP questions relative to an oracle, which oracle access alone does not answer; its pseudorandom set is a standard model object resting on an unrelativized circuit lower bound; and its two AM intersect coAM steps are stated only in the standard model, the elimination corollary being relativizing in technique but not in statement. The paper discharges the same function in an oracle world through the rebuilt Lemma 71, assembled from explicitly relativized parts, which is the strongest internal evidence that the direct relativization is not available in the text. Whether a relativized Lemma 61 holds by another proof stands open.
+
+Point 2 landed on its open branch, with its geometry half held and its arithmetic half unsettled. The Theorem 3 world does produce unequal length prefix and next block pairs inside the R(c) window at all sufficiently large m, for every c greater than 1 at once, and the padded pair of Theorem 66 is irrelevant to R(c), as the audit record states. But the certified deficit is governed by the Corollary 72 constant d, exceeding m over twice d for the pair as Claim 73 states it and approaching m over d under the full iteration, against the allowance m over 4: the construction falsifies R(c) in that world if and only if d is less than 4, and the text bounds d nowhere, the constant being assembled from the Corollary 54 factor and the collapse simulation overhead. The meta constraint of Argon review 1 is answered by point 1: its antecedent fails as written, the sequence the oracle world actually supplies carries a per block cost of the block length over d rather than over 2, and the forcing argument lands exactly on the constant comparison and on nothing stronger. The inference that d is most likely too large for falsification is carried in the audit record as an inference, not a finding.
+
+Point 3 therefore stands open in its premise: whether any proof of R(c) must be non relativizing is not settled by this cycle, because its falsification half is open. What is established is the negative transfer sentence: the premise barrier does not move to R(c) by citation of Theorem 66, and the transfer stands or falls on the constant comparison.
+
+Point 4 held. No proof state changes: the premise files again at unknown with its one unpinned dependency, and R(c) keeps its cycle 26 filing with its barrier bearing sharpened to the constant comparison.
+
+## Cold reader, checker, tests
+
+The cold reader pass was done by a separate worker than the claim author, reading sections 6.1, 7 and 4.3, Corollary 52 and Lemma 117 of the arXiv rendering directly against the cycle 26 record and the cycle 22 anatomy record; its full findings stand in the goal workspace, graded established from text, supported inference, or open, and every graded item is carried in the audit record at its grade. The obstruction checker over the two new claim records returned UNPINNED_DEPENDENCY only, on the premise record, 1 of 2 records carrying obstructions; the audit record stands clean at sound with notes. Doc guard suites (figure slots, default divergences, link resolution, version rot) 986 passing.
+
+## Open next
+
+The formal implication from the premise to R(c), the second open point of the cycle 26 record, with the non relativizing property specification behind it; the constant question itself, whether the Corollary 72 constant can be bounded below 4 from the paper stated simulations, stands as a named sub question of that direction and not as a separate lane. The three missing relay bodies in batches 33, 37 and 41 sit on the seat side to supply; the Candidate C interpreter revision sits in the independent reader custody; version 3 closing waves toward the 95 percent lock stand 89,522 away at the cycle 8 recount. Candidate C untouched, as ordered.
+
+<!-- Agent-Stamp: 00000000-muse-7e57-d0c5-58316a922026 -->
