@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.25 - 2026-12-03
+
+- Land on main (since 4.0.38.24) -- 21 commits: the literature pass over all 17 relayed batch records closed in four supposition-first slices (obstruction checker 13 to 4, unchecked to 0), the weekly obstruction review sweep, the head of research cycle audit, the version 3 recount seventh snapshot, size and window validation remeasured with Argon consulted, a ComChat entry documenting the research cycle, an upstream pins refresh, DRU's own two doc edits (Delete docs/WAR, Update FUTURE.md), the build watch OAuth consent harness fix (Event wait instead of fixed sleep, background thread errors named in the failure, port reuse pinned on the consent server, two new tests, Argon peer reviewed before the push), and the build watch re-record of the core figures after that landing (runner/wire 9223 to 9230, zip 945997 to 946131, test_core and both regression guard suites green, 85 tests).
+- The version was computed by runner/ops/version4.py next 4.0.38.24 --fresh on a fresh uncached recount over head 78cd926d59e0eefbef107b2ef061dd527f763366 (log ~/workspace/ship-work/recount-403825.log), next = 4.0.38.25. DRU gave his plain-words go-ahead for this cut in voice on 3 Dec 2026 at 3:01 AM PST; claim 1796266135 continued by this lane, no second ship started.
+
 ## 4.0.38.24 - 2026-12-03
 
 - The P versus NP research system lands: the obstruction review protocol, checker and standing brief, the first obstruction review run, the Candidate C barrier pass, the Chaitin archive correction, the QED page honest label, and the version 3 closing plan.
