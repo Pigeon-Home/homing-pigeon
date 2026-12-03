@@ -268,6 +268,13 @@ class _ConsentServer(HTTPServer):
     the wait forever, and a failed read is dropped quietly
     instead of printing a handler traceback over the wizard."""
 
+    # Port reuse is a property of this class, stated here and not
+    # left to an inherited default: the setup wizard's retry binds
+    # the same port the moment a consent ends, and a base class
+    # change must not quietly drop reuse under it. Pinned by
+    # runner.tests.test_oauth.
+    allow_reuse_address = True
+
     def get_request(self):
         request, address = super().get_request()
         request.settimeout(_REQUEST_READ_TIMEOUT_SEC)

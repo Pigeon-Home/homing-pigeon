@@ -18,4 +18,12 @@ The BrowserConsentLoopTests class and the new tests beside it, run locally many 
 
 ## Conclusions
 
-To be filled in after the measurement runs.
+Measured locally on 2026-12-03, after the supposition above was committed and pushed on its own:
+
+1. Held. The BrowserConsentLoopTests class passes with the Event based harness, five runs in a row, and the full test_oauth module passes with it, 18 tests, OK. Nothing the class asserts about the consent loop itself changed. Argon peer reviewed the diff before the push and found no major flaw. Her one quick fix is in: the consent thread sets the Event as it ends, so a thread that dies before the open fails at once and named. With it the full module runs in about 2.5 seconds, against about 8 seconds for the first version of the harness, most of that gap the forced error test sitting out its own wait.
+2. Held. The new test_a_thread_error_before_the_open_is_named forces the consent server to raise before the browser opens, and the failure it produces names that error in the assertion message. The bare empty list shape is gone for this cause.
+3. Held. The new test_the_consent_server_reuses_the_address pins allow_reuse_address as True on _ConsentServer itself, and the production class now states the property in its own body.
+
+What this does not prove: the macOS runner failure itself has not been reproduced locally, so the root cause there stays Argon's diagnosis, a startup race or a port left unusable, and not a locally measured fact. What the change guarantees is narrower and honest. The wait no longer polls a list on a fixed rhythm, the port reuse the retry depends on is now a stated and pinned property of the production server, and the next time this class fails anywhere, the failure message carries the thread state and the thread's own error with it, so the cause will be in the log instead of lost.
+
+The Windows ladder failure from the same run was left alone on purpose. That climb already runs on the process CPU clock, and there is no seed to fix in it, so the conditional fixes in Argon's review do not apply to it concretely. It stands in the build watch log as flaky, with the code untouched.

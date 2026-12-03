@@ -223,9 +223,11 @@ class BrowserConsentLoopTests(unittest.TestCase):
     def _run_consent(self, port, wait_sec=None, read_timeout=None):
         box = {}
         opened = []
+        opened_event = threading.Event()
 
         def fake_open(url, **kwargs):
             opened.append(url)
+            opened_event.set()
             return True
 
         def fake_exchange(cfg, code, verifier, opener=None):
@@ -251,16 +253,32 @@ class BrowserConsentLoopTests(unittest.TestCase):
                 box["token"] = oauth.browser_consent(self.CFG)
             except SystemExit as e:
                 box["exit"] = str(e)
+            except Exception as e:
+                # Recorded, never swallowed: a bind failure or any
+                # other raise before the browser opens must reach
+                # the assertion below by name. On the macOS runners
+                # of 2026-12-02 and 2026-12-03 all five tests in
+                # this class failed as an empty opened list, with
+                # the real cause, whatever it was, lost this way.
+                box["error"] = repr(e)
             finally:
                 for p in patches:
                     p.stop()
+                # Wake the wait below at once when the thread
+                # ends without opening the browser, so an early
+                # error fails fast and named, not after the full
+                # wait. Argon's note on this fix, 2026-12-03.
+                opened_event.set()
 
         thread = threading.Thread(target=target, daemon=True)
         thread.start()
-        deadline = time.time() + 5
-        while not opened and time.time() < deadline:
-            thread.join(0.05)
-        self.assertTrue(opened, "the browser was never opened")
+        opened_event.wait(timeout=5)
+        self.assertTrue(
+            opened,
+            "the browser was never opened"
+            f" (thread alive: {thread.is_alive()},"
+            f" thread error: {box.get('error')},"
+            f" thread exit: {box.get('exit')})")
         state = urllib.parse.parse_qs(
             urllib.parse.urlparse(opened[0]).query)["state"][0]
         return thread, box, state
@@ -352,6 +370,26 @@ class BrowserConsentLoopTests(unittest.TestCase):
             self.assertEqual(box.get("exchanged_code"), "real-code")
         finally:
             stalled.close()
+
+    def test_the_consent_server_reuses_the_address(self):
+        # The wizard's retry binds the same port at once. Reuse
+        # is pinned on the class itself, so it cannot be lost by
+        # a change of base class above _ConsentServer.
+        self.assertTrue(oauth._ConsentServer.allow_reuse_address)
+
+    def test_a_thread_error_before_the_open_is_named(self):
+        # A consent thread that raises before opening the
+        # browser must fail the test with that error in the
+        # message. The bare empty list is the failure shape that
+        # hid the cause on the macOS runners of 2026-12-02 and
+        # 2026-12-03, five tests at a time, twice in a row.
+        port = self._free_port()
+        with mock.patch.object(
+                oauth, "_ConsentServer",
+                side_effect=OSError("bind blew up")):
+            with self.assertRaises(AssertionError) as cm:
+                self._run_consent(port)
+        self.assertIn("bind blew up", str(cm.exception))
 
 
 class LoadOauthSeamTest(unittest.TestCase):
