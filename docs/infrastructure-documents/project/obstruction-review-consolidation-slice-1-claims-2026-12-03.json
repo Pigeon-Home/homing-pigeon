@@ -1,0 +1,128 @@
+[
+  {
+    "statement": "The Horn chain of 3m + 1 clauses projects exactly onto R_m.",
+    "scope_checked": "Projection enumerated for m from 1 to 5, every visible assignment against every completion of the internal bits, in runner/tests/test_v4_the_projection.py; the chain shape is pinned for m from 1 to 6. The general statement rests on the argument printed in section 2 of the projection page.",
+    "touches_p_vs_np": true,
+    "barriers_considered": [
+      "relativization",
+      "natural_proofs",
+      "algebrization",
+      "finite_to_general",
+      "prior_work",
+      "definition_collision",
+      "finite_transfer"
+    ],
+    "barrier_notes": {
+      "relativization": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "natural_proofs": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "algebrization": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "finite_to_general": "The carrier across the seam is the argument printed in section 2 of docs/infrastructure-documents/proofs/v4-the-projection.md: for general m, every pair hit with z false forces all t_i, then all r_i, then z, a contradiction, and the canonical completion with t_i the disjunction of its pair and r_i the running conjunction satisfies every clause whenever the visible assignment lies in R_m. The argument is complete as printed, and the enumeration pins it at m from 1 to 5.",
+      "prior_work": "The neighbouring published work found by the search run for the general rows pass is the parity encoding literature, Emdin and coauthors, MFCS 2022, which treats a different function. No published result found states this row for R_m, the project relation; the row claims no novelty for the argument shape, which is a direct verification over the chain clauses.",
+      "definition_collision": "R_m is read in the projection page sense, the relation over the visible pair bits and z that the chain encodes. The chain is Horn: every clause carries at most one positive literal, a shape the tests pin for m from 1 to 6. Projection is existential projection over the internal bits t_i and r_i, not a statement about unit propagation, which is row 8 territory and is not claimed here.",
+      "finite_transfer": "No transfer from a finite instrument is claimed or used. The finite checks pin the small cases of the same statement, and the general form rests on the argument named in the finite to general note, not on the enumerations."
+    },
+    "transfers_from_finite": false,
+    "transfer_field": "",
+    "prior_work_checked": true,
+    "prior_work_sources": [
+      "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+      "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+      "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005",
+      "Emdin, Kulikov, Mihajlin and Slezkin, CNF Encodings of Parity, MFCS 2022, found by a literature search run for the general rows pass on 2 December 2026",
+      "Dowling and Gallier, Linear-time algorithms for testing the satisfiability of propositional Horn formulae, Journal of Logic Programming, 1984",
+      "Gwynne and Kullmann, On SAT representations of XOR constraints, 2013 and 2014, recorded at row 45 of the consolidation"
+    ],
+    "cold_reader_done": true,
+    "cold_reader_note": "The cold reader said R_m is not defined in the bare row, that projects exactly hides the existential elimination of the internal bits over the visible bits and z, and that the row states neither m at least 1 nor the width and Horn shape, so read alone it could be taken as test verified for all m when the general case is the section 2 argument. The record answers it: the definition note states the projection page reading, and the scope states the enumeration range and names the argument as the carrier.",
+    "claim_author": "Muse, head of research, consolidation lane slice 1, 3 December 2026",
+    "cold_reader_by": "an independent Muse worker spawned for this pass alone",
+    "unpinned_dependencies": [],
+    "relayed_argument": false,
+    "test_pinned": true,
+    "verdict": "sound_with_notes"
+  },
+  {
+    "statement": "Width three Horn encodings of R_m need at least max(0, m - 2) auxiliaries.",
+    "scope_checked": "Block construction rebuilt and projected for m from 1 to 7; solver search found no smaller encoding at m = 3 with 0 auxiliaries and at most 10 clauses, and none at m = 4 with 1 auxiliary and at most 10 clauses; zero auxiliary boundary enumerated for w = 3, 4, 5. The solver searches are recorded in the width review only and are not part of the committed tests. The general statement rests on the argument printed in section 1 of the fixed width page.",
+    "touches_p_vs_np": true,
+    "barriers_considered": [
+      "relativization",
+      "natural_proofs",
+      "algebrization",
+      "finite_to_general",
+      "prior_work",
+      "definition_collision",
+      "finite_transfer"
+    ],
+    "barrier_notes": {
+      "relativization": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "natural_proofs": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "algebrization": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "finite_to_general": "The carrier across the seam is the occurrence counting argument printed in section 1 of docs/infrastructure-documents/proofs/v4-projection-fixed-width.md: on one minimal forbidden pattern, a proof of z pruned to one productive rule per head carries q heads, at least m body occurrences of chosen pair bits and at least q - 1 auxiliary body occurrences against at most q(w - 1) body places, giving m at most (w - 2)q + 1 with q at most k + 1, so at w = 3, k is at least m - 2, for general m. The block construction attains max(0, m - 2). The hand derivation in the width review of 23 November 2026 rederived the least model step and the occurrence count. The clause capped solver searches are corroborating evidence at m = 3 and 4 only and carry nothing across the seam.",
+      "prior_work": "The search run for the general rows pass found no published statement of this Horn width law for R_m. The Horn facts the family rests on cite Dowling and Gallier 1984. The neighbouring encoding literature found, Emdin and coauthors on parity and the encoding complexity literature, treats different functions and different questions. The row is a project result about the project relation, framed as one.",
+      "definition_collision": "The row is the width three case of the row 5 law, read at w = 3 in the fixed width page sense: Horn clauses, width at most 3, auxiliaries the internal variables beyond the visible pair bits and z. The max(0, m - 2) form covers m = 1 and 2, where the bound is 0 and the chain of row 1 attains it with its own internal bits counted under the same definition the page states.",
+      "finite_transfer": "No transfer from a finite instrument is claimed or used. The finite checks pin the small cases of the same statement, and the general form rests on the argument named in the finite to general note, not on the enumerations."
+    },
+    "transfers_from_finite": false,
+    "transfer_field": "",
+    "prior_work_checked": true,
+    "prior_work_sources": [
+      "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+      "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+      "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005",
+      "Emdin, Kulikov, Mihajlin and Slezkin, CNF Encodings of Parity, MFCS 2022, found by a literature search run for the general rows pass on 2 December 2026",
+      "Dowling and Gallier, Linear-time algorithms for testing the satisfiability of propositional Horn formulae, Journal of Logic Programming, 1984",
+      "Gwynne and Kullmann, On SAT representations of XOR constraints, 2013 and 2014, recorded at row 45 of the consolidation"
+    ],
+    "cold_reader_done": true,
+    "cold_reader_note": "The cold reader said width three in the page means width at most 3, that the bare row omits the page definition of an encoding as a CNF over the visible variables with k existential auxiliaries projecting exactly onto R_m, that the max form folds the m = 1 and 2 zero cases, and that a stranger could misread the solver searches as the general proof. The record answers it: the definition note states the page reading, and the finite to general note names the counting argument as the carrier and the solver searches as corroboration at two points only.",
+    "claim_author": "Muse, head of research, consolidation lane slice 1, 3 December 2026",
+    "cold_reader_by": "an independent Muse worker spawned for this pass alone",
+    "unpinned_dependencies": [],
+    "relayed_argument": false,
+    "test_pinned": true,
+    "verdict": "sound_with_notes"
+  },
+  {
+    "statement": "At the width three Horn minimum, the minimum clause count is exactly 2m, and the attaining construction propagates.",
+    "scope_checked": "Construction counts read off the built clauses for m from 1 to 7; solver found no encoding at m = 3 with 1 auxiliary and at most 5 clauses; propagation compared with exact entailment on every partial visible assignment for m from 1 to 4, and at m = 5 on the deep assignments by reduction to the R_m table, the reduction cross checked at m = 4. The solver search is recorded in the width review only. The general statement rests on the argument printed in section 1 of the fixed width page.",
+    "touches_p_vs_np": true,
+    "barriers_considered": [
+      "relativization",
+      "natural_proofs",
+      "algebrization",
+      "finite_to_general",
+      "prior_work",
+      "definition_collision",
+      "finite_transfer"
+    ],
+    "barrier_notes": {
+      "relativization": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "natural_proofs": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "algebrization": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "finite_to_general": "The carrier across the seam is the argument printed in the second half of section 1 of docs/infrastructure-documents/proofs/v4-projection-fixed-width.md: at k = m - 2, width forces q = m - 1 in every proof, one proof per minimal pattern gives an injective tuple record, and the count 2^m at most r_z times the product of the per head rule counts, bounded by the arithmetic mean and geometric mean step, gives s at least 2m, with m = 1 and 2 settled directly. The block construction attains 2m clauses. Its propagation half is carried by the case split stated on the same page, modelled on the projection page with the first two pairs handled by their four rules; that case split is a stated sketch at the strength the page gives it, not an expanded proof of the clause count kind, and the record files the row at sound with notes on exactly that basis, with the finite pins at m from 1 to 4 in full and at m = 5 by reduction. The hand derivation in the width review checked the tuple injectivity and the arithmetic. The single solver point at m = 3 with at most 5 clauses is corroboration only. The propagation case split is graded sound with notes, not a partial verdict, because its case space is finite and explicitly enumerated in the carrier, even though the per case verification is written at sketch density and is leaned on by the pins at m up to 5.",
+      "prior_work": "The search run for the general rows pass found no published statement of this clause floor at the Horn minimum for R_m. The neighbouring literature found treats other functions and other minima. The row is a project result about the project relation, framed as one.",
+      "definition_collision": "At the width three Horn minimum means at k = max(0, m - 2) auxiliaries, the row 3 minimum; the 2m floor is a statement at that k and at no smaller count, where row 3 already excludes an encoding. Propagates is read in the visible sense the width tests check: unit propagation on the block construction matches exact entailment over the visible variables. That check is the width module own comparison against exact entailment; the consolidation phrase as in row 8 names a shared verification pattern, the comparison method row 8 also uses, and row 4 does not rest on row 8 as a lemma, so no dependency on row 8 is carried. The m = 5 propagation check runs by reduction to the R_m table rather than by completion enumeration, and the record states that limit here and in the scope.",
+      "finite_transfer": "No transfer from a finite instrument is claimed or used. The finite checks pin the small cases of the same statement, and the general form rests on the argument named in the finite to general note, not on the enumerations."
+    },
+    "transfers_from_finite": false,
+    "transfer_field": "",
+    "prior_work_checked": true,
+    "prior_work_sources": [
+      "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+      "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+      "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005",
+      "Emdin, Kulikov, Mihajlin and Slezkin, CNF Encodings of Parity, MFCS 2022, found by a literature search run for the general rows pass on 2 December 2026",
+      "Dowling and Gallier, Linear-time algorithms for testing the satisfiability of propositional Horn formulae, Journal of Logic Programming, 1984",
+      "Gwynne and Kullmann, On SAT representations of XOR constraints, 2013 and 2014, recorded at row 45 of the consolidation"
+    ],
+    "cold_reader_done": true,
+    "cold_reader_note": "The cold reader found this row the easiest of the three to misread: at the width three Horn minimum must be read as at the minimum auxiliary count, the 2m floor holds only at that k, and propagates means visible propagation completeness only, not full propagation completeness over the auxiliaries. The cold reader also found the propagation half thinner on the page than the clause count half: a stated case split, not an expanded proof, with its pins finite. The record answers it: the definition note states both readings, the finite to general note names the case split as the carrier for the propagation half at its stated strength, and the scope states the pin ranges and the m = 5 reduction. On the row 8 question the cold reader found no lemma dependence: the width tests verify the propagation on their own evidence, and the consolidation phrase names the comparison method, not an invocation of row 8.",
+    "claim_author": "Muse, head of research, consolidation lane slice 1, 3 December 2026",
+    "cold_reader_by": "an independent Muse worker spawned for this pass alone",
+    "unpinned_dependencies": [],
+    "relayed_argument": false,
+    "test_pinned": true,
+    "verdict": "sound_with_notes"
+  }
+]
