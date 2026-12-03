@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.27 - 2026-12-03
+
+- Land on main (since 4.0.38.26) -- 2 commits: the row 13 reproof run record (the assembled hierarchy statement reproved, row 6 attaining half closed as its corollary, checker 2 records clean), and the version 3 recount 2 supposition (stated before the measurement).
+- The version was computed by runner/ops/version4.py next 4.0.38.26 --fresh on a fresh uncached recount over head be1c19efcd5aa858ba0c814c2f82dceb36f20ebe (log ~/workspace/ship-work/recount-403827.log), next = 4.0.38.27. Claimed 1796302300 by the commit-opinion-followthrough ship lane from the 2026-12-03 04:44 PST commit-opinion run, no second ship started.
+
 ## 4.0.38.26 - 2026-12-03
 
 - Land on main (since 4.0.38.25) -- 4 commits: the row 6 reproof supposition (the exact capacity equivalence, stated before the measurement), the row 6 reproof first piece (the exact capacity equivalence reproved, checker 2 records clean, with its claim records and run record), the row 13 reproof supposition (the assembled hierarchy statement, stated before the measurement), and the row 13 reproof pins (general d group construction, recursive r_h refuter, leaf sum arithmetic, in runner/tests/test_v4_projection_hierarchy_reproof.py alongside the row 6 capacity reproof tests).
