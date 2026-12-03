@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.34 - 2026-12-03
+
+- Land on main (since 4.0.38.33) -- 1 commit: the pnKt directed implication and boundary graph supposition, stated before the record is filed (docs only, no runner code).
+- The version was computed by runner/ops/version4.py next 4.0.38.33 --fresh on a fresh uncached recount over head 3ffb135421f1cfe5adbaf5c634af9b1bcb7b78f8 (log ~/workspace/ship-work/recount-403834.log), next = 4.0.38.34. Claimed 1796336689 by the commit-opinion-followthrough ship lane from the 2026-12-03 14:21 PST commit-opinion run, no second ship started.
+
 ## 4.0.38.33 - 2026-12-03
 
 - Land on main (since 4.0.38.32) -- 5 commits: the pnKt anatomy slice 3 supposition and its landing (HMO construction read directly, no explicit pair, estimator route does not transfer verbatim, tester pinch named), the Clayton Anthropic logic bug study pointer incorporated, and the pnKt anatomy slice 4 supposition and its landing (comparative anatomy closed at the estimator level joint, checker unpinned dependency only).
