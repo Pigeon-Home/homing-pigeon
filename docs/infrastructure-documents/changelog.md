@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.31 - 2026-12-03
+
+- Land on main (since 4.0.38.30) -- 10 commits: the consolidation lane slices 6, 7 and 8 suppositions and filings (rows 22, 23 and 24; rows 25, 26 and 44; rows 45 and 46, the lane over the table closed), the QED placeholder closure supposition and its closure on its honest label (checker clean over the filed record), and the pnKt premise target supposition and its filing as a theory target at unknown (checker unpinned dependency only), with the research brief picture updated.
+- The version was computed by runner/ops/version4.py next 4.0.38.30 --fresh on a fresh uncached recount over head c8cfbfac3b96393a6ed3cb1834234620fb90b592 (log ~/workspace/ship-work/recount-403831.log), next = 4.0.38.31. Claimed 1796328260 by the commit-opinion-followthrough ship lane from the 2026-12-03 12:00 PST commit-opinion run, no second ship started.
+
 ## 4.0.38.30 - 2026-12-03
 
 - Land on main (since 4.0.38.29) -- 10 commits: the consolidation lane slice 2 run record (rows 7, 8 and 11 filed, checker 3 records clean), the build watch F13 timing supposition and its fix (timing grace, half a second to a second and a half), the consolidation lane slices 3, 4 and 5 suppositions and run records (rows 12, 14 and 15; rows 16, 17 and 18; rows 19, 20 and 21, each checker 3 records clean), and the ChatGPT proof week 2026-12-03 relay entry to ComChat.
