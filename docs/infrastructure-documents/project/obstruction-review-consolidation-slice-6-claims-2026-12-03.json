@@ -1,0 +1,119 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "No arithmetization is performed or asserted. The barrier does not reach this statement.",
+   "definition_collision": "Elimination optimum, brute force optimum and witness cost are all the one objective of section 5, the total violated weight, with the same formula, weights and objective for both lines. The row must not be quoted as a statement about discovering a decomposition, whose search cost the page charges separately, or about unweighted satisfiability beyond the weighted control named.",
+   "finite_to_general": "No seam is crossed in the record as scoped. The general exactness rests on the printed induction in section 5 of the examples page (separator recurrence, running intersection licensing the join, induction to the root, backtracked witness), which holds for any supplied valid tree decomposition of any width. The 800 instances are corroboration, not the proof, and they exercise width at most 1; row 23 provides the width 2 separator exercise.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used. The general statement rests on the printed induction, not on the 800 instances.",
+   "natural_proofs": "The claim is a control where the gap closes because the decomposition is supplied; it is not a circuit lower bound argument and has no largeness or constructivity property. The barrier does not reach this statement.",
+   "prior_work": "The method is standard exact elimination, named on the page as Dechter's bucket elimination in another dress. The constructions arrived by email on 23 November 2026 and stand relayed in ComChat; the page states none of them is a result of this project. No published statement of these exact instance counts was found, and none is needed.",
+   "relativization": "The claim concerns one explicit elimination procedure on supplied tree decompositions of weighted formulas. It asserts no separation of complexity classes. The barrier governs techniques for separating classes; it does not reach this statement. The guard it posts is against quoting this positive control as progress toward P versus NP, which the row does not claim."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, consolidation lane slice 6, 3 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 16 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader confirmed the printed induction in section 5 is a full recurrence with its correctness step stated, and recomputed the 800 instance total as exactly 53,272 scored assignments. Pin limits carried in this record: the random family reaches width at most 1 only; clause shapes are unary and parent child pairs only; weights are positive integers from the named set only; the witness is checked by scoring, never by uniqueness; the row bound is an upper bound, not an exact row count; the decomposition is supplied and checked, and the cost of discovering one is not part of this row. Two minor omissions in the consolidation row: its scope cell names neither the seed and family parameters nor the second weighted control; neither hides a dependence on which a number in the row rests.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+   "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+   "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "800 rooted tree instances from seed 20261123, 1 to 8 variables, bags of size at most 2 holding a variable and its parent, clauses unary or over a parent and child pair, weights from 1, 1, 2, 3, 7 and 1,000,005, 53,272 assignments scored by brute force; on every instance the optimum equals the brute force optimum, the reconstructed witness scores the optimum, and the enumerated rows are at most the sum of 2 to the bag size; plus the weighted (x) and (not x) control with weights 2 and 3 meeting at 2. Pinned in runner/tests/test_v4_the_examples.py, TreeDecompositionTest, 2 tests.",
+  "statement": "Tree decomposition elimination agrees with brute force on the optimum and on the reconstructed witness over the checked instances, and the elimination is exact on any supplied valid tree decomposition by the printed induction in section 5 of the examples page",
+  "test_pinned": true,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "No arithmetization is performed or asserted. The barrier does not reach this statement.",
+   "definition_collision": "Cost is the section 5 objective, total violated weight, here with every edge at weight 1 and two clauses per edge. A block is one edge's two clauses. A single clause deletion is a weaker perturbation than a whole edge deletion, since it leaves more constraints behind, so the test pinned clause level form, every proper subset satisfiable, strictly implies the row edge level form; the row wording is weaker than the pinned strength and must not be quoted as if edge level were the pinned strength.",
+   "finite_to_general": "No seam is crossed in the record as scoped. Each half is carried by a printed argument in section 6 of the examples page uniform in the length: alternation and the forced agreeing edge for parity, independent block minima for the stuck sum, the alternating path for deletions, and the section 5 elimination for the separator. The lengths 3 to 12 enumeration is the checked range, not the proof.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used. The general statement rests on the printed arguments, not on the checked lengths.",
+   "natural_proofs": "No circuit lower bound property is asserted. The barrier does not reach this statement.",
+   "prior_work": "The constructions arrived by email on 23 November 2026 and stand relayed in ComChat; the page states none of them is a result of this project. The parity argument is elementary; no published statement of these exact counts was found, and none is needed.",
+   "relativization": "The claim is a parity statement about one explicit cycle family, its per edge block bounds, and a width 2 separator recovery. It asserts no separation of complexity classes. The barrier does not reach this statement. The guard it posts is against quoting the control as progress toward P versus NP, which the row does not claim."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, consolidation lane slice 6, 3 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 16 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader confirmed each half is carried by a printed argument uniform in the length, and recomputed the single clause deletions over odd lengths 3, 5, 7, 9, 11 as exactly 70. Pin limits carried in this record: the subclaims have different checked subranges, parity and block sums and the separator at lengths 3 to 12, the deletion halves at odd lengths 3, 5, 7, 9, 11 only; lengths below 3 and above 12 rest on the analytic argument alone; the separator row bound is at most n bags and at most 8n rows in total, not an exact count; edge weights are all 1 with the same two clause shape per edge; the block sum half is checked with the per edge partition only. The separator half depends on the row 22 elimination, a checked dependency exercised inside OddCycleTest itself.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+   "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+   "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Cycle lengths 3 to 12 for the parity, block sum and separator halves: optimum equal to n mod 2 against brute force with the witness scoring it, per edge block sum exactly 0, and the width 2 path decomposition recovering the optimum with at most n bags and at most 8 enumerated rows per bag. Odd lengths 3, 5, 7, 9, 11 for the deletion halves: all 70 single clause deletions satisfiable, count pinned, and every single edge deletion satisfiable. Pinned in runner/tests/test_v4_the_examples.py, OddCycleTest, 5 tests.",
+  "statement": "On the odd cycle family at lengths 3 to 12, minimum cost is 0 at even lengths and 1 at odd lengths, per edge block sums stay at 0, and removing any one edge from an odd cycle leaves optimum 0, with the width 2 path decomposition closing the same gap",
+  "test_pinned": true,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "No arithmetization is performed or asserted. The barrier does not reach this statement.",
+   "definition_collision": "The summed lower bound is the sum over blocks of each block's own minimum violated weight under the section 5 objective. A merge replaces two or more blocks by their union under one common assignment. Monotonicity is movement or standing still of that bound only; it is not a contraction rate, not a bound on block or separator size, and not a bound on the work of choosing a merge, all of which the page names as separate quantities a merge based closer would have to report.",
+   "finite_to_general": "No seam is crossed in the record as scoped. The general statement is the printed two sentence proof in section 7: a merged block is minimized under one common assignment, so its minimum is at least the sum of the separate minima, and the single block bound is the optimum. The 200 random instances are corroboration, not the proof. The odd cycle flat profile follows from the same proof together with the row 23 proper subset argument; its intermediate values are not test pinned.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used. The general statement rests on the printed proof, not on the random instances.",
+   "natural_proofs": "No circuit lower bound property is asserted. The barrier does not reach this statement.",
+   "prior_work": "The constructions arrived by email on 23 November 2026 and stand relayed in ComChat; the page states none of them is a result of this project. The monotonicity fact is elementary; no published statement was found, and none is needed.",
+   "relativization": "The claim is an elementary statement about block minima of weighted clause costs. It asserts no separation of complexity classes. The barrier does not reach this statement. The guard it posts is against quoting monotonicity as a contraction rate or as progress toward P versus NP, which the page explicitly denies and the row does not claim."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, consolidation lane slice 6, 3 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 16 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader confirmed the printed two sentence proof is complete and uniform over all formulas, partitions and merge orders, and verified the intermediate odd cycle merge values computationally for sequential merges. Pin limits carried in this record: the random test pins one merge step only, a two block partition merged into one block; the random family is small, at most 6 variables, at most 12 clauses, clause width at most 3, weights from 1, 2 and 5 only; the odd cycle test pins the endpoints only, and no test asserts any intermediate merge value for any merge order. One wording defect is recorded against the consolidation row itself: its scope cell says the odd cycle bound stayed at 0 until the final merge closed it at 1, which reads as a checked profile over intermediate merges, while the test checks the two endpoints only; the sentence is true on its analytic ground, but as a scope cell it overstates the pin. The odd cycle profile analytic ground depends on the row 23 proper subset satisfiability, a checked dependency inside this same slice.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+   "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+   "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "200 random weighted instances from seed 20261124, 1 to 6 variables, 1 to 12 clauses of width at most 3, weights from 1, 2 and 5, each checked at one merge step from a random two block partition to the single block, before at most after at most the optimum with after equal to the optimum; and the odd cycles of lengths 5, 7 and 9 at the endpoints only, per edge bound 0 and single block bound 1. Pinned in runner/tests/test_v4_the_examples.py, BlockMergeTest, 2 tests.",
+  "statement": "Merging blocks never lowers the summed lower bound and never passes the optimum, for any weighted formula and any partition, by the printed proof in section 7 of the examples page",
+  "test_pinned": true,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ }
+]
