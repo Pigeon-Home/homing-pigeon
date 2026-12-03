@@ -1,0 +1,124 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The claim is a negative statement about one built finite object and one named assignment, verified by exhibiting the assignment and checking both halves on the built clauses. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+   "natural_proofs": "The claim is a negative statement about one built finite object and one named assignment, verified by exhibiting the assignment and checking both halves on the built clauses. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+   "relativization": "The claim is a negative statement about one built finite object and one named assignment, verified by exhibiting the assignment and checking both halves on the built clauses. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+   "definition_collision": "Visibly unit refutation complete is used in its standard restricted sense: unit refutation completeness tested on visible assignments only. The counterexample assignment assigns visible variables only, all of them, so it sits inside the restricted class it refutes. The named hit pattern is a_i = true, b_i = false for every pair; the consolidation claim cell wording, z false with every pair hit, must be read as that pattern. The encoding passed to the unit propagator and the encoding whose unsatisfiability is checked are the same built clauses in each test module.",
+   "finite_to_general": "No seam is crossed. Visible unit refutation completeness is a universal statement over visible assignments of this one grid, so one named assignment with no completion on which propagation derives nothing refutes it outright. No general argument and no sweep over assignments is needed, and none is claimed. The unsatisfiability half is pinned two ways on the built clauses: by a DPLL search over exactly the remaining selector and chain variables in the gluing module, and by the forced blocker plus chain enumeration structural argument in the round three module.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used. No seam is crossed. Visible unit refutation completeness is a universal statement over visible assignments of this one grid, so one named assignment with no completion on which propagation derives nothing refutes it outright. No general argument and no sweep over assignments is needed, and none is claimed. The unsatisfiability half is pinned two ways on the built clauses: by a DPLL search over exactly the remaining selector and chain variables in the gluing module, and by the forced blocker plus chain enumeration structural argument in the round three module.",
+   "prior_work": "The stall and unsatisfiability are project results about a project construction, framed as such. No published statement of this grid or its propagation failure was found in the searches run for the general rows pass."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, consolidation lane slice 4, 3 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 14 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader confirmed a single built assignment is logically sufficient: the stall half is analytic on paper in both reviews and reproduced on two independent builds, and the unsatisfiability half is pinned by DPLL in one carrier and by a piece by piece structural argument in the other. One defect was returned as a note: the consolidation claim cell does not specify which hit pattern, and the carriers pin exactly a_i = true, b_i = false throughout; the record scope states that pattern. The duplication across the two test modules is corroboration of one fact, not two, and the record does not count it twice. The dependency on row 15 is checked directly on the built clauses, not relayed.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+   "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+   "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005",
+   "Dowling and Gallier, Linear-time algorithms for testing the satisfiability of propositional Horn formulae, Journal of Logic Programming, 1984",
+   "Gwynne and Kullmann, On SAT representations of XOR constraints, 2013 and 2014, recorded at row 45 of the consolidation"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The 13 by 20 selector grid built at m = 256 (60 auxiliaries, 545 clauses, the grid of row 15), under the single visible assignment z = false and a_i = true, b_i = false for every i from 1 to 256: unit propagation on the built clauses derives no new literal and no conflict (the assigned set after propagation is the visible assignment itself), and the built formula under that same assignment is unsatisfiable. This one assignment is a complete counterexample to visible unit refutation completeness for this grid. No claim is made about any other assignment, any other m, or any other grid. Pinned in runner/tests/test_v4_projection_gluing.py and runner/tests/test_v4_projection_round3.py, on two independent builds of the grid.",
+  "statement": "The 13 by 20 grid is not even visibly unit refutation complete: under z false with every pair hit, unit propagation derives nothing while the encoding is unsatisfiable",
+  "test_pinned": true,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "The claim is a statement about one completely enumerated finite domain on one fully specified finite machine, verified by exhaustive execution of that domain. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+   "natural_proofs": "The claim is a statement about one completely enumerated finite domain on one fully specified finite machine, verified by exhaustive execution of that domain. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+   "relativization": "The claim is a statement about one completely enumerated finite domain on one fully specified finite machine, verified by exhaustive execution of that domain. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+   "definition_collision": "U0 is not universal: its programs are candidate assignments, one step per clause check, and its output is verified by the independent truth table verifier. PASS UP TO N means PASS at the stated maximum encoded length N = 20, not PASS simpliciter. A0(c, d) carries the program cap floor(c log2(n + 2)) bits and the step budget (n + 2)^d, as specified in runner/tools/finite_map.py.",
+   "finite_to_general": "No seam is crossed. The claim is its finite content: the finite map page prints a supposition before the run deriving the staircase cell by cell from the definitions, an argument over a finite fully enumerated domain whose every case the run then checks, and the run matched the supposition cell for cell. The carriers state at their head and in their closing that nothing here transfers to the real interpreter or to P versus NP, and that boundary is part of this record scope.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used. No seam is crossed. The claim is its finite content: the finite map page prints a supposition before the run deriving the staircase cell by cell from the definitions, an argument over a finite fully enumerated domain whose every case the run then checks, and the run matched the supposition cell for cell. The carriers state at their head and in their closing that nothing here transfers to the real interpreter or to P versus NP, and that boundary is part of this record scope.",
+   "prior_work": "Provenance: the finite map instrument was proposed in a relayed review, and that origin is recorded here. The relayed_argument flag stands false because the proof burden does not rest on the relay: every number in the row is project computed by the exhaustive finite domain check in runner/tests/test_finite_map.py. No published statement of this grid was found."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, consolidation lane slice 4, 3 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 14 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader recomputed the arithmetic cold (domain 1 + 26 + 325 + 2,600 = 2,952; satisfiable 2,952 minus 99 = 2,853; each PASS cell 12,945 runs and 21,669 steps) and confirmed the supposition matched cell for cell and every FAIL negative is re-enumerated in the tests. Two pin limits were returned as notes: inside test_finite_map.py the totals are not asserted as constants and its hash test is self consistency only, and the pin against the published hash constant lives in test_candidate_a_panel.py, which re-runs run_grid fresh; and each PASS cell is asserted by its formulas_checked count of 2,853 rather than a witness list. Both limits are stated in this record scope.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+   "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+   "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "For the machine U0, version U0-1.0, specified in runner/tools/finite_map.py, and for the candidate A0(c, d): over the complete domain of 2,952 CNF formulas over exactly 3 variables with at most 3 distinct clauses in canonical order (encoded length n = 2 + 6m, maximum N = 20), the grid over c in {0, 1, 2} and d in {0, 1, 2} at a per cell program budget of 10,000,000 is FAIL at (0, 0), (1, 0), (2, 0), (0, 1) and (0, 2), and PASS UP TO N at (1, 1), (2, 1), (1, 2) and (2, 2), each PASS cell having found a verified witness for every one of the 2,853 satisfiable formulas, with no UNKNOWN cells. Total cost 52,440 program runs and 87,331 steps. Record hash sha256 e7229e46925cb5c7d57a1e1367a6afeedb982f0d58ddb24d785f11cf30e714ad. Nothing is claimed about any other machine, any other domain, the real universal interpreter, or P versus NP. Pinned in runner/tests/test_finite_map.py, with the hash pin against the published constant in runner/tests/test_candidate_a_panel.py.",
+  "statement": "The finite map grid over c and d in {0, 1, 2} is the predicted staircase: FAIL at (0, 0), (1, 0), (2, 0), (0, 1), (0, 2) and PASS UP TO N at (1, 1), (2, 1), (1, 2), (2, 2), with no UNKNOWN cells",
+  "test_pinned": true,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "The claim is a statement about one repaired search procedure in one named module and about the invariance of one named grid record under that repair, verified by boundary controls and a fresh re-run matched by hash. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+   "natural_proofs": "The claim is a statement about one repaired search procedure in one named module and about the invariance of one named grid record under that repair, verified by boundary controls and a fresh re-run matched by hash. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+   "relativization": "The claim is a statement about one repaired search procedure in one named module and about the invariance of one named grid record under that repair, verified by boundary controls and a fresh re-run matched by hash. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+   "definition_collision": "FOUND means a verified witness stopped the search, EXHAUSTED means the whole permitted enumeration completed with no witness, and STOPPED means the allowance ran out mid enumeration. The three are distinct constants in the code. FAIL is reachable only through EXHAUSTED, and STOPPED surfaces as UNKNOWN at cell level, never as a counterexample.",
+   "finite_to_general": "No seam is crossed. The budget contract is pinned at the exact boundary allowances on both sides of each threshold (6 against 7 for FOUND against STOPPED, 510 against 511 for STOPPED against EXHAUSTED), and the unchanged claim rests on a chain stated in full: a prediction printed before the repaired code ran (no cell approached the 10,000,000 budget, the largest cell costing 12,945 programs), a fresh re-run of the default grid under the repaired code, and hash equality against the pre repair published record, which entails the same 9 states and the same totals because the canonical record includes every cell state, counterexample, programs run and steps.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used. No seam is crossed. The budget contract is pinned at the exact boundary allowances on both sides of each threshold (6 against 7 for FOUND against STOPPED, 510 against 511 for STOPPED against EXHAUSTED), and the unchanged claim rests on a chain stated in full: a prediction printed before the repaired code ran (no cell approached the 10,000,000 budget, the largest cell costing 12,945 programs), a fresh re-run of the default grid under the repaired code, and hash equality against the pre repair published record, which entails the same 9 states and the same totals because the canonical record includes every cell state, counterexample, programs run and steps.",
+   "prior_work": "The budget semantics are project code behaviour, framed as such. No published statement of this repair was found or is needed."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, consolidation lane slice 4, 3 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 14 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader confirmed the contract is pinned at both sides of every threshold and the unchanged claim rests on both a re-run and a hash comparison, chained. Three notes were returned and are carried in this record: the never output mutation failure is a reported one off run plus inspection of the strengthened test both directions assertion shape, not a suite pinned mutation test; the 42 test count is dated to the repair, the suite now standing at 93; and the unchanged sub claim is a regression claim about row 17 record, not independent evidence for the staircase, so the two rows are not double counted. Row 17 stands as a checked dependency of this record, resolved in this same slice.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+   "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+   "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "In the repaired code of runner/tools/finite_map.py: candidate_search takes a remaining program allowance, checks it before every program, and returns exactly one of FOUND, EXHAUSTED or STOPPED; only EXHAUSTED on a satisfiable formula may establish a FAIL cell, and STOPPED makes the cell UNKNOWN. Pinned on the named formulas at allowances 0, 1, 6, 7, 10, 510 and 511, where 6, 7, 510 and 511 are per search allowances and 0, 1 and 10 appear at both the per search and the per cell level. The strengthened U0 output test asserts both directions for every formula in the domain and every program of length at most 3. The default grid, re-run under the repaired code at the default per cell budget of 10,000,000, is unchanged from the pre repair published record: the same 9 cell states, the same totals of 52,440 program runs and 87,331 steps, and the same data hash sha256 e7229e46925cb5c7d57a1e1367a6afeedb982f0d58ddb24d785f11cf30e714ad, pinned against the published constant in runner/tests/test_candidate_a_panel.py. The suite count of 42 tests is the count at the repair landing on 23 November 2026; the suite now stands at 93 tests, with the grid record unchanged. Pinned in runner/tests/test_finite_map.py.",
+  "statement": "The finite map budget repair: the per cell program budget is a hard limit, with FOUND and EXHAUSTED and STOPPED as distinct search outcomes, and the default grid record is unchanged by the repair",
+  "test_pinned": true,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes",
+  "checked_dependencies": [
+   "row 17 of the proof status consolidation, filed in this same slice 4 set"
+  ]
+ }
+]
