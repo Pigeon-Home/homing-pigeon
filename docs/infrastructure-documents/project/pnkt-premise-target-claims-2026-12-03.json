@@ -1,0 +1,47 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one. Downstream it bites through the consequence chain: NP not contained in BPP is a separation of the kind the Aaronson and Wigderson work shows requires non algebrizing techniques, and the reductions in the chain are of the standard algebrizing shape, so a proof of the premise must supply non algebrizing content somewhere. Directly, its bite is unsettled on the project record: whether the Theorem 3 oracle extends to an algebraic oracle that also falsifies the premise is not answered in the record, and this record leaves it open.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, and symmetry fails for rKt and pKt in the Hu, Manor and Oliveira formulations, so no argument treating the measures as interchangeable can carry this premise. The exact boundary sits in the quantifier prefix of the conditional measure pnKt(y given x), whether the given string reaches the verifier, the generator or both, and over what the success probability is taken. The project record carries the inequality form and does not carry that verbatim prefix; the target statement states that limit plainly and names the verbatim extraction as part of the next step, and nothing in this record reconstructs the definition from memory.",
+   "finite_to_general": "No finite instrument result in the project bears on this premise and none is offered. The live seam is inside the paper itself: Theorem 1 proves the average case version only, and the step where its argument spends its averaging is the joint a worst case proof must replace or bypass. That replacement is named in the target statement as a distinct sub target, the average case to worst case bridge for pnKt symmetry.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used, and no finite content of this statement exists to pin.",
+   "natural_proofs": "The barrier does not bite the statement at this scope: the premise is a universal relation over string pairs, not a constructive and large property of Boolean truth tables, and it asserts no circuit lower bound directly. The caveat is recorded for method: a future proof technique establishing the inequality through a constructive combinatorial invariant on the truth tables the strings represent would have to be rechecked against Razborov and Rudich before it could be trusted.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, with Theorem 1 and Theorem 3 of the same paper as its proved neighbours. No novelty is claimed for the premise or for stating it as a target. Hu, Manor and Oliveira proved failure of symmetry for rKt and pKt in their stated formulations, which bounds what any argument for this premise may borrow from the neighbouring measures.",
+   "relativization": "This barrier bites directly and is the centre of the record. Theorem 3 of ECCC TR26-290 gives an oracle world where symmetry of information fails strongly for every measure considered, so the premise itself is false in that relativized world and no relativizing argument can prove it. Any proof must use a property of the standard unrelativized measure that breaks when an arbitrary oracle is supplied, and must be able to point at the step that fails in the oracle world."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 20, 3 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 20 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader graded the premise at unknown, upheld as the honest grade, and returned 14 findings against the target statement draft, 8 of substance and 6 of wording, all corrected in the filed record and named in the run record. The head finding: the draft named a single missing field while itself naming the verbatim quantifier prefix as a second, prior missing item; the filed record names the two fields in their order, the prefix extraction first and the proof or disproof behind it, and the filing is stated as unknown on that corrected naming. The remaining findings: the exact statement heading carrying its limit in the same breath; the length parameter n left as the paper parameter with its exact choice riding on the extraction; the section 3 algebrization requirement cut back to the check section 2 supports, with no duty to settle the algebraic oracle question; the downstream algebrization judgement stated under the Aaronson and Wigderson framework and not as a verified fact; the natural proofs caveat widened to any route manufacturing a constructive and large property; the relativization wording tightened to failure in the Theorem 3 oracle world; the witness and coins locus reframed as a question for the comparative anatomy, with the stated formulations qualification restored and other definitional differences not excluded; the Theorem 1 averaging step hedged as unlocated; the one sidedness of the premise stated; the slack requirement reframed as accounting without prescribing where it is spent; the filing assertion given its checkable paths; and the next step authority line naming the Argon exchange recorded in the run record.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 1 (average case symmetry), Theorem 2 (the conditional and its consequence chain) and Theorem 3 (the oracle world where symmetry fails), as verified in the project record, citation and Theorem 2 statement read verbatim",
+   "Hu, Manor and Oliveira, on the failure of symmetry of information for rKt and pKt in their stated formulations, as recorded in the project ComChat record of 23 November 2026",
+   "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+   "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+   "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005",
+   "section 3 item 4 of the standing research brief, docs/infrastructure-documents/proofs/p-versus-np-research-brief.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "No scope stands checked for the premise itself, and the premise stands in this record in inequality paraphrase: the verbatim quantifier prefix of the conditional measure and the exact length parameter are not carried in the project record and are named as the immediate missing field. The project record has verified the citation ECCC TR26-290 and the exact statement of Theorem 2 read verbatim, and the accuracy of the relay that reported it; Theorem 1 of the same paper proves an average case version only, and Theorem 3 gives an oracle world where the premise fails. The premise is a published open hypothesis, not a relayed seat argument, and this record files its status and its target shape only.",
+  "statement": "Worst case symmetry of information for pnKt: for all strings x and y, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus poly(log n), the first item of Theorem 2 of Goldberg and coauthors, ECCC TR26-290, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "the verbatim quantifier prefix of the conditional measure pnKt(y given x) and the exact length parameter n, to be extracted from ECCC TR26-290: the immediate missing field, without which the premise stands in inequality paraphrase only",
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field behind the first, which would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
