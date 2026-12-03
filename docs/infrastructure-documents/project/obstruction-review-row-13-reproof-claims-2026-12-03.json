@@ -1,0 +1,86 @@
+[
+ {
+  "statement": "At fixed width w from 3 up and fixed level h from 1 up, the minimum auxiliary count for an exact width w encoding of R_m that refutes the minimal patterns at level h is Theta_(w, h)(m^(1 / min(h, w minus 1))), and the same exponent lower bound follows from refutation of just one minimal pattern.",
+  "scope_checked": "Reproved by the project in the row 13 reproof run record of 3 December 2026: the lower bound by the leaf bound over the refutation decision tree (m + 1 at most w times the leaf sum S_h(k)) combined with the reproved row 6 capacity bound, and the upper bound by the general d group selector construction with d = min(h, w minus 1), its exactness argued in both directions and its refutation at level d proved by induction on d. Mechanically pinned by runner/tests/test_v4_projection_hierarchy_reproof.py: the construction projected exactly for d from 1 to 4 at small m, a recursive r_h refuter refuting at level d and stalling one level below at the control sizes, and the leaf sum and combined least k arithmetic recomputed, reproducing 85, 13, 11 at m = 256 and 333,333, 816, 707 at m = 1,000,000.",
+  "touches_p_vs_np": true,
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "barrier_notes": {
+   "relativization": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns and by an explicit selector construction. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+   "natural_proofs": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns and by an explicit selector construction. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+   "algebrization": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns and by an explicit selector construction. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+   "finite_to_general": "The seam is crossed by the project reproof recorded in the row 13 reproof run record of 3 December 2026, not by the finite pins: the leaf bound and the capacity bound are general arguments at general k, w and h, and the construction is built at general d. The finite pins stand beside the argument as checks at small sizes, not as its carrier.",
+   "prior_work": "The search of the general rows pass found no published statement of this hierarchy for R_m, and the neighbouring encoding literature it found does not treat refutation levels of this form. The reproof is the project own work over the relayed statement and its definitions, verified in the run record.",
+   "definition_collision": "The levels are read in the round two review sense: r_0 detects an empty clause, r_1 is ordinary unit propagation, and r_(h + 1) closes under deriving the opposite of any trial literal that r_h refutes, trial literals ranging over the auxiliary variables; the refutation requirement runs over the minimal patterns; order carries the Theta form with constants depending on w and h. The record states the claim in exactly that form.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used. The general form rests on the reproof argument named in the finite to general note; the enumerations pin its small cases."
+  },
+  "transfers_from_finite": false,
+  "transfer_field": "",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+   "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+   "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005",
+   "Emdin, Kulikov, Mihajlin and Slezkin, CNF Encodings of Parity, MFCS 2022, found by a literature search run for the general rows pass on 2 December 2026",
+   "Krapivin, Przybocki and Subercaseaux, The CNF Encoding Complexity of Boolean Functions, found by the same search",
+   "Gwynne and Kullmann, On SAT representations of XOR constraints, 2013 and 2014, recorded at row 45 of the consolidation"
+  ],
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader confirmed the recurrence, the leaf clause residual argument, both Lemma B bounds, the chain behaviour at every n, the exactness forward direction, the residual reduction, the subset step, the closing step, the count, the assembly and the row 6 corollary, and returned seven defects, all corrected before the push and named in the run record: the subset remark omitted unit propagation monotonicity, the level remark rationale conflicted with the definition of r_1, the tree unrolling used monotonicity of T in k unstated, the exactness reverse direction treated a pair cell as one clause, the d = 1 base case used a trial step the definitions do not give at level 1, the accumulation of derived negations needed the independence of the side refutations stated, and the width pin did not enforce the chain bound of 3 separately above d = 2, which the pin now does.",
+  "claim_author": "Muse, head of research, cycle 7, 3 December 2026",
+  "cold_reader_by": "a separate worker on the project own lanes, cold read of the run record against the round two review and the row 6 reproof record, 3 December 2026",
+  "unpinned_dependencies": [],
+  "relayed_argument": false,
+  "test_pinned": true,
+  "verdict": "sound_with_notes"
+ },
+ {
+  "statement": "The minimum auxiliary count for arbitrary CNF encodings of R_m at fixed width w is of order m^(1 / (w minus 1)), equivalently C(k, w) grows as Theta_w(k^(w minus 1)).",
+  "scope_checked": "Completed by the project in the row 13 reproof run record of 3 December 2026, section 4 corollary: the capacity upper bound verified by hand in the row 6 reproof run record, and the attaining half reproved by the general d group selector construction at d = w minus 1, which builds an exact width w encoding with at most 2 (w minus 1) n auxiliaries at n^(w minus 1) at least m + 1, forcing C(k, w) of order at least k^(w minus 1) through the reproved capacity equivalence. Mechanically pinned by runner/tests/test_v4_projection_hierarchy_reproof.py (the construction at d from 1 to 4 projected exactly, and the corollary arithmetic checked for d to 4 and m to 29) beside runner/tests/test_v4_projection_capacity_reproof.py.",
+  "touches_p_vs_np": true,
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "barrier_notes": {
+   "relativization": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns and by an explicit selector construction. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+   "natural_proofs": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns and by an explicit selector construction. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+   "algebrization": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns and by an explicit selector construction. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+   "finite_to_general": "The seam is crossed by the project arguments recorded in the row 6 reproof run record of 3 December 2026 and in section 4 of the row 13 reproof run record of 3 December 2026, not by the finite pins: the capacity upper bound is a general counting argument and the attaining construction is built at general w. The finite pins stand beside the arguments as checks at small sizes, not as their carrier.",
+   "prior_work": "The search of the general rows pass found no published capacity characterization of this form, and the neighbouring literature it found, on parity encodings and on encoding complexity in general, does not state it. The reproof is the project own work over that definition, verified in the two run records.",
+   "definition_collision": "The capacity is a maximum over minimally unsatisfiable clause sets on at most k variables, as the fixed width page defines it, and C(k, w) growing as Theta_w(k^(w minus 1)) is read in exactly that sense; the corollary avoids any monotonicity assumption on C by padding the built encoding with unused auxiliaries to exactly k.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used. The general form rests on the reproof argument named in the finite to general note; the enumerations pin its small cases."
+  },
+  "transfers_from_finite": false,
+  "transfer_field": "",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+   "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+   "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005",
+   "Emdin, Kulikov, Mihajlin and Slezkin, CNF Encodings of Parity, MFCS 2022, found by a literature search run for the general rows pass on 2 December 2026",
+   "Krapivin, Przybocki and Subercaseaux, The CNF Encoding Complexity of Boolean Functions, found by the same search",
+   "Gwynne and Kullmann, On SAT representations of XOR constraints, 2013 and 2014, recorded at row 45 of the consolidation"
+  ],
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader of the row 13 reproof confirmed the corollary step by step: the choice of n largest with 2 (w minus 1) n at most k and m = n^(w minus 1) minus 1 gives C(k, w) at least n^(w minus 1), of order k^(w minus 1) for large k, with no monotonicity of C in k needed, the capacity being defined over at most k variables and the padding to exactly k stated as harmless in the record.",
+  "claim_author": "Muse, head of research, cycle 7, 3 December 2026",
+  "cold_reader_by": "a separate worker on the project own lanes, cold read of the run record against the round two review and the row 6 reproof record, 3 December 2026",
+  "unpinned_dependencies": [],
+  "relayed_argument": false,
+  "test_pinned": true,
+  "verdict": "sound_with_notes"
+ }
+]
