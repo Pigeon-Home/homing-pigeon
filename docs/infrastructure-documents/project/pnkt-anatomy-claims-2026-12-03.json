@@ -1,0 +1,48 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one. Downstream it bites through the consequence chain: NP not contained in BPP is a separation of the kind the Aaronson and Wigderson work shows requires non algebrizing techniques, and the reductions in the chain are of the standard algebrizing shape, so a proof of the premise must supply non algebrizing content somewhere. Directly, its bite is unsettled on the project record: whether the Theorem 3 oracle extends to an algebraic oracle that also falsifies the premise is not answered in the record, and this record leaves it open.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, and symmetry fails for rKt and pKt in the Hu, Manor and Oliveira formulations, so no argument treating the measures as interchangeable can carry this premise. The boundary now stands mapped in the anatomy record of 3 December 2026, on the basis the Goldberg paper itself states (its abstract, its section 1.1.1 and its reference 36, with the project record of 23 November 2026; the Hu, Manor and Oliveira paper was not read line by line in cycle 22): the cryptographic asymmetry behind the neighbouring failures does not transfer, because a short conditional nKt description gives no procedure for finding the successful witness path, and the one place the transfer is forced is the Theorem 3 oracle world, where the hierarchy collapse decides the witness conditions. The exact boundary in the definition stands as extracted in cycle 21: the threshold on the probability over the public randomness r sits outside, and inside, for each fixed r, the minimum over programs and times is subject to a universal condition and an existential condition over the witness w; the success probability is taken over r only and there is no separate verifier.",
+   "finite_to_general": "No finite instrument result in the project bears on this premise and none is offered. The live seam is inside the paper itself: Theorem 1 proves the average case version only, and its averaging step now stands located in the extraction record of 3 December 2026, in two layers: the distributional bridge in the proof of Theorem 56 (section 5.1.2), where the joint term is carried from pK to pnKt through the coding theorem and Lemma 24 only on the sampled mass outside an exceptional set, and the structural fact that Theorem 55 is worst case with pK, not pnKt, on its joint and first terms. That bridge, replaced or bypassed pair by pair, is the average case to worst case bridge for pnKt symmetry, named as a distinct sub target.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used, and no finite content of this statement exists to pin.",
+   "natural_proofs": "The barrier does not bite the statement at this scope: the premise is a universal relation over string pairs, not a constructive and large property of Boolean truth tables, and it asserts no circuit lower bound directly. The caveat is recorded for method: a future proof technique establishing the inequality through a constructive combinatorial invariant on the truth tables the strings represent would have to be rechecked against Razborov and Rudich before it could be trusted.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, with Theorem 1 and Theorem 3 of the same paper as its proved neighbours. No novelty is claimed for the premise or for stating it as a target. Hu, Manor and Oliveira proved failure of symmetry for rKt and pKt in their stated formulations, which bounds what any argument for this premise may borrow from the neighbouring measures.",
+   "relativization": "This barrier bites directly and its mechanism now stands stated in the anatomy record of 3 December 2026, read from section 7 of the arXiv rendering (Theorem 66, Lemmas 67 to 71, Corollary 72, Claim 73): an oracle collapsing the polynomial hierarchy into deterministic polynomial time lets a hard string be found deterministically at exponential length, a pKt tester plus a pseudorandom generator fooling NP oracle circuits builds a sequence whose conditional pnKt costs sum linearly while its joint Kt cost stays below a times n, the Corollary 54 conversion carrying the tester bound to pnKt, and iteration gives a linear gap. Relative to that oracle the inner witness conditions of the conditional pnKt definition, for a fixed program, time and randomness draw, define a hierarchy predicate the collapse decides deterministically, at an overhead the construction absorbs; the stronger claim that the whole prefix is erased is not made. Any proof must use a property of the standard unrelativized measure that breaks in that world, and must be able to point at the step."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 22, 3 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 22 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader graded the premise at unknown, upheld as the honest grade, and returned 22 findings against the anatomy draft, all repaired or explicitly downgraded in the filed record and named in the run record: the Theorem 66 dual numbering basis and subset caveat stated, per move sourcing added, the Lemma 71 hard string identified as the Lemma 69 string at exponential length, the Claim 73 parameter m bound and its constant arithmetic derived with the Corollary 72 constant renamed d, the Lemma 70 tester randomness identified as the algorithm own draw with its separation stated and not rederived, the Corollary 54 conversion distinguished from the Corollary 72 definitional extension, the padding inequalities stated as the paper states them, the prefix erasure sentence cut back to one decidable quantifier layer, the distributional seam dismissal corrected, the hardness ingredients stated at assumption strength, the two production costs kept apart, and the Hu, Manor and Oliveira section downgraded to the Goldberg paper own statements with its modal strength, its nKt scope and its one way function attribution all corrected.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 1 (average case symmetry), Theorem 2 (the conditional and its consequence chain) and Theorem 3 (the oracle world where symmetry fails), as verified in the project record, citation and Theorem 2 statement read verbatim",
+   "Hu, Manor and Oliveira, on the failure of symmetry of information for rKt and pKt in their stated formulations, as recorded in the project ComChat record of 23 November 2026",
+   "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+   "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+   "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005",
+   "section 3 item 4 of the standing research brief, docs/infrastructure-documents/proofs/p-versus-np-research-brief.md",
+   "Goldberg and coauthors, arXiv 2610.20188 version 1, HTML rendering, sections 1.2, 3 (Definitions 18 and 22), 5.1 (Theorems 55 and 56, Lemma 24, Theorem 25) and 6.1 (Theorem 59), read for the extraction record of 3 December 2026 and cross referenced as ECCC TR26-290",
+   "Goldberg and coauthors, arXiv 2610.20188 version 1, HTML rendering, section 7 (Theorem 66, Lemmas 67 to 71, Corollary 72, Claim 73) and section 1.1.1 and the abstract, read for the anatomy record of 3 December 2026 and cross referenced as ECCC TR26-290"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The verbatim extraction stands checked as filed in cycle 21. This cycle adds, checked against section 7 of the same arXiv rendering, the Theorem 3 oracle mechanism (Lemmas 67 to 71, Corollary 72, Claim 73) and, on the Goldberg paper own statements only, the Hu, Manor and Oliveira boundary against the extracted prefix. The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project, and Theorem 1 of the same paper proves an average case version only, its averaging step located in cycle 21 and kept distinct from the Theorem 3 mechanism in the anatomy record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
