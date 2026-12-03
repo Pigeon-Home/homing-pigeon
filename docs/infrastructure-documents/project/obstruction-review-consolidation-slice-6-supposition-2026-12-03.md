@@ -1,0 +1,18 @@
+# Obstruction lane over the consolidation table, slice 6: supposition
+
+This supposition is stated before the claim records are filed and before the checker runs. It covers rows 22, 23 and 24 of the proof status consolidation of 24 November 2026, the sixth slice of the obstruction lane over the consolidation claim table itself, one claim record per row, continuing slices 1 to 5 over rows 1, 3, 4, 7, 8, 11, 12, 14, 15, 16, 17, 18, 19, 20 and 21. All three rows are verified by project tests in runner/tests/test_v4_the_examples.py.
+
+The supposition, in four points:
+
+1. Row 22, scoped in its statement to agreement with brute force on the checked instances, will pass at sound with notes: tree decomposition elimination agrees with brute force on the optimum and on the reconstructed witness over 800 rooted tree instances on a fixed seed family with 53,272 assignments scored, and the general correctness of the elimination is carried by the printed induction argument in section 5 of the examples page. It will pass at sound with obstruction only if the record reads the finite agreement as the proof of the general elimination theorem, with no analytic argument named.
+2. Row 23, scoped in its statement to cycle lengths 3 to 12, will pass at sound with notes: minimum cost is 0 at even lengths and 1 at odd lengths, per edge block sums stay at 0, and removing any one edge from an odd cycle leaves optimum 0, each half carried by a printed analytic argument uniform in the length, with the enumeration as its checked range. It will pass at sound with obstruction only if any half is read as resting on the lengths 3 to 12 enumeration alone.
+3. Row 24, stated as a general monotonicity claim, will pass at sound with notes: merging blocks never lowers the summed lower bound and never passes the optimum, carried by the printed two sentence proof in section 7 of the examples page, with 200 random weighted instances and the odd cycle endpoint profile as its checked cases. It will pass at sound with obstruction only if the record treats the random instances as the proof, or reads the scope cell phrase about the bound staying at 0 until the final merge as a test pinned fact about intermediate merges, which no test asserts.
+4. The checker will return no codes for records whose barrier pass, cold reader, prior work check and scope fields are complete, whatever verdict each row earns.
+
+The analytic proof rule of the earlier slices governs the verdicts: a printed analytic proof that survives the cold reader earns sound with notes, and finite evidence alone for a general statement earns an obstruction with the missing field named. A claim scoped exactly to its finite checked content earns sound with notes on its finite evidence.
+
+The Argon refinements, adopted before filing: row 22 decouples the scope of the printed induction, which holds for any supplied valid tree decomposition, from the scope of the random test family, which exercises width at most 1, with row 23 named as the width 2 separator exercise; row 23 names the implication direction on deletions, a single clause deletion being a weaker perturbation than a whole edge deletion, so the pinned clause level form strictly implies the row edge level form; row 24 partitions its justification in the record, general monotonicity carried by the printed proof, the endpoint values pinned by the tests, and the intermediate merges staying at 0 stated as analytic and unasserted by the test suite. The cold reader pass is by a separate worker.
+
+Money first: no spend this cycle, no GPU action. The only billed calls are the Argon reviews on the existing billed Gemini route.
+
+<!-- Agent-Stamp: 00000000-muse-7e57-d0c5-58316a922026 -->
