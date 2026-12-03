@@ -59,7 +59,12 @@ def _drive(lines, ask, cfg_extra=None, inf=INF, record=None,
         seen["watch"] = watch
         return "CTX"
 
-    with tempfile.TemporaryDirectory() as d:
+    # ignore_cleanup_errors: on Windows a background warm thread, a
+    # late closing handle, or the indexer can touch a file in the
+    # temp dir while rmtree unlinks it, failing cleanup with
+    # WinError 145 (build run 47217823093, shard 10). _drive tests
+    # CLI seams, not temp dir deletion semantics.
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         cfg = {"base_dir": d}
         if inf is not None:
             cfg["inference"] = dict(inf)
