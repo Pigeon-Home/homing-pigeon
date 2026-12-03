@@ -315,7 +315,7 @@
  {
   "barrier_notes": {
    "finite_to_general": "The order minimum is pinned at n = 4 and 5 only; the compilation route and the treewidth separation are general statements resting on relayed arguments.",
-   "prior_work": "No literature check stands on this batch record."
+   "prior_work": "Literature pass slice 4, 3 December 2026. Negative search, logged as run: searches on 2n minus 2 clauses for a propagation complete encoding of a path relation, on an optimal OBDD size of 2n minus 3 for a path relation over all variable orders, and on a propagation complete compilation route stated for a path relation returned no source stating those numbers or that route for this relation. The framework is classical: propagation completeness and unit refutation completeness stand in Bordeaux and coauthors 2012, Gwynne and Kullmann 2013, Babka and coauthors 2013, and Kucera and Savicky 2020; a general compilation route exists in composite form, Darwiche 2001 giving linear size DNNF compilation at bounded treewidth, with the knowledge compilation map of Darwiche and Marquis 2002 as the frame, and Kucera and Savicky 2022 and 2021 giving polynomial propagation complete encodings from smooth DNNF theories and from backdoor decomposable circuits, and no single source states that composite route for a path relation. The 2n scale numbers that do stand in the literature attach to the at most one constraint, in Kucera, Savicky and Vorel 2017 and its successors, a different relation, logged here as a confusion risk and not as support. Bryant 1986 makes the optimal over all orders phrasing well defined and states no 2n minus 3 size for a path. Two tier scope note, following slice 3: the check is complete for the statement as stated, and the body of the 2n minus 2 clause construction is missing from the relay body this record holds, so the construction internal mechanism cannot be compared against prior encodings until that body is supplied, which is the unpinned dependency this record already carries. Classification: classical framework and composite route, the exact numbers unfound. The verdict stays sound with obstruction in prose, and the unpinned dependency stands untouched by this pass."
   },
   "barriers_considered": [
    "finite_to_general",
@@ -324,9 +324,20 @@
   "claim_author": "ChatGPT relay seat",
   "cold_reader_by": "Muse lane D worker",
   "cold_reader_done": true,
-  "cold_reader_note": "A stranger opening the main memo finds the section headings of the path and graph results with the construction bodies missing, and would file the batch as a record obstruction until the bodies are supplied.",
-  "prior_work_checked": false,
-  "prior_work_sources": [],
+  "cold_reader_note": "A stranger opening the main memo finds the section headings of the path and graph results with the construction bodies missing, and would file the batch as a record obstruction until the bodies are supplied. Literature pass slice 4 cold reader pass, 3 December 2026: the unfound exact numbers stay unfound on the record, no classical source is read as stating them, and the cleared literature flag is not read as a verified bound.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Bordeaux, Janota, Marques-Silva and Marquis 2012, On Unit Refutation Complete Formulae with Existentially Quantified Variables, KR 2012",
+   "Gwynne and Kullmann 2013, Generalising and Unifying SLUR and Unit Refutation Completeness, SOFSEM 2013, LNCS, 220-232",
+   "Babka, Balyo, Cepek, Gursky, Kucera and Vlcek 2013, Complexity Issues Related to Propagation Completeness, Artificial Intelligence 203, 19-34",
+   "Kucera and Savicky 2020, Bounds on the Size of PC and URC Formulas, Journal of Artificial Intelligence Research 69, 1395-1420",
+   "Kucera and Savicky 2022, Propagation Complete Encodings of Smooth DNNF Theories, Constraints 27(3), 327-359",
+   "Kucera and Savicky 2021, Backdoor Decomposable Monotone Circuits and their Propagation Complete Encodings, AAAI 2021",
+   "Darwiche 2001, Decomposable Negation Normal Form, Journal of the ACM 48(4), 608-647",
+   "Darwiche and Marquis 2002, A Knowledge Compilation Map, Journal of Artificial Intelligence Research 17, 229-264",
+   "Bryant 1986, Graph-Based Algorithms for Boolean Function Manipulation, IEEE Transactions on Computers C-35(8), 677-691",
+   "Kucera, Savicky and Vorel 2017, A Lower Bound on CNF Encodings of the At-Most-One Constraint, SAT 2017, cited as contrast only"
+  ],
   "relayed_argument": true,
   "scope_checked": "The minimum OBDD size over all variable orders verified by exhaustive order search at n = 4 and 5 (2n - 3 against 2n - 1 for the natural order), and the flat clause counts verified against the path recurrence, in runner/tests/test_v4_relayed_batches.py. The body of the 2n - 2 clause construction is absent from the relay text as committed; only its headings stand in the record.",
   "statement": "The path relation has a width three fully propagation complete encoding with 2n - 2 clauses, an optimal OBDD size of 2n - 3 over all orders, and a general full PC compilation route from a tree decomposition.",
@@ -399,7 +410,7 @@
  {
   "barrier_notes": {
    "finite_to_general": "These are statistical procedure claims; what a test can pin is their arithmetic, and the martingale arguments themselves stay relayed.",
-   "prior_work": "No literature check stands on this batch record beyond the Ville inequality the relays invoke by name."
+   "prior_work": "Literature pass slice 4, 3 December 2026. Negative search, logged as run: searches on simultaneous zero hit and post hit bounds on a novelty probability for adaptive audit streams, and on an anytime valid confidence sequence for a paired fuzzer campaign contrast, returned no source stating either form. The ingredients are classical: the Ville inequality of 1939 for nonnegative supermartingales; confidence sequences from Darling and Robbins 1967; mixture martingales in Kaufmann and Koolen 2021; time uniform confidence sequences in Howard, Ramdas, McAuliffe and Sekhon 2021; the safe anytime valid inference frame in Ramdas, Grunwald, Vovk and Shafer 2023; and alpha spending in Lan and DeMets 1983. One attribution is corrected on this record: the pi squared over 6 constant in the pinned alpha spending identity is the normalising constant of an error budget split over epochs in inverse squares, the stitching device of the confidence sequence literature, and no source checked attributes a pi squared over 6 spending function to Lan and DeMets. The zero hit ingredient stands in the literature only as the fixed sample rule of three, Hanley and Lippman-Hand 1983, refined by Jovanovic and Levy 1997, with no adaptivity and no simultaneity. The fuzzer evaluation literature, Klees and coauthors 2018 as its standard, compares campaigns with fixed horizon tests and states no confidence sequence for a campaign contrast, though a paired contrast sequence is constructible in principle from the betting machinery of Waudby-Smith and Ramdas. The unseen species check Argon named also ran: Boehme 2018 applies species discovery estimation, the Good and Turing missing mass among it, to fuzzing, where the missing mass is an estimate of the probability that the next input finds something new, and that literature states point estimators under sampling assumptions, not simultaneous anytime valid bounds of the zero hit and post hit form. Classification: classical ingredients, the assembled audit and fuzzer forms unfound. The verdict stays sound with obstruction in prose: the bounds as stated are a project synthesis from classical ingredients, and their martingale arguments stay relayed."
   },
   "barriers_considered": [
    "finite_to_general",
@@ -408,9 +419,21 @@
   "claim_author": "ChatGPT relay seat",
   "cold_reader_by": "Muse lane D worker",
   "cold_reader_done": true,
-  "cold_reader_note": "A stranger would stress what the relays themselves stress: the bounds govern the audit distribution, and transfer to an adaptive fuzzer needs a domination or total variation hypothesis that coverage guided fuzzing is not known to satisfy.",
-  "prior_work_checked": false,
-  "prior_work_sources": [],
+  "cold_reader_note": "A stranger would stress what the relays themselves stress: the bounds govern the audit distribution, and transfer to an adaptive fuzzer needs a domination or total variation hypothesis that coverage guided fuzzing is not known to satisfy. Literature pass slice 4 cold reader pass, 3 December 2026: the assembled forms stay unfound on the record, the classical ingredients are not read as stating them, and the cleared literature flag is not read as a verified bound.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Ville 1939, Etude critique de la notion de collectif, Gauthier-Villars",
+   "Darling and Robbins 1967, Iterated logarithm inequalities, Proceedings of the National Academy of Sciences 57(5), 1188-1192",
+   "Darling and Robbins 1967, Confidence sequences for mean, variance, and median, Proceedings of the National Academy of Sciences 58(1), 66-68",
+   "Kaufmann and Koolen 2021, Mixture Martingales Revisited with Applications to Sequential Tests and Confidence Intervals, Journal of Machine Learning Research 22(246)",
+   "Howard, Ramdas, McAuliffe and Sekhon 2021, Time-uniform, nonparametric, nonasymptotic confidence sequences, Annals of Statistics 49(2), 1055-1080",
+   "Ramdas, Grunwald, Vovk and Shafer 2023, Game-theoretic statistics and safe anytime-valid inference, Statistical Science 38(4), 576-601",
+   "Lan and DeMets 1983, Discrete sequential boundaries for clinical trials, Biometrika 70(3), 659-663",
+   "Hanley and Lippman-Hand 1983, If nothing goes wrong, is everything all right, JAMA 249(13), 1743-1745, and Jovanovic and Levy 1997, A look at the rule of three, The American Statistician 51(2), 137-139",
+   "Klees, Ruef, Cooper, Wei and Hicks 2018, Evaluating Fuzz Testing, ACM CCS 2018, 2123-2138",
+   "Waudby-Smith and Ramdas 2024, Estimating means of bounded random variables by betting, Journal of the Royal Statistical Society B",
+   "Boehme 2018, STADS: Software Testing as Species Discovery, ACM Transactions on Software Engineering and Methodology, cited for the unseen species check"
+  ],
   "relayed_argument": true,
   "scope_checked": "The two numerical examples recomputed (about 0.002991 for the zero hit bound at alpha 0.05 and t 1000, about 0.00738 for the one hit bound at lambda log 2), the alpha spending identity verified numerically against pi squared over 6, the zero hit bound equivalence verified on a grid, and the mixture counterexample arithmetic verified, in runner/tests/test_v4_relayed_batches.py.",
   "statement": "Adaptive audit streams admit simultaneous zero hit and post hit bounds on the novelty probability, and paired fuzzer campaigns admit an anytime valid confidence sequence for the campaign level contrast.",
@@ -460,7 +483,7 @@
    "finite_to_general": "The identity is exact for the finite frontier as defined; it computes no value of the frontier for the real interpreter, and the pinned clouds are synthetic by construction.",
    "finite_transfer": "The obstruction of this batch: the exact form is a statement about the frontier of a frozen interpreter, and no field carries it to the real universal interpreter whose revision is unpinned, which is the same obstruction the first obstruction run recorded for Candidate C.",
    "natural_proofs": "No large class circuit lower bound is claimed; the parity cost is one explicit family.",
-   "prior_work": "No literature check stands on this batch record for the frontier form; the parity construction is presented in the relay as an elementary consequence of standard techniques.",
+   "prior_work": "Literature pass slice 4, 3 December 2026. The record splits in two, as Argon required before the search. The frontier half: negative search, logged as run, on a frontier identity of the form B of N equals the ceiling of D of N for description length frontiers under a fixed interpreter returned no source; the surrounding theory, Levin search and the Kt measure in Levin 1973 and its successors, gives optimality up to constants and states no exact integer ceiling identity, and the symbols in this configuration are project internal notation. Classification: internal definition level statement, no literature source found or needed, and this check touches neither its transfer obstruction nor the Candidate C verdict. The parity half: Tseitin 1968 supplies the local clause form each link uses, and Laitinen, Junttila and Niemela 2012 classify when propagation achieves completeness for parity constraint sets; the chained encoding X1 of Gwynne and Kullmann 2014 splits a single parity equation into ternary XOR links, is proved propagation complete there for a single equation, and as written introduces n minus 2 auxiliaries in n minus 1 links at 4 clauses per link, which is 4 times n minus 1 clauses in total; those counts are read off that construction and are not stated there as a cost theorem. Emdin and coauthors 2022 state the same folklore chain under a different counting convention, n minus 1 auxiliaries and 4n clauses, and prove clause optimality only in the 3n to 4n range, so the exact pair of numbers stands only under the counting convention this record now pins: an auxiliary is a chain variable strictly between the first input and the output link, and the output link is counted among the n minus 1 links. Classification: classical parity chain, propagation completeness sourced to Gwynne and Kullmann 2014, the claimed cost pair a construction count under the pinned convention, which is an upper bound count, and its exactness as an optimal cost rests on the relayed argument and not on this check. The verdict stays sound with obstruction, and the transfer and dependency obstructions stand untouched by this pass.",
    "relativization": "The identity is about one frozen interpreter and its witness costs; it is not an oracle separation and does not relativize or need to."
   },
   "barriers_considered": [
@@ -475,9 +498,15 @@
   "claim_author": "ChatGPT relay seat",
   "cold_reader_by": "Muse lane D worker",
   "cold_reader_done": true,
-  "cold_reader_note": "A stranger would say the identity is exact and empty at once: it relates two quantities neither of which has been measured for the real machine, and the relay itself says it is not a P versus NP proof.",
-  "prior_work_checked": false,
-  "prior_work_sources": [],
+  "cold_reader_note": "A stranger would say the identity is exact and empty at once: it relates two quantities neither of which has been measured for the real machine, and the relay itself says it is not a P versus NP proof. Literature pass slice 4 cold reader pass, 3 December 2026: the frontier half stays internal on the record, the parity counts stay construction counts under their pinned convention, and the cleared literature flag is not read as a verified bound and does not move Candidate C.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Tseitin 1968, On the complexity of derivation in propositional calculus, Studies in Constructive Mathematics and Mathematical Logic, Part II",
+   "Gwynne and Kullmann 2014, On SAT representations of XOR constraints, LATA 2014, LNCS 8370, 409-420",
+   "Emdin, Kulikov, Mihajlin and Slezkin 2022, CNF Encodings of Parity, MFCS 2022, LIPIcs 241, article 47, cited for its counting convention as contrast",
+   "Laitinen, Junttila and Niemela 2012, Classifying and Propagating Parity Constraints, CP 2012, LNCS 7514, 357-372",
+   "Levin 1973, Universal search problems, Problems of Information Transmission 9(3), 265-266, cited as background for the frontier half only"
+  ],
   "relayed_argument": true,
   "scope_checked": "The frontier identity and the bound h <= L <= 2h + 1 verified as exact integer and fraction arithmetic on seeded synthetic witness clouds with power of two runtimes; the parity chain construction rebuilt with n - 2 auxiliaries and 4(n - 1) clauses and verified fully propagation complete for n up to 4 and exactly projecting for n up to 5; the hub triangle inequality verified to reduce to k(k + 1) >= m for m up to 200, in runner/tests/test_v4_relayed_batches.py.",
   "statement": "The Candidate C frontier has the exact integer form B(N) = ceil(D(N)) under a frozen interpreter, and parity at width three has exact full PC auxiliary cost n - 2 with 4(n - 1) clauses.",
@@ -497,7 +526,7 @@
    "finite_to_general": "The whole point of the batch is that the bounded quantity does not transfer to the unbounded one; the calibration machine shows a plateau hiding a later halt, which the pinned mass steps exhibit concretely.",
    "finite_transfer": "The transfer field is stated by the batch itself as a refusal: exhaustion inside the stated model certifies the minimum inside that model only.",
    "natural_proofs": "No circuit lower bound is claimed; the relay itself calls the experiment a research lens and not a P versus NP proof.",
-   "prior_work": "No literature check stands on this batch record; the relay cites Downey, Hirschfeldt, Miller and Nies on relativizing Chaitin halting probability for the weighted sum bound.",
+   "prior_work": "Literature pass slice 4, 3 December 2026. Negative search, logged as run: searches on a bounded description experiment certifying a minimum program length inside a stated model and budget, and on the relay own four code calibration machine, returned no source stating the claim in its wording and no source naming that machine. The claim follows definitionally from the classical framework: with a finite generator set, a deterministic interpreter and a finite step limit, the search space is finite and exhaustion certifies the minimum inside the stated model, which is exactly why the time bounded measures are computable where the unbounded ones are not. The framework sources are Kolmogorov 1965 for the plain measure, Levin for the time bounded Kt measure, carried in Li and Vitanyi 2019 chapter 7, Chaitin 1975 for the halting probability, and Downey, Hirschfeldt, Miller and Nies 2005, the citation the relay invokes, verified at Journal of Mathematical Logic 5(2), 167-192, whose machine dependence result is the standing warning that any such certificate is relative to its stated machine. Classification: definitional consequence of a classical framework, not a named classical theorem, and sound only with its scope kept, since the unbounded minimum is uncomputable. The verdict stays sound with obstruction in prose.",
    "relativization": "The experiment is about one stated finite machine; no oracle claim is made."
   },
   "barriers_considered": [
@@ -512,9 +541,16 @@
   "claim_author": "ChatGPT relay seat",
   "cold_reader_by": "Muse lane D worker",
   "cold_reader_done": true,
-  "cold_reader_note": "A stranger would note the experiment is now actually run on the calibration machine, and that running it on production fuzz data would need the machine, code, and outcome definitions the relay lists.",
-  "prior_work_checked": false,
-  "prior_work_sources": [],
+  "cold_reader_note": "A stranger would note the experiment is now actually run on the calibration machine, and that running it on production fuzz data would need the machine, code, and outcome definitions the relay lists. Literature pass slice 4 cold reader pass, 3 December 2026: the claim stays a definitional consequence on the record, no source is read as stating it, and the cleared literature flag is not read as a verified result beyond its stated model.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Kolmogorov 1965, Three approaches to the quantitative definition of information, Problems of Information Transmission 1(1), 1-7",
+   "Chaitin 1975, A Theory of Program Size Formally Identical to Information Theory, Journal of the ACM 22(3), 329-340",
+   "Levin 1973, Universal search problems, Problems of Information Transmission 9(3), 265-266",
+   "Levin 1984, Randomness conservation inequalities, Information and Control 61, 15-37",
+   "Li and Vitanyi 2019, An Introduction to Kolmogorov Complexity and Its Applications, fourth edition, Springer, chapter 7, carrying the time bounded measures",
+   "Downey, Hirschfeldt, Miller and Nies 2005, Relativizing Chaitin's Halting Probability, Journal of Mathematical Logic 5(2), 167-192"
+  ],
   "relayed_argument": true,
   "scope_checked": "The experiment run as proposed on the relay own four code calibration machine: prefix freeness and Kraft sum 1 verified, halted mass verified at 1/4, 3/8, and 7/8 at the stated steps, the bounded minimum description of A verified at 2 for step limits 1 to 7 and 1 from step 8, the Levin cost of A verified at exactly 3, and the trace multiplicity formula verified over all 65,536 four input sequences, in runner/tests/test_v4_relayed_batches.py.",
   "statement": "A bounded description experiment, with a finite generator set, a deterministic interpreter, a step limit, and a fixed corpus encoding, can certify the minimum program length inside that stated model and budget.",
