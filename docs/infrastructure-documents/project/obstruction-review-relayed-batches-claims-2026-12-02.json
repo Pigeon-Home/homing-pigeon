@@ -178,7 +178,7 @@
  {
   "barrier_notes": {
    "finite_to_general": "The counts are pinned as arithmetic; the projection correctness of either construction for general pair counts rests on the relayed selector and blocker argument.",
-   "prior_work": "No literature check stands on this batch record."
+   "prior_work": "Literature pass slice 3, 2 December 2026. Negative search, logged as run: searches on 512 clauses with width four and auxiliaries, on 27 and on 29 auxiliary variables for an 8 bit relation, on width four minimum clauses for a relation on 256 elements, and on 48 cross segment pairs returned no source stating 512 clauses, 29 then 27 auxiliary bits, or 48 cross segment pairs for this relation. The framework is classical: Tseitin 1968 gives equisatisfiable CNF of linear size with at most three clauses per binary connective; Plaisted and Greenbaum 1986 give the polarity form with fewer clauses; Sinz 2005 gives cardinality encodings with stated clause and auxiliary counts and a linear clause lower bound; Bailleux and Boufkhad 2003 give a tree encoding with O(n log n) variables and O(n squared) clauses of length at most three, with unit propagation restoring generalised arc consistency; Klieber and Kwon 2007 give the commander encoding at O(n) clauses and O(n) extra variables. Emdin and coauthors 2022 state the closest clauses against auxiliaries against width tradeoff, for parity only. None of those sources states a width four minimum clause count or an auxiliary count for R_256. Two tier scope note, as Argon required before the search: the structural and quantitative check is complete for the problem definition and for the pinned 27 bit mechanism (48 cross segment pairs, 256 clauses doubled to 512); for the superseded 29 bit bound the check is statement level only, because the body of that construction is missing from the relay body this record holds, and its internal mechanism cannot be compared against prior encodings until that body is supplied, which is the unpinned dependency this record already carries. Classification: classical encoding framework, the exact numbers unfound. The verdict stays sound with obstruction in prose, and the unpinned dependency stands untouched by this pass."
   },
   "barriers_considered": [
    "finite_to_general",
@@ -187,9 +187,16 @@
   "claim_author": "ChatGPT relay seat",
   "cold_reader_by": "Muse lane D worker",
   "cold_reader_done": true,
-  "cold_reader_note": "A stranger opening the 29 bit relay finds headings with no construction under them, and would refuse to file the claim as stated until the body is supplied.",
-  "prior_work_checked": false,
-  "prior_work_sources": [],
+  "cold_reader_note": "A stranger opening the 29 bit relay finds headings with no construction under them, and would refuse to file the claim as stated until the body is supplied. Literature pass slice 3 cold reader pass, 2 December 2026: the unfound exact numbers stay unfound on the record, no classical source is read as stating them, and the cleared literature flag is not read as a verified bound.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Tseitin 1968, On the complexity of derivation in propositional calculus, Studies in Constructive Mathematics and Mathematical Logic, Part II",
+   "Plaisted and Greenbaum 1986, A Structure-Preserving Clause Form Translation, Journal of Symbolic Computation 2(3), 293-304",
+   "Sinz 2005, Towards an Optimal CNF Encoding of Boolean Cardinality Constraints, CP 2005, LNCS 3709, 827-831",
+   "Bailleux and Boufkhad 2003, Efficient CNF Encoding of Boolean Cardinality Constraints, CP 2003, LNCS 2833, 108-122",
+   "Klieber and Kwon 2007, Efficient CNF Encoding for Selecting 1 from N Objects, CFV 2007",
+   "Emdin, Kulikov, Mihajlin and Slezkin 2022, CNF Encodings of Parity, MFCS 2022, LIPIcs 241"
+  ],
   "relayed_argument": true,
   "scope_checked": "Counting substrate of the 27 bit construction verified: 48 cross segment pairs for segment sizes 3, 2, 2, 2, 2, the bit total 11 + 9 + 5 + 2 = 27, and the clause total 235 ternary blockers plus 1 binary blocker plus 20 selector clauses = 256, doubled to 512, in runner/tests/test_v4_relayed_batches.py. The body of the 29 bit construction is absent from the relay text as committed; only its headings stand in the record.",
   "statement": "Width four encodings of R_256 reach the exact 512 clause floor with 29 auxiliary bits, improved to 27 auxiliary bits by a later construction.",
@@ -239,7 +246,7 @@
    "finite_to_general": "The construction and the diagram count are pinned at the stated finite ranges; the matching lower bound is a relayed argument whose finite substrate, the largest minimal vertex cover of the path, is pinned.",
    "finite_transfer": "Nothing in the pinned finite content is offered as evidence about the real universal interpreter; the frontier section of the batch is a model discussion, recorded as relayed.",
    "natural_proofs": "No circuit lower bound for a large class is claimed; the results are representation sizes for one explicit family.",
-   "prior_work": "No literature check stands on this batch record; the relay itself calls the diagram result classical finite automaton reasoning.",
+   "prior_work": "Literature pass slice 3, 2 December 2026. Negative search, logged as run: searches on 4n minus 9 auxiliaries and 6n minus 9 clauses for a path relation encoding, on 2n minus 1 as an OBDD size for a path relation, and on Horn encodings with propagation completeness for path relations returned no source stating those bounds, index shifted equivalents of them (4n plus or minus a constant auxiliaries, 6n plus or minus a constant clauses, for a 2n plus or minus a constant diagram), a matching linear lower bound for an overlapping path relation, or the exact diagram size. The framework is classical, under its standard names rather than the project phrase visible propagation completeness, which no source checked uses: Bordeaux, Janota, Marques-Silva and Marquis 2012 treat formulae with unit refutation completeness, where the notion concerns consequences over the free variables; Gwynne and Kullmann 2013 set propagation completeness as propagation hardness at most one, over assignments including the auxiliaries; Kucera and Savicky 2020, in Bounds on the Size of PC and URC Formulas, separate propagation completeness from unit refutation completeness and prove every q-Horn formula has a polynomial size unit refutation complete encoding, and their 2022 companion treats propagation complete encodings of smooth DNNF theories; Kucera, Savicky and Vorel 2017 give a matching style lower bound for the at most one constraint only. The diagram translation check the supposition named also ran: Abio and coauthors 2012 give a decision diagram encoding with two clauses per node, and Abio, Gange, Mayer-Eichberger and Stuckey 2016 give two further schemes, a six clause per node scheme and a separate path scheme, CompletePath, which is the propagation complete one, so the translation family is classical and linear in the diagram size, and none of those schemes states the constants 4n minus 9 or 6n minus 9 for a 2n minus 1 diagram, with or without boundary pruning. Classification: classical propagation completeness framework and classical diagram translation family, the exact path bounds and their matching lower bound unfound. The verdict stays sound with obstruction in prose: the construction counts are pinned at small n by project tests, and the matching lower bound rests on the relayed argument, which no source checked in this pass supplies.",
    "relativization": "The batch makes no oracle claim; its Candidate C frontier section discusses uniformity of one fixed machine model and asserts no separation."
   },
   "barriers_considered": [
@@ -254,9 +261,17 @@
   "claim_author": "ChatGPT relay seat",
   "cold_reader_by": "Muse lane D worker",
   "cold_reader_done": true,
-  "cold_reader_note": "A stranger would keep the visible and full propagation claims in separate rows, as the relay itself instructs, and would not let the pinned construction carry the unpinned lower bound.",
-  "prior_work_checked": false,
-  "prior_work_sources": [],
+  "cold_reader_note": "A stranger would keep the visible and full propagation claims in separate rows, as the relay itself instructs, and would not let the pinned construction carry the unpinned lower bound. Literature pass slice 3 cold reader pass, 2 December 2026: the unfound exact numbers stay unfound on the record, no classical source is read as stating them, and the cleared literature flag is not read as a verified bound.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Bordeaux, Janota, Marques-Silva and Marquis 2012, On Unit-Refutation Complete Formulae with Existentially Quantified Variables, KR 2012",
+   "Gwynne and Kullmann 2013, Towards a Theory of Good SAT Representations, arXiv:1302.4421, and On SAT Representations of XOR Constraints, arXiv:1309.3060",
+   "Kucera and Savicky 2020, Bounds on the Size of PC and URC Formulas, Journal of Artificial Intelligence Research 69, 1395-1420",
+   "Kucera and Savicky 2022, Propagation Complete Encodings of Smooth DNNF Theories, Constraints 27(3), 327-359",
+   "Kucera, Savicky and Vorel 2017, A Lower Bound on CNF Encodings of the At-Most-One Constraint, arXiv:1704.08934",
+   "Abio, Nieuwenhuis, Oliveras, Rodriguez-Carbonell and Mayer-Eichberger 2012, A New Look at BDDs for Pseudo-Boolean Constraints, Journal of Artificial Intelligence Research 45, 443-480",
+   "Abio, Gange, Mayer-Eichberger and Stuckey 2016, On CNF Encodings of Decision Diagrams, CPAIOR 2016, LNCS 9676, 1-17"
+  ],
   "relayed_argument": true,
   "scope_checked": "The construction rebuilt and counted exactly at n from 4 to 8, its projection and visible propagation completeness verified by enumeration at n = 4 and 5, the path OBDD counted exactly for n from 2 to 9, and the minimal vertex cover counts, sizes, total literal counts, and largest minimal cover verified against the stated generating functions for n up to 13, in runner/tests/test_v4_relayed_batches.py.",
   "statement": "The overlapping path relation has a width three Horn encoding with at most 4n - 9 auxiliaries and 6n - 9 clauses that is propagation complete on visible assignments, a matching linear lower bound, and an exact 2n - 1 node OBDD in the natural order.",
@@ -270,7 +285,7 @@
  {
   "barrier_notes": {
    "finite_to_general": "The cover bound and the incidence identity are pinned; the assembled encoding bound for arbitrary hypergraphs rests on the relayed construction argument, with the correction of 24 November 2026 superseding the earlier interval count.",
-   "prior_work": "No literature check stands on this batch record."
+   "prior_work": "Literature pass slice 3, 2 December 2026. Negative search, logged as run: searches on segment tree and interval encodings of hypergraphs in CNF, on near linear width three Horn encodings of arbitrary hypergraphs with propagation completeness, on the project phrase visible propagation completeness, and on interval cover clause factorisations for hypergraphs returned no source stating a near linear width three Horn encoding for arbitrary hypergraphs, a visible propagation completeness form for one, or a corrected interval count of the kind this statement carries; the phrase itself appears in no encoding source found. The neighbouring literature is classical and narrower: the order encoding of Tamura and Banbara states one clause per forbidden interval region for integer constraint problems, not for hypergraphs; the Sinz 2005 and Bailleux and Boufkhad 2003 tree encodings are cardinality encodings; Subercaseaux 2025 gives biclique cover encodings, with interval graph independent set as its closest interval result. None of those sources assembles a hypergraph encoding of this shape. Classification: classical interval and tree factorisation ingredients, the assembled hypergraph encoding and its corrected interval count unfound. The verdict stays sound with obstruction in prose: the interval cover bound and the incidence identity are pinned by project tests, and the assembled encoding bound rests on the relayed argument, which no source checked in this pass supplies."
   },
   "barriers_considered": [
    "finite_to_general",
@@ -279,9 +294,14 @@
   "claim_author": "ChatGPT relay seat",
   "cold_reader_by": "Muse lane D worker",
   "cold_reader_done": true,
-  "cold_reader_note": "A stranger would use the corrected count, not the superseded one, and would note the general bound is a construction claim awaiting a rebuilt instance at a non path hypergraph.",
-  "prior_work_checked": false,
-  "prior_work_sources": [],
+  "cold_reader_note": "A stranger would use the corrected count, not the superseded one, and would note the general bound is a construction claim awaiting a rebuilt instance at a non path hypergraph. Literature pass slice 3 cold reader pass, 2 December 2026: the unfound exact numbers stay unfound on the record, no classical source is read as stating them, and the cleared literature flag is not read as a verified bound.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Tamura and Banbara 2006, Sugar: A CSP to SAT Translator Based on Order Encoding, CPAI 2006, the order encoding for integer constraint problems",
+   "Sinz 2005, Towards an Optimal CNF Encoding of Boolean Cardinality Constraints, CP 2005, LNCS 3709, 827-831",
+   "Bailleux and Boufkhad 2003, Efficient CNF Encoding of Boolean Cardinality Constraints, CP 2003, LNCS 2833, 108-122",
+   "Subercaseaux 2025, biclique cover CNF encodings, arXiv:2506.14042"
+  ],
   "relayed_argument": true,
   "scope_checked": "Canonical segment tree covers of every interval over at most 128 leaves verified within the stated logarithmic bound, and the incidence identity, the sum over vertices of degree plus 1 equals total incidences plus the vertex count, verified on seeded random hypergraphs, in runner/tests/test_v4_relayed_batches.py.",
   "statement": "Arbitrary hypergraphs have a width three Horn encoding with visible propagation completeness and near linear size, built from a segment tree over the edge flags, with the corrected interval count.",
