@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.36 - 2026-12-03
+
+- Land on main (since 4.0.38.35) -- 3 commits: build watch ladder CPU hardening fix, pnKt R(c) relativization audit supposition, and the pnKt R(c) relativization audit landed (Lemma 61 does not relativize as written).
+- The version was computed by runner/ops/version4.py next 4.0.38.35 --fresh on a fresh uncached recount over head 2fd0c831cb40cb236f0b6d1124da9c187d850a19 (log ~/workspace/ship-work/recount-403836.log), next = 4.0.38.36. Claimed 1796340749 by the commit-opinion-followthrough ship lane from the 2026-12-03 15:25 PST commit-opinion run, no second ship started.
+
 ## 4.0.38.35 - 2026-12-03
 
 - Land on main (since 4.0.38.34) -- 1 commit: the pnKt section 6.1 inspection supposition, Claim 64 companion statement, stated before the record is filed (docs only, no runner code).
