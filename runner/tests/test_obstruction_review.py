@@ -11,7 +11,9 @@ a finite control read toward a real machine, a true lemma
 framed as new, a relayed argument quoted as verified, and a
 plain sound verdict filed over an open obstruction.
 """
+import json
 import unittest
+from pathlib import Path
 
 from runner.tools import obstruction_review as OR
 
@@ -219,6 +221,83 @@ class ReviewTest(unittest.TestCase):
         codes = OR.audit_claim(record)
         for code in (OR.NO_SCOPE, OR.PRIOR_WORK_UNCHECKED, OR.COLD_READER_MISSING):
             self.assertIn(code, codes)
+
+
+class CandidateCBarrierPassTest(unittest.TestCase):
+    """Pins from the Candidate C barrier pass of 2 December 2026.
+
+    The claim records filed for the completed barrier pass stand
+    in docs/infrastructure-documents/project/
+    candidate-c-barrier-pass-claims-2026-12-02.json, and the pass
+    itself stands in candidate-c-barrier-pass-2026-12-02.md in
+    the same drawer. The supposition for the pass was committed
+    before the checker ran over these records, and it predicted
+    the outcomes pinned here exactly.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        path = (
+            Path(__file__).resolve().parents[2]
+            / "docs"
+            / "infrastructure-documents"
+            / "project"
+            / "candidate-c-barrier-pass-claims-2026-12-02.json"
+        )
+        cls.records = json.loads(path.read_text(encoding="utf-8"))
+        cls.by_statement = {r["statement"]: r for r in cls.records}
+
+    def test_the_pass_files_three_records(self):
+        self.assertEqual(len(self.records), 3)
+
+    def test_verdict_claim_keeps_only_the_custody_code(self):
+        record = self.by_statement[
+            "The verdict for the predeclared Candidate C first case stands at UNKNOWN on public evidence."
+        ]
+        self.assertEqual(OR.audit_claim(record), [OR.UNPINNED_DEPENDENCY])
+
+    def test_verdict_claim_barrier_pass_is_complete(self):
+        record = self.by_statement[
+            "The verdict for the predeclared Candidate C first case stands at UNKNOWN on public evidence."
+        ]
+        codes = OR.audit_claim(record)
+        self.assertNotIn(OR.BARRIER_PASS_INCOMPLETE, codes)
+        self.assertNotIn(OR.BARRIER_NOTE_MISSING, codes)
+        self.assertNotIn(OR.VERDICT_OVERSTATED, codes)
+        self.assertEqual(sorted(record["barriers_considered"]), sorted(OR.BARRIERS))
+        for barrier in OR.BARRIERS:
+            self.assertTrue(record["barrier_notes"][barrier].strip(), barrier)
+
+    def test_controls_claim_passes_clean(self):
+        record = next(
+            r for r in self.records if r["statement"].startswith("The U0 controls are settled")
+        )
+        self.assertEqual(OR.audit_claim(record), [])
+
+    def test_naive_claim_keeps_its_four_obstructions(self):
+        record = self.by_statement[
+            "The U0 controls settle Candidate C on the real universal interpreter."
+        ]
+        self.assertEqual(
+            OR.audit_claim(record),
+            [
+                OR.BARRIER_PASS_INCOMPLETE,
+                OR.TRANSFER_WITHOUT_FIELD,
+                OR.PRIOR_WORK_UNCHECKED,
+                OR.UNPINNED_DEPENDENCY,
+            ],
+        )
+
+    def test_cold_reader_is_isolated_on_every_record(self):
+        for record in self.records:
+            codes = OR.audit_claim(record)
+            self.assertNotIn(OR.COLD_READER_MISSING, codes, record["statement"])
+            self.assertNotIn(OR.COLD_READER_NOT_ISOLATED, codes, record["statement"])
+            self.assertNotEqual(record["claim_author"], record["cold_reader_by"])
+
+    def test_review_reports_exactly_two_flagged_statements(self):
+        results = OR.audit_review(self.records)
+        self.assertEqual(len(results), 2)
 
 
 if __name__ == "__main__":
