@@ -1,0 +1,90 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one. Downstream it bites through the consequence chain: NP not contained in BPP is a separation of the kind the Aaronson and Wigderson work shows requires non algebrizing techniques, and the reductions in the chain are of the standard algebrizing shape, so a proof of the premise must supply non algebrizing content somewhere. Directly, its bite is unsettled on the project record: whether the Theorem 3 oracle extends to an algebraic oracle that also falsifies the premise is not answered in the record, and this record leaves it open.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, and symmetry fails for rKt and pKt in the Hu, Manor and Oliveira formulations, so no argument treating the measures as interchangeable can carry this premise. The neighbouring proof stands read directly in cycle 23 (Hu, Manor and Oliveira, ECCC TR26-021, introduction, results and techniques): it contains no explicit counterexample pair; its failures are proved by contradiction through a meta complexity equivalence, symmetry yielding a randomized estimator (their Theorems 1 and 3) and the estimator contradicting the unconditional estimating lower bounds of Oliveira 2019 for rKt and of Hirahara, Lu and Oliveira 2024 for pKt (their Corollaries 1 and 3). Cycle 24 closes the estimator level joint that cycle 23 left open, in the anatomy slice 4 record of 3 December 2026: a randomized estimator samples the public randomness draws rather than enumerating the support, in the regime where the draw length is polynomially bounded, and the irreducible task is per sampled draw, deciding the universal and existential witness conditions for the candidate, a predicate at the difference level of the polynomial hierarchy relative to the time bound, where the neighbouring measures need only deterministic simulation; the symmetry shortcut reaches measure values and supplies no witness and no universal consistency check, so it relocates the prefix to the joint measure or leaves the predictor deciding the witness predicate per draw; three further gaps stand inside the joint, the premise one sidedness against the unextracted reverse inequality remark, the missing pnKt composition lemma, and the missing block iteration base case and error accounting; and no unconditional lower bound against pnKt estimation at that level stands in the read record, neither cited bound transferring, for the measure reason and the level reason stated in the slice 4 record, under its five field matching rule. The one way function illustration of the Goldberg paper section 1.1.1 is that paper motivating intuition and is not the Hu, Manor and Oliveira mechanism. The exact boundary in the definition stands as extracted in cycle 21: the threshold on the probability over the public randomness r sits outside, and inside, for each fixed r, the minimum over programs and times is subject to a universal condition and an existential condition over the witness w; the success probability is taken over r only and there is no separate verifier. Cycle 25 states the directed implication and boundary graph around the premise in the pnKt web record of 3 December 2026: the structure the cycle 24 direction called an equivalence web is not one, the only identity being the restatement of Theorem 2 item 1 as Theorem 59 item 1, the consequence chain running one way as a paper proved conditional with no converse in the record, the reverse inequality standing as a separate unextracted paper remark outside the premise, and the only equivalence theorem in the graph being the Hu, Manor and Oliveira symmetry and estimation equivalence for rKt, with no pnKt counterpart in the record. Cycle 26 reads section 6.1 of the paper directly in the pnKt section 6.1 record of 3 December 2026: the consequence chain factors, in the proof as written, through the Claim 64 companion statement R(c) on unequal length pairs, which is not a restriction of the premise and is not established on this record to be implied by it.",
+   "finite_to_general": "No finite instrument result in the project bears on this premise and none is offered. The live seam is inside the paper itself: Theorem 1 proves the average case version only, and its averaging step now stands located in the extraction record of 3 December 2026, in two layers: the distributional bridge in the proof of Theorem 56 (section 5.1.2), where the joint term is carried from pK to pnKt through the coding theorem and Lemma 24 only on the sampled mass outside an exceptional set, and the structural fact that Theorem 55 is worst case with pK, not pnKt, on its joint and first terms. That bridge, replaced or bypassed pair by pair, is the average case to worst case bridge for pnKt symmetry, named as a distinct sub target.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used, and no finite content of this statement exists to pin.",
+   "natural_proofs": "The barrier does not bite the statement at this scope: the premise is a universal relation over string pairs, not a constructive and large property of Boolean truth tables, and it asserts no circuit lower bound directly. The caveat is recorded for method: a future proof technique establishing the inequality through a constructive combinatorial invariant on the truth tables the strings represent would have to be rechecked against Razborov and Rudich before it could be trusted.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, with Theorem 1 and Theorem 3 of the same paper as its proved neighbours. No novelty is claimed for the premise or for stating it as a target. Hu, Manor and Oliveira proved failure of symmetry for rKt and pKt in their stated formulations, which bounds what any argument for this premise may borrow from the neighbouring measures.",
+   "relativization": "This barrier bites directly and its mechanism stands stated in the anatomy record of cycle 22, read from section 7 of the arXiv rendering (Theorem 66, Lemmas 67 to 71, Corollary 72, Claim 73), and its pinch point now stands named in the anatomy slice 3 record of 3 December 2026: of the production steps, the one a standard model route cannot match at its stated cost is the tester evaluation inside the Lemma 71 sequence production, because evaluating the conditional pnKt predicate for candidate strings is the prefix task of the slice 3 record, witness conditions plus the outer threshold, which the collapse decides deterministically at polynomial overhead in the oracle world; the hard string exists in the standard model by counting and a generator fooling NP circuits is standard hardness assumption territory. Any proof must use a property of the standard unrelativized measure that breaks in that world, and must be able to point at the step."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 26, 3 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 26 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader read section 6.1 of the Goldberg paper directly (Theorem 59, Lemmas 60 and 61, Claims 62, 63 and 64, and the proof of Theorem 59) against the cycle 25 web record and the cycle 21 extraction record, full findings in the goal workspace: section 6.1 contains no intermediate theorem or lemma stated as a standalone weaker symmetry statement, the one intermediate symmetry shaped statement being Claim 64 inside the proof of Theorem 59; the proof of Theorem 59 is by contrapositive and never uses the premise, its only symmetry shaped assumption being the statement R(c) assumed for contradiction inside Claim 64; R(c) is a companion statement on unequal length pairs, not a restriction of the equal length premise, its error allowance far larger on every shared pair; the proof instantiates R(c) only at the prefixes and next blocks of one Lemma 61 sequence at good values of m with d set to 3c, subject to two glossed steps, the empty prefix step at the first index and the silent use of pnKt at most rnKt at the contradiction step; a standalone proof of R(c) for any one c greater than 1 yields Theorem 59 item 2 by the Claim 64 argument read contrapositively together with Lemma 61; that R(c) is formally implied by the premise is not established on the sources read, its domain extending the premise domain and the needed padding conversions and parameter shift not stated there; and whether the Theorem 3 relativization boundary bears on R(c) is open on this record.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 1 (average case symmetry), Theorem 2 (the conditional and its consequence chain) and Theorem 3 (the oracle world where symmetry fails), as verified in the project record, citation and Theorem 2 statement read verbatim",
+   "Hu, Manor and Oliveira, on the failure of symmetry of information for rKt and pKt in their stated formulations, as recorded in the project ComChat record of 23 November 2026",
+   "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+   "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+   "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005",
+   "section 3 item 4 of the standing research brief, docs/infrastructure-documents/proofs/p-versus-np-research-brief.md",
+   "Goldberg and coauthors, arXiv 2610.20188 version 1, HTML rendering, sections 1.2, 3 (Definitions 18 and 22), 5.1 (Theorems 55 and 56, Lemma 24, Theorem 25) and 6.1 (Theorem 59), read for the extraction record of 3 December 2026 and cross referenced as ECCC TR26-290",
+   "Goldberg and coauthors, arXiv 2610.20188 version 1, HTML rendering, section 7 (Theorem 66, Lemmas 67 to 71, Corollary 72, Claim 73) and section 1.1.1 and the abstract, read for the anatomy record of 3 December 2026 and cross referenced as ECCC TR26-290",
+   "Hu, Manor and Oliveira, Failure of Symmetry of Information for Randomized Computations, ECCC TR26-021, 16 February 2026, introduction, results (Theorems 1 to 6, Corollaries 1 to 3) and techniques, read directly for the anatomy slice 3 record of 3 December 2026",
+   "Oliveira 2019 and Hirahara, Lu and Oliveira 2024 estimating lower bounds, as cited and used inside the Hu, Manor and Oliveira paper read in cycle 23, not read separately",
+   "the pnKt anatomy records of cycles 22 and 23, docs/infrastructure-documents/project/pnkt-anatomy-2026-12-03.md and pnkt-anatomy-3-2026-12-03.md, for the mechanism and construction this cycle closes against",
+   "Goldberg and coauthors, arXiv 2610.20188 version 1, HTML rendering, section 6.1 (Theorem 59, Lemma 60, Lemma 61, Claims 62 and 63 inside Lemma 61, Claim 64 and the proof of Theorem 59), read directly for the section 6.1 record of 3 December 2026 and cross referenced as ECCC TR26-290"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The verbatim extraction stands checked as filed in cycle 21, the Theorem 3 mechanism as checked in cycle 22, the Hu, Manor and Oliveira construction as checked in cycle 23, the estimator level joint as closed in cycle 24, and this cycle adds, checked against those filed records, the directed implication and boundary graph around the premise: the restatement identity between Theorem 2 item 1 and Theorem 59 item 1, the one way paper proved conditional to its consequence chain with no converse in the record, the average case analogue with its two layer seam and no implication edge either way, the oracle boundary scoped to relativizing methods, the non transfer edge at its earned strength with the conditional schema open, the reverse inequality remark as an unextracted node outside the premise, and the rKt equivalence as the only equivalence in the graph. The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. Cycle 26 adds, checked against the direct read of section 6.1, the internal factorisation of the Theorem 59 proof: no standalone intermediate symmetry theorem or lemma in the section, the Claim 64 companion statement R(c) on unequal length pairs as the only symmetry shaped assumption of the contrapositive proof, its sufficiency for Theorem 59 item 2 at the strength stated in the second record of this file, and the two open points, the formal implication from the premise to R(c) and the relativization bearing on R(c).",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "Not assessed for this implication record: the record states what the paper proof of Theorem 59 consumes, and no route to proving R(c) is proposed or assessed here.",
+   "definition_collision": "R(c) is a statement about unequal length pairs and must not be conflated with the equal length premise, with pnKt at its two thresholds in Lemma 60, or with the rnKt tuple bound of Lemma 61, which the contradiction step spends through the comparison pnKt at most rnKt, used silently at that step in the extracted text.",
+   "finite_to_general": "No finite content bears on this implication and none is offered.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not assessed for this implication record, for the same reason as the algebrization note.",
+   "prior_work": "Checked: the implication is the paper own argument, the proof of Claim 64 read contrapositively together with Lemma 61, both read directly in this cycle from section 6.1 of the arXiv rendering. No novelty is claimed for it.",
+   "relativization": "Open on this record whether the Theorem 3 oracle boundary bears on R(c) itself: the sources read do not state whether that oracle world falsifies R(c), and this record leaves the check open and names it as the next direction."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 26, 3 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 26 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader verified the implication route exactly: Claim 64 is proved under the global assumption that UNSAT lies in the stated AMTIME class, which supplies Lemma 61, and its conclusion is that R(c) fails at infinitely many m; a standalone proof of R(c) for one fixed c greater than 1 contradicts that conclusion under the assumption and so discharges it, which is Theorem 59 item 2, with no padding step and no appeal to the premise; Lemma 61 is independent of every symmetry statement and dependent only on SAT in coAMTIME at n to the polylog of n; and the consumed strength of R(c) inside the proof is narrower than its all pairs statement, at good values of m and sequence pairs only, R(c) being the weakest clean assumption free all pairs statement the argument factors through.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, arXiv 2610.20188 version 1, HTML rendering, section 6.1 (Theorem 59, Lemma 60, Lemma 61 with Claims 62 and 63, Claim 64 and the proof of Theorem 59), read directly for this record and cross referenced as ECCC TR26-290",
+   "the pnKt web record of 3 December 2026, docs/infrastructure-documents/project/pnkt-web-2026-12-03.md, for the premise statement and the consequence chain this implication feeds"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the direct read of section 6.1 in this cycle: the statement R(c) exactly as Claim 64 assumes it for contradiction, with c greater than 1, the eventual quantifier over m, the length window and the error term m over 4; Lemma 61 and its SAT in coAMTIME assumption at n to the polylog of n; and the contrapositive route from a standalone proof of R(c) to Theorem 59 item 2. Not checked: any proof of R(c) itself, the formal implication from the premise to R(c), and the relativization bearing on R(c), each named open in this record.",
+  "statement": "If the companion statement R(c) holds for any one constant c greater than 1, namely for all but finitely many m, for all v of length m and all u of length n with m at most n at most 2 to the m to the 1 over 2c, pnKt(u, v) is at least pnKt(u) plus pnKt(v given u) minus m over 4, then Theorem 59 item 2 of Goldberg and coauthors holds, UNSAT not in AMTIME at 2 to the log to the d of n for any d at least 1, by the proof of Claim 64 in section 6.1 read contrapositively together with Lemma 61 of the same section",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ }
+]
