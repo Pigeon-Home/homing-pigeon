@@ -1276,12 +1276,35 @@ class TheLadderWorkOnTheCpuClock(unittest.TestCase):
         # states: the family TheWorkAboveTheBaseline below pins
         # that decision on grid clocks whose true costs are a
         # fixed part plus a script part.
+        # Three interleaved rounds, and the figure each step
+        # rests on is the minimum of its three readings. One
+        # pass measures the five figures one after another, so
+        # load that lands on a single figure moves the small
+        # differences above the baseline the cross step
+        # assertion rests on, and that is how this test failed
+        # on hosted runners twice on 2026-12-03, once on
+        # Windows and once on macOS, each time by about a
+        # seventh, with no change in the work itself. The
+        # minimum of interleaved rounds is the least loaded
+        # reading of each figure, and the assertions below,
+        # threshold included, are unchanged. The supposition
+        # and the measurement that settled this stand in
+        # docs/infrastructure-documents/project/build-watch-ladder-cpu-supposition-2026-12-03.md.
         work = {}
-        for step in (20, 21):
-            text = self.texts[step]
-            work[step] = (self.gate_cpu(text, old=True),
-                          self.gate_cpu("a" * len(text)))
-        base = self.gate_cpu("")
+        base = None
+        for _round in range(3):
+            round_base = self.gate_cpu("")
+            if base is None or round_base < base:
+                base = round_base
+            for step in (20, 21):
+                text = self.texts[step]
+                figures = (self.gate_cpu(text, old=True),
+                           self.gate_cpu("a" * len(text)))
+                if step not in work:
+                    work[step] = figures
+                else:
+                    work[step] = (min(work[step][0], figures[0]),
+                                  min(work[step][1], figures[1]))
         for step in (20, 21):
             old_cpu, plain_cpu = work[step]
             self.assertGreater(plain_cpu, base, step)
