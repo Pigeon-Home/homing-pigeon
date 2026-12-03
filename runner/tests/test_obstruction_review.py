@@ -17,6 +17,12 @@ from pathlib import Path
 
 from runner.tools import obstruction_review as OR
 
+REPO_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_DOCS = REPO_ROOT / "docs" / "infrastructure-documents" / "project"
+AS_STOOD_RECORDS = PROJECT_DOCS / "obstruction-review-chaitin-claims-as-stood-2026-12-02.json"
+CORRECTED_RECORDS = PROJECT_DOCS / "obstruction-review-chaitin-claims-corrected-2026-12-02.json"
+CHAITIN_PAGE = REPO_ROOT / "docs" / "archive" / "chaitin-lecture-notes.md"
+
 
 def clean_record(**overrides):
     record = {
@@ -298,6 +304,86 @@ class CandidateCBarrierPassTest(unittest.TestCase):
     def test_review_reports_exactly_two_flagged_statements(self):
         results = OR.audit_review(self.records)
         self.assertEqual(len(results), 2)
+
+
+class ChaitinCorrectionTest(unittest.TestCase):
+    """The Chaitin archive correction of 2 December 2026.
+
+    The claim records filed with the correction, in
+    docs/infrastructure-documents/project/, are run through
+    the checker here so the run recorded in the correction
+    record is pinned by a test: the claims as the archive
+    page stood carry the obstructions the first run found,
+    and the corrected claims carry none. The page wording
+    is pinned the same way: the exact original overstatement
+    sentences are gone, and the correction note stands.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.as_stood = json.loads(AS_STOOD_RECORDS.read_text(encoding="utf-8"))
+        cls.corrected = json.loads(CORRECTED_RECORDS.read_text(encoding="utf-8"))
+        cls.page = CHAITIN_PAGE.read_text(encoding="utf-8")
+
+    def test_three_records_each_side(self):
+        self.assertEqual(len(self.as_stood), 3)
+        self.assertEqual(len(self.corrected), 3)
+
+    def test_as_stood_records_carry_the_predicted_codes(self):
+        predicted = {
+            OR.BARRIER_PASS_INCOMPLETE,
+            OR.PRIOR_WORK_UNCHECKED,
+            OR.COLD_READER_MISSING,
+            OR.VERDICT_OVERSTATED,
+        }
+        for record in self.as_stood:
+            self.assertTrue(predicted.issubset(set(OR.audit_claim(record))))
+
+    def test_as_stood_transfer_code_lands_where_the_field_is_missing(self):
+        self.assertIn(OR.TRANSFER_WITHOUT_FIELD, OR.audit_claim(self.as_stood[0]))
+        self.assertNotIn(OR.TRANSFER_WITHOUT_FIELD, OR.audit_claim(self.as_stood[1]))
+        self.assertIn(OR.TRANSFER_WITHOUT_FIELD, OR.audit_claim(self.as_stood[2]))
+
+    def test_as_stood_review_flags_all_three(self):
+        self.assertEqual(len(OR.audit_review(self.as_stood)), 3)
+
+    def test_corrected_records_are_clean(self):
+        for record in self.corrected:
+            self.assertEqual(OR.audit_claim(record), [])
+
+    def test_corrected_review_is_empty(self):
+        self.assertEqual(OR.audit_review(self.corrected), {})
+
+    def test_corrected_records_carry_their_passes(self):
+        for record in self.corrected:
+            self.assertTrue(record["prior_work_checked"])
+            self.assertGreaterEqual(len(record["prior_work_sources"]), 3)
+            self.assertTrue(record["cold_reader_done"])
+            self.assertNotEqual(record["cold_reader_by"], record["claim_author"])
+            self.assertEqual(set(record["barriers_considered"]), set(OR.BARRIERS))
+
+    def test_page_no_longer_states_the_original_overstatements(self):
+        removed = [
+            "searching programs in size order for the smallest one whose output reproduces",
+            "but no lower bound can ever be proved: one can never certify that no shorter program exists",
+            "yet no individual case can ever be proved random",
+            "Continuous fuzzing computes a lower bound on a halting probability",
+            "an ever improving lower bound on an empirical halting probability",
+            "cases where the shortest complete description of what happened is the trace itself",
+        ]
+        for phrase in removed:
+            self.assertNotIn(phrase, self.page)
+
+    def test_page_carries_the_corrected_statements(self):
+        present = [
+            "Correction, 2 December 2026",
+            "an upper bound on the smallest program, never a certified minimum",
+            "Particular lower bounds below the ceiling can be proved, and are.",
+            "a sample fraction is not a lower bound on a probability",
+            "the weighted sum over that bank would be a genuine and ever improving lower bound",
+        ]
+        for phrase in present:
+            self.assertIn(phrase, self.page)
 
 
 if __name__ == "__main__":
