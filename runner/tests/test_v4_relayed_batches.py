@@ -1387,22 +1387,24 @@ class TestClaimRecordsAudit(unittest.TestCase):
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         results = module.audit_review(records)
-        # Four batches carry no obstruction: 27, 31, 38, and 39.
+        # Seven batches carry no obstruction: 27, 31, 38, and 39,
+        # plus 28, 29, and 34 after literature pass slice 1.
         clean = [r for r in records
                  if r["statement"] not in results]
-        self.assertEqual(len(clean), 4)
+        self.assertEqual(len(clean), 7)
         # Every batch is now pinned by a committed test, so no
         # record carries UNPINNED_BY_TEST.
         for codes in results.values():
             self.assertNotIn("UNPINNED_BY_TEST", codes)
-        # Thirteen records carry PRIOR_WORK_UNCHECKED, nine of them
-        # as their only obstruction.
+        # Ten records carry PRIOR_WORK_UNCHECKED after literature
+        # pass slice 1 (batches 28, 29, and 34 checked, with sources
+        # named), six of them as their only obstruction.
         prior = [s for s, codes in results.items()
                  if "PRIOR_WORK_UNCHECKED" in codes]
-        self.assertEqual(len(prior), 13)
+        self.assertEqual(len(prior), 10)
         alone = [s for s, codes in results.items()
                  if codes == ["PRIOR_WORK_UNCHECKED"]]
-        self.assertEqual(len(alone), 9)
+        self.assertEqual(len(alone), 6)
         # Batches 33, 37, and 41 carry UNPINNED_DEPENDENCY for the
         # relay body the record does not hold.
         missing_body = [r for r in records
@@ -1422,4 +1424,4 @@ class TestClaimRecordsAudit(unittest.TestCase):
             set(results[frontier["statement"]]),
             {"TRANSFER_WITHOUT_FIELD", "PRIOR_WORK_UNCHECKED",
              "UNPINNED_DEPENDENCY"})
-        self.assertEqual(len(results), 13)
+        self.assertEqual(len(results), 10)

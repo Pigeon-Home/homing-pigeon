@@ -31,18 +31,25 @@
  {
   "barrier_notes": {
    "finite_to_general": "The parity control is pinned at small s; the sharp level statement for general s and the interpolation inequality for general m rest on the relayed arguments.",
-   "prior_work": "No literature check stands on this batch record; the relay names no source for the level hierarchy or the interpolation argument."
+   "prior_work": "Literature pass slice 1, 2 December 2026. Foundational matches: the propagation complete and unit refutation complete vocabulary is classical (del Val 1994; Bordeaux and Marques-Silva 2012; Kucera and Savicky 2020), parity formula hardness for resolution is classical (Tseitin 1968; Urquhart 1987, both reached as cited in the surveys searched, not read directly in this pass), and Atserias and Dalmau 2008 supports the resolution width background only, not the level statements. Negative search, logged as run: searches on the sharp refutation and forced literal levels for parity CNFs sharing s variables, and on the width three R_m interpolation inequality m + 1 <= 12r(2k - 1) as stated, returned no matching prior statement. Both quantitative statements, not one bound, stand unfound: relayed statements neither confirmed as prior work nor proved by this check. The verdict stays sound with obstruction for that reason, an obstruction the checker cannot code once a literature check with named sources stands on the record. Classification: known vocabulary, two unfound statements."
   },
   "barriers_considered": [
    "finite_to_general",
    "prior_work"
   ],
   "claim_author": "ChatGPT relay seat",
-  "cold_reader_by": "Muse lane D worker",
+  "cold_reader_by": "Muse cold reader worker, literature pass slice 1, 2 December 2026",
   "cold_reader_done": true,
-  "cold_reader_note": "A stranger would note the parity pair is one sharp example, not the general join theorem, and that no literature check stands on the record.",
-  "prior_work_checked": false,
-  "prior_work_sources": [],
+  "cold_reader_note": "The cold reader of slice 1 found the first draft of this update overstated: an orphan width citation, secondhand parity citations presented as checked, a summary in place of a negative search log, and a sound with notes verdict the unfound statements do not support. All four are corrected on this record; the two quantitative statements remain unfound and unproved.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "del Val, Tractable Databases: How to Make Propositional Unit Resolution Complete Through Compilation, KR 1994, the origin of the unit refutation complete class",
+   "Bordeaux, Janota, Marques-Silva and Marquis, On Unit-Refutation Complete Formulae with Existentially Quantified Variables, KR 2012",
+   "Bordeaux and Marques-Silva, Knowledge Compilation with Empowerment, SOFSEM 2012, the origin of the propagation complete class as stronger than unit refutation complete",
+   "Kucera and Savicky, Bounds on the size of PC and URC formulas, Journal of Artificial Intelligence Research 69 (2020), and Propagation complete encodings of smooth DNNF theories (2019)",
+   "Atserias and Dalmau, A combinatorial characterization of resolution width, Journal of Computer and System Sciences 74 (2008)",
+   "Tseitin (1968) and Urquhart (1987), parity and Tseitin formula hardness for resolution, as cited in the surveys searched"
+  ],
   "relayed_argument": true,
   "scope_checked": "Canonical even and odd parity CNFs verified propagation complete for s from 1 to 4, their union verified as the full contradiction cube for s from 1 to 5, the interpolation inequality checked against the two known constructions at 256 pairs, and the 59 auxiliary and 541 clause grid counts verified as exact arithmetic, in runner/tests/test_v4_relayed_batches.py.",
   "statement": "Two fully propagation complete CNFs sharing s or more variables need refutation level r_s and forced literal level r_(s+1) in the worst case, and a width three encoding of R_m with k auxiliaries and 2m + r clauses satisfies m + 1 <= 12r(2k - 1).",
@@ -56,18 +63,22 @@
  {
   "barrier_notes": {
    "finite_to_general": "The triangle itself is finite and now fully checked; the general join tree boundary statement rests on the relayed argument.",
-   "prior_work": "No literature check stands on this batch record."
+   "prior_work": "Literature pass slice 1, 2 December 2026. Beeri, Fagin, Maier and Yannakakis 1983, Theorem 3.4, supports one half of this statement only: the equivalence of acyclicity, the join tree, the running intersection property, and pairwise consistency implying global consistency, which places a pairwise consistent and jointly inconsistent triangle on the cyclic side of the boundary. The other half, pairwise propagation completeness and invisibility to unit propagation, is a CNF encoding property that no source checked in this pass establishes for this triangle; it rests on the enumeration in the scope checked field, and the del Val 1994 and Bordeaux and Marques-Silva 2012 sources are named for the vocabulary only. Dechter and Pearl 1988 is a related constraint processing form of the join tree result, not the Theorem 3.4 equivalence itself. Classification: classical boundary, test pinned encoding properties."
   },
   "barriers_considered": [
    "finite_to_general",
    "prior_work"
   ],
   "claim_author": "ChatGPT relay seat",
-  "cold_reader_by": "Muse lane D worker",
+  "cold_reader_by": "Muse cold reader worker, literature pass slice 1, 2 December 2026",
   "cold_reader_done": true,
-  "cold_reader_note": "A stranger would say the checked triangle is the boundary example itself, and the general boundary claim still travels on the relayed argument alone.",
-  "prior_work_checked": false,
-  "prior_work_sources": [],
+  "cold_reader_note": "The cold reader of slice 1 found the first draft let the Beeri citation appear to support the propagation completeness half of the statement and upgraded Dechter and Pearl to the same result. Both are corrected on this record: the encoding properties rest on the enumeration, and the literature supports the boundary half.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Beeri, Fagin, Maier and Yannakakis, On the Desirability of Acyclic Database Schemes, Journal of the ACM 30 (1983), Theorem 3.4: acyclic hypergraph, join tree, running intersection property, and pairwise consistency implying global consistency are equivalent",
+   "Dechter and Pearl, Tree-Clustering Schemes for Constraint-Processing, AAAI 1988, the constraint processing form of the join tree result",
+   "del Val, Tractable Databases, KR 1994, and Bordeaux and Marques-Silva, SOFSEM 2012, for the separate unit propagation completeness vocabulary the batch encoding uses"
+  ],
   "relayed_argument": true,
   "scope_checked": "Every component and every pair join verified propagation complete by enumeration over all partial assignments, the triple verified unsatisfiable, and unit propagation from the empty assignment verified to derive nothing, in runner/tests/test_v4_relayed_batches.py.",
   "statement": "The one bit overlap triangle of two equality components and one inequality component is pairwise propagation complete, jointly unsatisfiable, and invisible to unit propagation, marking the join tree boundary.",
@@ -76,7 +87,7 @@
   "transfer_field": "The running intersection argument printed in the relay of 23 November 2026, 9:41 PM.",
   "transfers_from_finite": true,
   "unpinned_dependencies": [],
-  "verdict": "sound_with_obstruction"
+  "verdict": "sound_with_notes"
  },
  {
   "barrier_notes": {
@@ -106,7 +117,7 @@
  {
   "barrier_notes": {
    "finite_to_general": "The 256 pair totals are formula values whose lower bound arguments are relayed; the finite substrate pinned here is the formula arithmetic and the capacity values.",
-   "prior_work": "The relays cite Antoniadis, H\u00fcffner, Lenzner, Moldenhauer and Souza on balanced interval coloring and Frein, L\u00e9v\u00eaque and Seb\u0151 on bounded unions by name."
+   "prior_work": "The relays cite Antoniadis, Hüffner, Lenzner, Moldenhauer and Souza on balanced interval coloring and Frein, Lévêque and Sebő on bounded unions by name."
   },
   "barriers_considered": [
    "finite_to_general",
@@ -118,8 +129,8 @@
   "cold_reader_note": "A stranger would note the six bit range of 1,540 to 1,999 nodes at 256 pairs is a range and not an exact value, and it stays filed as a range.",
   "prior_work_checked": true,
   "prior_work_sources": [
-   "Antoniadis, H\u00fcffner, Lenzner, Moldenhauer and Souza, Balanced Interval Coloring, STACS 2011, cited in the relay",
-   "Frein, L\u00e9v\u00eaque and Seb\u0151, Generating All Sets With Bounded Unions, cited in the relay"
+   "Antoniadis, Hüffner, Lenzner, Moldenhauer and Souza, Balanced Interval Coloring, STACS 2011, cited in the relay",
+   "Frein, Lévêque and Sebő, Generating All Sets With Bounded Unions, cited in the relay"
   ],
   "relayed_argument": true,
   "scope_checked": "The totals verified as the values of 4m - h + 1 and 4m - h + 3, the group summation behind the first formula verified as an arithmetic identity for all h up to 40, A2(k, 3) verified at 2, 16, and 2048 by Hamming constructions meeting the sphere packing bound and by exhaustion at k = 3, and the capacity pairs recomputed from the stated formulas, in runner/tests/test_v4_relayed_batches.py.",
@@ -186,18 +197,23 @@
  {
   "barrier_notes": {
    "finite_to_general": "The enumeration covers all hypergraphs on 3 vertices; the statement for arbitrary finite hypergraphs rests on the relayed argument, whose every step the enumeration mirrors.",
-   "prior_work": "No literature check stands on this batch record; the relay frames the result as established hypergraph duality."
+   "prior_work": "Literature pass slice 1, 2 December 2026. The equivalence is classical in its qualified form: for the prime CNF of a monotone function, the clauses of the dual are exactly the inclusion minimal transversals of the hypergraph of the original clauses (Eiter, Gottlob and Makino 2003, on Berge transversal theory; Fredman and Khachiyan 1996 is named for dualization complexity background, not for the equivalence itself). The relay statement is the unqualified form, and read without the monotone and prime qualification it would travel further than the classical statement; this note carries the qualification on the record. At the checked scope the project flat CNF is the canonical prime form the enumeration verifies; for arbitrary finite hypergraphs the construction being that form rests on the relayed argument, as the finite to general note states. The empty hypergraph and empty edge conventions are not covered by this check and stand to be specified separately, as the relay itself says. Classification: classical, with the qualification stated."
   },
   "barriers_considered": [
    "finite_to_general",
    "prior_work"
   ],
   "claim_author": "ChatGPT relay seat",
-  "cold_reader_by": "Muse lane D worker",
+  "cold_reader_by": "Muse cold reader worker, literature pass slice 1, 2 December 2026",
   "cold_reader_done": true,
-  "cold_reader_note": "A stranger would ask for the empty hypergraph and empty edge conventions, which the relay itself says to specify separately.",
-  "prior_work_checked": false,
-  "prior_work_sources": [],
+  "cold_reader_note": "The cold reader of slice 1 found the statement field unqualified while the qualification lived only in the notes, the run record asserting the qualification was met beyond the checked scope, and the empty hypergraph convention unaddressed. The notes now state the qualification, the scope limit, and the convention gap on the record; the statement field stands as the relayed claim it is, read with its prior work note.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Berge, Graphs and Hypergraphs (1973) and Hypergraphs: Combinatorics of Finite Sets (1989), transversal sets and the transversal hypergraph Tr(H)",
+   "Fredman and Khachiyan, On the complexity of dualization of monotone disjunctive normal forms, Journal of Algorithms 21 (1996)",
+   "Eiter, Gottlob and Makino, New Results on Monotone Dualization and Generating Hypergraph Transversals, SIAM Journal on Computing 32 (2003): dualizing a monotone CNF is equivalently computing all minimal transversals of a hypergraph",
+   "Eiter, Makino and Gottlob, Computational aspects of monotone dualization: A brief survey, Discrete Applied Mathematics 156 (2008)"
+  ],
   "relayed_argument": true,
   "scope_checked": "Every hypergraph on 3 vertices checked exhaustively: the canonical flat CNF computes R_H on every assignment, every clause is essential, and every minimal hitting set carries the private assignment property; the disjoint block product formula and the overlapping edges example checked directly, in runner/tests/test_v4_relayed_batches.py.",
   "statement": "For a finite hypergraph H, the minimum number of clauses in any flat CNF for R_H equals the number of inclusion minimal hitting sets of H.",
@@ -206,7 +222,7 @@
   "transfer_field": "The minimal hitting set argument printed in the relay of 24 November 2026, 1:54 AM.",
   "transfers_from_finite": true,
   "unpinned_dependencies": [],
-  "verdict": "sound_with_obstruction"
+  "verdict": "sound_with_notes"
  },
  {
   "barrier_notes": {
