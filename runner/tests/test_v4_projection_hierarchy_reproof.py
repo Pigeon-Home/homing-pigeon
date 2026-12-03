@@ -224,12 +224,14 @@ class TestGeneralConstructionProjection(unittest.TestCase):
         aux_mask = ((1 << k) - 1) << nvis
         for pos, neg in clauses:
             width = bin(pos).count("1") + bin(neg).count("1")
-            # Every clause is at most max(3, d + 1) wide: the
-            # chain clauses are at most 3 wide and the cell
-            # clauses, those with no positive auxiliary
-            # literal, are at most d + 1 wide.
-            self.assertLessEqual(width, max(3, d + 1))
-            if not (pos & aux_mask):
+            # The two width bounds are checked separately:
+            # a clause with a positive auxiliary literal is
+            # a chain clause and is at most 3 wide, and a
+            # clause with no positive auxiliary literal is
+            # a cell clause and is at most d + 1 wide.
+            if pos & aux_mask:
+                self.assertLessEqual(width, 3)
+            else:
                 self.assertLessEqual(width, d + 1)
         self.assertGreaterEqual(n ** d, m + 1)
         self.assertLess((n - 1) ** d, m + 1)
