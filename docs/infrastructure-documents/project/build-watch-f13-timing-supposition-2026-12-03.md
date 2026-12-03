@@ -43,4 +43,22 @@ recorded core figures.
 
 ## Conclusions
 
-(To be written after the measurement.)
+The supposition held, and the flake reproduced off the Windows
+runner. Before the change, the F13 timing test ran 8 times on this
+machine and failed once under the old bound, passing the other 7.
+The growth itself is not quadratic on any observed run; every
+observed large subject time sits near a second, far under the
+roughly 6 second figure the square predicts on the failed run's
+baseline.
+
+The fix is the one Argon named: the fixed grace in the bound rose
+from 0.5 seconds to 1.5 seconds, with the comment in the test
+recording why. No production code changed. After the change the
+timing test passed 10 times in a row, the full
+test_v4_before_the_mac module passed (34 tests), and test_core,
+test_regression_guard and test_regression_guard_verdicts passed in
+full (85 tests), so the recorded core figures are unaffected, as
+supposed. One gate did fire during the proof: the doc version rot
+check named the first writing of this file for carrying the current
+version on an undated line, and the line now carries its date. The
+changed test and these runs are the proof of work for this landing.

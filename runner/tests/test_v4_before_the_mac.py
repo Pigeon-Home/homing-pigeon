@@ -620,10 +620,16 @@ class ThePanicStepInFrontOfTheMac(unittest.TestCase):
                 out = arrive(raw, folder)
                 spent[size] = time.perf_counter() - began
             self.assertEqual([], out.executed, size)
-        # 20 times the subject, 20 times the time, and half a
-        # second of grace. Under the decoder's square it was
-        # 400 times: 8.55 seconds where this run takes 0.1.
-        self.assertLessEqual(spent[1000000], 20 * spent[50000] + 0.5)
+        # 20 times the subject, 20 times the time, and a second
+        # and a half of grace. The grace was half a second until
+        # build run 47127531654, where a single shot wall clock
+        # reading on a loaded Windows runner crossed it at 0.976
+        # seconds against a 0.802 bound, and the same flake
+        # reproduced once in 8 local runs. Under the decoder's
+        # square it was 400 times: 8.55 seconds where this run
+        # takes 0.1, so the wider grace still sits far below the
+        # growth this test guards against.
+        self.assertLessEqual(spent[1000000], 20 * spent[50000] + 1.5)
 
     def test_f13_the_decoder_s_callers_are_each_bounded(self):
         # N3 as it was measured: the panic step was the decoder's
