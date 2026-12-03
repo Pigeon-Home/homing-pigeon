@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.30 - 2026-12-03
+
+- Land on main (since 4.0.38.29) -- 10 commits: the consolidation lane slice 2 run record (rows 7, 8 and 11 filed, checker 3 records clean), the build watch F13 timing supposition and its fix (timing grace, half a second to a second and a half), the consolidation lane slices 3, 4 and 5 suppositions and run records (rows 12, 14 and 15; rows 16, 17 and 18; rows 19, 20 and 21, each checker 3 records clean), and the ChatGPT proof week 2026-12-03 relay entry to ComChat.
+- The version was computed by runner/ops/version4.py next 4.0.38.29 --fresh on a fresh uncached recount over head f168e3b664894a50ada839ebbbf7483316885fa6 (log ~/workspace/ship-work/recount-403830.log), next = 4.0.38.30. First prepare attempt failed on a shallow checkout (refresh refused a partial commit count); the clone was unshallowed and the recount re-run fresh over the new head, same next. Claimed 1796321160 by the commit-opinion-followthrough ship lane from the 2026-12-03 10:01 PST commit-opinion run, no second ship started.
+
 ## 4.0.38.29 - 2026-12-03
 
 - Land on main (since 4.0.38.28) -- 3 commits: the consolidation lane slice 1 supposition (rows 1, 3 and 4), the slice 1 run record (rows 1, 3 and 4 sound with notes, checker 3 records clean), and the slice 2 supposition (rows 7, 8 and 11), docs only.
