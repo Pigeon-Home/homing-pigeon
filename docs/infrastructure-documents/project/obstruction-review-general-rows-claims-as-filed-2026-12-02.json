@@ -1,0 +1,158 @@
+[
+  {
+    "statement": "A flat CNF over the visible variables alone needs at least 2^m clauses, and 2^m suffice.",
+    "scope_checked": "Clause lemma verified by exhaustion for m from 1 to 4; minimal patterns counted for m from 1 to 5; the statement for general m rests on the argument printed in section 3 of the projection page.",
+    "touches_p_vs_np": true,
+    "barriers_considered": [
+      "finite_to_general"
+    ],
+    "barrier_notes": {
+      "finite_to_general": "The consolidation states the finite scope beside the general statement and names the argument the general form rests on. No barrier pass beyond the seam, and no cold reader pass, stands on the record for this row."
+    },
+    "transfers_from_finite": false,
+    "transfer_field": "",
+    "prior_work_checked": true,
+    "prior_work_sources": [
+      "Dowling and Gallier 1984, cited on the projection page for the Horn facts the family rests on",
+      "the neighbouring literature identification recorded at row 45 of the consolidation, Gwynne and Kullmann 2013 and 2014"
+    ],
+    "cold_reader_done": false,
+    "cold_reader_note": "",
+    "claim_author": "the consolidation of 24 November 2026, from the relayed emails and the project reviews of 23 November 2026",
+    "cold_reader_by": "",
+    "unpinned_dependencies": [],
+    "relayed_argument": false,
+    "test_pinned": true,
+    "verdict": "sound_with_notes"
+  },
+  {
+    "statement": "Horn encodings of R_m at width w exist exactly when m is at most 1 + (k + 1)(w - 2).",
+    "scope_checked": "Group construction projected exactly at the boundary points (w, k) = (3, 1), (4, 0), (4, 1), (5, 1); zero auxiliary boundary enumerated for w = 3, 4, 5; the general w statement rests on the occurrence counting argument worked by hand in the fixed width review.",
+    "touches_p_vs_np": true,
+    "barriers_considered": [
+      "finite_to_general"
+    ],
+    "barrier_notes": {
+      "finite_to_general": "The consolidation states the finite scope beside the general statement and names the argument the general form rests on. No barrier pass beyond the seam, and no cold reader pass, stands on the record for this row."
+    },
+    "transfers_from_finite": false,
+    "transfer_field": "",
+    "prior_work_checked": true,
+    "prior_work_sources": [
+      "Dowling and Gallier 1984, cited on the projection page for the Horn facts the family rests on",
+      "the neighbouring literature identification recorded at row 45 of the consolidation, Gwynne and Kullmann 2013 and 2014"
+    ],
+    "cold_reader_done": false,
+    "cold_reader_note": "",
+    "claim_author": "the consolidation of 24 November 2026, from the relayed emails and the project reviews of 23 November 2026",
+    "cold_reader_by": "",
+    "unpinned_dependencies": [],
+    "relayed_argument": false,
+    "test_pinned": true,
+    "verdict": "sound_with_notes"
+  },
+  {
+    "statement": "Arbitrary CNF at fixed width w is decided by the capacity C(k, w), with minimum auxiliary count of order m^(1 / (w - 1)).",
+    "scope_checked": "Minimally unsatisfiable families enumerated in full for k from 0 to 3, counts 1, 2, 12, 870, and C(k, 3) = 3, 4, 5, 6; exact regime spot checked at (k, w) = (1, 2) and (2, 4); selector construction projected for m from 1 to 7; the general equivalence is the relayed argument, not independently reproved by the project.",
+    "touches_p_vs_np": true,
+    "barriers_considered": [
+      "finite_to_general"
+    ],
+    "barrier_notes": {
+      "finite_to_general": "The consolidation states the finite scope beside the general statement and names the argument the general form rests on. No barrier pass beyond the seam, and no cold reader pass, stands on the record for this row."
+    },
+    "transfers_from_finite": false,
+    "transfer_field": "",
+    "prior_work_checked": true,
+    "prior_work_sources": [
+      "Dowling and Gallier 1984, cited on the projection page for the Horn facts the family rests on",
+      "the neighbouring literature identification recorded at row 45 of the consolidation, Gwynne and Kullmann 2013 and 2014"
+    ],
+    "cold_reader_done": false,
+    "cold_reader_note": "",
+    "claim_author": "the consolidation of 24 November 2026, from the relayed emails and the project reviews of 23 November 2026",
+    "cold_reader_by": "",
+    "unpinned_dependencies": [],
+    "relayed_argument": true,
+    "test_pinned": true,
+    "verdict": "sound_with_notes"
+  },
+  {
+    "statement": "Every existential CNF encoding of R_m, at any width and any auxiliary count, has at least 2m clauses.",
+    "scope_checked": "Witness maximum computed by brute force at exactly 2^(m - 1) for m from 1 to 5; exhaustive subset search over arbitrary width three clauses at m = 2 found no encoding below 4 clauses and one at 4; the floor for general m rests on the counting argument verified in full by hand in the round two review.",
+    "touches_p_vs_np": true,
+    "barriers_considered": [
+      "finite_to_general"
+    ],
+    "barrier_notes": {
+      "finite_to_general": "The consolidation states the finite scope beside the general statement and names the argument the general form rests on. No barrier pass beyond the seam, and no cold reader pass, stands on the record for this row."
+    },
+    "transfers_from_finite": false,
+    "transfer_field": "",
+    "prior_work_checked": true,
+    "prior_work_sources": [
+      "Dowling and Gallier 1984, cited on the projection page for the Horn facts the family rests on",
+      "the neighbouring literature identification recorded at row 45 of the consolidation, Gwynne and Kullmann 2013 and 2014"
+    ],
+    "cold_reader_done": false,
+    "cold_reader_note": "",
+    "claim_author": "the consolidation of 24 November 2026, from the relayed emails and the project reviews of 23 November 2026",
+    "cold_reader_by": "",
+    "unpinned_dependencies": [],
+    "relayed_argument": false,
+    "test_pinned": true,
+    "verdict": "sound_with_notes"
+  },
+  {
+    "statement": "Plain unit propagation refutes even one minimal pattern exactly when m is at most 1 + (k + 1)(w - 2), and that budget is also where a fully propagation complete encoding exists.",
+    "scope_checked": "Propagation matched exact entailment on 373,893 partial assignments across the original chain and the block chain at m from 1 to 4 in the ranges the round two review states; the equivalence for general m rests on the slice counting argument and the separator argument, both worked in the round two review.",
+    "touches_p_vs_np": true,
+    "barriers_considered": [
+      "finite_to_general"
+    ],
+    "barrier_notes": {
+      "finite_to_general": "The consolidation states the finite scope beside the general statement and names the argument the general form rests on. No barrier pass beyond the seam, and no cold reader pass, stands on the record for this row."
+    },
+    "transfers_from_finite": false,
+    "transfer_field": "",
+    "prior_work_checked": true,
+    "prior_work_sources": [
+      "Dowling and Gallier 1984, cited on the projection page for the Horn facts the family rests on",
+      "the neighbouring literature identification recorded at row 45 of the consolidation, Gwynne and Kullmann 2013 and 2014"
+    ],
+    "cold_reader_done": false,
+    "cold_reader_note": "",
+    "claim_author": "the consolidation of 24 November 2026, from the relayed emails and the project reviews of 23 November 2026",
+    "cold_reader_by": "",
+    "unpinned_dependencies": [],
+    "relayed_argument": false,
+    "test_pinned": true,
+    "verdict": "sound_with_notes"
+  },
+  {
+    "statement": "Refutation level h gives a minimum auxiliary count of order m^(1 / min(h, w - 1)) at fixed width w from 3 up.",
+    "scope_checked": "Least k values computed at m = 256 and m = 1,000,000 for h = 1, 2, 3, with measured exponents 1.000, 0.501 and 0.503 against the predicted 1, 1/2 and 1/2; the three group upper bound construction at width four projected exactly for m from 1 to 6; the counting on both sides was verified by hand in the round two review, and the asymptotic statement as one theorem is the relayed argument.",
+    "touches_p_vs_np": true,
+    "barriers_considered": [
+      "finite_to_general"
+    ],
+    "barrier_notes": {
+      "finite_to_general": "The consolidation states the finite scope beside the general statement and names the argument the general form rests on. No barrier pass beyond the seam, and no cold reader pass, stands on the record for this row."
+    },
+    "transfers_from_finite": false,
+    "transfer_field": "",
+    "prior_work_checked": true,
+    "prior_work_sources": [
+      "Dowling and Gallier 1984, cited on the projection page for the Horn facts the family rests on",
+      "the neighbouring literature identification recorded at row 45 of the consolidation, Gwynne and Kullmann 2013 and 2014"
+    ],
+    "cold_reader_done": false,
+    "cold_reader_note": "",
+    "claim_author": "the consolidation of 24 November 2026, from the relayed emails and the project reviews of 23 November 2026",
+    "cold_reader_by": "",
+    "unpinned_dependencies": [],
+    "relayed_argument": true,
+    "test_pinned": true,
+    "verdict": "sound_with_notes"
+  }
+]

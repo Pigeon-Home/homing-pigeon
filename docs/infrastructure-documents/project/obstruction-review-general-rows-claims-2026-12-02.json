@@ -1,0 +1,260 @@
+[
+  {
+    "statement": "A flat CNF over the visible variables alone needs at least 2^m clauses, and 2^m suffice.",
+    "scope_checked": "Clause lemma verified by exhaustion for m from 1 to 4; minimal patterns counted for m from 1 to 5; the statement for general m rests on the argument printed in section 3 of the projection page.",
+    "touches_p_vs_np": true,
+    "barriers_considered": [
+      "relativization",
+      "natural_proofs",
+      "algebrization",
+      "finite_to_general",
+      "prior_work",
+      "definition_collision",
+      "finite_transfer"
+    ],
+    "barrier_notes": {
+      "relativization": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "natural_proofs": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "algebrization": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "finite_to_general": "The carrier across the seam is the argument printed in section 3 of the projection page: any clause the relation implies that some minimal pattern falsifies is falsified by exactly one minimal pattern, so 2^m patterns force at least 2^m clauses, for general m, and the 2^m pattern clauses attain it. The argument is complete as printed, and the enumeration pins the lemma at m from 1 to 4.",
+      "prior_work": "The neighbouring published work on clause floors for encodings is the parity encoding literature found by the search run for this pass, Emdin and coauthors, MFCS 2022, which proves a flat floor of 2^(n - 1) for parity by the same one assignment per clause shape and a floor of at least 3n with auxiliaries. No published result found states this row for R_m, which is the project relation from the joining solver work; the argument shape is standard and the row claims no novelty for the shape.",
+      "definition_collision": "Flat is read in the projection page sense: a CNF over the visible variables alone, no auxiliary variables, clauses of width m + 1. It is not the existential encoding of row 9, and the two floors, 2^m flat against 2m existential, are different statements about different objects.",
+      "finite_transfer": "No transfer from a finite instrument is claimed or used. The finite checks pin the small cases of the same statement, and the general form rests on the argument named in the finite to general note, not on the enumerations."
+    },
+    "transfers_from_finite": false,
+    "transfer_field": "",
+    "prior_work_checked": true,
+    "prior_work_sources": [
+      "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+      "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+      "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005",
+      "Emdin, Kulikov, Mihajlin and Slezkin, CNF Encodings of Parity, MFCS 2022, found by a literature search run for this pass on 2 December 2026",
+      "Krapivin, Przybocki and Subercaseaux, The CNF Encoding Complexity of Boolean Functions, found by the same search",
+      "Dowling and Gallier, Linear-time algorithms for testing the satisfiability of propositional Horn formulae, Journal of Logic Programming, 1984",
+      "Gwynne and Kullmann, On SAT representations of XOR constraints, 2013 and 2014, recorded at row 45 of the consolidation"
+    ],
+    "cold_reader_done": true,
+    "cold_reader_note": "The cold reader said the word flat is non standard and a stranger must infer it means no auxiliaries, and that the bare statement does not say the flat clauses carry width m + 1, so a reader could wrongly assume a width bound. Both points are about the short statement; the projection page states the flat form with its clause shape in full.",
+    "claim_author": "Muse, head of research, general rows lane, 2 December 2026",
+    "cold_reader_by": "Argon cold read, billed Gemini route, 2 December 2026",
+    "unpinned_dependencies": [],
+    "relayed_argument": false,
+    "test_pinned": true,
+    "verdict": "sound_with_notes"
+  },
+  {
+    "statement": "Horn encodings of R_m at width w exist exactly when m is at most 1 + (k + 1)(w - 2).",
+    "scope_checked": "Group construction projected exactly at the boundary points (w, k) = (3, 1), (4, 0), (4, 1), (5, 1); zero auxiliary boundary enumerated for w = 3, 4, 5; the general w statement rests on the occurrence counting argument worked by hand in the fixed width review.",
+    "touches_p_vs_np": true,
+    "barriers_considered": [
+      "relativization",
+      "natural_proofs",
+      "algebrization",
+      "finite_to_general",
+      "prior_work",
+      "definition_collision",
+      "finite_transfer"
+    ],
+    "barrier_notes": {
+      "relativization": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "natural_proofs": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "algebrization": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "finite_to_general": "The carrier across the seam is the occurrence counting argument for necessity, worked by hand for general w in the fixed width review, together with the group construction for sufficiency, projected exactly at the boundary points the consolidation names. The inequality is the form that survives at w = 2, where it gives m at most 1, matching the majority wall of the same review.",
+      "prior_work": "The search found no published statement of this Horn width law for R_m. The Horn facts the family rests on cite Dowling and Gallier 1984, and the neighbouring encoding literature found, Emdin and coauthors on parity and Krapivin and coauthors on encoding complexity, treats different functions and different questions. The row is a project result about the project relation, framed as one.",
+      "definition_collision": "The row is stated in the inequality form, the form the fixed width review uses and the form that survives at w = 2. The rearranged form with the division is stated for w from 3 up on the fixed width page, after the correction of 23 November 2026 recorded in that review.",
+      "finite_transfer": "No transfer from a finite instrument is claimed or used. The finite checks pin the small cases of the same statement, and the general form rests on the argument named in the finite to general note, not on the enumerations."
+    },
+    "transfers_from_finite": false,
+    "transfer_field": "",
+    "prior_work_checked": true,
+    "prior_work_sources": [
+      "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+      "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+      "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005",
+      "Emdin, Kulikov, Mihajlin and Slezkin, CNF Encodings of Parity, MFCS 2022, found by a literature search run for this pass on 2 December 2026",
+      "Krapivin, Przybocki and Subercaseaux, The CNF Encoding Complexity of Boolean Functions, found by the same search",
+      "Dowling and Gallier, Linear-time algorithms for testing the satisfiability of propositional Horn formulae, Journal of Logic Programming, 1984",
+      "Gwynne and Kullmann, On SAT representations of XOR constraints, 2013 and 2014, recorded at row 45 of the consolidation"
+    ],
+    "cold_reader_done": true,
+    "cold_reader_note": "The cold reader said the bare statement does not state its width regime, and that read at w = 2 without the surrounding record it can be misread against the width two wall. The record answers it: the inequality form is the form the reviews state, at w = 2 it gives m at most 1, and R_1 is exactly the case the majority argument of the fixed width review settles as encodable.",
+    "claim_author": "Muse, head of research, general rows lane, 2 December 2026",
+    "cold_reader_by": "Argon cold read, billed Gemini route, 2 December 2026",
+    "unpinned_dependencies": [],
+    "relayed_argument": false,
+    "test_pinned": true,
+    "verdict": "sound_with_notes"
+  },
+  {
+    "statement": "Arbitrary CNF at fixed width w is decided by the capacity C(k, w), with minimum auxiliary count of order m^(1 / (w - 1)).",
+    "scope_checked": "Minimally unsatisfiable families enumerated in full for k from 0 to 3, counts 1, 2, 12, 870, and C(k, 3) = 3, 4, 5, 6; exact regime spot checked at (k, w) = (1, 2) and (2, 4); selector construction projected for m from 1 to 7; the general equivalence is the relayed argument, not independently reproved by the project.",
+    "touches_p_vs_np": true,
+    "barriers_considered": [
+      "relativization",
+      "natural_proofs",
+      "algebrization",
+      "finite_to_general",
+      "prior_work",
+      "definition_collision",
+      "finite_transfer"
+    ],
+    "barrier_notes": {
+      "relativization": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "natural_proofs": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "algebrization": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "finite_to_general": "The seam stands open for the general equivalence, and this note records the obstruction rather than crossing it. The finite content is pinned and the capacities at k up to 3 are exact, but the equivalence at general k is the relayed two direction argument, and the fixed width review states in its own outcome section that it verified the finite content and not an independent reproof of the equivalence. The missing field is a project reproof of the general equivalence.",
+      "prior_work": "The capacity definition and the equivalence are the relayed contribution; the search found no published capacity characterization of this form, and the neighbouring literature found, on parity encodings and on encoding complexity in general, does not state it. That the argument is unpublished elsewhere does not verify it, and the seam note records the reproof still owed.",
+      "definition_collision": "Decided by the capacity is read in the fixed width page sense: an encoding exists if and only if m + 1 is at most C(k, w). The capacity is a maximum over minimally unsatisfiable clause sets on at most k variables, as the theorem page defines it.",
+      "finite_transfer": "No transfer from a finite instrument is claimed or used. The finite checks pin the small cases of the same statement, and the general form rests on the argument named in the finite to general note, not on the enumerations."
+    },
+    "transfers_from_finite": false,
+    "transfer_field": "",
+    "prior_work_checked": true,
+    "prior_work_sources": [
+      "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+      "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+      "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005",
+      "Emdin, Kulikov, Mihajlin and Slezkin, CNF Encodings of Parity, MFCS 2022, found by a literature search run for this pass on 2 December 2026",
+      "Krapivin, Przybocki and Subercaseaux, The CNF Encoding Complexity of Boolean Functions, found by the same search",
+      "Dowling and Gallier, Linear-time algorithms for testing the satisfiability of propositional Horn formulae, Journal of Logic Programming, 1984",
+      "Gwynne and Kullmann, On SAT representations of XOR constraints, 2013 and 2014, recorded at row 45 of the consolidation"
+    ],
+    "cold_reader_done": true,
+    "cold_reader_note": "The cold reader said the short statement never writes the exact inequality, m + 1 at most C(k, w), and that the words of order hide whether the count is a tight Theta. Both are true of the short statement; the exact inequality stands on the fixed width page, and the missing reproof recorded in this record is the deeper point the stranger could not see.",
+    "claim_author": "Muse, head of research, general rows lane, 2 December 2026",
+    "cold_reader_by": "Argon cold read, billed Gemini route, 2 December 2026",
+    "unpinned_dependencies": [],
+    "relayed_argument": true,
+    "test_pinned": true,
+    "verdict": "sound_with_obstruction"
+  },
+  {
+    "statement": "Every existential CNF encoding of R_m, at any width and any auxiliary count, has at least 2m clauses.",
+    "scope_checked": "Witness maximum computed by brute force at exactly 2^(m - 1) for m from 1 to 5; exhaustive subset search over arbitrary width three clauses at m = 2 found no encoding below 4 clauses and one at 4; the floor for general m rests on the counting argument verified in full by hand in the round two review.",
+    "touches_p_vs_np": true,
+    "barriers_considered": [
+      "relativization",
+      "natural_proofs",
+      "algebrization",
+      "finite_to_general",
+      "prior_work",
+      "definition_collision",
+      "finite_transfer"
+    ],
+    "barrier_notes": {
+      "relativization": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "natural_proofs": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "algebrization": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "finite_to_general": "The carrier across the seam is the witness counting argument: for each minimal pattern and each true bit of it there are m times 2^m pairs to witness, and any one clause witnesses at most 2^(m - 1) of them for general m, because a clause negating bits in j distinct pairs witnesses at most j times 2^(m - j) pairs and the ratio j over 2^(j - 1) never exceeds 1. The round two review records that its reviewer verified this argument in full by hand while trying to break it. The brute force pins the witness maximum at m from 1 to 5.",
+      "prior_work": "The neighbouring published floor is again the parity result of Emdin and coauthors, MFCS 2022: at least 3n clauses for parity with any number of auxiliaries, against 2m here for R_m, by a different counting. No published result found states the 2m floor for R_m. The counting shape, witnesses per clause against objects to exclude, is the standard shape of the field, and the row claims the count for this relation, not the shape.",
+      "definition_collision": "Encoding is read in the projection page sense: a CNF over the visible variables and any number of existential auxiliaries whose projection is exactly R_m. The floor counts clauses of the encoding, at any width; it is not the flat floor of row 2 and not the width three minimum of row 4.",
+      "finite_transfer": "No transfer from a finite instrument is claimed or used. The finite checks pin the small cases of the same statement, and the general form rests on the argument named in the finite to general note, not on the enumerations."
+    },
+    "transfers_from_finite": false,
+    "transfer_field": "",
+    "prior_work_checked": true,
+    "prior_work_sources": [
+      "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+      "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+      "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005",
+      "Emdin, Kulikov, Mihajlin and Slezkin, CNF Encodings of Parity, MFCS 2022, found by a literature search run for this pass on 2 December 2026",
+      "Krapivin, Przybocki and Subercaseaux, The CNF Encoding Complexity of Boolean Functions, found by the same search",
+      "Dowling and Gallier, Linear-time algorithms for testing the satisfiability of propositional Horn formulae, Journal of Logic Programming, 1984",
+      "Gwynne and Kullmann, On SAT representations of XOR constraints, 2013 and 2014, recorded at row 45 of the consolidation"
+    ],
+    "cold_reader_done": true,
+    "cold_reader_note": "The cold reader said the bare statement does not say whether the floor is attained, or at what width and auxiliary count. It is attained, by the block construction at width three with m - 2 auxiliaries, which is row 4 and row 11 of the consolidation rather than this row; the floor statement alone does not carry its attainment.",
+    "claim_author": "Muse, head of research, general rows lane, 2 December 2026",
+    "cold_reader_by": "Argon cold read, billed Gemini route, 2 December 2026",
+    "unpinned_dependencies": [],
+    "relayed_argument": false,
+    "test_pinned": true,
+    "verdict": "sound_with_notes"
+  },
+  {
+    "statement": "Plain unit propagation refutes even one minimal pattern exactly when m is at most 1 + (k + 1)(w - 2), and that budget is also where a fully propagation complete encoding exists.",
+    "scope_checked": "Propagation matched exact entailment on 373,893 partial assignments across the original chain and the block chain at m from 1 to 4 in the ranges the round two review states; the equivalence for general m rests on the slice counting argument and the separator argument, both worked in the round two review.",
+    "touches_p_vs_np": true,
+    "barriers_considered": [
+      "relativization",
+      "natural_proofs",
+      "algebrization",
+      "finite_to_general",
+      "prior_work",
+      "definition_collision",
+      "finite_transfer"
+    ],
+    "barrier_notes": {
+      "relativization": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "natural_proofs": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "algebrization": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "finite_to_general": "The carriers across the seam are the slice counting argument, whose inequality the round two reviewer verified by hand, and the separator argument for the block chain, whose local step that review checked. The equivalence is at the level of existence within a budget: below the budget every encoding fails on every minimal pattern by the counting, and at the budget the block chain is fully propagation complete by the separator argument.",
+      "prior_work": "The search found no published statement of this propagation threshold for R_m. Propagation completeness of encodings is a studied property in the literature the project already cites for the gluing lemma, Gwynne and Kullmann, and nothing found states the budget equivalence for this relation.",
+      "definition_collision": "Refutes even one minimal pattern carries the existence reading of the round two review: some exact encoding at the budget whose unit propagation refutes at least one minimal pattern. Fully propagation complete is read over all variables, auxiliaries included, as in row 14 of the consolidation.",
+      "finite_transfer": "No transfer from a finite instrument is claimed or used. The finite checks pin the small cases of the same statement, and the general form rests on the argument named in the finite to general note, not on the enumerations."
+    },
+    "transfers_from_finite": false,
+    "transfer_field": "",
+    "prior_work_checked": true,
+    "prior_work_sources": [
+      "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+      "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+      "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005",
+      "Emdin, Kulikov, Mihajlin and Slezkin, CNF Encodings of Parity, MFCS 2022, found by a literature search run for this pass on 2 December 2026",
+      "Krapivin, Przybocki and Subercaseaux, The CNF Encoding Complexity of Boolean Functions, found by the same search",
+      "Dowling and Gallier, Linear-time algorithms for testing the satisfiability of propositional Horn formulae, Journal of Logic Programming, 1984",
+      "Gwynne and Kullmann, On SAT representations of XOR constraints, 2013 and 2014, recorded at row 45 of the consolidation"
+    ],
+    "cold_reader_done": true,
+    "cold_reader_note": "The cold reader said the words refutes even one minimal pattern are ambiguous between an existence reading over encodings and a reading over every encoding, and that matching the Horn threshold for arbitrary encodings is counterintuitive on first reading. The claim carries the existence reading, stated in the round two review, and the slice counting argument is what forces arbitrary encodings down to the Horn threshold.",
+    "claim_author": "Muse, head of research, general rows lane, 2 December 2026",
+    "cold_reader_by": "Argon cold read, billed Gemini route, 2 December 2026",
+    "unpinned_dependencies": [],
+    "relayed_argument": false,
+    "test_pinned": true,
+    "verdict": "sound_with_notes"
+  },
+  {
+    "statement": "Refutation level h gives a minimum auxiliary count of order m^(1 / min(h, w - 1)) at fixed width w from 3 up.",
+    "scope_checked": "Least k values computed at m = 256 and m = 1,000,000 for h = 1, 2, 3, with measured exponents 1.000, 0.501 and 0.503 against the predicted 1, 1/2 and 1/2; the three group upper bound construction at width four projected exactly for m from 1 to 6; the counting on both sides was verified by hand in the round two review, and the asymptotic statement as one theorem is the relayed argument.",
+    "touches_p_vs_np": true,
+    "barriers_considered": [
+      "relativization",
+      "natural_proofs",
+      "algebrization",
+      "finite_to_general",
+      "prior_work",
+      "definition_collision",
+      "finite_transfer"
+    ],
+    "barrier_notes": {
+      "relativization": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "natural_proofs": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "algebrization": "The claim is a size statement about encodings of one explicit relation family, proved by direct counting over clauses and minimal patterns. It asserts no separation of complexity classes and no property of Boolean functions in general, and it performs no arithmetization. The barrier governs techniques for separating classes; it does not reach this statement. The guard it does post is against a later reader quoting the row as progress toward P versus NP, which the row does not claim.",
+      "finite_to_general": "The seam stands open for the assembled asymptotic statement, and this note records the obstruction rather than crossing it. The counting on both sides was verified by hand in the round two review, the leaf sum recurrence for the lower bound and the capacity side from the first review, and the finite arithmetic matches at m = 256 and m = 1,000,000. The asymptotic statement as one theorem is nevertheless the relayed assembly, as the consolidation scope cell says. The missing field is a project reproof of the assembled statement.",
+      "prior_work": "The search found no published statement of this hierarchy for R_m. The level construction is the relayed definition, and the neighbouring encoding literature found does not treat refutation levels of this form. The seam note records what is still owed.",
+      "definition_collision": "Order is read as the Theta form the round two review states, with constants depending on w and h. Level h is the closure the round two review defines: level 1 is unit propagation, and each higher level derives the opposite of any trial literal the level below refutes.",
+      "finite_transfer": "No transfer from a finite instrument is claimed or used. The finite checks pin the small cases of the same statement, and the general form rests on the argument named in the finite to general note, not on the enumerations."
+    },
+    "transfers_from_finite": false,
+    "transfer_field": "",
+    "prior_work_checked": true,
+    "prior_work_sources": [
+      "Baker, Gill and Solovay, Relativizations of the P =? NP question, SIAM Journal on Computing 4(4), 1975",
+      "Razborov and Rudich, Natural proofs, Journal of Computer and System Sciences 55(1), 1997",
+      "Aaronson and Wigderson, Algebrization: a new barrier in complexity theory, STOC 2008 and ECCC TR08-005",
+      "Emdin, Kulikov, Mihajlin and Slezkin, CNF Encodings of Parity, MFCS 2022, found by a literature search run for this pass on 2 December 2026",
+      "Krapivin, Przybocki and Subercaseaux, The CNF Encoding Complexity of Boolean Functions, found by the same search",
+      "Dowling and Gallier, Linear-time algorithms for testing the satisfiability of propositional Horn formulae, Journal of Logic Programming, 1984",
+      "Gwynne and Kullmann, On SAT representations of XOR constraints, 2013 and 2014, recorded at row 45 of the consolidation"
+    ],
+    "cold_reader_done": true,
+    "cold_reader_note": "The cold reader said the bare statement does not say whether the level h refutation requirement runs over the minimal patterns only or over all falsifying assignments, and does not name the domain the trial literals range over. The round two review states both: the requirement is refutation of the minimal forbidden patterns, and the trials branch on the auxiliary variables, the visible ones being already assigned by the pattern.",
+    "claim_author": "Muse, head of research, general rows lane, 2 December 2026",
+    "cold_reader_by": "Argon cold read, billed Gemini route, 2 December 2026",
+    "unpinned_dependencies": [],
+    "relayed_argument": true,
+    "test_pinned": true,
+    "verdict": "sound_with_obstruction"
+  }
+]

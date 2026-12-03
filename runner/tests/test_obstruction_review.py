@@ -22,6 +22,8 @@ PROJECT_DOCS = REPO_ROOT / "docs" / "infrastructure-documents" / "project"
 AS_STOOD_RECORDS = PROJECT_DOCS / "obstruction-review-chaitin-claims-as-stood-2026-12-02.json"
 CORRECTED_RECORDS = PROJECT_DOCS / "obstruction-review-chaitin-claims-corrected-2026-12-02.json"
 CHAITIN_PAGE = REPO_ROOT / "docs" / "archive" / "chaitin-lecture-notes.md"
+GENERAL_ROWS_AS_FILED = PROJECT_DOCS / "obstruction-review-general-rows-claims-as-filed-2026-12-02.json"
+GENERAL_ROWS_AFTER = PROJECT_DOCS / "obstruction-review-general-rows-claims-2026-12-02.json"
 
 
 def clean_record(**overrides):
@@ -384,6 +386,81 @@ class ChaitinCorrectionTest(unittest.TestCase):
         ]
         for phrase in present:
             self.assertIn(phrase, self.page)
+
+
+class GeneralRowsPassTest(unittest.TestCase):
+    """Pins from the general rows pass of 2 December 2026.
+
+    The claim records stand in docs/infrastructure-documents/
+    project/obstruction-review-general-rows-claims-as-filed-
+    2026-12-02.json and obstruction-review-general-rows-
+    claims-2026-12-02.json, and the pass itself stands in
+    obstruction-review-general-rows-2026-12-02.md in the same
+    drawer. The supposition for the pass was committed before
+    the checker ran over these records, and it predicted the
+    outcomes pinned here: every as filed record carries exactly
+    the two codes the first run found on row 9, and after the
+    pass no record carries a code, with rows 6 and 13 carrying
+    their obstruction in the verdict instead.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.as_filed = json.loads(GENERAL_ROWS_AS_FILED.read_text(encoding="utf-8"))
+        cls.after = json.loads(GENERAL_ROWS_AFTER.read_text(encoding="utf-8"))
+        cls.after_by_statement = {r["statement"]: r for r in cls.after}
+
+    def test_six_records_each_side(self):
+        self.assertEqual(len(self.as_filed), 6)
+        self.assertEqual(len(self.after), 6)
+
+    def test_as_filed_records_carry_exactly_the_first_run_pair(self):
+        for record in self.as_filed:
+            self.assertEqual(
+                OR.audit_claim(record),
+                [OR.BARRIER_PASS_INCOMPLETE, OR.COLD_READER_MISSING],
+                record["statement"],
+            )
+
+    def test_as_filed_review_flags_all_six(self):
+        self.assertEqual(len(OR.audit_review(self.as_filed)), 6)
+
+    def test_after_records_are_clean(self):
+        for record in self.after:
+            self.assertEqual(OR.audit_claim(record), [], record["statement"])
+
+    def test_after_review_is_empty(self):
+        self.assertEqual(OR.audit_review(self.after), {})
+
+    def test_after_records_carry_their_passes(self):
+        for record in self.after:
+            self.assertEqual(set(record["barriers_considered"]), set(OR.BARRIERS))
+            for barrier in OR.BARRIERS:
+                self.assertTrue(record["barrier_notes"][barrier].strip())
+            self.assertTrue(record["prior_work_checked"])
+            self.assertGreaterEqual(len(record["prior_work_sources"]), 5)
+            self.assertTrue(record["cold_reader_done"])
+            self.assertTrue(record["cold_reader_note"].strip())
+            self.assertNotEqual(record["claim_author"], record["cold_reader_by"])
+
+    def test_rows_six_and_thirteen_carry_the_obstruction_in_the_verdict(self):
+        row6 = self.after_by_statement[
+            "Arbitrary CNF at fixed width w is decided by the capacity C(k, w), with minimum auxiliary count of order m^(1 / (w - 1))."
+        ]
+        row13 = self.after_by_statement[
+            "Refutation level h gives a minimum auxiliary count of order m^(1 / min(h, w - 1)) at fixed width w from 3 up."
+        ]
+        for record in (row6, row13):
+            self.assertEqual(record["verdict"], "sound_with_obstruction")
+            self.assertIn("reproof", record["barrier_notes"]["finite_to_general"])
+            self.assertTrue(record["relayed_argument"])
+
+    def test_row_nine_carries_the_hand_verification_in_its_verdict(self):
+        row9 = self.after_by_statement[
+            "Every existential CNF encoding of R_m, at any width and any auxiliary count, has at least 2m clauses."
+        ]
+        self.assertEqual(row9["verdict"], "sound_with_notes")
+        self.assertIn("verified this argument in full by hand", row9["barrier_notes"]["finite_to_general"])
 
 
 if __name__ == "__main__":
