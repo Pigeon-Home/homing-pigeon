@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.24 - 2026-12-03
+
+- The P versus NP research system lands: the obstruction review protocol, checker and standing brief, the first obstruction review run, the Candidate C barrier pass, the Chaitin archive correction, the QED page honest label, and the version 3 closing plan.
+- The core measure is re-recorded at this cut, answering the shape failure that read red on the diagram redraw commit.
+
 ## 4.0.38.23 - 2026-12-03
 
 - docs: QED placeholder
