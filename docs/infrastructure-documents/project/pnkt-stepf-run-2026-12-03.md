@@ -18,7 +18,7 @@ Findings against the supposition: point 1 held in its grades and repaired in its
 
 The obstruction checker, run at the landing as its first step over both claim records, returned UNPINNED_DEPENDENCY only, on the premise record, 1 of 2 records carrying obstructions; the check record is clean at sound with notes.
 
-Tests: doc guard suites (the test_doc modules) 1,093 passing at the landing.
+Tests: doc guard suites (the test_doc modules) 1,010 passing at the landing.
 
 ## 5. What remains open
 
