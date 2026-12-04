@@ -931,6 +931,38 @@ red as well. The full record of this recount, with its Argon
 peer review, stands at
 docs/infrastructure-documents/project/version-3-recount-2-run-2026-12-03.md.
 
+## The 2 lines read again: a ninth snapshot as of 2026-12-04
+
+The 2 limits chart was drawn again in count on 2026-12-04,
+Pacific, by the third recount of the version 3 plan, at the
+head of main that carries the recount 3 supposition itself,
+commit 092074576f. The count was taken the way the eighth
+snapshot was taken: the estimator rule of
+runner/ops/version4.py run as a fresh measure over the whole
+tree at that head, the run log counted by the same rule on
+its own, and everything else taken as the difference.
+
+| Counted at | Security tokens | In the run log | In everything else |
+|------------|-----------------|----------------|--------------------|
+| commit 092074576f, 2026-12-04 | 38,566,200 | 21,310,773 | 17,255,427 |
+
+Against the standing limit for everything else, 17,943,534,
+the counted line stands at 96.2 percent, and the remaining
+gap is 688,107. The 95 percent mark of the version 3 plan,
+17,046,357, stands 209,070 below the counted line, so the
+mark locks on this count, claimed at this head only. The
+supposition the recount ran under, committed before the
+count at
+docs/infrastructure-documents/project/version-3-recount-3-supposition-2026-12-04.md,
+predicted everything else between 17,030,000 and
+17,330,000, and the count of 17,255,427 falls inside that
+band. The rolling pace from the count of 2026-11-24 is
+about 128,000 a day; the remaining required rate to
+2026-12-07 is about 229,000 a day, which reads red, and
+the velocity gate reads red as well. The full record of
+this recount, with its Argon peer review, stands at
+docs/infrastructure-documents/project/version-3-recount-3-run-2026-12-04.md.
+
 ## Where the project stands
 
 The longer series changes what the shape can say. Across the

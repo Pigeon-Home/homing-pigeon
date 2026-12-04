@@ -181,5 +181,61 @@ class TestV3RecountResolution(unittest.TestCase):
         self.assertGreater(WHOLE_TREE_2, WHOLE_TREE)
 
 
+# Pins for the third recount, 2026-12-04 (cycle 45). The run
+# record is
+# docs/infrastructure-documents/project/version-3-recount-3-run-2026-12-04.md
+# and its supposition is
+# docs/infrastructure-documents/project/version-3-recount-3-supposition-2026-12-04.md.
+# The counted head is 092074576f, the head carrying the
+# supposition itself.
+
+WHOLE_TREE_3 = 38_566_200
+RUN_LOG_3 = 21_310_773
+EVERYTHING_ELSE_3 = 17_255_427
+BAND_LOW_3 = 17_030_000
+BAND_HIGH_3 = 17_330_000
+
+
+class TestV3Recount3Arithmetic(unittest.TestCase):
+    def test_split_adds_up(self):
+        self.assertEqual(RUN_LOG_3 + EVERYTHING_ELSE_3, WHOLE_TREE_3)
+
+    def test_gap_is_limit_minus_counted(self):
+        self.assertEqual(STANDING_LIMIT - EVERYTHING_ELSE_3, 688_107)
+
+    def test_share_rounds_to_one_decimal(self):
+        share = round(100.0 * EVERYTHING_ELSE_3 / STANDING_LIMIT, 1)
+        self.assertEqual(share, 96.2)
+
+    def test_ninety_five_mark_locked(self):
+        self.assertGreaterEqual(EVERYTHING_ELSE_3, NINETY_FIVE_MARK)
+        self.assertEqual(EVERYTHING_ELSE_3 - NINETY_FIVE_MARK, 209_070)
+
+    def test_count_inside_supposition_band(self):
+        self.assertGreaterEqual(EVERYTHING_ELSE_3, BAND_LOW_3)
+        self.assertLessEqual(EVERYTHING_ELSE_3, BAND_HIGH_3)
+        self.assertEqual(BAND_HIGH_3 - EVERYTHING_ELSE_3, 74_573)
+
+    def test_growth_since_second_recount(self):
+        self.assertEqual(EVERYTHING_ELSE_3 - EVERYTHING_ELSE_2, 298_592)
+
+    def test_growth_since_last_count(self):
+        self.assertEqual(
+            EVERYTHING_ELSE_3 - LAST_COUNT_EVERYTHING_ELSE, 1_175_006)
+
+    def test_run_log_unchanged(self):
+        self.assertEqual(RUN_LOG_3, RUN_LOG_2)
+
+    def test_whole_tree_above_second_recount(self):
+        self.assertGreater(WHOLE_TREE_3, WHOLE_TREE_2)
+
+    def test_required_rate_to_dec_7_reads_red(self):
+        # The gap over the 3 days left, against the plan gates:
+        # red above 220,000 a day.
+        required = (STANDING_LIMIT - EVERYTHING_ELSE_3) / 3
+        self.assertGreater(required, 220_000)
+        self.assertAlmostEqual(required, 229_369, delta=1)
+
+
 if __name__ == "__main__":
     unittest.main()
