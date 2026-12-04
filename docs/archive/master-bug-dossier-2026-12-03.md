@@ -24,6 +24,11 @@ UNVERIFIED.
     the update section directly below the count summary. It arrived
     through the email thread, not through the in-app route counted here,
     so the zero above stands as the in-app route's record.
+  - Addition, 2026-12-03, late evening: one further report, the Discord
+    CAPTCHA accessibility report (entry B12), was filed after this
+    dossier was assembled and sent, and it is recorded in lane (b)
+    below with its own dated update. The counts above stand as the
+    record at assembly.
 - This dossier holds **72 entries** in five lanes:
   - (a) Product and app bugs: 13 entries (12 filed, 1 documented, not
     separately filed)
@@ -344,6 +349,102 @@ UNVERIFIED.
 - Evidence: MEMORY.md entries "REMINDERS — NEVER USE THE iPHONE
   REMINDERS PROMPT" and "REMINDERS — THE FULL PROCESS" (December 1,
   2026). No ledger filing found.
+
+### B12. 2026-12-03 — Discord sign in blocked by the CAPTCHA and the cold session location check (filed)
+- What happened: Andrew is severely dyslexic and cannot work Discord's
+  interface himself; running Discord for him is an accessibility need,
+  not a convenience. On the evening of December 3, 2026, his Discord
+  login was saved through the secure credential route and Muse
+  attempted the sign in inside Muse's own browser. Discord presented
+  its hCaptcha human check. He cannot complete that check in the small
+  browser window; on his own laptop a CAPTCHA takes him about an hour,
+  and he tried one himself that evening and could not get through it.
+  The browser's challenge handling cleared the check, and Discord then
+  stopped the sign in with a new login location verification, because
+  the assistant's browser session was cold and unrecognized. He
+  approved that verification from his own email at about 8:50 PM that
+  evening, and the approval did not carry over to the assistant's
+  session, so the sign in still did not complete.
+- Peer review: Argon reviewed this bug before the follow up went to
+  the support contact on his case, and her read stands in the filing
+  record: the CAPTCHA is only half the wall, and the real blocker is
+  the cold session, because every fresh attempt from an unrecognized
+  session fires a fresh verification wall. Her ranked solutions were a
+  session handoff from his own verified device, a full screen takeover
+  mode with a persistent address, and the hCaptcha accessibility
+  cookie. Her full review and the solution email built on it were sent
+  to the support contact on his case that evening.
+- Evidence: ledger, subject discord-captcha-accessibility, delivery
+  confirmed, sent to the developers; Argon's peer review of this bug,
+  December 3, 2026, held in his records.
+- Filing note: this report was filed after this dossier was assembled
+  and sent, and the entry is recorded here the same evening so the
+  dossier stays complete. The headline counts stand as the record at
+  assembly, as the count summary now notes.
+
+#### Update — 2026-12-03, late evening: the live attempt, the researched workarounds, and the account disabled
+- The live attempt, retried: the sign in was retried the same evening,
+  between about 9:12 PM and 9:42 PM, and the outcome is recorded here
+  exactly. The hCaptcha was cleared twice. The second clearing came
+  through hCaptcha's own accessibility text challenge, which worked
+  clean. Clearing the check did not log him in: Discord then required
+  a password reset before it would log in, showing the words "Please
+  reset your password to log in." No server was entered, no message
+  was sent, and no setting was changed at any point in the attempt.
+- The account was disabled: at 9:27 PM PST on December 3, 2026,
+  Discord emailed the account address with the subject "Discord
+  Account Disabled for Suspicious Activity." Discord stated that it
+  had detected suspicious activity and believed the account may have
+  been compromised, and that setting a new password through that
+  email's Reset Password link re-enables the account (username
+  ctf0001). The password reset demand at sign in was therefore the
+  disabled account state, not a password expiry. The reset now runs
+  through Discord Security's own email, and that step is the owner's,
+  in progress.
+- The workaround research: a sourced research pass was commissioned
+  the same evening, across Meta's help pages, Discord's support pages,
+  hCaptcha's accessibility documentation, and community records, and
+  its report is held in his research records. Its findings, in
+  substance: no documented bypass exists, and no Muse and Discord
+  specific community fix was found. The documented routes that stay
+  within the terms, in order of promise, are these. First, the Muse
+  Chrome extension, where he signs in first in his own Chrome and
+  Muse then works in that signed in session, per Meta's own help
+  page; this avoids the cold session entirely. Second, Take Control
+  of Muse's built in browser, so he completes the verification
+  himself inside the live session. Third, Discord's QR login from the
+  mobile app where he is already signed in, an official Discord
+  mechanism that needs a second screen, because a phone cannot scan
+  its own screen. Fourth, once signed in by any clean route, stay
+  signed in, because a saved session clears second factor checks
+  until it expires.
+- hCaptcha accessibility, as researched: a text challenge in the
+  widget menu and an accessibility authorization cookie both exist.
+  Reports conflict on whether Discord accepts the cookie, so neither
+  route can be relied on for Discord. No dyslexia specific route
+  exists in any source found, and the text challenge is reading
+  based, which is itself a gap for a severely dyslexic user. That gap
+  is part of this bug, and it is recorded here so it is not lost.
+- New location loop guidance from the community record: use only the
+  newest verification email, act on it promptly, and stop rapid
+  retries, because old links expire and repeated attempts worsen rate
+  limiting.
+- Excluded on purpose: CAPTCHA solving services and solver
+  extensions, which Discord's community guidelines prohibit
+  facilitating; token login; and antidetect or proxy browsers that
+  disguise a session's location. None of these was used, and none
+  will be.
+- Current state: the account stands disabled until the owner
+  completes the password reset through Discord Security's email, and
+  the sign in and the read only review of his servers wait on that
+  step. The filed report and its asks stand as written.
+- Courtesy note: Discord's security team acted on what its systems
+  saw, a string of verification events from an unrecognized session,
+  and this record does not fault that caution. The accessibility
+  problem stands on its own facts: a legitimate owner, a documented
+  disability, and an agent session that the verification stack treats
+  as an attack. The thanks recorded in the evening update above, for
+  the reply on his case thread, stand for this entry as well.
 
 ## (c) Agent behavior failures — filed
 
