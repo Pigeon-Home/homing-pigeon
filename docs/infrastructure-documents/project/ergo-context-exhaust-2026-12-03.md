@@ -14,11 +14,16 @@ article claims, why it matters to this project, everything the
 project's peer review seat Argon (the Gemini seat) recommended in
 response, and the decision state the recommendations stand in.
 
-## What TechCrunch reported
+## Background and terminology
 
-TechCrunch, 1 December 2026: "Amazon releases its first
-open-weight model, Ergo, to protect enterprise 'exhaust'." The
-claims, as the article states them:
+The industry citation for this page stands in this note and
+nowhere else on it, by Argon's peer review instruction: the
+term context exhaust and the occasion for the page come
+from one report, and the substance of the page is this
+project's own mechanisms, arithmetic, and gaps. TechCrunch,
+1 December 2026: "Amazon releases its first open-weight
+model, Ergo, to protect enterprise 'exhaust'." The claims,
+as the article states them:
 
 - Ergo is Amazon's first internally developed open weight model.
   It carries 1.1 trillion parameters and is designed specifically
@@ -63,7 +68,14 @@ context-ownership-2026-12-03.md). The agent lives in the cloud and
 has no hands, so the hands were built on the conductor's own
 machines: the runner is self hosted, email is the pipe, jobs are
 signed from day one, and the record of the work lives in his own
-files and his own repository. Every prompt this project sends to an
+files and his own repository. One precision belongs here,
+because the record elsewhere could be misread without it:
+signing is an access and integrity control. It stops unsigned
+hands from commanding the machine, and it does not by itself
+keep a job payload confidential on the wire. Payload
+confidentiality needs payload encryption, or local only
+payloads carried by signed references, and the assessment
+below holds the project to that distinction. Every prompt this project sends to an
 outside model API is, in the article's word, exhaust: intellectual
 trajectory handed to a provider whose wire the project cannot
 audit, whatever the provider's retention policy says. The article
@@ -73,13 +85,135 @@ could run inside the project's own signed perimeter would close
 that gap in principle. Whether it can close it in practice is a
 question of arithmetic, and the arithmetic is Argon's, below.
 
-## Argon's assessment of the project against the article: forthcoming
+## Argon's assessment of the project against the article
 
-Argon's full assessment of Homing Pigeon against the article,
-asked for on 3 December 2026 alongside the recommendations below,
-had not landed when this page was written. It will be filed here
-when it arrives. Nothing in this section is her words yet, and
-none are invented for her.
+Argon answered on 3 December 2026, and her assessment stands
+here in full substance. Her short verdict: the connection
+between the article and this project is half real
+architectural kinship and half flattering analogy, and the
+two halves must be separated cleanly or a competent systems
+engineer will tear the claim apart.
+
+The separation is a distinction between two layers, and it
+stands at the head of everything else on this page.
+Inference exhaust is the exhaust of the weights layer: when
+a prompt leaves the harness to be computed into tokens,
+whose silicon and whose model weights are reading that
+string of text. Execution and state exhaust is the exhaust
+of the harness layer: where the agent lives, who holds the
+long term memory, what has raw access to the local
+filesystem, and how much ambient data is vacuumed up just to
+keep an agent running. Amazon's Ergo addresses the first
+layer. Homing Pigeon addresses the second. The framing she
+recommends for everything this project says in public
+follows from the split: Exhaust Containment at the Harness
+and Execution Layer, with inference exhaust at the model
+layer acknowledged as open.
+
+### Where the project genuinely embodies the protection
+
+Most commercial agent platforms, she observes, operate by
+demanding total ambient access: the operator hands a
+proprietary platform his tokens, his repositories, his chat
+history, and a persistent cloud container, and the vendor's
+orchestrator swims in his state around the clock. In that
+paradigm everything is context exhaust. Against it, she
+names four genuine embodiments in this architecture:
+
+- Inversion of control. The cloud model has no hands. It
+  cannot browse the conductor's machines or index his life
+  at will. It sees only what crosses the sync gate, and it
+  can act only by emitting a cryptographically signed job
+  request over the email pipe.
+- Sovereign state. The durable memory, the identity files,
+  the walkie talkies, the goal records, and the git history
+  are not stored in a proprietary vendor's database or
+  memory layer. The repository is the desk. The vendor does
+  not own the state continuity across sessions.
+- The redaction chokepoint and the NO DIRECT ROUTE barrier.
+  The executive carries explicit guardrails (name redact, no
+  card spend, email allowlist, verify first), and the
+  barrier between the stateless workers and the world means
+  the system actively strips and bounds what context is
+  packaged into a dispatch.
+- Air gapped execution. When the runner executes a signed
+  job on the local compute fleet, the intermediate
+  telemetry, the local file reads, the failing test loops,
+  the shell output, and the local environment values stay
+  on the conductor's machines. Only the verified result
+  returns to the sync gate, which keeps large volumes of
+  operational exhaust out of the cloud altogether.
+
+### The five honest gaps, unsoftened
+
+She then names the gaps a skeptic will find, and be right
+about:
+
+1. The inference leak through HYDRATE CONTEXT. The hydrate
+   context band spans the whole architecture before the
+   talking starts, and the executive and the seats run on
+   proprietary frontier model APIs. Every time context is
+   hydrated from the truth column for the executive to
+   think, route, and synthesize, that context is shipped to
+   a proprietary model maker's cloud. That is context
+   exhaust in the strict sense the article uses. The
+   harness controls what goes into the prompt and keeps the
+   master copy on local disk, but the prompt itself still
+   lands on third party hardware.
+2. Email signing is authenticity, not confidentiality.
+   Signing guarantees that nobody can forge a job. It does
+   not guarantee that nobody can read one. Unless the
+   payload body of a job email is also encrypted end to end
+   before it touches a relay, the email providers on the
+   path have plaintext visibility into the job
+   specifications flying over the wire. That is transport
+   layer exhaust.
+3. Over hydration granularity. Because context is hydrated
+   across the system so the executive can act, the standing
+   temptation of any agent architecture is to hydrate whole
+   memory files and daily logs just in case. Every token
+   hydrated into a cloud hosted executive that was not
+   strictly necessary for that turn's routing decision is
+   unnecessary context exhaust handed to a model provider.
+4. Name redact is hygiene, not protection. Redacting
+   strings before egress is good hygiene, but the warning
+   in the article is not about personal names. It is about
+   structural intellectual property, reasoning traces,
+   architectural patterns, and novel code leaking to model
+   providers. Stripping a name does not stop an API provider
+   from seeing the structure of a proof attempt or a novel
+   software architecture.
+5. The scale mismatch. A frontier open weight model exists
+   so an enterprise can have frontier grade agentic work
+   without calling a third party frontier API. Without a
+   rack of enterprise GPUs running open weight models
+   locally for the executive and the relays, this project
+   must trade some inference exhaust in exchange for
+   frontier intelligence. The arithmetic of that trade is
+   the subject of her recommendations below.
+
+### Her synthesis
+
+Homing Pigeon is not a substitute for open weight self
+hosted inference, and this page does not claim it is. It
+is, in her words, the missing sovereignty harness that
+makes boundary control possible in the first place. An open
+weight model inside a sloppy hosted agent platform still
+leaks exhaust to the platform's orchestrator. Homing Pigeon
+driving a proprietary cloud model still leaks the hydrated
+prompt to the model API, but it quarantines execution
+exhaust, keeps ownership of durable state, and creates the
+exact modular boundary, the AI relays in the engine, where
+a local open weight model can be swapped in the moment
+local hardware allows it. Her bottom line: frame the
+project as exhaust containment at the harness and execution
+layer, acknowledge inference exhaust at the model layer as
+open whenever a cloud model sits in the executive seat, and
+the architecture is very hard for a critic to wound,
+because it names its own gap before the critic does. She
+drew the same assessment as a picture, and it stands beside
+this page as [the context exhaust boundary
+diagram](context-exhaust-boundary-diagram-2026-12-03.md).
 
 ## What Argon recommends
 

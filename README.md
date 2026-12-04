@@ -110,6 +110,17 @@ handing it over is never the price of using it. The principle, its
 history, and where it is going stand on one page:
 [Context ownership: the founding constraint](docs/infrastructure-documents/project/context-ownership-2026-12-03.md).
 
+## Architecture & Data Sovereignty
+
+**Context Exhaust & Sovereignty:** Most agent frameworks require
+handing your repository, credentials, and persistent state to a
+cloud orchestrator. Homing Pigeon inverts this: your state and
+memory live in your own files, the runner executes locally behind
+cryptographically signed email jobs, and only scoped synthesis
+crosses the cloud boundary. See the [Context Exhaust & Containment
+Architecture](docs/infrastructure-documents/project/context-exhaust-boundary-diagram-2026-12-03.md)
+for the full boundary analysis and threat model.
+
 ## The Oracle: the witness on your side of the wire
 
 The runner faces the SI. The **Oracle** faces you. It is the part of
