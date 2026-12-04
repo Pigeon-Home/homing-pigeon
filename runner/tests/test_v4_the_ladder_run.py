@@ -469,6 +469,50 @@ def gate_cpu_aggregated(raw, floor_cpu=0.25, max_repeats=512):
                           max_repeats=max_repeats)
 
 
+def interleaved_cpu(run_onces, floor_cpu=3.0, max_repeats=2048,
+                    chunk=32):
+    """The process CPU seconds of one run of each of
+    `run_onces` (a dict of name to run_once), measured
+    interleaved: the runs proceed in round robin chunks of
+    `chunk` runs per figure, each chunk timed on its own, and
+    the figures run in lockstep until every figure's
+    accumulated CPU reaches `floor_cpu` or its count reaches
+    `max_repeats`: a figure that reaches the floor early
+    keeps running beside its neighbours, so no stretch of
+    the measurement window belongs to one figure alone. The
+    figures returned are each figure's accumulated CPU
+    divided by its count. Interleaving is the point: figures
+    that will be subtracted from one another pass through the
+    same machine conditions in the same minutes, so drift
+    between separate monolithic batches (frequency scaling,
+    scheduling, garbage collection on a hosted runner) cannot
+    land on one figure and not its neighbour. That is how
+    the fixed steps test failed on the macOS runner on
+    2026-12-03 in run 47274630248: the small figures were read
+    once each in monolithic batches, the plain net growth
+    read 2.98 against the old net growth of about 2.59, and
+    the shared poisoned figures failed the cross step product
+    in all three rounds at once. The supposition and the
+    measurement that settled this stand in
+    docs/infrastructure-documents/project/build-watch-ladder-interleaved-supposition-2026-12-03.md."""
+    totals = {name: 0.0 for name in run_onces}
+    counts = {name: 0 for name in run_onces}
+    while True:
+        for name, run_once in run_onces.items():
+            if counts[name] >= max_repeats:
+                continue
+            runs = min(chunk, max_repeats - counts[name])
+            cpu_began = time.process_time()
+            for _run in range(runs):
+                run_once()
+            totals[name] += time.process_time() - cpu_began
+            counts[name] += runs
+        if all(totals[name] >= floor_cpu or counts[name] >= max_repeats
+               for name in run_onces):
+            return {name: totals[name] / counts[name]
+                    for name in run_onces}
+
+
 def gate_ladder(place, first, second, top, payload, job_id,
                 turned=False, budget=2.0, clock="wall"):
     """Climb 1 family through the gate. At each step: the data
@@ -1251,6 +1295,22 @@ class TheLadderWorkOnTheCpuClock(unittest.TestCase):
                 return gate_cpu_aggregated(raw, floor_cpu=floor_cpu)
         return gate_cpu_aggregated(raw, floor_cpu=floor_cpu)
 
+    def small_figures_interleaved(self):
+        # The baseline and the plain figures of the fixed
+        # steps test, measured in one interleaved measurement
+        # (see interleaved_cpu above): a dict with the
+        # baseline under "base" and the plain figures under
+        # their steps.
+        texts = {"base": "",
+                 20: "a" * len(self.texts[20]),
+                 21: "a" * len(self.texts[21])}
+        run_onces = {}
+        for name, text in texts.items():
+            raw = mail("script", text, self.payload, self.job_id,
+                       False)
+            run_onces[name] = lambda raw=raw: one_gate_arrival(raw)
+        return interleaved_cpu(run_onces, floor_cpu=3.0)
+
     def shape_cpu(self, text, old=False):
         def read():
             OPINION.script_shape(text)
@@ -1331,10 +1391,23 @@ class TheLadderWorkOnTheCpuClock(unittest.TestCase):
         # assertion tripped. The supposition and the
         # measurement that settled this stand in
         # docs/infrastructure-documents/project/build-watch-ladder-cross-step-supposition-2026-12-03.md.
-        base = self.gate_cpu("", floor_cpu=3.0)
-        plain = {step: self.gate_cpu("a" * len(self.texts[step]),
-                                     floor_cpu=3.0)
-                 for step in (20, 21)}
+        # The shared small figures are read in one
+        # interleaved measurement, not three monolithic
+        # batches: the monolithic form failed on the macOS
+        # runner in run 47274630248, cross step product 0 of
+        # 3 with the plain net growth reading 2.98, because
+        # drift between the separate batches landed on the
+        # small differences plain minus base and one poisoned
+        # shared read failed every round at once. The
+        # interleaved cap of 2048 also lets the smallest
+        # figure actually reach the 3 second floor, which at
+        # about 0.004 seconds a run needs about 750 repeats,
+        # past the monolithic cap of 512. The supposition and
+        # the measurement that settled this stand in
+        # docs/infrastructure-documents/project/build-watch-ladder-interleaved-supposition-2026-12-03.md.
+        small = self.small_figures_interleaved()
+        base = small["base"]
+        plain = {step: small[step] for step in (20, 21)}
         plain_20, plain_21 = plain[20], plain[21]
         self.assertGreater(plain_20, base)
         self.assertGreater(plain_21, base)
@@ -1646,6 +1719,53 @@ class TheAggregatedCpuClock(unittest.TestCase):
         self.assertEqual(15, len(calls))
         self.assertGreaterEqual(figure, 0.0)
         self.assertLess(figure, 0.01)
+
+    def test_interleaved_figures_alternate_in_chunks(self):
+        # The interleaved measurement runs its figures in
+        # round robin chunks, never one figure's whole batch
+        # before the next figure starts: with a chunk of 2
+        # and a cap of 4, the call order is 2 of the first
+        # figure, 2 of the second, then 2 and 2 again.
+        order = []
+
+        def make(name):
+            def run_once():
+                order.append(name)
+            return run_once
+
+        figures = interleaved_cpu(
+            {"a": make("a"), "b": make("b")},
+            floor_cpu=1000.0, max_repeats=4, chunk=2)
+        self.assertEqual(["a", "a", "b", "b", "a", "a", "b", "b"],
+                         order)
+        self.assertEqual({"a", "b"}, set(figures))
+        for figure in figures.values():
+            self.assertGreaterEqual(figure, 0.0)
+            self.assertLess(figure, 0.01)
+
+    def test_interleaved_figures_run_in_lockstep_past_the_floor(self):
+        # A figure that passes the floor in its first chunk
+        # keeps running beside a costless neighbour until the
+        # neighbour reaches its cap: no stretch of the window
+        # belongs to one figure alone, so both run to 8.
+        calls = {"busy": 0, "idle": 0}
+
+        def busy():
+            calls["busy"] += 1
+            began = time.process_time()
+            while time.process_time() - began < 0.05:
+                pass
+
+        def idle():
+            calls["idle"] += 1
+
+        figures = interleaved_cpu(
+            {"busy": busy, "idle": idle},
+            floor_cpu=0.04, max_repeats=8, chunk=2)
+        self.assertEqual(8, calls["busy"])
+        self.assertEqual(8, calls["idle"])
+        self.assertGreater(figures["busy"], 0.01)
+        self.assertLess(figures["idle"], 0.01)
 
 
 class TheWorkAboveTheBaseline(unittest.TestCase):
