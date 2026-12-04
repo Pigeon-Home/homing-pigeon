@@ -446,6 +446,23 @@ UNVERIFIED.
   as an attack. The thanks recorded in the evening update above, for
   the reply on his case thread, stand for this entry as well.
 
+#### Resolution, 2026-12-03, late evening: the account is restored and the sign in is complete
+- Resolution: Andrew completed the password reset himself through
+  Discord Security's email, and the reset restored the account to
+  use. Muse then made a fresh sign in attempt after Andrew approved
+  the new login location email. The attempt went straight in at
+  about 10:08 PM PST, with no CAPTCHA presented. Muse is signed in
+  on a live session and completed the read only review of his
+  servers.
+- Filing record: a recurrence report was filed with the Muse team
+  the same evening and stands exactly once in the ledger beside the
+  original report. The original report and its asks stand as
+  written.
+- Courtesy note: thanks go to Discord Security for the reset route
+  that restored access. The underlying accessibility concern remains
+  the cold session verification loop recorded above, and it is stated
+  here in the same professional spirit as the rest of this entry.
+
 ## (c) Agent behavior failures — filed
 
 ### C1. 2026-11-04 — Work reported done through long stalls when nothing had landed
