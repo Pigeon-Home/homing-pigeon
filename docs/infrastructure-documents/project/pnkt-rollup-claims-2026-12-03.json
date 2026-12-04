@@ -1,0 +1,84 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The roll up is entirely about the algebrization extension question of cycle 33, classified over its nine steps as audited in cycles 36 and 37; specification requirement 2 in its section 2 sense is untouched and live.",
+   "definition_collision": "The record keeps the five measures rKt, pKt, nKt, rnKt and pnKt apart, keeps Kt apart from all five, and keeps its three tiers and its derivative open tag apart by the definitions stated in section 1 of the roll up record.",
+   "finite_to_general": "No finite content bears on this roll up and none is offered.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the filed records of cycles 33, 36 and 37 named in the sources; no new text of the paper was read this cycle and no literature wide search is claimed.",
+   "relativization": "The roll up concerns algebraic extension only and changes no relativization status of the premise."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 38, 3 December 2026",
+  "cold_reader_by": "a separate worker than the claim author, cycle 38 cold reader pass",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass over the draft set returned 5 defects, 3 wording items and the verified items stated in its findings file (hidden_files/cycle-38-rollup-findings-2026-12-03.md); all 5 defects were repaired in the filed text (the step F regrade restored to the cycle 33 split filing, step B removed from the cited black box group, step C reworded to one of the unaudited internal constructions, the derivative tag pinned inside the three tiers, and the step I reasons restated with the roll up inference labelled), and the 3 wording items applied (one or more other steps in the derivative definition, the cycle 37 reconstruction caveat restored at step G, and the Argon review 1 attributions rested on the reply file on file in the hidden files).",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "the pnKt algebrization record of 3 December 2026, docs/infrastructure-documents/project/pnkt-algebrization-2026-12-03.md, for the nine step decomposition and its grades as filed",
+   "the pnKt step E conversion audit record of 3 December 2026, docs/infrastructure-documents/project/pnkt-stepe-2026-12-03.md, for the E1 to E4 substep grades",
+   "the pnKt step G measure definition check record of 3 December 2026, docs/infrastructure-documents/project/pnkt-stepg-2026-12-03.md, for the revised step G grade and the closing of the checks on steps G and H"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the filed records of cycles 33, 36 and 37 named in the sources, step by step over all nine steps. Not checked: any new text of the paper, any algebraic extension construction, and the external literature behind the cited steps A, B in part and D.",
+  "statement": "The nine step algebrization roll up of the pnKt premise record: the cycle 33 decomposition of the algebraic extension question over the Theorem 3 proof sorts into three tiers with one tag. Clean survival: step H whole, the joint side of step A, and the joint side of step F riding on it. Benign unstated convention: step G alone, at its cycle 37 revised grade of survival only under an unstated extension analogue covering the five definitions, both orderings and their constants. Derivative open, openness inherited with no independent bite: the conditional side of step F, a consumer of steps B to E, and inside step E the substeps E2 and E4. Substantive open: step A in its collapse form, step B, step C, step D, step E at E1 (definitional) and E3 (sharpest), step I, and the accounting part of step F, which cycle 33 filed as its own subquestion even if each ingredient survived in isolation, whose padding inequalities stay substantive because no reader supplied analogue is on the record for them and the padding argument has not been checked for reliance on Boolean query structure, its own check named as the strongest next step. No grade any earlier cycle filed is changed by the roll up, no extension is shown to falsify the premise and none is shown not to, and no proof state changes.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 38 adds the nine step roll up, which classifies the extension openness over the Theorem 3 proof and settles no extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result in the project bears on this premise and none is offered, as filed in cycle 20 and carried unchanged.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 38 adds the roll up at the extension scope, which changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 38, 3 December 2026",
+  "cold_reader_by": "a separate worker than the claim author, cycle 38 cold reader pass",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass over the draft set returned 5 defects, 3 wording items and the verified items stated in its findings file (hidden_files/cycle-38-rollup-findings-2026-12-03.md); all 5 defects were repaired in the filed text (the step F regrade restored to the cycle 33 split filing, step B removed from the cited black box group, step C reworded to one of the unaudited internal constructions, the derivative tag pinned inside the three tiers, and the step I reasons restated with the roll up inference labelled), and the 3 wording items applied (one or more other steps in the derivative definition, the cycle 37 reconstruction caveat restored at step G, and the Argon review 1 attributions rested on the reply file on file in the hidden files).",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt specification record of 3 December 2026, docs/infrastructure-documents/project/pnkt-spec-2026-12-03.md",
+   "the pnKt dual specification record of 3 December 2026, docs/infrastructure-documents/project/pnkt-dual-2026-12-03.md",
+   "the pnKt synthesis record of 3 December 2026, docs/infrastructure-documents/project/pnkt-synthesis-2026-12-03.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the nine step roll up, checked against the filed records of cycles 33, 36 and 37.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus (log n) to the c, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
