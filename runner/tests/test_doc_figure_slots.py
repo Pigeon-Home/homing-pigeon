@@ -739,19 +739,61 @@ class TestSeventhDrawing(unittest.TestCase):
                         "2026-11-24.svg")
     OLD_CHART = "security-tokens-two-limits-2026-11-24.svg"
 
-    def test_the_readme_shows_the_new_drawing(self):
+    def test_the_drawing_is_kept_on_the_statistics_page(self):
+        # Until 2026-12-04 this test also pinned the README
+        # to this drawing. That pin moved to
+        # TestNinthDrawing when the conductor directed the
+        # README to show the same chart marked up with the
+        # fuzzing campaigns; this drawing moved to the
+        # statistics page at the close of the sixth
+        # snapshot's section, and its file stays in the
+        # tree.
         readme = _read(os.path.join(REPO, "README.md"))
-        self.assertIn("drawn again on 2026-12-01:", readme)
-        self.assertIn("assets/" + self.CHART, readme)
-        self.assertNotIn("assets/" + self.OLD_README_CHART,
-                         readme)
+        self.assertNotIn("assets/" + self.CHART, readme)
         path = os.path.join(REPO, "assets", self.CHART)
         self.assertTrue(os.path.isfile(path), self.CHART)
+        text = _read(STATISTICS)
+        self.assertIn(self.CHART, text)
 
     def test_the_old_drawing_is_kept(self):
         for name in (self.OLD_README_CHART, self.OLD_CHART):
             path = os.path.join(REPO, "assets", name)
             self.assertTrue(os.path.isfile(path), name)
+        text = _read(STATISTICS)
+        self.assertIn(self.OLD_CHART, text)
+
+
+class TestNinthDrawing(unittest.TestCase):
+    # The seventh drawing redrawn on 2026-12-04 at the
+    # conductor's direction, marked up with the fuzzing
+    # campaigns that fed its 2 lines: the blueMonday banks
+    # that opened the run log in late October 2026, the
+    # de_dust and de_dust2 campaigns, the Germany banks,
+    # the fy_iceworld F series, and the late November
+    # pushes of Grok, drawn by Argon from the commit log
+    # in total. The counted figures are the seventh
+    # drawing's own (the whole tree at 38.0 million, the
+    # run log at 21.31 million, everything else at
+    # 16.72 million, under the same 2 limits). The README
+    # shows this drawing in the second chart bullet,
+    # where the seventh drawing stood; the seventh
+    # drawing is not deleted, and it stands on the
+    # statistics page.
+    CHART = "security-tokens-two-limits-campaigns-2026-12-04.png"
+    OLD_CHART = "security-tokens-two-limits-readme-2026-12-01.png"
+
+    def test_the_readme_shows_the_new_drawing(self):
+        readme = _read(os.path.join(REPO, "README.md"))
+        self.assertIn("drawn again on 2026-12-04 and marked "
+                      "up with the", readme)
+        self.assertIn("assets/" + self.CHART, readme)
+        self.assertNotIn("assets/" + self.OLD_CHART, readme)
+        path = os.path.join(REPO, "assets", self.CHART)
+        self.assertTrue(os.path.isfile(path), self.CHART)
+
+    def test_the_old_drawing_is_kept(self):
+        path = os.path.join(REPO, "assets", self.OLD_CHART)
+        self.assertTrue(os.path.isfile(path), self.OLD_CHART)
         text = _read(STATISTICS)
         self.assertIn(self.OLD_CHART, text)
 

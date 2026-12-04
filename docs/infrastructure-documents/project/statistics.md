@@ -851,6 +851,14 @@ alone; the squeeze stands on the candidates page only,
 summarised at the foot of this page. The closing chart
 above stands exactly as it was.
 
+The 2 lines, 2 limits chart drawn again on 2026-12-01
+stood on the README from that day. On 2026-12-04 it moved
+here, to this record, when the same chart marked up with
+the fuzzing campaigns took its place on the README. It
+stands here exactly as it stood there:
+
+![2 lines, 2 limits: the 2 parts of the security-token count counted to 1 December 2026, everything else under its line toward 17.9 million and the fuzz run log toward 27.5 million if it keeps the same rule, with the project's estimate on its face that version 3 stands roughly 80% done](../../../assets/security-tokens-two-limits-readme-2026-12-01.png)
+
 ## The 2 lines read again: a seventh snapshot as of 2026-12-02
 
 The 2 limits chart of the sixth snapshot was drawn again in
