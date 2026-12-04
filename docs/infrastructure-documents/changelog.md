@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.47 - 2026-12-04
+
+- Land on main (since 4.0.38.46) -- 1 commit: pnkt step I supposition for the step I padding check, cycle 40, stated before the record is filed (docs only, 1 file, 19 insertions).
+- The version was computed by runner/ops/version4.py next 4.0.38.46 --fresh on a fresh uncached recount over head 8b42750b2d03a75ed8955a6b90cc6aae492bc242 (log ~/workspace/ship-work/recount-403847.log), next = 4.0.38.47. Ship claimed 1796363520 by followthrough-ship-lane-2147-403847 in ship-state.txt; no other ship in flight at claim time.
+
 ## 4.0.38.46 - 2026-12-04
 
 - Land on main (since 4.0.38.45) -- 4 commits: pnKt roll up supposition for the nine step algebrization roll up, cycle 38, stated before the record is filed; pnKt roll up landed, the nine step algebrization roll up, cycle 38, checker UNPINNED_DEPENDENCY on the premise only; master bug dossier update, Meta Support replied on the case thread 3-Dec evening, no workaround provided, courteous acknowledgment recorded; version 3 recount conflict resolved, 94.5 governs, 94.2 correct at its head, remeasured to the token at both heads.
