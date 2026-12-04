@@ -1,0 +1,83 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The check is entirely about the step F accounting subquestion named in the algebrization roll up of cycle 38, at Lemma 71 composition scope; specification requirement 2 in its section 2 sense is untouched and live.",
+   "definition_collision": "The record keeps the five measures rKt, pKt, nKt, rnKt and pnKt apart, keeps Kt apart from all five, and keeps its tiers apart by the roll up definitions.",
+   "finite_to_general": "No finite content bears on this check and none is offered.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the paper text read directly in this cycle and the filed records named in the sources; no literature wide search is claimed.",
+   "relativization": "The check concerns algebraic extension only and changes no relativization status of the premise."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 41, 3 December 2026",
+  "cold_reader_by": "a separate worker than the claim author, cycle 41 cold reader pass",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass over the draft set by a separate worker than the claim author returned 3 defects, 4 wording items and 10 verified items, full findings in hidden_files/cycle-41-stepf-cold-reader-2026-12-03.md; all 3 defects were repaired in the filed text (the narrowed subquestion restated to name the product of the extension collapse factor and the extension coefficient of the composed production, the decomposition repaired so the composed production and its conversion own the bite with the envelope choice as a trivial fourth piece, and the threatening form stated as exponent growth rather than a factor on the time), and the wording items applied or carried (the generic enlarged constant given a fresh letter apart from the audit a prime, the coefficient C cited at the audit section 3 strength, the step A split stated per piece, and the money line not cited as cold reader covered).",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "the pnKt nine step algebrization roll up record of 3 December 2026, docs/infrastructure-documents/project/pnkt-rollup-2026-12-03.md, for step F as filed split and the tier definitions",
+   "the pnKt Corollary 72 constant audit record of 3 December 2026, docs/infrastructure-documents/project/pnkt-cor72-2026-12-03.md, for the envelope decomposition of the constant a and the hidden coefficient C",
+   "the pnKt algebrization record of 3 December 2026, docs/infrastructure-documents/project/pnkt-algebrization-2026-12-03.md, for step F as filed in cycle 33",
+   "the pnKt step I padding check record of 3 December 2026, docs/infrastructure-documents/project/pnkt-stepi-2026-12-03.md, for the audited tail the next step direction rests on"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the landed records of cycles 32, 33, 36, 37, 38 and 40 named in the sources. The step F accounting subquestion only: the composition of the Lemma 71 joint and conditional bounds under algebraic extension, split by time and program length cost components. Not checked: any algebraic extension itself, steps A to E and G to I at their own scopes, the paper text at first hand, and the premise.",
+  "statement": "Step F accounting, the composition question over the Lemma 71 sequence construction in the cycle 33 decomposition, stays substantive open narrowed to one subquestion: whether, relative to an algebraic extension, the composed sequence production of Lemma 71 together with the collapse conversion that removes its NP oracle delivers a joint Kt cost below some fixed constant times n, equivalently whether the product of the extension collapse factor and the extension coefficient of the composed production stays finite and fixed, the envelope choice, joint arithmetic and conditional sum arithmetic being derivative or arithmetic and priced by no ingredient grade in the landed record beyond that scope.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 41 adds the step F accounting check, which narrows the accounting to its program length subquestion and settles no extension.",
+   "definition_collision": "pnKt is a distinct measure from Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result in the project bears on this premise and none is offered, as filed in cycle 20 and carried unchanged.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 40 adds the step I check at Theorem 66 scope, which changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 41, 3 December 2026",
+  "cold_reader_by": "a separate worker than the claim author, cycle 41 cold reader pass",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass over the draft set by a separate worker than the claim author returned 3 defects, 4 wording items and 10 verified items, full findings in hidden_files/cycle-41-stepf-cold-reader-2026-12-03.md; all 3 defects were repaired in the filed text (the narrowed subquestion restated to name the product of the extension collapse factor and the extension coefficient of the composed production, the decomposition repaired so the composed production and its conversion own the bite with the envelope choice as a trivial fourth piece, and the threatening form stated as exponent growth rather than a factor on the time), and the wording items applied or carried (the generic enlarged constant given a fresh letter apart from the audit a prime, the coefficient C cited at the audit section 3 strength, the step A split stated per piece, and the money line not cited as cold reader covered).",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt step F accounting check record of 3 December 2026, docs/infrastructure-documents/project/pnkt-stepf-2026-12-03.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise as filed in cycle 20 and refiled unchanged in every cycle since, most recently cycle 40. This cycle adds the step F accounting check at Lemma 71 composition scope only and changes no scope of the premise.",
+  "statement": "The worst case symmetry of information premise of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1: for all large enough n and all x and y of length n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus (log n) to the c, stands as a hypothesis, its proof or disproof not in the project record.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
