@@ -1,0 +1,13 @@
+# The pnKt premise: the step G measure definition check supposition
+
+This supposition is stated before the audit record is filed. The record runs the step G measure definition check, the one check named at step G of the algebrization audit record of cycle 33 and carried as the first open item at the close of cycle 36. Step G is the five measure passage of Corollary 72 in Goldberg and coauthors, arXiv 2610.20188 version 1, identified with ECCC TR26-290 on the basis stated in the extraction record: the passage from the Lemma 71 bounds, stated for pnKt on the conditional side and Kt on the joint side, to the five measures rKt, pKt, nKt, rnKt and pnKt. The premise is the worst case pnKt symmetry premise, Theorem 2 item 1, restated as Theorem 59 item 1.
+
+1. Inventory. The check decomposes into three parts: the definition form of each of the five measures under oracle access, the ordering relations among the five measures and Kt that the Corollary 72 passage spends, and the form of those definitions and relations under algebraic access in the adapted Aaronson and Wigderson sense of cycle 33.
+
+2. Definition form. As printed, the five measures are stated without oracles, under the one sentence of the definitions preamble that the basic versions without oracles are defined for simplicity and can easily be generalized to settings where an oracle is present, while Definitions 11 and 12 carry an oracle superscript explicitly. Ordinary oracle access therefore reaches the five measures by a stated convention rather than by their printed form, and algebraic access is not mentioned in the definitions at all.
+
+3. The check outcome. The check does not pass in its literal form: no measure definition and no ordering relation is stated for algebraic access in the same form. Step G survival therefore stands only under an extension analogue supplied by analogy with the oracle generalization sentence, and the cycle 33 grade is revised to that form. The passage itself still introduces no new oracle interaction, because what it spends is the two comparisons for a fixed oracle, the joint value of each measure at most the joint Kt value and the conditional pnKt value at most the conditional value of each measure, up to the constant conventions the paper absorbs into the Corollary 72 constant d.
+
+4. Filing. The audit files at sound with notes if its inventory and revised grade are honestly stated at their scopes. The premise refiles unchanged at unknown with one unpinned dependency, and the checker is expected to return UNPINNED_DEPENDENCY only on the premise record and no other code. No proof state changes, and specification requirement 2 in its section 2 sense stands untouched and live.
+
+<!-- Agent-Stamp: 00000000-muse-7e57-d0c5-58316a922026 -->
