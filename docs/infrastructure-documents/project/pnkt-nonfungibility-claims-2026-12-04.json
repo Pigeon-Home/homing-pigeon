@@ -1,0 +1,84 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint on a proof, as filed in cycle 20 and carried unchanged; this scoping is about a bounded test toward the disproof half and adds no algebrization claim.",
+   "definition_collision": "The record keeps the two shares of the Definition 18 cost apart throughout: program length as information the candidate carries, and ceiling of log time as the logarithm of the witness domain length, and locates the non fungibility in the absence of an exchange between them at par.",
+   "finite_to_general": "No finite statement is used; the check is analysis over the extracted definition at general lengths, and its family consequences are stated as shapes a failure would need, not as exhibited pairs.",
+   "finite_transfer": "No transfer from the finite instrument to the true measure is claimed or used; the proxy yield is capped at candidate naming, and the record names the transfer field it would need and does not have.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the filed records named in the sources; no literature wide search for a bounded test design is claimed.",
+   "relativization": "The bounded test is a standard model instrument by construction; the Theorem 3 oracle pairs are excluded as test material by the dual specification, carried unchanged."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 49, 4 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 49 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader pass returned 10 defects, 7 wording items and 12 verified items, full text in the goal workspace findings file for this cycle. The head defects, all corrected in the filed record: D9, the failure of the named generic devices was filed as nonexistence of any general transformation, downgraded throughout to the exhibited devices form, no hard instance being exhibited and no impossibility argument over all transformations being given; D6, the simulation speedup exponential blowup claim overstated and model dependent, replaced by the absence of a general device at the rate; D4, the witness must be carried explicitly sentence an unproved lower bound, downgraded to no exhibited recovery inside an order t budget except explicit storage; D7, the witness prefix construction not well formed as stated, restated with the completed program run on the full witness and its simulation overhead priced; D1, target hardcoding restated as a worst case claim over an incompressible target. All other defects and wording items applied, including the corrected price arithmetic, the explicit hardcoding saving no time, the order log t term in the lexicographic witness description, the square root bound with its quasipolynomial factor kept, and the filing language presuming the cold reader grading removed from the record. The verified items include the definition usage throughout, the padding transformation, both hardcoding constructions meeting the witness conditions, the correction of the counting argument, the rogue completion argument in its well formed version, and the target as output argument graded the sharpest correct point of the draft.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 and Theorem 3, as filed in the project record",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md, for the definition, the cost rule, the conditional tuple and the witness domain of Definition 18 as extracted",
+   "the pnKt decomposition audit record of 4 December 2026, docs/infrastructure-documents/project/pnkt-decomposition-2026-12-04.md",
+   "the pnKt projection check record of 4 December 2026, docs/infrastructure-documents/project/pnkt-projection-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the extracted definition of cycle 21 (Definition 18 inner measure and Definition 22 conditional measure, in the extraction record own terms), the decomposition audit record of cycle 48 and the projection check record of cycle 47. Not checked: the paper text beyond the extraction record, and any specific non standard trade construction, none being carried out in this cycle.",
+  "statement": "The non fungibility audit: under Definition 18 as extracted in cycle 21, no general trade of the ceiling of log time share of a candidate budget against program length at the one for one rate a decomposition evading hypothesis one of the cycle 48 clash would need is exhibited by the generic devices; length buys time fails on price in both subcases (target hardcoding at up to n bits saving only ceiling of log t minus ceiling of log n, witness hardcoding priced by time bounded recovery of the attaining witness rather than by counting), and time buys length fails at the universal condition over rogue completions assembled from witness prefixes and at the target being an output and never an input, so no internal selection test can certify a completion; hypothesis one therefore stands not discharged by a generic trade, its evasion routes narrowed to a specific transformation whose universal condition is met by construction, or evasion of hypothesis two or three",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 49 adds the non fungibility audit, which makes no algebrization claim.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 49 is analysis over the extracted definition at general lengths.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 49 adds the non fungibility audit toward a standard model disproof route, which changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 49, 4 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 49 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader pass of this cycle audited the non fungibility audit that refiles this premise; the premise statement itself was not rechecked and its filing is carried unchanged from cycle 48.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt dual specification record of 3 December 2026, docs/infrastructure-documents/project/pnkt-dual-2026-12-03.md",
+   "the pnKt non fungibility audit record of 4 December 2026, docs/infrastructure-documents/project/pnkt-nonfungibility-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the non fungibility audit, checked against the records named in that record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
