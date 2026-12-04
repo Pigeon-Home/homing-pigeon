@@ -1,0 +1,85 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint on a proof, as filed in cycle 20 and carried unchanged; this audit is about the decomposition lane toward the premise and adds no algebrization claim.",
+   "definition_collision": "The record keeps the three currencies of Definition 18 apart throughout: program length, ceiling of log time in the cost, and time itself as the witness length, and its central lemma is stated in the domain restricted form the definition supports, witnesses of length exactly the candidate own time, with that time among the determining data.",
+   "finite_to_general": "The audit states a finite check form and its limits and claims no general consequence from any finite instance; a verified instance would file as a finite exhibited bottleneck at its parameters only.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the filed records named in the sources; no literature wide search is claimed.",
+   "relativization": "The audit is standard model analysis over the extracted definition; the Theorem 3 oracle pairs are excluded as test material by the dual specification, carried unchanged."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 52, 4 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 50 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader pass returned 5 defects, 6 wording items and 18 verified items, full text in the goal workspace findings file for this cycle. The arithmetic table was recomputed exactly at every row. The defects, all repaired in the filed text: the section 2 title and section 5 summary claimed a decision on arithmetic and machine grounds where the body earns only a deferral pending pinning; section 3 stated every route pays one of the two A2 costs and then allowed a route avoiding both, restated at exhibited procedure strength; supposition point 4 was graded only in its first half, its decision, filing and premise clauses now graded as clauses in section 4; the filing grade basis was unstated, now stated as the lane convention of cycles 47 to 50 in section 5; and the option B revisit trigger was an unmarked addition of the draft, now marked as this audit own addition. The wording items (budget band source, the one third and two thirds draw figures, the toy wrapper illustration marked, the pricing phrase removed, the prefix free count restatement owed by the pinning cycle, and the single pass clarification) were all applied. Argon review 1 found the major flaws corrected in the supposition (the A1 A2 split, the draw quantification gap, the vacuum trap) and graded option B as unable to overtake option A; its guaranteed failure claim for the non vacuity conjunction was not adopted, no machine being pinned on the record, and the filed record states that declination in the open.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt bounded test scoping record of 4 December 2026, docs/infrastructure-documents/project/pnkt-bounded-test-2026-12-04.md",
+   "the pnKt projection check record of 4 December 2026, docs/infrastructure-documents/project/pnkt-projection-2026-12-04.md",
+   "the pnKt bottleneck architecture record of 4 December 2026, docs/infrastructure-documents/project/pnkt-bottleneck-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the extracted definition of cycle 21, the bounded test scoping record of cycle 46, the projection record of cycle 47 and the bottleneck record of cycle 50 sections 5 and 6, with the arithmetic table recomputed directly and verified by the cold reader. Not checked: any concrete machine, wrapper cost or integer D, none being on the record; any enumeration, none being run; and the paper text beyond the extraction record.",
+  "statement": "The decomposition lane decision audit: option A of the cycle 50 section 6 choice splits into two forms, A1 finite brute force enumeration and A2 the analytic diagonalisation variant; A1 is finite in form with its raw step table computed at t equal to 3n (about 2.8 times 10 to the 5 steps at n equal to 4 rising to about 1.0 times 10 to the 10 at n equal to 8, the feasible window closing between n equal to 6 and n equal to 7 under the stated budget band), but it is not executable as a non vacuous check until machine pinning supplies a named machine, a concrete projection wrapper cost and an explicit integer D with wrapper cost plus D at most L below n, and it stands neither opened nor closed; any later A1 filing carries the draw limit (an instance must hold across more than a third of the draw space or be filed in a zero draw restriction) and the asymptotic limit (a finite exhibited bottleneck at its parameters only); the A2 obstacle stands restated at exhibited procedure strength, avoiding invalid program outputs wastes counting capacity and deciding validity pays the exhaustive witness pass on the present record, with no barrier claim and no shortcut excluded; option B, the bounded test instrument build, is deferred, its candidates routing to the same H instance, and the strongest next step is the machine pinning",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 50 adds the bottleneck architecture audit, which makes no algebrization claim.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 52 adds the decomposition lane decision audit, which makes no relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 52, 4 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 50 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader pass of this cycle audited the decision audit that refiles this premise; the premise statement itself was not rechecked and its filing is carried unchanged from cycle 50.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt dual specification record of 3 December 2026, docs/infrastructure-documents/project/pnkt-dual-2026-12-03.md",
+   "the pnKt decision audit record of 4 December 2026, docs/infrastructure-documents/project/pnkt-decision-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the bottleneck architecture audit, checked against the records named in that record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
