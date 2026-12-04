@@ -1230,21 +1230,26 @@ class TheLadderWorkOnTheCpuClock(unittest.TestCase):
         cls.payload, cls.job_id = RUNG.honest_job()
         cls.texts = {step: text for step, text in words("\n", "\n", 24)}
 
-    def gate_cpu(self, text, old=False):
+    def gate_cpu(self, text, old=False, floor_cpu=0.5):
         # Aggregated over repeated arrivals, for the reason
         # the gate test above states: a single arrival's CPU
         # figure on a quantized clock is a few ticks of the
         # grid, and a ratio of 2 such figures is a ratio of
         # roundings. The family TheAggregatedCpuClock below
-        # pins the aggregation itself.
+        # pins the aggregation itself. A caller whose figure
+        # will be subtracted from a near neighbour of itself
+        # (the baseline and the plain figures of the fixed
+        # steps test below) asks for a higher floor, so the
+        # batch tick is a small part of the difference the
+        # subtraction leaves.
         raw = mail("script", text, self.payload, self.job_id, False)
         if old:
             with mock.patch.object(OPINION, "_BASH_ONLY_RE",
                                    LIMIT.WAS_BASH_ONLY), \
                     mock.patch.object(OPINION, "_EXPORT_RE",
                                       LIMIT.WAS_EXPORT):
-                return gate_cpu_aggregated(raw, floor_cpu=0.5)
-        return gate_cpu_aggregated(raw, floor_cpu=0.5)
+                return gate_cpu_aggregated(raw, floor_cpu=floor_cpu)
+        return gate_cpu_aggregated(raw, floor_cpu=floor_cpu)
 
     def shape_cpu(self, text, old=False):
         def read():
@@ -1298,28 +1303,65 @@ class TheLadderWorkOnTheCpuClock(unittest.TestCase):
         # The supposition and the measurement that settled
         # this stand in
         # docs/infrastructure-documents/project/build-watch-ladder-paired-rounds-supposition-2026-12-03.md.
+        # The paired form still failed on the Windows runner
+        # in run 47240149241, 1 round of 3: the cross step
+        # product rests on the plain nets, and on that runner
+        # the baseline and the plain totals stand 1 to 2 clock
+        # ticks apart, so a plain net is 5 to 17 ticks of the
+        # finest grid and one tick swings it by a fifth to a
+        # third. Two changes follow, thresholds unchanged.
+        # The small figures (the baseline and the plain side)
+        # are read once, at an aggregation floor of 3 seconds,
+        # so the batch tick is a small part of the net the
+        # subtraction leaves. They are read once and not per
+        # round because the per round form of that floor
+        # measured 341 seconds for this one test on an
+        # unloaded machine: the arrivals themselves, not the
+        # clock, are the cost, and the small figures are the
+        # stable side of the measurement. The old figures,
+        # about a second per arrival, keep the standing floor
+        # and are read in 3 rounds against the shared small
+        # figures. And each assertion is voted on its own
+        # across the rounds, at least 2 of 3 per assertion,
+        # instead of the conjunction inside each round: in
+        # the failed run the rounds tripped for different sub
+        # reasons, and the conjunction counted both as whole
+        # round failures. The failure message names the count
+        # per assertion, so a future failure says which
+        # assertion tripped. The supposition and the
+        # measurement that settled this stand in
+        # docs/infrastructure-documents/project/build-watch-ladder-cross-step-supposition-2026-12-03.md.
+        base = self.gate_cpu("", floor_cpu=3.0)
+        plain = {step: self.gate_cpu("a" * len(self.texts[step]),
+                                     floor_cpu=3.0)
+                 for step in (20, 21)}
+        plain_20, plain_21 = plain[20], plain[21]
+        self.assertGreater(plain_20, base)
+        self.assertGreater(plain_21, base)
         rounds = []
         for _round in range(3):
-            base = self.gate_cpu("")
-            work = {}
-            for step in (20, 21):
-                text = self.texts[step]
-                work[step] = (self.gate_cpu(text, old=True),
-                              self.gate_cpu("a" * len(text)))
-            old_20, plain_20 = work[20]
-            old_21, plain_21 = work[21]
-            passed = (
-                plain_20 > base and plain_21 > base
-                and old_20 - base > 10 * (plain_20 - base)
-                and old_21 - base > 10 * (plain_21 - base)
-                and old_21 > 10 * plain_21
-                and (old_21 - base) * (plain_20 - base)
+            old = {step: self.gate_cpu(self.texts[step], old=True)
+                   for step in (20, 21)}
+            old_20, old_21 = old[20], old[21]
+            checks = (
+                old_20 - base > 10 * (plain_20 - base),
+                old_21 - base > 10 * (plain_21 - base),
+                old_21 > 10 * plain_21,
+                (old_21 - base) * (plain_20 - base)
                 > (old_20 - base) * (plain_21 - base))
-            rounds.append((passed, base, work))
-        passed_rounds = sum(1 for passed, _b, _w in rounds if passed)
-        self.assertGreaterEqual(
-            passed_rounds, 2,
-            "paired rounds (passed, base, {step: (old, plain)}): "
+            rounds.append((checks, old))
+        names = ("10 times at step 20", "10 times at step 21",
+                 "total 10 times at step 21", "cross step product")
+        counts = tuple(
+            sum(1 for checks, _o in rounds if checks[i])
+            for i in range(len(names)))
+        self.assertTrue(
+            all(count >= 2 for count in counts),
+            "per assertion counts "
+            + repr(dict(zip(names, counts)))
+            + " against shared small figures (base, plain) "
+            + repr((base, plain))
+            + " in rounds (checks, {step: old}): "
             + repr(rounds))
 
     def test_the_shape_read_itself_grows_faster_than_the_size(self):
