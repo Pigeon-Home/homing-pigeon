@@ -1,0 +1,83 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The check is entirely about the step I check named in the algebrization roll up of cycle 38, at Theorem 66 padding scope; specification requirement 2 in its section 2 sense is untouched and live.",
+   "definition_collision": "The record keeps the five measures rKt, pKt, nKt, rnKt and pnKt apart, keeps Kt apart from all five, and keeps its tiers apart by the roll up definitions.",
+   "finite_to_general": "No finite content bears on this check and none is offered.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the paper text read directly in this cycle and the filed records named in the sources; no literature wide search is claimed.",
+   "relativization": "The check concerns algebraic extension only and changes no relativization status of the premise."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 40, 3 December 2026",
+  "cold_reader_by": "a separate worker than the claim author, cycle 40 cold reader pass",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass over the draft set by a separate worker than the claim author returned 7 defects, 5 wording items and 12 verified items, full findings in hidden_files/cycle-40-stepi-cold-reader-2026-12-03.md; all 7 defects were repaired in the filed text (the truncation transfer restated as a case split resting on the attaining program soundness condition, the query identity scoped within one access model at a time, the grade rerouted through the roll up tier definition with the step G convention quoted at its cycle 37 filed scope, the draw prefix mechanism supplied by time bounded reading with no parameter cost, the pnKt bound carried through at s plus order log n, the conditional transformation parameter accounting completed, and the fixed time claim restricted to the Levin level), and the 5 wording items applied.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, arXiv 2610.20188 version 1, section 7, Claim 73 and the final passage of the proof of Theorem 66, and section 3.3, Definitions 17 to 22, read directly from the arXiv HTML rendering in this cycle",
+   "the pnKt algebrization record of 3 December 2026, docs/infrastructure-documents/project/pnkt-algebrization-2026-12-03.md, for the nine step decomposition and step I as filed",
+   "the pnKt step G measure definition check record of 3 December 2026, docs/infrastructure-documents/project/pnkt-stepg-2026-12-03.md, for the extension analogue at its filed scope",
+   "the pnKt nine step algebrization roll up record of 3 December 2026, docs/infrastructure-documents/project/pnkt-rollup-2026-12-03.md, for the tier definitions and step I as substantive open with its named check"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the paper text named in the sources and the landed records of cycles 33, 37 and 38. The three padding inequalities of Theorem 66 only, for the five measures of that theorem, under the extension analogue at its cycle 37 filed scope. Not checked: any algebraic extension itself, steps A to H, and the premise.",
+  "statement": "Step I of the cycle 33 decomposition, the three padding inequalities at the end of the proof of Theorem 66 of Goldberg and coauthors, survives algebraic extension at the same order log n slack under the one unstated extension analogue filed at step G, by an access blind program transformation argument with the randomness coupling rechecked, and therefore files in the benign unstated convention tier as its second member.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 40 adds the step I padding check, which regrades step I to the benign unstated convention tier under the step G analogue and settles no extension.",
+   "definition_collision": "pnKt is a distinct measure from Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result in the project bears on this premise and none is offered, as filed in cycle 20 and carried unchanged.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 40 adds the step I check at Theorem 66 scope, which changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 40, 3 December 2026",
+  "cold_reader_by": "a separate worker than the claim author, cycle 40 cold reader pass",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass over the draft set by a separate worker than the claim author returned 7 defects, 5 wording items and 12 verified items, full findings in hidden_files/cycle-40-stepi-cold-reader-2026-12-03.md; all 7 defects were repaired in the filed text (the truncation transfer restated as a case split resting on the attaining program soundness condition, the query identity scoped within one access model at a time, the grade rerouted through the roll up tier definition with the step G convention quoted at its cycle 37 filed scope, the draw prefix mechanism supplied by time bounded reading with no parameter cost, the pnKt bound carried through at s plus order log n, the conditional transformation parameter accounting completed, and the fixed time claim restricted to the Levin level), and the 5 wording items applied.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt step I padding check record of 3 December 2026, docs/infrastructure-documents/project/pnkt-stepi-2026-12-03.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise as filed in cycle 20 and refiled unchanged in every cycle since, most recently cycle 38. This cycle adds the step I check at Theorem 66 scope only and changes no scope of the premise.",
+  "statement": "The worst case symmetry of information premise of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1: for all large enough n and all x and y of length n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus (log n) to the c, stands as a hypothesis, its proof or disproof not in the project record.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
