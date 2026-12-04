@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.46 - 2026-12-04
+
+- Land on main (since 4.0.38.45) -- 4 commits: pnKt roll up supposition for the nine step algebrization roll up, cycle 38, stated before the record is filed; pnKt roll up landed, the nine step algebrization roll up, cycle 38, checker UNPINNED_DEPENDENCY on the premise only; master bug dossier update, Meta Support replied on the case thread 3-Dec evening, no workaround provided, courteous acknowledgment recorded; version 3 recount conflict resolved, 94.5 governs, 94.2 correct at its head, remeasured to the token at both heads.
+- The version was computed by runner/ops/version4.py next 4.0.38.45 --fresh on a fresh uncached recount over head 149200fd80003fcbcb2c2656d3d872be58638e80 (log ~/workspace/ship-work/recount-403846.log), next = 4.0.38.46. Ship claimed 1796361764 by followthrough-ship-lane-2114-403846 in ship-state.txt; no other ship in flight at claim time.
+
 ## 4.0.38.45 - 2026-12-04
 
 - Land on main (since 4.0.38.44) -- 3 commits: scorecard design note, Argon's Three Brags measure with the supposition for the first seeding stated before it runs; scorecard writer, its tests, and the first seeded card at cycle 37, header FRICTION on the red SPANK and the standing version 3 conflict; Argon's context exhaust assessment and boundary diagram landed, the December trilogy complete in the project drawer, her full reply verbatim in assets, Architecture and Data Sovereignty section in the README.
