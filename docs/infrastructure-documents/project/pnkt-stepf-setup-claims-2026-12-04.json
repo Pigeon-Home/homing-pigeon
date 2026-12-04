@@ -1,0 +1,84 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The record is itself a specification for the algebrization question: it names the setup under which the step F accounting could be priced, and claims no survival and no failure of any step under any extension.",
+   "definition_collision": "The record keeps the three currencies of the Levin measures apart throughout: program length, the ceiling of log time, and the query tape length and time charge the cost convention carries as separate parameters.",
+   "finite_to_general": "No finite instance is used or claimed; the specification is a schema over all lengths, and its well posedness claim is the existential question over instantiations, stated as such.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the filed records named in the sources; the Aaronson and Wigderson framework is carried at the adapted form cycle 33 filed, and no literature wide search is claimed.",
+   "relativization": "The specification is about the algebraic extension question behind the Theorem 3 relativization; it states no relativization result and changes none."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 56, 4 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 56 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader pass returned 3 defects, 5 wording items and 15 verified items, full text in the goal workspace findings file for this cycle. All 3 defects were repaired in the filed text: the measure analogue paragraph was cut back to the supposition content, with no fixed time companion phrase, no probabilistic Levin form stated and no comparison directions stated; the value or bound alternative was removed throughout, so an instantiation supplies values for every parameter and supplies and validates the collapse exponent; and the coefficient argument set in the next step sentence was aligned to the access and cost parameters of the specification section. The wording items were carried or answered in the run record: the Argon review 1 attributions rest on the exchange on file in the goal workspace, outside the cold reader read set; steps G and H were added to the grade enumeration; the remaining items changed no strength.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt algebrization record of 3 December 2026, docs/infrastructure-documents/project/pnkt-algebrization-2026-12-03.md",
+   "the pnKt step G measure definition check of 3 December 2026, docs/infrastructure-documents/project/pnkt-stepg-2026-12-03.md",
+   "the pnKt step F accounting check of 3 December 2026, docs/infrastructure-documents/project/pnkt-stepf-2026-12-03.md",
+   "the pnKt algebrization audit closure record of 3 December 2026, docs/infrastructure-documents/project/pnkt-closure-2026-12-03.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the algebrization record of cycle 33 (the adapted framework and the combined oracle question), the step G check of cycle 37 (the five measures and the two Corollary 72 comparisons at reconstructed strength), the step F accounting check of cycle 41 (the narrowed product scope and its two factors) and the closure record of cycle 44 (the setup demand and the ledger grades). Not checked: any instantiation of the schema, none being exhibited; the internal construction of the Lemma 67 collapse, a cited black box read as a statement only; and any paper text beyond the records named.",
+  "statement": "The step F extension setup specification: the named setup a quantitative attack on the step F accounting needs is specified as a parameter schema, naming (a) the combined oracle of Lemmas 67 and 68 as one extended object, (b) the extension data length by length, a finite field and a low degree polynomial agreeing with the oracle on the Boolean cube, with the field family and the degree bound carried as named parameters, (c) an access and cost convention stating the bit representation length of a tuple of field elements on the query tape and the time charge an extension query adds inside the Levin ceiling of log time term, (d) the extension measure analogues for rKt, pKt, nKt, rnKt, pnKt and Kt by the uniform rule of replacing oracle access with extension access, with the two Corollary 72 comparisons carried as requirements on an instantiation, and (e) a regime and collapse interface assigning Boolean or extension access per machine and measure and carrying the extension collapse exponent as an explicit interface parameter an instantiation must supply and validate; relative to the schema the extension coefficient is a well defined function of the access and cost parameters through the explicit Lemma 71 composition, while the extension collapse factor is not derived from the schema, the Lemma 67 collapse being a cited black box; the narrowed accounting question is therefore well posed at schema level as an existential question over valid instantiations, the step F accounting stays substantive open at its cycle 41 narrowed scope, and exhibiting a concrete candidate extension remains unperformed as the entry step of the quantitative piece",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 56 adds the step F extension setup specification record, which specifies the setup a quantitative step F attack would need and makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 56 adds the step F extension setup specification record, which makes no relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 56, 4 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 56 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader pass of this cycle audited the step F extension setup specification record that refiles this premise; the premise statement itself was not rechecked and its filing is carried unchanged from cycle 55.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt step F extension setup specification record of 4 December 2026, docs/infrastructure-documents/project/pnkt-stepf-setup-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the step F extension setup specification record, checked against the records named in that record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
