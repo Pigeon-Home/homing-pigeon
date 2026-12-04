@@ -130,5 +130,56 @@ class TestV3Recount2Arithmetic(unittest.TestCase):
         self.assertGreater(required, 220_000)
         self.assertAlmostEqual(required, 246_675, delta=1)
 
+class TestV3RecountResolution(unittest.TestCase):
+    """Pins for the resolution of the 94.5 against 94.2 discrepancy.
+
+    The resolution record is
+    docs/infrastructure-documents/project/version-3-recount-resolution-2026-12-03.md.
+    On 2026-12-03 an independent remeasure in 2 clean clones, 1 at
+    each counted head, reproduced both recounts to the token. The
+    split is growth between the heads, not an error in either count:
+    everything else grew by 60,530, the run log did not move, and
+    60,530 against the standing limit is the whole 0.3 split at one
+    decimal. The governing figure is the later count, stated with
+    its head: 94.5 percent (at be1c19efc, cycle 8).
+    """
+
+    def test_both_splits_add_up(self):
+        self.assertEqual(RUN_LOG + EVERYTHING_ELSE, WHOLE_TREE)
+        self.assertEqual(RUN_LOG_2 + EVERYTHING_ELSE_2, WHOLE_TREE_2)
+
+    def test_run_log_identical_at_both_heads(self):
+        self.assertEqual(RUN_LOG_2, RUN_LOG)
+
+    def test_delta_is_the_whole_growth(self):
+        self.assertEqual(EVERYTHING_ELSE_2 - EVERYTHING_ELSE, 60_530)
+        self.assertEqual(WHOLE_TREE_2 - WHOLE_TREE, 60_530)
+
+    def test_unrounded_shares_round_to_the_2_stated_figures(self):
+        share_1 = 100.0 * EVERYTHING_ELSE / STANDING_LIMIT
+        share_2 = 100.0 * EVERYTHING_ELSE_2 / STANDING_LIMIT
+        self.assertAlmostEqual(share_1, 94.1638, delta=0.001)
+        self.assertAlmostEqual(share_2, 94.5011, delta=0.001)
+        self.assertEqual(round(share_1, 1), 94.2)
+        self.assertEqual(round(share_2, 1), 94.5)
+
+    def test_delta_share_is_the_split(self):
+        delta_share = 100.0 * 60_530 / STANDING_LIMIT
+        self.assertAlmostEqual(delta_share, 0.337, delta=0.001)
+        share_1 = round(100.0 * EVERYTHING_ELSE / STANDING_LIMIT, 1)
+        share_2 = round(100.0 * EVERYTHING_ELSE_2 / STANDING_LIMIT, 1)
+        self.assertAlmostEqual(share_2 - share_1, 0.3, delta=0.05)
+
+    def test_gaps_differ_by_the_delta(self):
+        gap_1 = STANDING_LIMIT - EVERYTHING_ELSE
+        gap_2 = STANDING_LIMIT - EVERYTHING_ELSE_2
+        self.assertEqual(gap_1 - gap_2, 60_530)
+
+    def test_later_count_governs(self):
+        # The later head counted more of the line on every figure.
+        self.assertGreater(EVERYTHING_ELSE_2, EVERYTHING_ELSE)
+        self.assertGreater(WHOLE_TREE_2, WHOLE_TREE)
+
+
 if __name__ == "__main__":
     unittest.main()
