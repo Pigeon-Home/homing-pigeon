@@ -1,0 +1,85 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint on a proof, as filed in cycle 20 and carried unchanged; this scoping is about a bounded test toward the disproof half and adds no algebrization claim.",
+   "definition_collision": "The record keeps the three currencies of Definition 18 time apart throughout: ceiling of log time in the cost, time itself as the witness length, and the outer parameter as the exponent of the draw length, and locates the decomposition failures in the clashes between them.",
+   "finite_to_general": "No finite statement is used; the check is analysis over the extracted definition at general lengths, and its family consequences are stated as shapes a failure would need, not as exhibited pairs.",
+   "finite_transfer": "No transfer from the finite instrument to the true measure is claimed or used; the proxy yield is capped at candidate naming, and the record names the transfer field it would need and does not have.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the filed records named in the sources; no literature wide search for a bounded test design is claimed.",
+   "relativization": "The bounded test is a standard model instrument by construction; the Theorem 3 oracle pairs are excluded as test material by the dual specification, carried unchanged."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 48, 4 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 48 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader pass returned 14 defects, 8 wording items and 14 verified items, full text in the goal workspace findings file for this cycle. The head defects, all corrected in the filed record: D1, the section 4 clash assumed the log time terms split separately, where the sum bound constrains only the half totals, so the clash is filed as conditional on a stated no trade hypothesis, which is the non fungibility question named as the next step; D2, the clash allowance corrected to the premise (log n) to the c, giving a quasipolynomial factor, with the smaller time condition restated against that factor; D3, witness coverage restated as conditional on the witness being carried in the witness tape alone in split form; D5, the draw starvation condition replaced, starvation holding exactly where the smaller half parameter exceeds the allowance by a growing margin; D7, the fiber certification claim restored to its cost qualified form. All other defects and wording items applied, including the additive split restatement, the enumeration magnitude as a lower bound, the sequential composition corrections, the pointwise implication conditions, the corrected pigeonhole count, and the tested shapes scope on the summary claim.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 and Theorem 3, as filed in the project record",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md, for the definition, the cost rule, the conditional tuple and the witness domain of Definition 18 as extracted",
+   "the pnKt projection check record of 4 December 2026, docs/infrastructure-documents/project/pnkt-projection-2026-12-04.md",
+   "the pnKt synthesis record of 3 December 2026, docs/infrastructure-documents/project/pnkt-synthesis-2026-12-03.md",
+   "the pnKt dual specification record of 3 December 2026, docs/infrastructure-documents/project/pnkt-dual-2026-12-03.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the extracted definition of cycle 21 (Definition 18 inner measure and Definition 22 conditional measure, in the extraction record own terms), the projection check record of cycle 47 and the synthesis record of cycle 35. Not checked: the paper text beyond the extraction record, and any non standard splitting construction, none being carried out in this cycle.",
+  "statement": "The decomposition audit: under Definition 18 as extracted in cycle 21, every standard budget splitting shape tested fails at a named place; full reuse sums to about twice the joint cost, syntactic partition assumes a decomposable form the definition does not give, enumerative fiber indexing returns a log time term of at least order s and cannot certify its fiber against the universal witness condition at any cost the bound allows, witness sharing is blocked unconditionally by independent universal quantification over mismatched pairs and conditionally by the clash between multiplicative time splitting and additive witness length coverage, under three stated hypotheses including a no trade hypothesis between program length and log time, and draw sharing faces draw length starvation exactly where the smaller half parameter exceeds the allowance by a growing margin, and split variance against the fixed lambda threshold",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 46 adds the bounded test scoping, which makes no algebrization claim.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged; cycle 46 adds that its truncated and proxy forms are distinct from it as well.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 46 scopes the bounded test and states in its section 5 why no run of it can bear on the premise.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 46 adds the bounded test scoping toward a standard model disproof, which changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 48, 4 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 48 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader pass of this cycle audited the decomposition audit that refiles this premise; the premise statement itself was not rechecked and its filing is carried unchanged from cycle 47.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt dual specification record of 3 December 2026, docs/infrastructure-documents/project/pnkt-dual-2026-12-03.md",
+   "the pnKt decomposition audit record of 4 December 2026, docs/infrastructure-documents/project/pnkt-decomposition-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the bounded test scoping, checked against the records named in that record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
