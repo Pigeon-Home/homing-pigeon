@@ -1,0 +1,85 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint on a proof, as filed in cycle 20 and carried unchanged; this specification is about the disproof half and adds no algebrization claim.",
+   "definition_collision": "The record keeps pnKt apart from Kt, KT, pKt, rKt and time bounded K throughout, and states the neighbouring measure transfer requirement in place of any identification.",
+   "finite_to_general": "No finite content bears on this specification and none is offered.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the filed records named in the sources; no literature wide search for a disproof route is claimed.",
+   "relativization": "The dual specification excludes the Theorem 3 oracle pairs as a disproof route, the relativization error in its disproof form; the premise own relativization status is unchanged."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 34, 3 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 34 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader pass returned 17 findings, every one carried in the filed record: the diagonal equivalence stated up to a subsequence and a finite prefix with the ceiling and logarithm above 1 steps, the one pair double escape, the cost rule stated from the extraction (inner cost program length plus ceiling of log time, the outer value the least s reaching lambda), the universal condition at the same time, the conditional tuple stated as (x; w; r) with the target not an input, the estimator joint scoped to estimator routes, the R(c) routing quantified over witnesses with the at least 2 and in window conditions and the unbounded sequence form, the quantitative two sided transfer on the sum, the conversion discipline bound by bound with costs independent of the target exponent, the pairing stated as the split at the middle at no cost with the joint length 2n against slack in n, the consequence sentence cut to the route closing, rationales sourced to their records, and the filing stated prospectively. One finding was applied in substance with its form corrected against the extraction: its candidate wise lower bound reading would define a different measure, so the lower bounds stand in the definition own form, the failure set taken at each s over the inner minimum.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 and Theorem 3, as filed in the project record",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt specification record of 3 December 2026, docs/infrastructure-documents/project/pnkt-spec-2026-12-03.md, sections 2 and 6",
+   "the pnKt implication record of 3 December 2026, docs/infrastructure-documents/project/pnkt-implication-2026-12-03.md, for the premise to R(c) routing",
+   "the pnKt anatomy records of 3 December 2026, for the Theorem 3 mechanism and the neighbouring measure boundary"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the filed records of cycles 20, 21, 22 to 24, 28, 29, 30 to 31 and 33: the premise negation, the extracted conditional prefix, the Theorem 3 exclusion, the neighbouring measure transfer requirement, and the R(c) routing at the cycle 28 scope. Not checked: any actual counterexample family, none being proposed, and the wider literature for a disproof route, which this specification does not search.",
+  "statement": "The dual specification of a standard model counterexample to the pnKt premise: a disproof must meet the quantifier shape of the negation (for every c, infinitely many lengths with a witness pair beating (log n) to the c, equivalently one diagonal sequence), certify three bounds at dual polarity at the extracted definitions (a joint upper bound by exhibit, first term and conditional lower bounds against all candidates, the conditional bound against the extracted witness prefix), live wholly in the standard model with the four named non routes excluded (Theorem 3 oracle pairs, neighbouring measure failures without a two sided transfer, average case failures, and companion statement failure at one constant, routing through R(c) needing failure at arbitrarily large c), and close its threshold and error accounting at the paper lambda and support",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 34 adds the dual specification, which makes no algebrization claim.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result in the project bears on this premise and none is offered, as filed in cycle 20 and carried unchanged.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 34 adds the dual specification of a standard model disproof, which changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 34, 3 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 34 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader pass of this cycle audited the dual specification that refiles this premise; the premise statement itself was not rechecked and its filing is carried unchanged from cycle 33.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt specification record of 3 December 2026, docs/infrastructure-documents/project/pnkt-spec-2026-12-03.md",
+   "the pnKt dual specification record of 3 December 2026, docs/infrastructure-documents/project/pnkt-dual-2026-12-03.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the dual specification, checked against the records named in that record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
