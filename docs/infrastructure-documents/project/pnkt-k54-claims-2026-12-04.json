@@ -1,0 +1,83 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The record is a derivation inside the step F accounting of the algebrization question: it narrows blocking item 1 on the paper side at shape strength and prices no extension analogue, the corresponding extension conversion standing as an instantiation obligation of the kind cycle 69 filed for item 6.",
+   "definition_collision": "The record keeps the Lemma 53 constant, the Corollary 54 constant, k54, the allowance parameter k of R(c, k), the Lemma 71 constant a and the Corollary 72 constant d distinct throughout, names each constant by its owner, counts k once, and carries the two glosses of the factor 2 and the direction reversal gap as filed open points, not assumptions.",
+   "finite_to_general": "No finite instance is used or claimed; the derivation is a composition over the extracted general forms, stated as such.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the sources named in the record: the cycle 32 section 4.3 audit, the cycle 62 extraction, the cycle 65 ledger, the cycle 66 fixedness standard and the cycle 69 counting guard, at their filed scopes.",
+   "relativization": "The derivation is stated for the one fixed oracle application Lemma 71 makes; it states no new relativization result and changes none, and it is not uniformity over oracles or languages."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 70, 4 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 70, 4 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker against the derivation draft, the supposition, the findings file and the filed sources of cycles 32, 62, 65, 66 and 69: 0 defects, 5 wording items and 14 verified items; three wording items repaired in the filed draft before the landing (the a domination sentence in its cycle 62 joint form, the bit index cost with the log m at most log t step, the fixed language application against naming distinction), two carried as in context precision notes the grade accommodates, grade calibration holding once the repairs are in.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "the pnKt Corollary 72 constant audit of 3 December 2026, docs/infrastructure-documents/project/pnkt-cor72-2026-12-03.md",
+   "the pnKt Lemma 71 sequence construction extraction of 4 December 2026, docs/infrastructure-documents/project/pnkt-lemma71-2026-12-04.md",
+   "the pnKt step F accounting ledger of 4 December 2026, docs/infrastructure-documents/project/pnkt-stepf-accounting-2026-12-04.md",
+   "the pnKt Corollary 54 factor derivation of 4 December 2026, docs/infrastructure-documents/project/pnkt-k54-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the cycle 32 Corollary 72 constant audit, the cycle 62 Lemma 71 extraction, the cycle 65 accounting ledger, the cycle 66 fixedness standard and the cycle 69 conversions record at their filed scopes, and against Argon review 1 of this cycle. Not checked: the paper PDF; no new source inspection in this cycle.",
+  "statement": "The Corollary 54 conversion factor of blocking item 1 of the cycle 65 step F accounting ledger, derived from first principles over the filed record: the chain behind the factor k spent in Lemma 71 has exactly three existential links, the Lemma 53 constant (some c greater than 0, time exponent form with the additive c log t term, its proof recovering the target string bit by bit through an NP relative language and replacing that language by the complete language through an uncosted reduction polynomial), the Corollary 54 constant (some c greater than 0, multiplicative Kt form) and k54, the constant the Lemma 71 proof attributes to Corollary 54, with no filed identification at either link and the unnoted direction reversal standing between the second and third links as a structural gap, not a fourth link; the per block bound is n over 2k54, the 2 an exact numeral traced by cycle 32 to the n over 2 selector lower bound and glossed by cycle 65 as the conversion constant of the corollary statement, the two glosses filed unreconciled and neither adopted; each link is fixed in n at the single application Lemma 71 makes, the Lemma 53 constant chosen after the one fixed oracle and the one fixed complete language and before n varies, the recovery growth carried by the displayed log t and time bases with c absorbing only the fixed degree and the fixed driver program size, the replacement reduction one fixed polynomial time reduction whose fixed degree the time exponent absorbs, the Corollary 54 constant a constant of the paper fixed universal machine conventions, and k54 spent uniformly over all blocks, ell and n; so item 1 narrows to dependence structure derived, fixed in n, value and bound unpriced beyond positivity, speaking at most to constituents of the certified constant route with the certified against minimal distinction of cycle 32 untouched and zero numerical leverage on the falsification threshold, which for this item is the whole downstream question; k counted once inside the coefficient side, not routed into item 6, k54 never identified with the allowance parameter k of R(c, k), neither a nor d counted beside what they dominate, and the base time t contribution left inside blocking items 2 and 4; and blocking items 2 and 4 unnarrowed, 3 as narrowed, 5 as narrowed and 6 as narrowed keep the step F product unanswered and the accounting substantive open",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 70 adds the Corollary 54 factor derivation, narrowing blocking item 1 of the step F ledger at shape strength, and makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 70 adds a derivation over the Corollary 54 chain as spent at one fixed oracle in Lemma 71 and makes no relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 70, 4 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 70, 4 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker against the derivation draft, the supposition, the findings file and the filed sources of cycles 32, 62, 65, 66 and 69: 0 defects, 5 wording items and 14 verified items; three wording items repaired in the filed draft before the landing (the a domination sentence in its cycle 62 joint form, the bit index cost with the log m at most log t step, the fixed language application against naming distinction), two carried as in context precision notes the grade accommodates, grade calibration holding once the repairs are in.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt Corollary 54 factor derivation of 4 December 2026, docs/infrastructure-documents/project/pnkt-k54-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the Corollary 54 factor derivation, checked against the sources named in that record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
