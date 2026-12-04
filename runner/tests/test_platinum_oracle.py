@@ -164,8 +164,14 @@ class OracleServerChatLogTest(unittest.TestCase):
             with mock.patch.object(
                     R, "record_oracle_turn",
                     side_effect=RuntimeError("the log is stuck")):
+                # 30 seconds, not 10: in run 47225180381 on
+                # 2026-12-03 the Windows shard was loaded enough
+                # (a 130 second test beside this one) that the
+                # server thread was starved past a 10 second
+                # client timeout before it could answer, and the
+                # test errored on the wait, not on the answer.
                 conn = http.client.HTTPConnection(
-                    "127.0.0.1", port, timeout=10)
+                    "127.0.0.1", port, timeout=30)
                 conn.request(
                     "POST", "/ask",
                     body=json.dumps({"question": "status?"}),

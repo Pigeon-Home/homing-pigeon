@@ -1276,45 +1276,51 @@ class TheLadderWorkOnTheCpuClock(unittest.TestCase):
         # states: the family TheWorkAboveTheBaseline below pins
         # that decision on grid clocks whose true costs are a
         # fixed part plus a script part.
-        # Three interleaved rounds, and the figure each step
-        # rests on is the minimum of its three readings. One
-        # pass measures the five figures one after another, so
-        # load that lands on a single figure moves the small
-        # differences above the baseline the cross step
-        # assertion rests on, and that is how this test failed
-        # on hosted runners twice on 2026-12-03, once on
-        # Windows and once on macOS, each time by about a
-        # seventh, with no change in the work itself. The
-        # minimum of interleaved rounds is the least loaded
-        # reading of each figure, and the assertions below,
-        # threshold included, are unchanged. The supposition
-        # and the measurement that settled this stand in
-        # docs/infrastructure-documents/project/build-watch-ladder-cpu-supposition-2026-12-03.md.
-        work = {}
-        base = None
+        # Three interleaved rounds, and every assertion is
+        # evaluated inside the round that measured its
+        # figures, with the round's own baseline: a round
+        # passes when all the assertions below pass on that
+        # round's figures, and the test passes when at least
+        # two of the three rounds pass. The earlier form took
+        # the minimum of each figure across the rounds, and
+        # that is how this test failed on the Windows runner
+        # on 2026-12-03 in run 47225180381: the minima come
+        # from different rounds, so a fast figure can rest on
+        # a near zero reading from one round while the
+        # baseline rests on a tick caught in another, the
+        # differences above the baseline collapse, and the
+        # cross step product collapses with their square
+        # (0.00038 against the 0.00179 the other side read).
+        # Paired rounds keep each subtraction inside one
+        # measurement state, and the majority keeps one
+        # loaded round from deciding the test either way.
+        # The thresholds, 10 times included, are unchanged.
+        # The supposition and the measurement that settled
+        # this stand in
+        # docs/infrastructure-documents/project/build-watch-ladder-paired-rounds-supposition-2026-12-03.md.
+        rounds = []
         for _round in range(3):
-            round_base = self.gate_cpu("")
-            if base is None or round_base < base:
-                base = round_base
+            base = self.gate_cpu("")
+            work = {}
             for step in (20, 21):
                 text = self.texts[step]
-                figures = (self.gate_cpu(text, old=True),
-                           self.gate_cpu("a" * len(text)))
-                if step not in work:
-                    work[step] = figures
-                else:
-                    work[step] = (min(work[step][0], figures[0]),
-                                  min(work[step][1], figures[1]))
-        for step in (20, 21):
-            old_cpu, plain_cpu = work[step]
-            self.assertGreater(plain_cpu, base, step)
-            self.assertGreater(old_cpu - base,
-                               10 * (plain_cpu - base), step)
-        old_20, plain_20 = work[20]
-        old_21, plain_21 = work[21]
-        self.assertGreater(old_21, 10 * plain_21, 21)
-        self.assertGreater((old_21 - base) * (plain_20 - base),
-                           (old_20 - base) * (plain_21 - base))
+                work[step] = (self.gate_cpu(text, old=True),
+                              self.gate_cpu("a" * len(text)))
+            old_20, plain_20 = work[20]
+            old_21, plain_21 = work[21]
+            passed = (
+                plain_20 > base and plain_21 > base
+                and old_20 - base > 10 * (plain_20 - base)
+                and old_21 - base > 10 * (plain_21 - base)
+                and old_21 > 10 * plain_21
+                and (old_21 - base) * (plain_20 - base)
+                > (old_20 - base) * (plain_21 - base))
+            rounds.append((passed, base, work))
+        passed_rounds = sum(1 for passed, _b, _w in rounds if passed)
+        self.assertGreaterEqual(
+            passed_rounds, 2,
+            "paired rounds (passed, base, {step: (old, plain)}): "
+            + repr(rounds))
 
     def test_the_shape_read_itself_grows_faster_than_the_size(self):
         # The substrate, read directly: the old patterns on a
