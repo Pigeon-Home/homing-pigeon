@@ -1,2 +1,3 @@
 - Follow up info@abdulforsenate.com
 - Anna AI OS Founding Builder Program 2026 research (https://luma.com/kmc1ddf9) [funding secured] Registration confirmed!
+- Muse, just file bug w/ muse team, confirm acces send, research in MEMORY.md (etc) and pull my email sent include in bug report. Unable to Use iPhone app. 
