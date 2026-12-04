@@ -1,0 +1,82 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The closure consolidates the nine step decomposition of cycle 33 as classified in cycle 38 and checked in cycles 36, 37, 40, 41, 42 and 43, freezes the final ledger at its filed grades, and files the limit of the record based audit as its own inference at the text read scope; specification requirement 2 in its section 2 sense is untouched and live.",
+   "definition_collision": "The record keeps the five measures rKt, pKt, nKt, rnKt and pnKt apart, keeps Kt apart from all five, and keeps its tiers apart by the roll up definitions.",
+   "finite_to_general": "No finite content bears on this closure and none is offered.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the landed records named in the sources; no new paper text read and no literature wide search is claimed.",
+   "relativization": "The closure concerns algebraic extension only and changes no relativization status of the premise."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 44, 3 December 2026",
+  "cold_reader_by": "a separate worker than the claim author, cycle 44 cold reader pass",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass over the draft supposition by a separate worker than the claim author returned 3 defects, 5 missed points and 16 verified items, full findings in hidden_files/cycle-44-closure-cold-reader-2026-12-03.md; the ledger was verified exact with no entry false and none missing, and all 3 defects sat in the limit claim framing and were repaired in the filed text (cycle 38 named as the classification source and step H check, the missing objects narrowed to an extension of the combined Theorem 3 oracle itself and measures defined relative to an extension, the Aaronson and Wigderson framework extension being already defined in cycle 33, and the limit filed as the closure own inference on its stated basis, not as a landed fact), and the missed points carried (the step G reconstruction caveat, step I conditional on the step G analogue, the step F joint grade riding on the step A joint grade, the derivative tag cycle 38 provenance, and the per step mapping of what each openness needs).",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "the pnKt algebrization record of 3 December 2026, docs/infrastructure-documents/project/pnkt-algebrization-2026-12-03.md, for the nine step decomposition of cycle 33",
+   "the pnKt nine step algebrization roll up record of 3 December 2026, docs/infrastructure-documents/project/pnkt-rollup-2026-12-03.md, for the tiers, the tag and the step H classification",
+   "the pnKt step I, step F, step A B and step C D E check records of 3 December 2026, for the cycle 40, 41, 42 and 43 grades the ledger freezes"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the landed records of cycles 32, 33, 36, 37, 38, 40, 41, 42 and 43 named in the sources. The nine step ledger and the limit inference at the text read scope only. Not checked: any algebraic extension itself, any step at a scope beyond its filed grade, unread paper text, outside literature, and the premise.",
+  "statement": "The consolidation and closure of the algebrization audit: the final nine step ledger stands frozen at the landed grades (clean survival, step H whole and the joint sides of steps A and F; benign unstated convention, steps G and I; substantive open, step A in its collapse form, steps B, C and D, step E at E1 and E3, and the step F accounting at its narrowed product scope; derivative open tag on the conditional side of step F and inside step E on E2 and E4); no step regrades in the closure; the record based audit has reached its limit on the text read, filed as the closure own inference on the basis that cycles 42 and 43 regraded nothing and every remaining openness is filed as a textual absence whose remedy maps per step; and closing the audit changes no proof state, the algebrization question standing as open as before.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 44 adds the consolidation and closure of the algebrization audit, which freezes the nine step ledger at its landed grades, closes the record based audit lane at its limit on the text read, and settles no extension, the question itself standing as open as before.",
+   "definition_collision": "pnKt is a distinct measure from Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result in the project bears on this premise and none is offered, as filed in cycle 20 and carried unchanged.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 44 adds the algebrization audit closure only and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 44, 3 December 2026",
+  "cold_reader_by": "a separate worker than the claim author, cycle 44 cold reader pass",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass over the draft supposition by a separate worker than the claim author returned 3 defects, 5 missed points and 16 verified items, full findings in hidden_files/cycle-44-closure-cold-reader-2026-12-03.md; the ledger was verified exact with no entry false and none missing, and all 3 defects sat in the limit claim framing and were repaired in the filed text (cycle 38 named as the classification source and step H check, the missing objects narrowed to an extension of the combined Theorem 3 oracle itself and measures defined relative to an extension, the Aaronson and Wigderson framework extension being already defined in cycle 33, and the limit filed as the closure own inference on its stated basis, not as a landed fact), and the missed points carried (the step G reconstruction caveat, step I conditional on the step G analogue, the step F joint grade riding on the step A joint grade, the derivative tag cycle 38 provenance, and the per step mapping of what each openness needs).",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt consolidation and closure of the algebrization audit record of 3 December 2026, docs/infrastructure-documents/project/pnkt-closure-2026-12-03.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise as filed in cycle 20 and refiled unchanged in every cycle since, most recently cycle 43. This cycle adds the algebrization audit closure only and changes no scope of the premise.",
+  "statement": "The worst case symmetry of information premise of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1: for all large enough n and all x and y of length n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus (log n) to the c, stands as a hypothesis, its proof or disproof not in the project record.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
