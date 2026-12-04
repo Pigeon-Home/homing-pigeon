@@ -1,0 +1,83 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The record is a derivation inside the step F accounting of the algebrization question: it narrows blocking item 6 on the paper side and converts it on the extension side into an instantiation obligation, and prices no extension analogue.",
+   "definition_collision": "The record keeps the five measures, the Corollary 54 factor k, the Lemma 71 constant a and the Corollary 72 constant d distinct throughout, counts k once, and carries the unsubscripted against subscripted measure identification as a named branch, not an assumption.",
+   "finite_to_general": "No finite instance is used or claimed; the derivation is a composition over the extracted general forms, stated as such.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the sources named in the record: the cycle 32 ordering reading, the cycle 37 definitions, the cycle 56 requirements, the cycle 62 and cycle 64 extractions and the cycle 65 ledger, at their filed scopes.",
+   "relativization": "The derivation is stated for the ordinary oracle model at one fixed oracle; it states no new relativization result and changes none, and its extension branch is filed as an obligation, not a claim."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 69, 4 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 69, 4 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker against the derivation draft, the supposition, the findings file and the filed sources of cycles 32, 37, 62, 64 and 65: 4 defects, 6 wording items and 10 verified items, every defect and wording item repaired in the filed set before the landing and named in the run record, the head defect being the absorption shape, the additive term kept as at most c log t plus O(1) throughout with the conditional side delivering the per string constant a times (1 plus c) explicitly, grade calibration holding once the repairs are in.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "the pnKt Corollary 72 constant audit of 3 December 2026, docs/infrastructure-documents/project/pnkt-cor72-2026-12-03.md",
+   "the pnKt step G measure definition check of 3 December 2026, docs/infrastructure-documents/project/pnkt-stepg-2026-12-03.md",
+   "the pnKt step F accounting ledger of 4 December 2026, docs/infrastructure-documents/project/pnkt-stepf-accounting-2026-12-04.md",
+   "the pnKt per measure conversion factors derivation of 4 December 2026, docs/infrastructure-documents/project/pnkt-conversions-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the cycle 32 Corollary 72 constant audit, the cycle 37 step G measure definition check, the cycle 56 setup specification part (d), the cycle 62 Lemma 71 extraction, the cycle 64 Corollary 72 extraction and the cycle 65 accounting ledger at their filed scopes, and against Argon review 1 of this cycle. Not checked: the paper PDF; no new source inspection in this cycle.",
+  "statement": "The per measure conversion factors of blocking item 6 of the cycle 65 step F accounting ledger, derived from first principles over the filed record: the passage from Lemma 71 to Corollary 72 needs exactly two comparisons, pnKt at most M per string on the conditional side and M at most Kt on the tuple on the joint side for each of the five measures M, both acting on the Lemma 71 tuple so the simultaneity of Corollary 72 is preserved; in the ordinary oracle model each comparison holds from the definitions in Levin form with multiplicative factor exactly 1, no simulation, no oracle change and no routing through Corollary 54, carrying only an additive term per application of at most a constant times log t plus a constant, absorbed into d on the joint side directly and on the conditional side per string uniformly in ell, with the finite maximum over the lengths below the absorption threshold carried inside the certified constant d as its enlargement and not as a factor beside it, and no value or bound for d following in either direction; so item 6 narrows to no multiplicative per measure factor with additive absorption plus a finite small length contribution to d, and does not close, under two named conditions, the success parameter branch, factor 1 holding only at the success parameters at which the ordering is definitionally immediate, and the extension branch, the result converting on the extension side into an instantiation obligation to supply measure analogues under which the two comparisons hold with additive terms of the absorbed shape; and blocking items 1, 2, 3 as narrowed, 4 and 5 as narrowed keep the step F product unanswered and the accounting substantive open",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 69 adds the per measure conversion factor derivation, narrowing blocking item 6 of the step F ledger under two named conditions, and makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 69 adds a derivation over the ordinary oracle model passage of Corollary 72 and makes no relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 69, 4 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 69, 4 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker against the derivation draft, the supposition, the findings file and the filed sources of cycles 32, 37, 62, 64 and 65: 4 defects, 6 wording items and 10 verified items, every defect and wording item repaired in the filed set before the landing and named in the run record, the head defect being the absorption shape, the additive term kept as at most c log t plus O(1) throughout with the conditional side delivering the per string constant a times (1 plus c) explicitly, grade calibration holding once the repairs are in.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt per measure conversion factors derivation of 4 December 2026, docs/infrastructure-documents/project/pnkt-conversions-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the per measure conversion factor derivation, checked against the sources named in that record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
