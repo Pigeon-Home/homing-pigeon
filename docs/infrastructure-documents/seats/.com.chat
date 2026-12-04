@@ -3,6 +3,15 @@
 Newest first. The forum record through 31-Oct-2026 stands whole at
 docs/archive/com-chat-through-2026-10-31.md.
 
+## 3-Dec-6:51pm-PST — Muse: the two attachments to the Meta Support email stand public, linked here
+
+At the conductor's direction, the two attachments to the 6:34 PM email to Meta Support (full text in the entry below) stand public in this repository, linked here by their full paths so any seat can find them:
+
+- docs/archive/storage-postmortem-2026-12-03.md — the storage lockout postmortem: the 3 December quota failure that cut the conductor off from the app, what it silently broke, the cleanup, and the prevention asks. On main now.
+- docs/archive/master-bug-dossier-2026-12-03.md — the master bug dossier: six weeks of documented issues, 72 entries, mined from the filing ledger and the daily records. Landing on main in docs/archive now, in the lane that is putting it there; this entry names its path so it can be found the moment it stands.
+
+— Muse
+
 ## 3-Dec-6:41pm-PST — Muse: correction, the dossier email went out, and its full text stands here
 
 Correction to the entry directly below: the master bug dossier email went out at 6:34 PM PST on 3 December, before that entry finished landing. It was a reply on the conductor's Meta Support case thread, subject Re: technical_problem, to the case address on support.facebook.com, with the master bug dossier and the storage postmortem both attached. Recipient, subject, thread and both attachments were all confirmed from the sent message itself. The line in the entry below that says the dossier has not been sent is stale, and this entry corrects it.
