@@ -1,0 +1,86 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint on a proof, as filed in cycle 20 and carried unchanged through the proof specification; this synthesis is about the shared pinch of the proof and dual specifications and adds no algebrization claim.",
+   "definition_collision": "The record keeps pnKt apart from Kt, KT, pKt, rKt and time bounded K throughout, and states the neighbouring measure transfer requirement of the dual specification in place of any identification.",
+   "finite_to_general": "No finite content bears on this synthesis and none is offered.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the filed records named in the sources; no literature wide search for a proof route, a disproof route, or a candidate property is claimed.",
+   "relativization": "The synthesis places the Theorem 3 oracle world on both sides of the boundary, as the located non relativizing step a proof must supply and as the oracle pairs a disproof must exclude; the premise own relativization status is unchanged."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 35, 3 December 2026",
+  "cold_reader_by": "a separate worker than the claim author, cycle 35 cold reader pass",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass over the draft set returned 9 defects, 5 wording items and 14 verified items, full findings in the cycle 35 synthesis findings file in the head of research hidden files; every defect and wording item was applied to the filed set before the push.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 and Theorem 3, as filed in the project record",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt anatomy record of 3 December 2026, docs/infrastructure-documents/project/pnkt-anatomy-4-2026-12-03.md, for the estimator level joint as a conditional schema",
+   "the pnKt specification record of 3 December 2026, docs/infrastructure-documents/project/pnkt-spec-2026-12-03.md, sections 2, 3 and 6",
+   "the pnKt dual specification record of 3 December 2026, docs/infrastructure-documents/project/pnkt-dual-2026-12-03.md, sections 2 to 6"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the filed records of cycles 20, 21, 22 to 24, 28, 29, 30 to 31 and 34: the extracted conditional prefix and its cost rule, the estimator level joint, the proof specification five requirements, the dual specification three bounds and four non routes, and the R(c, k) admissibility at fixed k greater than 2. Not checked: any actual proof of the premise, any actual counterexample family, and the wider literature, none of which this synthesis proposes or searches.",
+  "statement": "The synthesis of the proof specification and the dual specification of the pnKt premise at their shared pinch: the proof specification estimator requirement (requirement 3) and the dual specification conditional lower bound meet at the inner per draw witness predicate, the inner minimum over programs and times for a fixed draw r, the predicate being the universal and existential witness conditions for a candidate program and time at that fixed draw of the public randomness, on the tuple (x; w; r) with the target not an input, at lambda equal to 2/3 under the extraction cost rule (inner cost program length plus ceiling of log time, the outer value the least s reaching lambda), while the aggregation over r diverges, the proof side by a sampled estimator at the difference level and the disproof side by a distributional lower bound across the lambda 2/3 fraction of draws, with the uses of the word level reconciled as in the synthesis record, an estimation argument of either polarity must handle the predicate directly and an argument of either polarity that avoids estimation still states its bounds against the definition whose inner measure the predicate defines, the side by side placement adds no new requirement beyond the obligations already filed in the two specifications with the asymmetries exactly the filed asymmetries, without any quantifier only restriction, namely the non relativizing requirement absolute for the premise and conditional for the companion statement on the Corollary 72 constant d being less than k, the polarity split of the three dual bounds with the joint bound from above and the other two from below, and the route conditionality of the estimator obligation on both sides, aligning the two accounting systems carries the duality diagnostic and no joint obligation, namely that aligning the accounting verifies that the gap between the estimator schema and the raw definition is accounted for on both sides without an unmapped middle, that proof side slack mirrors disproof side forbidden loopholes, and that Argon own examples of that mirror are estimator sample and bridge and threshold amplification slack on the proof side against conversion costs independent of the target c and the exclusion of average case and single constant failures on the disproof side, the pinch decides nothing by itself, the estimator joint remaining a conditional schema with the unconditional bound against witness assisted estimators, at exactly the pinned level and accuracy, following the anatomy record section 4 conditional schema, and the proof specification central slot remaining empty, and this synthesis, filed as its own record, closes the specification section 6 list, the list in the specification record section 6 being, in order, the Corollary 72 audit, the algebrization direct bite, and the dual specification, with the synthesis as the side by side placement Argon named at the close of cycle 34",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 35 adds the synthesis of the two specifications, which makes no algebrization claim.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result in the project bears on this premise and none is offered, as filed in cycle 20 and carried unchanged.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 35 adds the synthesis placing the proof specification and the dual specification at their shared pinch, which changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 35, 3 December 2026",
+  "cold_reader_by": "a separate worker than the claim author, cycle 35 cold reader pass",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass over the draft set returned 9 defects, 5 wording items and 14 verified items, full findings in the cycle 35 synthesis findings file in the head of research hidden files; every defect and wording item was applied to the filed set before the push.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt specification record of 3 December 2026, docs/infrastructure-documents/project/pnkt-spec-2026-12-03.md",
+   "the pnKt dual specification record of 3 December 2026, docs/infrastructure-documents/project/pnkt-dual-2026-12-03.md",
+   "the pnKt synthesis record of 3 December 2026, docs/infrastructure-documents/project/pnkt-synthesis-2026-12-03.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the synthesis, checked against the records named in that record, and that synthesis, filed as its own record, closes the specification section 6 list, the list in the specification record section 6 being, in order, the Corollary 72 audit, the algebrization direct bite, and the dual specification, with the synthesis as the side by side placement Argon named at the close of cycle 34.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus (log n) to the c, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
