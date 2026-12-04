@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.39 - 2026-12-04
+
+- Land on main (since 4.0.38.38) -- 3 commits: pnKt Corollary 72 constant audit landed (no bound extractable from the text, checker unpinned dependency only on the premise), pnKt algebrization audit supposition stated before the record is filed, and pnKt algebrization audit landed (extension question open at decomposed scope, checker unpinned dependency only on the premise).
+- The version was computed by runner/ops/version4.py next 4.0.38.38 --fresh on a fresh uncached recount over head 48bdee87a178a2d59b17cac0af653febca3fd954 (log ~/workspace/ship-work/recount-403839.log), next = 4.0.38.39. Ship claimed 1796351137 by commit-opinion-1820-ship-lane in ship-state.txt; no other ship in flight at claim time.
+
 ## 4.0.38.38 - 2026-12-04
 
 - pnKt non relativizing property specification: supposition stated before the record, then landed clean, checker unpinned dependency only on the premise
