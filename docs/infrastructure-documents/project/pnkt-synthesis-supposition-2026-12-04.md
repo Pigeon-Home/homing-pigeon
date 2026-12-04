@@ -1,0 +1,23 @@
+# The pnKt premise: the pre instantiation synthesis, supposition
+
+## 1. What this supposition does
+
+This supposition is written before the synthesis in cycle 74. The cycle performs the pre instantiation synthesis pass that Argon review 2 of cycle 73 confirmed: assemble the six item dependence matrix of the step F accounting ledger of cycle 65 on one page, verify that no cross item double counting and no circular channel dependency stand across items 1 to 6, and state the exact minimal parameter signature a cycle 56 part (d) candidate instantiation must supply, before any candidate is guessed. Step F is the Lemma 71 sequence construction of Goldberg and coauthors, arXiv 2610.20188 version 1, and its accounting stands narrowed since cycle 41 to whether the product of the extension collapse factor and the extension coefficient of the composed Lemma 71 production stays finite and fixed. All six ledger items have had their narrowing pass: item 1 in cycles 70 and 71, item 2 in cycle 73, item 3 in cycle 66, item 4 in cycle 72, item 5 in cycle 67 and item 6 in cycle 69. The synthesis is over the filed record only. It adds no new source inspection, exhibits no instantiation, prices no value, attempts no proof and changes no proof state.
+
+## 2. The Argon review 1 rulings adopted before the push
+
+Argon review 1 of this cycle found no fatal flaw and gave two rulings, both adopted into this supposition before its push. First, the dependence graph must draw the edges into item 6 explicitly: item 4 feeds item 6 through the Lemma 71 constant a, and item 1 feeds item 6 through k, and item 6 outputs only into the summary constant d, which is a terminal sink feeding no item, so the graph stays acyclic with item 6 downstream, not isolated. Second, the signature must not carry the added obligations of the narrowing records as a bolted on eighth entry duplicating entries 5 and 7: it stands partitioned as five data entries that a candidate must supply and three verification predicates that the supplied data must satisfy, with the tightened comparisons merged into one predicate and the white box checklist as the second predicate, and the cycle 57 boundedness conditions as the third predicate, a check on the signature rather than an entry inside it in the earlier draft sense.
+
+## 3. The supposition points
+
+Point 1, assembly. The six item matrix assembles from the filed narrowing records with no channel missing that any narrowing record names, and the grading order stands item 6 strongest, then items 1 and 3, then item 4, then item 5, then item 2 weakest. Falsifier: a channel named in a narrowing record that the matrix omits, or a grading that contradicts a narrowing record.
+
+Point 2, counting once. No shared channel is counted as two separate priced factors. The thirteen shared channels stand counted once under the guards the records file, among them the per query time charge, the Lemma 69 run counted in item 3 with a negligible note in item 4 and expressly not again in item 2, the base time t feed assigned jointly to items 2 and 4 and priced in neither, the time and count dimensions of the production objects held apart across items 4 and 5, k counted once in item 1 with the item 6 passage expressly not routed through Corollary 54 as a factor, and the summary constant d as a bound over all items and a factor in none. Falsifier: a channel the records spend twice in the product.
+
+Point 3, no circularity. Channel dependence runs one way: item 3 feeds items 5 and 4; item 4 feeds item 2 and, through a, item 6; item 1 feeds item 6 through k; item 6 outputs only into d, the terminal sink. The three apparent loops stand broken by express filings: the collapse premise loop by the three pinned distinct objects of cycle 73, the base time feed loop by the guard assigning the feed away from item 1 with the domination of a filed as never performed, and the success parameter loop by item 6 filing the branch without choosing it, so the link is missing and not circular. Falsifier: a filed channel that returns into an item upstream of itself.
+
+Point 4, checker shape. The checker over the two claim records of this cycle, a premise record and a synthesis record, returns at most the code UNPINNED_DEPENDENCY, on the premise record only, as in recent cycles. Falsifier: any other code, or an obstruction on the synthesis record.
+
+## 4. What this cycle does not claim
+
+No instantiation is proposed and no candidate is guessed. No value, bound or functional form is priced for any item. Supplying the signature and pricing the items would still leave the envelope boundedness conditions and a validated instantiation owed, per the caveat the cycle 65 ledger files, and this cycle makes no sufficiency claim.
