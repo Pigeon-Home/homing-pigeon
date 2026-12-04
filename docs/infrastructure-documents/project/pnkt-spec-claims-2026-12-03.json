@@ -1,0 +1,83 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "Requirement 2 of the specification: a live constraint with its direct bite open, as filed in cycle 20 and carried unchanged; the specification does not settle it and faults no standard model proof for leaving the algebraic oracle question open.",
+   "definition_collision": "The specification respects the cycle 21 extracted quantifier structure: the public randomness is measured outside the universal and existential witness conditions on (y; w; r), and pnKt is kept distinct from K^t, Kt, rKt and pKt throughout.",
+   "finite_to_general": "No finite content bears on this specification and none is offered.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope, as filed in cycle 20, with its method caveat carried: a route manufacturing a constructive and large property would need rechecking.",
+   "prior_work": "Checked against the landed project record of cycles 20 to 29 and the sources read through them; the specification claims no search of the literature at large, and its emptiness finding is scoped to that record in section 4.",
+   "relativization": "Requirement 1 and section 3: absolute for the premise, conditional relative to the Theorem 3 world for R(c, k) at fixed k greater than 2 on the Corollary 72 constant d against k, unconditional in the sublinear regime, and unconditional against all oracles for any proof yielding Theorem 59 item 2, the last point adopted from Argon review 1 of this cycle."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 30, 3 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 30 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader confirmed the decomposition, the quantifier structure, the conditional estimator joint, the scaled error accounting and the scoped emptiness at their stated strengths, and returned eight defects, all corrected in the filed text before any landing: the PSPACE oracle sentence of section 3 downgraded to the strength its premises support with its c condition restored, the witness assisted estimator bound restored to the supposition disjunctive form, the algebrization absolution split from the techniques requirement, the central slot definition aligned to supposition point 2, the sound with notes grade restored to its conditional form, the cycle 28 scope sourced, the claim records named by file, and a wording group. Full findings in the goal workspace.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "the pnKt premise target record of 3 December 2026, docs/infrastructure-documents/project/pnkt-premise-target-2026-12-03.md, for the first proof shape of cycle 20",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md, for the quantifier structure and the Theorem 55 and 56 seam",
+   "the pnKt scaling record of 3 December 2026, docs/infrastructure-documents/project/pnkt-scaling-2026-12-03.md, for the admissible allowances and the falsification scaling",
+   "the pnKt implication record of 3 December 2026, docs/infrastructure-documents/project/pnkt-implication-2026-12-03.md, for the relativizing derivation from the premise to the companion statement"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the filed records of cycles 20 to 29 as summarised in the cycle brief: the five requirements and their sources, the two target distinction on requirement 1, and the scoped emptiness of the central slot. Not checked: any new paper text, none being read in this cycle; the checker was not run in cycle 30, which drafted the records, and no checker result was claimed there; the landing in cycle 31 ran the checker over both records as its first step, returning UNPINNED_DEPENDENCY only on the premise record, this record clean.",
+  "statement": "The non relativizing property specification for the pnKt premise and its companion statement family: a proof of either target must satisfy five checkable requirements (a located non relativizing step, the algebrization check as a live constraint, the estimator level joint stated conditionally, the average case to worst case bridge, and honest error accounting scaled to the target); the non relativizing requirement is absolute for the premise and conditional relative to the Theorem 3 oracle world for R(c, k) at fixed k greater than 2; and within the landed project record no concrete standard model property fills the specification central slot",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result in the project bears on this premise and none is offered, as filed in cycle 20 and carried unchanged.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 30 adds the non relativizing property specification: five checkable requirements a proof must meet, its central slot empty within the landed project record."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 30, 3 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 30 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader pass of this cycle audited the specification record that refiles this premise; the premise statement itself was not rechecked and its filing is carried unchanged from cycle 29.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt specification record of 3 December 2026, docs/infrastructure-documents/project/pnkt-spec-2026-12-03.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the non relativizing property specification, checked against the filed records of cycles 20 to 29.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
