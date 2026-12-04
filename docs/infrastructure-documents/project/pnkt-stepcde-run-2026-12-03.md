@@ -24,7 +24,7 @@ Brief and reply at the same stem, brief2 and reply2. Verdict: no major flaw, app
 
 ## 6. Landing
 
-Supposition commit at 23:18 PST and closing commit at LANDING_TIME, verified by foreground git ls-remote plus content check at the remote ref in the same call, from the scratch clone hp-cycle40 reset to the remote head. Tests: doc guard suites 1,015 passing.
+Supposition commit at 23:18 PST and closing commit at 23:24 PST, verified by foreground git ls-remote plus content check at the remote ref in the same call, from the scratch clone hp-cycle40 reset to the remote head. Tests: doc guard suites 1,015 passing.
 
 Files landed: docs/infrastructure-documents/project/pnkt-stepcde-supposition-2026-12-03.md; docs/infrastructure-documents/project/pnkt-stepcde-2026-12-03.md; docs/infrastructure-documents/project/pnkt-stepcde-claims-2026-12-03.json; this run record; standing brief section 7 updated.
 
