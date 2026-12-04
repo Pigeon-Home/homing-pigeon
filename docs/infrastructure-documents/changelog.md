@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.42 - 2026-12-04
+
+- Land on main (since 4.0.38.41) -- 1 commit: pnKt synthesis landed, both specifications placed at the pinch, checker unpinned dependency only on the premise.
+- The version was computed by runner/ops/version4.py next 4.0.38.41 --fresh on a fresh uncached recount over head e57d45ab64560f679b75c1d94409bd828fd9c451 (log ~/workspace/ship-work/recount-403842.log), next = 4.0.38.42. Ship claimed 1796355534 by followthrough-ship-lane-1935 in ship-state.txt; no other ship in flight at claim time.
+
 ## 4.0.38.41 - 2026-12-04
 
 - Land on main (since 4.0.38.40) -- 2 commits: pnKt dual specification landed (disproof half specified, checker unpinned dependency only on the premise), and the master bug dossier of 3 December 2026 archived in docs/archive beside the storage postmortem (72 entries in five lanes, six weeks of filings, assembled at Andrew's direction for the Muse support team).
