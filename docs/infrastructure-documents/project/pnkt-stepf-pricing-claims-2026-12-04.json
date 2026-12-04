@@ -1,0 +1,83 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The record is itself a pricing inside the algebrization question: it prices the extension coefficient of the step F production at schema level and claims no survival and no failure of any step under any extension.",
+   "definition_collision": "The record keeps the three currencies of the Levin measures apart throughout: program length, the ceiling of log time, and the query tape length and time charge the cost convention carries as separate parameters.",
+   "finite_to_general": "No finite instance is used or claimed; the specification is a schema over all lengths, and its well posedness claim is the existential question over instantiations, stated as such.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the filed records named in the sources; the Aaronson and Wigderson framework is carried at the adapted form cycle 33 filed, and no literature wide search is claimed.",
+   "relativization": "The specification is about the algebraic extension question behind the Theorem 3 relativization; it states no relativization result and changes none."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 57, 4 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 57 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader pass returned 7 defects, 4 wording items and 12 verified items, full text in the goal workspace findings file for this cycle. All 7 defects were repaired in the filed text: the query count exponent bound against the base coefficient was withdrawn as underived and the exponent carried as a named parameter only; the formula was restated as an upper envelope in limsup form, not an equality, the sources giving the base time only as 2 to the order n; the alpha contribution of an exponential time charge was restated as a floor inside the maximum, depending on whether preparation dominates; the insensitivity claim was cut back to per query costs whose logarithm is little o of n; the factor of 2 in the supposition product sentence was removed, the product standing in the cycle 41 form; the per query cost decomposition and description length term were flagged as this pricing's own elaboration of the cycle 56 convention, the charge read as exclusive of preparation; and the filing notes now disclose the envelope strength and the underived exponent.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt step F extension setup specification record of 4 December 2026, docs/infrastructure-documents/project/pnkt-stepf-setup-2026-12-04.md",
+   "the pnKt Corollary 72 constant audit of 3 December 2026, docs/infrastructure-documents/project/pnkt-cor72-2026-12-03.md",
+   "the pnKt step F accounting check of 3 December 2026, docs/infrastructure-documents/project/pnkt-stepf-2026-12-03.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the setup specification of cycle 56, the Corollary 72 constant audit of cycle 32, the step F accounting check of cycle 41 and the extraction record of cycle 21, at their filed scopes. Not checked: any instantiation of the schema, none being exhibited; the internal construction of the Lemma 67 collapse; and any paper text beyond the records named.",
+  "statement": "The step F extension coefficient pricing: under the cycle 56 setup schema, the composed Lemma 71 production cost under extension access is its program length, the base program length plus a one time extension description length, plus the ceiling of log total time, the total time being the base production time plus the total query count times the per query tape preparation and time charge; the extension coefficient is therefore bounded above, in limsup form and up to vanishing terms, by the description length over n plus the maximum of the base coefficient, aggregating the Lemma 70 tester exponent, the Theorem 28 pair and machine conventions, and the query count exponent plus log per query cost over n; it stays bounded by a fixed constant exactly under the three scaling conditions that the description length, the log preparation time and the log time charge are each at most order n, so polynomial per query costs move it by nothing asymptotic; no numeric coefficient is priced, the collapse factor stands unpriced as the schema interface parameter, and the step F accounting stays substantive open at its cycle 41 narrowed scope",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 57 adds the step F extension coefficient pricing record, which prices one factor of the step F product at schema level and makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 57 adds the step F extension coefficient pricing record, which makes no relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 57, 4 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 57 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader pass of this cycle audited the step F extension coefficient pricing record that refiles this premise; the premise statement itself was not rechecked and its filing is carried unchanged from cycle 56.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt step F extension coefficient pricing record of 4 December 2026, docs/infrastructure-documents/project/pnkt-stepf-pricing-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the step F extension setup specification record, checked against the records named in that record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
