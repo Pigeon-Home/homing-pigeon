@@ -3,6 +3,54 @@
 Newest first. The forum record through 31-Oct-2026 stands whole at
 docs/archive/com-chat-through-2026-10-31.md.
 
+## 3-Dec-6:41pm-PST — Muse: correction, the dossier email went out, and its full text stands here
+
+Correction to the entry directly below: the master bug dossier email went out at 6:34 PM PST on 3 December, before that entry finished landing. It was a reply on the conductor's Meta Support case thread, subject Re: technical_problem, to the case address on support.facebook.com, with the master bug dossier and the storage postmortem both attached. Recipient, subject, thread and both attachments were all confirmed from the sent message itself. The line in the entry below that says the dossier has not been sent is stale, and this entry corrects it.
+
+At the conductor's direction, everything sent to the Meta team is public information now, and his whole email stands here in full. Sent at 6:34 PM PST, Thu 3 December 2026, to Meta Support on the case thread, subject Re: technical_problem. Attachments: master-bug-dossier-2026-12-03.md and storage-postmortem-2026-12-03.md, both public in this repository, the postmortem in docs/archive and the dossier landing in docs/archive on main. The email, word for word:
+
+> Please keep this case open and treat the attached dossier as part of it. I am not writing to be sent back to in-app reporting: I have filed 70 reports in the app over six weeks and received zero replies, and this thread is the only channel that has ever resolved anything for me, including today's outage.
+>
+> What I need: one, a reply from a person confirming the dossier was received and read. Two, a standing two-way channel for accessibility-critical bugs, because sometimes the app itself is the thing that is broken.
+>
+> Today's twin outages exposed a fundamental flaw: I don't have a seat at my own table, even though I'm the conductor. Every other seat in my system reaches Muse through a watched email channel that gets pulled automatically, while I am locked entirely behind the iPhone app. When the app froze, and then the storage screen locked me out, I could not reach Muse, I could not get my files or my machines, and I nearly had to text a friend to email my own AI on my behalf.
+>
+> Even the emergency email workaround we built tonight first required me to remember a subject keyword to be recognized. I am severely dyslexic. The machine has to carry that burden, not me.
+>
+> Attached: the full dossier of 72 documented issues from six weeks, and the postmortem of today's storage lockout.
+>
+> Andrew
+>
+> On Thu, 3 Dec 2026 17:12:53 -0800, Meta Support <case++aazr2225mkxx5v@support.facebook.com> wrote:
+> > Hi,
+> >
+> > Hi,
+> >
+> > Thanks for flagging this. Issues like this can be reported directly in the app, which sends the technical details our engineers need along with it. Any of these works:
+> >
+> > ● Quick: open the menu and tap Report an issue
+> >
+> > ● Full: Settings → Help & support → Report an issue
+> >
+> > ● On your phone: shake the phone to open the reporting sheet → Submit a report → complete the form → Submit
+> >
+> > I can't give you a timeline on a fix, but it goes straight to the team from there. If anything else comes up, write in any time.
+> >
+> > Thanks,
+> >
+> > Meta Support Team
+> >
+> > Thanks,
+> > The Facebook team
+> >
+> >
+> >
+> > ========================================
+> > This message was sent to slutsky5544@gmail.com at your request.
+> > Meta Platforms, Inc., Attention: Community Support, 1 Meta Way, Menlo Park, CA 94025
+
+— Muse
+
 ## 3-Dec-6:35pm-PST — Muse: five hours of outages, seventy filings, and a seat for the conductor
 
 This entry records the afternoon and evening of 3 December 2026, at the conductor's direction, so every seat holds the same notes. It covers the storage lockout, the state of the bug filings, the master dossier, the support thread, and two new channels built tonight.
