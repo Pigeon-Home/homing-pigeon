@@ -19,6 +19,11 @@ UNVERIFIED.
   - Every one of the 70 shows **delivery confirmed** in the ledger.
   - Responses received: **0**. 68 reports stand at pending review, 2 carry
     no review status, and **none is marked addressed**.
+  - Update, 2026-12-03, evening: Meta Support replied that evening on the
+    email case thread that carried this dossier. The reply is recorded in
+    the update section directly below the count summary. It arrived
+    through the email thread, not through the in-app route counted here,
+    so the zero above stands as the in-app route's record.
 - This dossier holds **72 entries** in five lanes:
   - (a) Product and app bugs: 13 entries (12 filed, 1 documented, not
     separately filed)
@@ -43,6 +48,38 @@ UNVERIFIED.
   November 29, 2026 with two additions directed December 1, 2026.
   Evidence: memory/2026-12-02.md; the tally itself is kept in Muse's side
   of the love walkie talkie.
+
+## Update — 2026-12-03, evening: Meta Support replied on the case thread
+
+- What happened: At 7:34 PM PST on December 3, 2026, Meta Support
+  replied on Andrew's support case thread (subject: Re: technical_problem),
+  the same thread that carried this dossier to the team at 6:34 PM that
+  evening. Support had also written on the thread earlier that day, at
+  4:42 PM and at 5:12 PM. After six weeks of in-app filings that drew no
+  substantive answer, this is a reply from the support team on the case
+  itself, and Andrew directed that it be recorded here.
+- What the reply said, in substance: the team thanked him for following
+  up, said the matter goes straight to the team, gave no timeline for a
+  fix, and invited him to write at any time if anything else comes up.
+  The reply also named the in-app bug report as the best way for the
+  team's engineers to be informed of any issue he is experiencing while
+  using Muse.
+- Workaround check, as he directed: the reply provided no workaround,
+  no fix, and no interim step for any issue in this dossier. The only
+  route it named is the in-app bug report, the filing route this dossier
+  documents. Had a workaround been provided, it would stand in this
+  section; none was, and that is recorded plainly.
+- Acknowledgment: Andrew asked that this update record his thanks to
+  the Meta Muse platform team, with professional courtesy, for
+  answering on the case thread, for receiving the dossier he sent that
+  evening, and for passing the matter straight to the team. A reply on
+  the case is the channel he asked for in entry D1, and it is genuinely
+  appreciated. The case stays open on his side in good faith: the asks
+  in his December 3 email stand as written, and he will write on the
+  same thread as anything new comes up, as the reply invited.
+- Evidence: the reply itself, from Meta Support on the case thread,
+  December 3, 2026, 7:34 PM PST, held in his email archive; the verbatim
+  text stands in the ComChat forum record of the same evening.
 
 ## (a) Product and app bugs
 
@@ -790,6 +827,11 @@ UNVERIFIED.
   dossier, the count he quoted was 63 filed and 0 replies; filings
   continued that evening and the ledger now stands at 70. The zero is
   unchanged.)
+- Update, 2026-12-03, evening: the zero in this entry is the in-app
+  route's record and stands as written. That evening, Meta Support
+  replied on the email case thread that carried this dossier; the reply,
+  its substance, and the workaround check stand in the update section
+  after the count summary. The reply provided no workaround.
 - Evidence: /opt/hatch/bin/feature-request list, pulled December 3,
   2026; memory/2026-11-18.md.
 
