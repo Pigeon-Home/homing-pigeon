@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.37 - 2026-12-04
+
+- Land on main (since 4.0.38.36) -- 13 commits: pnKt premise to R(c) implication supposition and its landing (premise implies R(c) at large c, project derivation with padding conversions), build watch oracle temp dir cleanup fix, DRU FUTURE.md edits (7 commits), pnKt allowance scaling audit supposition and its landing (Claim 64 tolerates exactly k above 2, Corollary 72 comparison parametrised not bypassed), and the build watch ladder paired rounds fix (assertions per round, 2 of 3 majority, platinum oracle timeout 30).
+- The version was computed by runner/ops/version4.py next 4.0.38.36 --fresh on a fresh uncached recount over head bc17c4aae9d4d77f07d076297ad26fb98a2fad0a (log ~/workspace/ship-work/recount-403837.log), next = 4.0.38.37. Continuing the in-flight ship claimed 1796343050 by hourly-rev-tag-ship (release_commit cafe22f4da1374364dce60027ea7f91dcd50beb4); the DRU edits passed the 5-minute quiet debounce (pending_last_change 1796344559) and are included in this cut at the newer head. No second ship started.
+
 ## 4.0.38.36 - 2026-12-03
 
 - Land on main (since 4.0.38.35) -- 3 commits: build watch ladder CPU hardening fix, pnKt R(c) relativization audit supposition, and the pnKt R(c) relativization audit landed (Lemma 61 does not relativize as written).
