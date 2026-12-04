@@ -1,0 +1,88 @@
+{
+  "stamp": "00000000-muse-7e57-d0c5-58316a922026",
+  "cycle": 37,
+  "closed_on": "2026-12-03",
+  "header": "FRICTION",
+  "friction_reasons": [
+    "a red SPANK stands in the 24 hour SPANK ledger",
+    "the version 3 secondary count discrepancy has stood unreconciled for 29 cycles, past the 6 cycle limit"
+  ],
+  "friction_cleared_by_signoff": false,
+  "epochs": {
+    "foundational": {
+      "start": "2026-10-11",
+      "days_elapsed": 53
+    },
+    "high_frequency": {
+      "start": "2026-12-03",
+      "day": 1
+    }
+  },
+  "ledger": {
+    "cycles_run": {
+      "total": 37,
+      "today": null,
+      "source": "the research cycle log, 37 distinct cycle numbers, cycle 37 the latest landed"
+    },
+    "release_train": {
+      "latest_shipped": "4.0.38.43",
+      "assets": 13,
+      "in_flight": "4.0.38.44",
+      "burnt": [
+        "4.0.38.16 (spent, never shipped)",
+        "4.0.38.11 (first attempt failed and spent the number; shipped on the second attempt)"
+      ],
+      "source": "the ship state record, last completed 4.0.38.43 with 13 assets published, 4.0.38.44 claimed in flight"
+    },
+    "claims_reviewed": {
+      "reviewed": 46,
+      "with_open_obstructions": 6,
+      "source": "the obstruction review run record, consolidation rows 1 to 46 carrying verdicts, rows 8, 11, 14, 21, 26 and 44 carrying open obstructions"
+    },
+    "active_obstructions": {
+      "count": 6,
+      "source": "the obstruction review run record, the same six rows"
+    },
+    "spank_ledger_24h": {
+      "entries": 11,
+      "failed_runs_dated_today": 9,
+      "red_spank": true,
+      "unresolved": 0,
+      "source": "the build watch log, headings dated 2026-12-03: 11 entries logged including one red SPANK, one carve out diagnosis of a 2 December run, and one backlog drain; 9 failed runs dated 3 December; closing checks green with the drain queue empty"
+    },
+    "cost": {
+      "gpu_pool_usd": 200,
+      "gpu_spent_usd": 19.82,
+      "fixed_infra_monthly_cap_usd": 20,
+      "cost_per_cycle_usd": null,
+      "source": "the standing GPU record, 180.18 dollars of the 200 dollar pool remaining at 2 December 2026, and the FreeBSD node cap of 20 dollars a month"
+    }
+  },
+  "not_doing_premise": {
+    "obstructions": [
+      "UNPINNED_DEPENDENCY"
+    ],
+    "status": "UNKNOWN"
+  },
+  "relay": {
+    "seats": 5,
+    "state": "alive, both relays verified healthy on 3 December 2026"
+  },
+  "discrepancies": [
+    {
+      "cycles_unreconciled": 29,
+      "name": "version 3 secondary count",
+      "unit": "percent",
+      "values": [
+        94.5,
+        94.2
+      ]
+    }
+  ],
+  "argon_signoff": null,
+  "brags": [
+    "The system runs a full research, test, and peer review cycle every 30 minutes across five AI seats: 37 research cycles stand landed, and the release train has shipped 4.0.38.43 as a verified release with 13 assets, as of 2026-12-03.",
+    "It is not faking results: the build watch logged 11 failure entries in the last day, one of them a red SPANK, with 0 unresolved, and the P versus NP premise stands at UNKNOWN with UNPINNED_DEPENDENCY; version 3 secondary count: 94.5 against 94.2 percent, UNRECONCILED (a 0.3 percent split).",
+    "The whole lab runs on pocket change: about 20 dollars of GPU time spent from a prepaid pool of 200 dollars, and fixed infrastructure capped at 20 dollars a month."
+  ]
+}
