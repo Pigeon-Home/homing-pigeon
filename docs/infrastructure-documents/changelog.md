@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.40 - 2026-12-04
+
+- Land on main (since 4.0.38.39) -- 4 commits: build watch ladder cross step fix (small figures at a 3 second floor, per assertion votes), ComChat record of five hours of outages and seventy filings with a seat for the conductor (the 3 December record), ComChat correction that the dossier email went out at 6:34 PM with its full text standing public, and pnKt dual specification supposition stated before the record is filed.
+- The version was computed by runner/ops/version4.py next 4.0.38.39 --fresh on a fresh uncached recount over head bdd1aa3e5e7ff80e5a4f34e806244e3f9ae2c389 (log ~/workspace/ship-work/recount-403840.log), next = 4.0.38.40. Ship claimed 1796352410 by commit-opinion-1842-ship-lane in ship-state.txt; no other ship in flight at claim time.
+
 ## 4.0.38.39 - 2026-12-04
 
 - Land on main (since 4.0.38.38) -- 3 commits: pnKt Corollary 72 constant audit landed (no bound extractable from the text, checker unpinned dependency only on the premise), pnKt algebrization audit supposition stated before the record is filed, and pnKt algebrization audit landed (extension question open at decomposed scope, checker unpinned dependency only on the premise).
