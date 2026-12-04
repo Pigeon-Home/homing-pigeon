@@ -1,0 +1,85 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint on a proof, as filed in cycle 20 and carried unchanged; this audit is about the decomposition lane toward the premise and adds no algebrization claim.",
+   "definition_collision": "The record keeps the three currencies of Definition 18 apart throughout: program length, ceiling of log time in the cost, and time itself as the witness length, and its central lemma is stated in the domain restricted form the definition supports, witnesses of length exactly the candidate own time, with that time among the determining data.",
+   "finite_to_general": "The audit states a finite check form and its limits and claims no general consequence from any finite instance; a verified instance would file as a finite exhibited bottleneck at its parameters only.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the filed records named in the sources; no literature wide search is claimed.",
+   "relativization": "The audit is standard model analysis over the extracted definition; the Theorem 3 oracle pairs are excluded as test material by the dual specification, carried unchanged."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 53, 4 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 53 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader pass returned 3 defects, 4 wording items and 14 verified items, full text in the goal workspace findings file for this cycle. Every arithmetic claim recomputed exactly in the pass, the length accounting verified against cycle 50 clause (b) as written, and the closure scope, reopening condition, n equal to 7 residual, c equal to 1 scope of D and option B trigger handling each verified at their filed strength. The defects, all repaired in the filed text: the draft of this claim record carried the cold reader note as PENDING, now replaced by this note; the per point c at least 2 minima of 5, 6 and 7 refine the supposition uniform bound of at least 7, now named in section 4 of the record with supposition point 2 graded in its per point form; and the projection opcode semantics left the non pair output case unstated, now stated in section 3, any library output that is not a pair being mapped to the failure symbol. The four wording items (the counting guarantee form at the equality case, the identity opcode restriction in the n equal to 7 residual, the budget band remark corrected to below its low end, and the library step unit named at the first step sum) were all applied. Argon review 1 found the major flaws corrected in the supposition (the length accounting conflation, the missing conditional equality check, and the step sum slip) and redirected the cycle to filing the pinning as a closure of A1.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt projection check record of 4 December 2026, docs/infrastructure-documents/project/pnkt-projection-2026-12-04.md",
+   "the pnKt bottleneck architecture record of 4 December 2026, docs/infrastructure-documents/project/pnkt-bottleneck-2026-12-04.md",
+   "the pnKt decision audit record of 4 December 2026, docs/infrastructure-documents/project/pnkt-decision-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the extracted definition of cycle 21, the projection record of cycle 47, the bottleneck record of cycle 50 clause (b), and the decision audit of cycle 52, with the length accounting corrected at Argon review 1 (the ceiling is built from the projected candidate length, not the wrapper routine alone), the conditional opcode equality check added at the same review, and every count recomputed directly in this cycle. Not checked: any library instruction set, none being needed once the conjunction closes on lengths; any enumeration, none being run; the n equal to 7 point beyond the degeneracy note stated in the record; and the paper text beyond the extraction record.",
+  "statement": "The machine pinning for option A1: on the pinned prefix free machine M pin (a 2 bit main opcode, 00 fail, 01 identity, 10 project first, 11 project second with the conditional equality check, plus a self delimiting library component E(q) of encoded length twice the raw length plus 1, total candidate length 2 plus the encoded library length, shortest candidate length 3, one library step per 3 machine steps), the projection net wrapper addition is 0 with the 2 bit opcode as a tax inside every candidate length, so the cycle 50 clause (b) ceiling for a joint candidate of length J is L equal to J plus D; with D fixed as the explicit integer 3, scoped to the c equal to 1 allowance case (log base 2 of n at most about 2.585 at the pinned points), the smallest ceiling is 6 at the empty joint candidate, which is not below n at any of n equal to 4, 5 and 6, so option A1 closes at the pinned points on arithmetic and machine grounds, not on a failed search, no enumeration being run; the program counts restated for M pin are 12 candidate programs at total length at most 5 and raw step sums of 917,506 per program at B equal to 15 and 196,610 at B equal to 13; the closure is scoped to M pin at the three pinned points with its reopening condition stated (a machine or admissible D beating shortest joint length plus net addition plus D strictly below n at a feasible n) and the n equal to 7 point filed as degenerate and outside the mandate; option A2 becomes the strongest next step and the option B revisit trigger does not fire, only its first half standing met",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 53 adds the machine pinning record, which makes no algebrization claim.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 52 adds the decomposition lane decision audit, which makes no relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 53, 4 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 53 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader pass of this cycle audited the machine pinning record that refiles this premise; the premise statement itself was not rechecked and its filing is carried unchanged from cycle 52.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt dual specification record of 3 December 2026, docs/infrastructure-documents/project/pnkt-dual-2026-12-03.md",
+   "the pnKt pinning record of 4 December 2026, docs/infrastructure-documents/project/pnkt-pinning-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the machine pinning record, checked against the records named in that record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
