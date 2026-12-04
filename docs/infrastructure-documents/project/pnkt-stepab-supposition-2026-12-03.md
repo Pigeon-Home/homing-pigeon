@@ -1,0 +1,17 @@
+# The pnKt premise: the step A collapse form paired with step B check, supposition
+
+This supposition is stated before the check runs. Steps A and B are the first two steps of the nine step algebrization decomposition of cycle 33, as classified in the roll up of cycle 38. Step A is the hierarchy collapse, Lemma 67, a cited result read in the project record as a statement only, spent twice by the construction, once for the hard string production in Lemma 69 and once inside Lemma 71 to remove NP oracle access from the sequence production; its joint side files clean survival and its collapse form files substantive open. Step B is the hard string, Lemmas 68 and 69, stated hard for circuits with ordinary NP oracle access, and files substantive open. The step F accounting check of cycle 41 named this pair as the strongest next step: the collapse conversion is one of the two factors the narrowed step F accounting names, and the collapse form is the root the derivative tags reduce to.
+
+Supposition points:
+
+1. Neither step regrades. The step A collapse form stays substantive open: no landed record states the collapse relative to algebraic access, and the cited Lemma 67 statement as read carries no algebraic access form. Step B stays substantive open for the class inclusion reason alone: hardness against circuits with ordinary NP oracle access does not by itself transfer to circuits with algebraic access, a class that contains the first, because algebraic access simulates oracle access on Boolean inputs.
+
+2. The pairing adds one joint point and no more. The two steps are not independent, and the dependence runs through the extension relative hard string. The production cost of the unextended Lemma 69 string is already covered by the clean joint side of step A, since the extension simulates the oracle on Boolean inputs. What step B grades under extension is a string hard against the algebraic access class; if producing such a string at absorbed cost requires deciding the third level oracle of Lemma 68 relative to the extension hierarchy, that production spends the collapse in its extension form, the very form point 1 leaves open. A failure of hardness under extension would break the sequence construction even if the collapse form survived. The joint grade is therefore substantive open on either leg, not a product of two independent opens.
+
+3. The narrowed step F accounting subquestion is not settled by this check, because the two uses of Lemma 67 sit at distinct structural levels. The Lemma 69 use spends the collapse at the third level to absorbed cost level, bounding the Lemma 68 oracle for the hard string production. The Lemma 71 use spends it to strip NP oracle access from the sequence production, and that use prices the collapse factor of the narrowed accounting. Grading the collapse form as spent in the first use does not by itself price the conversion factor of the second use, and a failure in either use leaves the accounting open at its narrowed scope.
+
+4. Whatever the grades, the check files at sound with notes if its statements match the landed records, the premise refiles at unknown with its one unpinned dependency, and no proof state changes. Specification requirement 2 in its section 2 sense is untouched and live.
+
+Money first: no spend beyond the billed Argon calls of this cycle; no GPU action. Version 3 stands at 94.5 percent at its counted head be1c19efc, gap 986,699, the 95 percent mark 89,522 away, not locked.
+
+<!-- Agent-Stamp: 00000000-muse-7e57-d0c5-58316a922026 -->
