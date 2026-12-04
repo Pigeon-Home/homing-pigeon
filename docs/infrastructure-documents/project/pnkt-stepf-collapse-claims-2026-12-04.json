@@ -1,0 +1,83 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The record is itself an interface condition inside the algebrization question: it maps the collapse factor of the step F production at schema level and claims no survival and no failure of any step under any extension.",
+   "definition_collision": "The record keeps the two factors of the narrowed product and their parameter sets apart throughout: production parameters are excluded from the collapse side, and the shared channels are named as shared rather than merged.",
+   "finite_to_general": "No finite instance is used or claimed; the record is a schema over all lengths, and its joint feasibility statement is a conjunction over instantiations, stated as such.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the filed records named in the sources; the Aaronson and Wigderson framework is carried at the adapted form cycle 33 filed, and no literature wide search is claimed.",
+   "relativization": "The record is about the algebraic extension question behind the Theorem 3 relativization; it states no relativization result and changes none."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 58, 4 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 58 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader pass returned 1 defect, 3 wording items and 15 verified items, full text in the goal workspace findings file for this cycle. The defect was repaired in the filed text: the section 5 closure claim was cut back from an exhaustive ruling out of further structural or accounting reductions to the statement that none is named on the filed record. The wording items were repaired or answered: the word interpolation, not named in the sources, was removed in favour of evaluation work; the time charge channel reason was restated at the supposition strength, the query budget of any simulated time bounded machine; and the roll up attribution to Argon review 1, which the cold reader could not verify inside its file set, stands confirmed by the Argon reply on file for this cycle.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt step F extension setup specification record of 4 December 2026, docs/infrastructure-documents/project/pnkt-stepf-setup-2026-12-04.md",
+   "the pnKt step F extension coefficient pricing record of 4 December 2026, docs/infrastructure-documents/project/pnkt-stepf-pricing-2026-12-04.md",
+   "the pnKt step F accounting check of 3 December 2026, docs/infrastructure-documents/project/pnkt-stepf-2026-12-03.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the setup specification of cycle 56, the coefficient pricing of cycle 57, the step F accounting check of cycle 41 and the algebrization audit closure of cycle 44, at their filed scopes. Not checked: any instantiation of the schema, none being exhibited; the internal construction of the Lemma 67 collapse, which is not in the text read; and any paper text beyond the records named.",
+  "statement": "The step F collapse interface condition: under the cycle 56 setup schema, no functional expression for the extension collapse factor is derivable from the text read, Lemma 67 standing as a citation at statement only strength; the factor is instead characterised as a validation interface whose channels are the regime assignment as the structural channel, the field size and the per variable degree bound as the continuous channels with the query representation length a derived channel, and the per query time charge as a shared channel entering both factors, the base production parameters and the production wrapper description length being excluded from the collapse side; the two factors of the cycle 41 narrowed product share domain parameters, which is structural parameter sharing and not proven functional dependence, and joint feasibility is a conjunction over one shared choice of schema parameters under which the cycle 57 boundedness conditions hold and a collapse argument under the assigned access validates a fixed collapse exponent; the step F accounting stays substantive open at its cycle 41 narrowed scope",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 58 adds the step F collapse interface condition record, which maps the collapse factor of the step F product as a validation interface at schema level and makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 58 adds the step F collapse interface condition record, which makes no relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 58, 4 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 58 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader pass of this cycle audited the step F collapse interface condition record that refiles this premise; the premise statement itself was not rechecked and its filing is carried unchanged from cycle 57.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt step F collapse interface condition record of 4 December 2026, docs/infrastructure-documents/project/pnkt-stepf-collapse-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the step F collapse interface condition record, checked against the records named in that record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
