@@ -1,0 +1,86 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint on a proof, as filed in cycle 20 and carried unchanged; this audit is about the decomposition lane toward the premise and adds no algebrization claim.",
+   "definition_collision": "The record keeps the three currencies of Definition 18 apart throughout: program length, ceiling of log time in the cost, and time itself as the witness length, and its central lemma is stated in the domain restricted form the definition supports, witnesses of length exactly the candidate own time, with that time among the determining data.",
+   "finite_to_general": "The decision states a lane closure and its reopen condition and claims no general consequence from any finite instance; the cycle 46 finite to general reasons are carried at their filed strength as part of the unchanged scope.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the filed records named in the sources; no literature wide search is claimed.",
+   "relativization": "The audit is standard model analysis over the extracted definition; the Theorem 3 oracle pairs are excluded as test material by the dual specification, carried unchanged."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 55, 4 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 55 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader pass returned 5 defects, 5 wording items and 12 verified items, full text in the goal workspace findings file for this cycle. The decision chain verified: the trigger quoted at filed strength, A1 scoped to its pinned points, A2 graded at the strength tested, the cycle 46 scope carried at filed strength, and the dormant reopen condition matching supposition point 4 in substance. The defects, all repaired in the filed text: the A2 case two L equal to 0 degenerate residual was stated in section 2; the case one external yield was stated with its counting condition and the concrete points cycle 54 read off; the unsupported A1 pinning analogy in the diagnostic paragraph was removed and the encoding cost sentence restated as this record own reasoning; the section 6 step F sentence was narrowed to what cycle 54 filed and the relay body and Candidate C sentences were moved out of the decision record into the run record; and the deferral ground attribution was restated with H in its full class form from cycles 50 and 54. Wording items applied: the reopen condition trailing requirement clarified as binding the H instance route in the decision record, and the strengths tested qualifier restored in section 5. Argon review 1 supplied the diagnostic value rejection and the dormant reopen condition classification.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt bounded test scoping record of 4 December 2026, docs/infrastructure-documents/project/pnkt-bounded-test-2026-12-04.md",
+   "the pnKt decision audit record of 4 December 2026, docs/infrastructure-documents/project/pnkt-decision-2026-12-04.md",
+   "the pnKt machine pinning record of 4 December 2026, docs/infrastructure-documents/project/pnkt-pinning-2026-12-04.md",
+   "the pnKt A2 audit record of 4 December 2026, docs/infrastructure-documents/project/pnkt-a2-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the bounded test scoping record of cycle 46 (the faithful truncation wall, the decoupled proxy, the yield rules and the three reasons no run moves the premise), the decision audit of cycle 52 (the deferral ground and the revisit trigger), the machine pinning record of cycle 53 (the closure of A1 at its pinned points) and the A2 audit record of cycle 54 (the closure of A2 at the strength tested, its subclass only external yield and the missing field it named). Not checked: the step F accounting scope itself, which no cycle in this lane rederived; any instrument design, none being built; and the paper text beyond the extraction record.",
+  "statement": "The option B revisit decision: both halves of the cycle 52 revisit trigger stand met (A1 closed on its conjunction at the pinned points of cycle 53, and A2 produced no structural opening in cycle 54), so the revisit is taken as a decision on its own record; the cycle 46 scoping of the bounded test stands unchanged by either closure (a faithful truncation has no feasible nontrivial instance, the only runnable instrument is a decoupled proxy whose stabilized deficits earn candidate naming only, and no run of it can move the premise); the cycle 52 deferral ground still applies, since neither closure supplies an instance of assumption H over the full candidate class for any candidate the proxy could name, the A2 external yield being subclass hardness only, and raw diagnostic value does not rescue the build because cycle 54 already isolated the exact structural blocker; option B is therefore not adopted, and the instrument build lane is closed rather than deferred a second time, subject to a dormant reopen condition (a future analytic record first supplying either a formal transfer from proxy readings to the true measure, or a viable H instance route resolving the cycle 54 witness using program bottleneck that requires candidate naming for instantiation); the decomposition lane closes with its conditional structure mapped, and the strongest next step is the step F accounting at its narrowed product scope behind the named extension setup",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 55 adds the option B revisit decision record, which makes no algebrization claim.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 55 adds the option B revisit decision record, which makes no relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 55, 4 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 54 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader pass of this cycle audited the option B revisit decision record that refiles this premise; the premise statement itself was not rechecked and its filing is carried unchanged from cycle 54.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt dual specification record of 3 December 2026, docs/infrastructure-documents/project/pnkt-dual-2026-12-03.md",
+   "the pnKt option B revisit decision record of 4 December 2026, docs/infrastructure-documents/project/pnkt-bdecision-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the option B revisit decision record, checked against the records named in that record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
