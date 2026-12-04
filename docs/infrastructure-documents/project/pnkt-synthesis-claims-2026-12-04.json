@@ -1,0 +1,87 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The record is a synthesis inside the step F accounting of the algebrization question: it assembles the six narrowed blocking items of the cycle 65 ledger into one dependence matrix, checks cross item counting and circularity over the filed records, and states the minimal signature a cycle 56 part (d) candidate instantiation must supply, and it prices no item, exhibits no instantiation and makes no algebrization claim about any extension.",
+   "definition_collision": "The record keeps the Corollary 54 factor k and k54, the extension collapse exponent, the paper side a prime, the conversion cost 2a prime, the Lemma 69 builder degree b and decider degree e, the construction time constant, the query count exponent, the Lemma 71 constant a, the Corollary 72 constant d, the per query time charge and the representation length distinct throughout, counts every shared channel once under the guards the records file, draws the item 4 through a into item 6 and item 1 through k into item 6 edges explicitly with d as a terminal sink, and carries the success parameter gap and the representation length identification gap as filed open points, not assumptions.",
+   "finite_to_general": "No finite instance is used or claimed; the synthesis is a composition over the extracted general forms, stated as such.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the sources named in the record: the cycle 56 setup specification, the cycle 65 accounting ledger and the narrowing records of cycles 66, 67, 69, 70, 71, 72 and 73, at their filed scopes.",
+   "relativization": "The synthesis concerns relativized and extension access objects as filed in the narrowing records: it states no new relativization result and changes none, files every extension side object as unvalidated, and keeps the paper side and extension side objects pinned apart throughout."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 74, 4 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 74, 4 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker against the synthesis draft, the supposition, the findings file and Argon review 1 of this cycle: 3 defects and 1 wording item, all repaired before the push (the cycle 71 source enumerations restored in the synthesis record, the summary constant d stated as downstream of all items as their summary bound and an input to no item, the premise dependency reproduced in the form the premise record files it, and predicate 2 stating the collapse exponent as an output and not an independent input); the verified set covers the six item matrix and its grading order, all thirteen counting once channels, the one way dependence graph with the item 4 through a and item 1 through k edges into item 6, the three broken apparent loops, the five data entries plus three verification predicates signature and the non claims.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "the pnKt step F extension setup specification of 4 December 2026, docs/infrastructure-documents/project/pnkt-stepf-setup-2026-12-04.md",
+   "the pnKt step F accounting ledger of 4 December 2026, docs/infrastructure-documents/project/pnkt-stepf-accounting-2026-12-04.md",
+   "the pnKt Lemma 69 substitution cost derivation of 4 December 2026, docs/infrastructure-documents/project/pnkt-lemma69-cost-2026-12-04.md",
+   "the pnKt query count exponent record of 4 December 2026, docs/infrastructure-documents/project/pnkt-querycount-2026-12-04.md",
+   "the pnKt per measure conversions record of 4 December 2026, docs/infrastructure-documents/project/pnkt-conversions-2026-12-04.md",
+   "the pnKt Corollary 54 factor derivation of 4 December 2026, docs/infrastructure-documents/project/pnkt-k54-2026-12-04.md",
+   "the pnKt construction time constant derivation of 4 December 2026, docs/infrastructure-documents/project/pnkt-construction-2026-12-04.md",
+   "the pnKt validated collapse exponent derivation of 4 December 2026, docs/infrastructure-documents/project/pnkt-collapse-exponent-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the cycle 56 setup specification, the cycle 65 accounting ledger and the narrowing records of cycles 66, 67, 69, 70, 71, 72 and 73 at their filed scopes, and against Argon review 1 of this cycle. Not checked: the paper PDF; no new source inspection in this cycle.",
+  "statement": "The pre instantiation synthesis of the six blocking items of the cycle 65 step F accounting ledger, over the filed record only: the six item dependence matrix assembles with the grading order item 6 strongest (the per measure conversion factors of the Corollary 72 passage, exactly 1 in the ordinary oracle model derived from the definitions, with additive terms at most c log t plus O of 1 absorbed into d), then items 1 and 3 (the Corollary 54 conversion factor k at derived fixedness in n with its value unpriced, and the Lemma 69 exact simulation substitution cost at derived fixedness in shape, order n to the max of b and e plus 1 in time with the decider degree e unpriced), then item 4 (the construction time constant of the Lemma 71 production at asserted form conditional shape strength, fixedness conditional on the paper assertion of the 2 to the O of n order form on the selector channel, with the selector residual Delta A an unstated absorption), then item 5 (the query count exponent in the coefficient envelope at partial itemisation strength, the Lemma 69 constituent itemised at contribution zero and the generator, tester and procedure A constituents unitemised), then item 2 weakest (the validated collapse exponent at conditional boundary strength only, fixedness neither derived nor claimed at asserted form strength, the derived boundary being that a fixed extension exponent exists for a parameter choice only if the interpolation simulation overhead over that choice is bounded by a fixed exponent over the base collapse); the counting once check over the thirteen shared channels finds every shared object counted once under the guards the records file, among them the per query time charge as one parameter and not two, the Lemma 69 run counted in item 3 with a negligible note in item 4 and expressly not again in item 2, the Lemma 69 query count as a constituent view inside item 5 and not a second factor, the base time t feed assigned jointly to items 2 and 4 and priced in neither and not in item 1, the time and count dimensions of the production objects held apart across items 4 and 5, the factor k counted once in item 1 with the item 6 passage expressly not routed through Corollary 54 as a factor, the summary constant d as a bound over all items and a factor in none, the Lemma 71 constant a counted once, the two numerals 2 counted once each in separate bounds, the builder and decider exponents counted once inside item 3, the success parameter gap counted once as a gap and never as a price, the machine conventions counted once per item as constituents, and the representation length counted once as an unpriced channel at map strength; the circularity check finds channel dependence one way, item 3 feeding items 5 and 4, item 4 feeding item 2 and feeding item 6 through a, item 1 feeding item 6 through k, and item 6 outputting only into d, which is a terminal sink feeding no item, so the graph stays acyclic with item 6 downstream and not isolated, and the three apparent loops stand broken by express filings (the collapse premise loop by the three pinned distinct objects of cycle 73, the extension collapse exponent, the paper side a prime and the decider degree e, with channel sharing and not identity; the base time feed loop by the cycle 70 guard assigning the feed away from item 1, the cycle 72 pinning of item 4 before collapse, and the domination of a filed in cycle 62 as never performed; and the success parameter loop by item 6 filing the branch without choosing it, the cycle 62 gap standing as a missing link and not a circle), with the setup level dependence also one way, the collapse exponent read off last in the cycle 60 white box checklist and no schema parameter derived from it; the minimal signature a cycle 56 part (d) candidate instantiation must supply stands partitioned as five data entries plus three verification predicates, the data entries being the combined oracle of Lemmas 67 and 68 as one object under part (a), the extension data under part (b) as functions of the length (a finite field and field family, a polynomial agreeing with the combined oracle on the Boolean cube, and a per variable degree bound), the access and cost convention under part (c) (the bit representation length of a tuple of field elements, with the query dimension determined or named, and the per query time charge), the measure analogues under part (d) itself (the analogues of rKt, pKt, nKt, rnKt, pnKt and of Kt under the one uniform rule replacing oracle access by extension access and changing nothing else, with explicit success parameters and constant conventions named), and the regime assignment under part (e) with no default, and the predicates being the tightened comparison predicate (the conditional and joint comparisons holding with multiplicative factor 1 and additive terms at most c log t plus O of 1, with success parameters named), the white box collapse predicate (the cycle 60 checklist in order, absorbing class and membership, completeness or hardness, collapse preservation under composition with the Lemma 68 construction, interpolation simulation cost with space and time separated, the two comparisons rechecked under extension access with the per query time charge, and only then the collapse exponent read off as a derived output and not supplied as an unvalidated input), and the envelope boundedness predicate (the cycle 57 conditions, description length, logarithm of tape preparation time and logarithm of per query time charge each at most order n, standing as checks on the signature and not as entries inside it); and no instantiation is proposed, no candidate is guessed, no value, bound or functional form is priced for any item and no sufficiency is claimed, the cycle 65 caveat standing that supplying the signature and pricing the items would still leave the envelope boundedness conditions and a validated instantiation owed, so the step F product stays unanswered and the accounting substantive open",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 74 adds the pre instantiation synthesis, assembling the six narrowed blocking items of the step F ledger, checking cross item counting and circularity, and stating the minimal candidate signature partitioned as five data entries plus three verification predicates, and makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 74 adds a synthesis over the six narrowed step F accounting items and their extension analogues and makes no relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 74, 4 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 74, 4 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker against the synthesis draft, the supposition, the findings file and Argon review 1 of this cycle: 3 defects and 1 wording item, all repaired before the push (the cycle 71 source enumerations restored in the synthesis record, the summary constant d stated as downstream of all items as their summary bound and an input to no item, the premise dependency reproduced in the form the premise record files it, and predicate 2 stating the collapse exponent as an output and not an independent input); the verified set covers the six item matrix and its grading order, all thirteen counting once channels, the one way dependence graph with the item 4 through a and item 1 through k edges into item 6, the three broken apparent loops, the five data entries plus three verification predicates signature and the non claims.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt pre instantiation synthesis record of 4 December 2026, docs/infrastructure-documents/project/pnkt-synthesis-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the pre instantiation synthesis, checked against the sources named in that record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
