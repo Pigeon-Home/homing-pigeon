@@ -408,7 +408,9 @@ their model could handle it.
 
 ## Why are there so many oracles?
 
-We picked the name Oracle for Homing Pigeon because we like The Matrix. Period. Moving on. In our project it is, in one sentence, a disclosure layer, deterministic code in some cases and a language model reading and classifying in others, that states on the record what a job is and what it is about to do before anything runs. The same name or word has a completely separate definition in mathematics.
+We picked the name Oracle for Homing Pigeon because we like The Matrix, period, moving on.
+
+The Oracle named in Homing Pigeon is a disclosure layer treated as deterministic in some cases and a language model reading and classifying in others. The same name or word has a completely separate definition in other fields like mathematics.
 
 In the theory of computation, an oracle is a black box attached to a Turing machine that answers whether a string belongs to some set in a single step, even a set no machine could decide on its own; relativized classes like P^A and NP^A are built this way, and the Baker, Gill and Solovay result showed there is one oracle that makes P equal NP and another that makes them differ, which is why relativizing proofs cannot settle P versus NP. An oracle is not a certificate: in NP, a verifier checks a presented certificate in polynomial time, while an oracle simply knows the answer and hands over no proof at all.
 
