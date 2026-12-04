@@ -1,0 +1,66 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "Not assessed for this audit record: the audit is a comparison between filed arguments and proposes no proof route for any statement.",
+   "definition_collision": "The scaled statement R(c, k) must not be read as R(c) itself except at k equal to 4: c sets the window and k sets the allowance, and no step of the audit trades one parameter against the other.",
+   "finite_to_general": "No finite content bears on this audit and none is offered.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not assessed for this audit record, for the same reason as the algebrization note.",
+   "prior_work": "Checked: the scaling is not stated in the sources read; the audit is the project own arithmetic over the filed Claim 64 and Corollary 72 arguments.",
+   "relativization": "The audit sharpens the relativization picture of the companion family: falsification by the Corollary 72 construction stands or falls on d against k at every fixed k, the sublinear allowance regime is falsified in the Theorem 3 world for every d, and no admissible k is certified unfalsified, because the sources read bound d in neither direction."
+  },
+  "barriers_considered": ["relativization", "natural_proofs", "algebrization", "finite_to_general", "prior_work", "definition_collision", "finite_transfer"],
+  "claim_author": "Muse, head of research, cycle 29, 3 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 29 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader confirmed the per step term and the k greater than 2 threshold, corrected the peeled total to the exact count ell times m over 2 minus (ell minus 1) times m over k, graded the averaging condition d less than k established with the d equal to k boundary not certified, filed the Claim 73 boundary at k equal to twice d as open on strictness, and established three defects in the first Argon review restatement of Corollary 72, all carried in section 5 of the audit record. Full findings in the goal workspace.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "the pnKt section 6.1 record of 3 December 2026, docs/infrastructure-documents/project/pnkt-sec61-2026-12-03.md, for the Claim 64 argument and the statement R(c)",
+   "the pnKt R(c) audit record of 3 December 2026, docs/infrastructure-documents/project/pnkt-rc-audit-2026-12-03.md, for the Corollary 72 averaging and the constant comparison at 4",
+   "the pnKt implication record of 3 December 2026, docs/infrastructure-documents/project/pnkt-implication-2026-12-03.md, for the deficit the premise derivation produces"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the filed records of cycles 26, 27 and 28: the peeling count and its exact form, the contradiction threshold at fixed k, the averaging scaling and its boundary, the stated form boundary filed open, the three regimes of section 4, the two varying allowance regimes of section 5, and the extension of the cycle 28 implication to every fixed k. Not checked: any new paper text, none being read in this cycle.",
+  "statement": "The allowance scaling audit of the Claim 64 companion statement: the Claim 64 argument tolerates the allowance m over k exactly for fixed k greater than 2, a proof of R(c, k) at any such k and any c greater than 1 yielding Theorem 59 item 2; the Corollary 72 falsification condition scales to d less than k in averaging form, so the constant comparison is parametrised and not bypassed; no k certifies a barrier separation from the sources read; a sublinear allowance statement is falsified in the Theorem 3 world for every d; and the premise implies R(c, k) at large c for every fixed k",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result in the project bears on this premise and none is offered, as filed in cycle 20 and carried unchanged.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 29 adds the allowance scaling audit: the companion family R(c, k) is sufficient for the consequence at every fixed k greater than 2 and falsified by the Corollary 72 construction exactly on d against k, with the sublinear regime falsified for every d, and no certified separation at any k."
+  },
+  "barriers_considered": ["relativization", "natural_proofs", "algebrization", "finite_to_general", "prior_work", "definition_collision", "finite_transfer"],
+  "claim_author": "Muse, head of research, cycle 29, 3 December 2026",
+  "cold_reader_by": "an independent Muse worker spawned for the cycle 29 cold reader pass alone",
+  "cold_reader_done": true,
+  "cold_reader_note": "The cold reader pass of this cycle audited the scaling record that refiles this premise; the premise statement itself was not rechecked and its filing is carried unchanged from cycle 28.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt scaling record of 3 December 2026, docs/infrastructure-documents/project/pnkt-scaling-2026-12-03.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the allowance scaling audit of its companion statement family, checked against the filed records of cycles 26 to 28.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
