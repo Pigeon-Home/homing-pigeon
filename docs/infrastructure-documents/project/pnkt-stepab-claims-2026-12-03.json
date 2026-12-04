@@ -1,0 +1,82 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The check is entirely about steps A and B of the algebrization decomposition as classified in the roll up of cycle 38, at Lemma 67 and Lemmas 68 and 69 scope; specification requirement 2 in its section 2 sense is untouched and live.",
+   "definition_collision": "The record keeps the five measures rKt, pKt, nKt, rnKt and pnKt apart, keeps Kt apart from all five, and keeps its tiers apart by the roll up definitions.",
+   "finite_to_general": "No finite content bears on this check and none is offered.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the landed records named in the sources; no new paper text read and no literature wide search is claimed.",
+   "relativization": "The check concerns algebraic extension only and changes no relativization status of the premise."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 42, 3 December 2026",
+  "cold_reader_by": "a separate worker than the claim author, cycle 42 cold reader pass",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass over the draft set by a separate worker than the claim author returned 3 defects, 4 missed points and 5 held subfindings, full findings in hidden_files/cycle-42-stepab-cold-reader-2026-12-03.md; the defects were repaired in the filed text (point 2 restated over the extension relative hard string, the object Argon review 1 named, with every production cost sentence carrying its side so the clean joint side is not regraded; point 3 corrected in attribution, the narrowed step F accounting standing open on its own two factors and not on a failure at the Lemma 69 use), and the missed points carried (the portions read scope qualifier and the combined oracle statement in section 2, the coefficient factor stated in section 5 so a collapse survival in both uses still leaves the accounting open on it alone, the coupling restated as directional and not mutual with the either leg grade not counted as coupling evidence, and the premise dependency carried in its full form in the filing). The cold reader graded the supposition text as first drafted; its point 2 defect was already repaired in the supposition as filed, under Argon review 1, before the pass returned.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "the pnKt algebrization record of 3 December 2026, docs/infrastructure-documents/project/pnkt-algebrization-2026-12-03.md, for steps A and B as filed in cycle 33",
+   "the pnKt nine step algebrization roll up record of 3 December 2026, docs/infrastructure-documents/project/pnkt-rollup-2026-12-03.md, for the step A split, the step B grade and the tier definitions",
+   "the pnKt step F accounting check record of 3 December 2026, docs/infrastructure-documents/project/pnkt-stepf-2026-12-03.md, for the narrowed accounting subquestion and the two uses of the collapse"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the landed records of cycles 33, 38 and 41 named in the sources. Steps A and B of the nine step decomposition only, at their roll up scopes, plus their pairing. Not checked: any algebraic extension itself, steps C to I at their own scopes beyond the pairing statements, the paper text at first hand, and the premise.",
+  "statement": "Steps A and B of the cycle 33 nine step decomposition, checked as a pair: the step A collapse form (Lemma 67 as spent in Lemma 69 at the third level to absorbed cost level and inside Lemma 71 to strip NP oracle access) stays substantive open, no landed record stating the collapse relative to algebraic access; step B (the Lemmas 68 and 69 hard string, stated hard for circuits with ordinary NP oracle access) stays substantive open on the class inclusion reason alone, hardness against the smaller class not transferring to algebraic access circuits which contain it; the pair is not independent, the extension relative hard string production spending the collapse in its extension form, so the joint grade is substantive open on either leg; and the narrowed step F accounting is not settled, its collapse factor sitting at the Lemma 71 use at a distinct structural level.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 42 adds the step A collapse form paired with step B check, which settles no extension and leaves both steps substantive open.",
+   "definition_collision": "pnKt is a distinct measure from Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result in the project bears on this premise and none is offered, as filed in cycle 20 and carried unchanged.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 40 adds the step I check at Theorem 66 scope, which changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 42, 3 December 2026",
+  "cold_reader_by": "a separate worker than the claim author, cycle 42 cold reader pass",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass over the draft set by a separate worker than the claim author returned 3 defects, 4 missed points and 5 held subfindings, full findings in hidden_files/cycle-42-stepab-cold-reader-2026-12-03.md; the defects were repaired in the filed text (point 2 restated over the extension relative hard string, the object Argon review 1 named, with every production cost sentence carrying its side so the clean joint side is not regraded; point 3 corrected in attribution, the narrowed step F accounting standing open on its own two factors and not on a failure at the Lemma 69 use), and the missed points carried (the portions read scope qualifier and the combined oracle statement in section 2, the coefficient factor stated in section 5 so a collapse survival in both uses still leaves the accounting open on it alone, the coupling restated as directional and not mutual with the either leg grade not counted as coupling evidence, and the premise dependency carried in its full form in the filing). The cold reader graded the supposition text as first drafted; its point 2 defect was already repaired in the supposition as filed, under Argon review 1, before the pass returned.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt step A collapse form paired with step B check record of 3 December 2026, docs/infrastructure-documents/project/pnkt-stepab-2026-12-03.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise as filed in cycle 20 and refiled unchanged in every cycle since, most recently cycle 41. This cycle adds the step A and step B paired check at Lemma 67 to 69 scope only and changes no scope of the premise.",
+  "statement": "The worst case symmetry of information premise of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1: for all large enough n and all x and y of length n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus (log n) to the c, stands as a hypothesis, its proof or disproof not in the project record.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
