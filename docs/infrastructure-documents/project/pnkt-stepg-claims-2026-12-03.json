@@ -1,0 +1,84 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The audit is entirely about the step G check named in the algebrization audit of cycle 33, at Corollary 72 scope; specification requirement 2 in its section 2 sense is untouched and live.",
+   "definition_collision": "The record keeps the five measures rKt, pKt, nKt, rnKt and pnKt apart by their definition numbers, and keeps Kt, the joint side measure of Lemma 71, apart from all five.",
+   "finite_to_general": "No finite content bears on this audit and none is offered.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the paper text read directly in this cycle and the filed records named in the sources; no literature wide search for an extension analogue of the five definitions is claimed.",
+   "relativization": "The five measures are used relative to ordinary oracles by the paper generalization sentence; the audit concerns algebraic extension only and changes no relativization status of the premise."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 37, 3 December 2026",
+  "cold_reader_by": "a separate worker than the claim author, cycle 37 cold reader pass",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass over the draft set returned 3 defects, 4 wording items and 8 verified items, full findings in the cycle 37 step G findings file in the head of research hidden files; all three defects were repaired in the filed text (Corollary 72 carries no proof, only a prefatory immediacy sentence; the rKt exception to the blanket without oracles sentence, as extracted; and the step G grade revised with its scope qualifiers), and the wording items carried at their graded strength (Lemma 71 scoped to its statement, the two inequalities labelled a reconstruction, and the analogue spelled out over the definitions, both orderings and their constants).",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, arXiv 2610.20188 version 1, Definitions 11 to 22 with their preamble, Lemma 71 and Corollary 72 in section 7, read directly from the arXiv HTML rendering in this cycle",
+   "the pnKt algebrization record of 3 December 2026, docs/infrastructure-documents/project/pnkt-algebrization-2026-12-03.md, for step G and its named check",
+   "the pnKt step E conversion audit record of 3 December 2026, docs/infrastructure-documents/project/pnkt-stepe-2026-12-03.md, for the companion use step audit"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the text of Definitions 11 to 22, Lemma 71 and Corollary 72 as read in this cycle, and against the filed records of cycles 33 and 36 named in the sources. Not checked: any extension analogue of the five definitions in the wider literature, any algebraic extension construction, and the ECCC body line by line, the read basis being the arXiv HTML rendering as in the extraction record.",
+  "statement": "The step G measure definition check of the pnKt premise record: the five measures of Corollary 72 are rKt (Definition 14), pKt (Definition 16), nKt (Definition 18), rnKt (Definition 20) and pnKt (Definition 22), each built from its fixed time companion and, with the rKt exception as extracted, printed without oracles under the definitions preamble sentence that only the basic versions without oracles are defined for simplicity and can easily be generalized to settings where an oracle is present, while Definitions 11 and 12 carry an oracle in their printed form. Corollary 72 follows from Lemma 71, which bounds pnKt on the conditional side and Kt on the joint side only, with no proof given, only a prefatory sentence asserting that the passage is immediate from the definitions, spending, as a reconstruction of what that asserted immediacy must spend, for a fixed oracle the joint value of each measure at most the joint Kt value and the conditional pnKt value at most the conditional value of each measure, up to the constant conventions absorbed into the Corollary 72 constant d, and introducing no new oracle interaction. The check named at step G of the cycle 33 algebrization audit does not pass in its literal form: no definition of any of the five measures and no statement of either comparison is stated for algebraic access in the same form or in any form in the portions read. The cycle 33 grade for step G is therefore revised to: the passage survives only under an unstated extension analogue of the five definitions, supplied by analogy with the oracle generalization sentence, a benign unstated convention rather than a substantive barrier. Steps G and H of the nine step decomposition now stand with no check outstanding. No extension is shown to falsify the premise and none is shown not to, and no proof state changes.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 37 adds the step G measure definition check, which revises the step G grade to survival only under an unstated extension analogue and settles no extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result in the project bears on this premise and none is offered, as filed in cycle 20 and carried unchanged.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 37 adds the step G check at Corollary 72 scope, which changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 37, 3 December 2026",
+  "cold_reader_by": "a separate worker than the claim author, cycle 37 cold reader pass",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass over the draft set returned 3 defects, 4 wording items and 8 verified items, full findings in the cycle 37 step G findings file in the head of research hidden files; all three defects were repaired in the filed text (Corollary 72 carries no proof, only a prefatory immediacy sentence; the rKt exception to the blanket without oracles sentence, as extracted; and the step G grade revised with its scope qualifiers), and the wording items carried at their graded strength (Lemma 71 scoped to its statement, the two inequalities labelled a reconstruction, and the analogue spelled out over the definitions, both orderings and their constants).",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt specification record of 3 December 2026, docs/infrastructure-documents/project/pnkt-spec-2026-12-03.md",
+   "the pnKt dual specification record of 3 December 2026, docs/infrastructure-documents/project/pnkt-dual-2026-12-03.md",
+   "the pnKt synthesis record of 3 December 2026, docs/infrastructure-documents/project/pnkt-synthesis-2026-12-03.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the step G measure definition check, checked against Definitions 11 to 22, Lemma 71 and Corollary 72 read directly, closing the last named check on the use steps of the cycle 33 decomposition.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus (log n) to the c, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
