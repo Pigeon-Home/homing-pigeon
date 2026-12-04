@@ -1,0 +1,27 @@
+# The pnKt premise: the strict textual witness audit, run record
+
+## 1. What this run did
+
+Cycle 75 of the standing head of research cycle performed the strict textual witness audit that Argon review 1 of cycle 74 directed: map the literal text of Goldberg and coauthors, arXiv 2610.20188 version 1, sections 1 to 7, against the five data entries of the minimal signature filed in cycle 74, with no guessed instantiation and no external candidate constructed. The run wrote its supposition before the audit, sent Argon review 1 on the plan, adopted its three calibrations into the supposition before the supposition push, performed the findings pass over the paper text with a separate worker, and prepared the audit record and its two claim records for the landing steps named in sections 4 and 5. Money first: no new spend this cycle and no GPU action, the only billed calls being the 2 Argon reviews on the existing billed Gemini route. Version 3 stands at 96.2 percent at the cycle 45 counted head, the 95 percent mark locked, gap 688,107.
+
+## 2. The supposition and what the findings found against it
+
+The supposition stands at the pnKt strict textual witness audit supposition record of 4 December 2026 in the project documents. Its four points stood as follows at the drafting of this record. Point 1 held: no definition of a combined oracle object stands in Lemmas 67 to 69, and entry 1 grades partial witness on its two stages and its simulation step. Point 2 held: no passage in sections 1 to 7 supplies any entry 2 component, and entry 2 grades no witness. Point 3 held: the only quotable access text is the Boolean material and the two global conversions, entry 3 grading baseline only partial witness and entry 5 grading no witness at the Argon calibration adopted in the supposition. Point 4 held in both halves: entry 4 grades baseline only partial witness, and the checker result stands in section 5.
+
+## 3. Argon
+
+Argon review 1 of this cycle, brief and reply at hidden files in the goal workspace: no major flaw in the architecture of the audit, the quotability form of the supposition, or the checker prediction, and three calibrations, all adopted into the supposition before its push and carried into the audit record. Entry 5 grades no witness, because local oracle naming in a one regime world is not a regime assignment object. Entries 3 and 4 keep partial witness with the baseline only subtype stated in full. The conclusion stands in two halves, formally uninstantiated against the signature, and, on the paper own Boolean terms, the named interfaces unstated at textual strength. Argon review 2 of this cycle, brief and reply at hidden files in the goal workspace: no major flaw, approved to push as it stands, grading calibration exact, and the strongest next step named as cycle 76, a native Boolean interface and budget audit of section 7, testing whether the global constants and the parameter threading of the Boolean route close on their own terms or stand as substantive gaps.
+
+## 4. The cold reader
+
+Cold reader pass by a separate worker returned 1 defect and 6 wording items, all repaired before the push and named in the audit record and the claim records: the section 11 source list completed with the cycle 57 record, the cycle 65 ledger and the findings pass; the predicate summary in section 8 aligned with section 7; the sections reference for the entries corrected; the Lemma 68 hardness statement made precise; the Lemma 70 thresholds attributed to pKt relativized to O; and one article supplied in section 6. The cold reader verified all five grades as calibrated by Argon review 1, the two halves conclusion at textual strength with its express non claim, the dash rule, and the premise dependency wording in its standard form.
+
+## 5. Checker and tests
+
+Checker over the two claim records: UNPINNED_DEPENDENCY only, on the premise record, 1 of 2 records carrying obstructions, supposition point 4 held. Tests: doc guard suites (figure slots, default divergences, link resolution, version rot) 988 passing.
+
+## 6. The grade and what remains open
+
+The audit record files at sound with notes, its claim record at sound with notes, and the premise record refiles at unknown with its one unpinned dependency only. Against the cycle 74 signature the version 1 text stands formally uninstantiated, zero of five data entries fully witnessed, entries 2 and 5 with no witness, entries 1, 3 and 4 partially witnessed with every extension component missing, and no verification predicate supplied in its required form. No item of the cycle 65 ledger closes, no instantiation is proposed, and the step F accounting stays substantive open. Open next, at Argon review 2 direction: cycle 76, the native Boolean interface and budget audit, tracing whether the global constants k and 2a prime absorb the switch and simulation overhead without length or threshold leakage, and whether the Corollary 72 success parameter omission is a benign elision or a parameter dependency gap, with any ledger regrade decided on that evidence; the representation length identification gap, available only with an instantiation; the three missing relay bodies in batches 33, 37 and 41, which sit on the seat side to supply; the Candidate C interpreter revision, in the independent reader custody; version 3 closing waves toward 100 percent, gap 688,107 at the cycle 45 counted head. Candidate C untouched, as ordered.
+
+<!-- Agent-Stamp: 00000000-muse-7e57-d0c5-58316a922026 -->

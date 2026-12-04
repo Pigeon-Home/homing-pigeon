@@ -1,0 +1,83 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The record is a textual witness audit inside the step F accounting of the algebrization question: it maps the literal version 1 text against the five data entries of the cycle 74 signature and the three verification predicates, and it exhibits no extension, prices no item, and makes no algebrization claim about any extension.",
+   "definition_collision": "The record keeps the combined oracle object of the cycle 56 setup distinct from the two separate oracles O and X of Lemmas 67 and 68 and from the Lemma 69 elimination by simulation, keeps the six measures of Definitions 12 to 22 distinct, and carries the Corollary 54 constant k and the collapse factor 2a prime as the two distinct global conversions the Lemma 71 proof spends.",
+   "finite_to_general": "No finite instance is used or claimed; the audit is over the printed general text of sections 1 to 7.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the sources named in the record: the paper text of sections 1 to 7 read directly in this cycle, the cycle 74 synthesis record for the signature, the cycle 56 setup specification, and the cycle 61 extraction record, at their filed scopes.",
+   "relativization": "The audit concerns relativized objects as printed in the paper: it states no new relativization result and changes none, and files every extension side object as unwitnessed in the version 1 text."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 75, 4 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 75, 4 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker against the audit draft, the supposition, the findings file and Argon review 1 of this cycle: grades, claim strength, the dash rule and the premise dependency wording all verified, with 1 defect and 6 wording items, all repaired before the push (the section 11 source list completed with the cycle 57 record, the cycle 65 ledger and the findings pass, the predicate summary in section 8 aligned with section 7, the sections reference corrected, the Lemma 68 hardness statement made precise, and the Lemma 70 threshold attribution stated for pKt relativized to O); the verified set covers all five entry grades as calibrated by Argon review 1, the two halves conclusion at textual strength, and the non claims.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, arXiv 2610.20188 version 1, sections 1 to 7, read directly in this cycle",
+   "the pnKt pre instantiation synthesis record of 4 December 2026, docs/infrastructure-documents/project/pnkt-synthesis-2026-12-04.md",
+   "the pnKt step F extension setup specification of 4 December 2026, docs/infrastructure-documents/project/pnkt-stepf-setup-2026-12-04.md",
+   "the pnKt Lemmas 68 and 69 extraction record of 4 December 2026, docs/infrastructure-documents/project/pnkt-lemma6869-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the paper text of sections 1 to 7 as read in this cycle, the cycle 74 signature, the cycle 56 setup specification and Argon review 1 of this cycle. Not checked: the paper PDF; the audit basis is the arXiv HTML rendering of version 1, with the ECCC body not read line by line.",
+  "statement": "The strict textual witness audit of Goldberg and coauthors, arXiv 2610.20188 version 1, sections 1 to 7, against the five data entries of the cycle 74 minimal signature: entry 1, the combined oracle of part (a), grades partial witness, its two stages witnessed (the Lemma 67 oracle O and the Lemma 68 oracle X with its builder) and its Lemma 69 elimination by simulation witnessed, while no definition, notation or membership condition for a single combined oracle object stands in the text; entry 2, the extension data of part (b), grades no witness, no field assigned to any length, no polynomial agreeing with any section 7 oracle on Boolean inputs, and no per variable degree bound standing anywhere in sections 1 to 7, with Definition 37 and the section 5 finite field sampling argument supplying none of the three components; entry 3, the access and cost convention of part (c), grades partial witness of the Boolean baseline only subtype, the section 3.2 model and the Definition 12 Levin form witnessed and the Lemma 71 switches between distinct Boolean oracles priced only by the global constants k and 2a prime, with zero witness for a field element tuple representation length, a query dimension, or a per query time charge for extension queries; entry 4, the measure analogues of part (d), grades partial witness of the Boolean baseline only subtype, Definitions 12, 14, 16, 18, 20 and 22 witnessed for the original measures and their Boolean relativizations, with zero witness for extension access analogues, a uniform replacement rule, or uniformly named success parameters for section 7, Corollary 72 printing no lambda; entry 5, the regime assignment of part (e), grades no witness, the section 7 narration naming Boolean oracles locally in a one regime world and no assignment object, no extension option, no choice and no default standing in the text; the three verification predicates stand unsupplied, predicate 1 not in the factor 1 and c log t plus O of 1 form, predicate 2 with Lemma 67 a bare citation and no interpolation cost, and predicate 3 in generic bound form only; so relative to the cycle 74 signature the version 1 text stands formally uninstantiated, zero of five entries fully witnessed, and on its own Boolean terms the text leaves the named interfaces unstated at textual strength, with no claim that the Theorem 3 argument is invalid and no step of the nine step ledger graded",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 75 adds the strict textual witness audit of the paper against the cycle 74 signature, finding the version 1 text formally uninstantiated against that signature, and makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 75 adds a textual witness audit of the paper against the cycle 74 signature and makes no relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 75, 4 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 75, 4 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker against the audit draft, the supposition, the findings file and Argon review 1 of this cycle: grades, claim strength, the dash rule and the premise dependency wording all verified, with 1 defect and 6 wording items, all repaired before the push (the section 11 source list completed with the cycle 57 record, the cycle 65 ledger and the findings pass, the predicate summary in section 8 aligned with section 7, the sections reference corrected, the Lemma 68 hardness statement made precise, and the Lemma 70 threshold attribution stated for pKt relativized to O); the verified set covers all five entry grades as calibrated by Argon review 1, the two halves conclusion at textual strength, and the non claims.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt strict textual witness audit record of 4 December 2026, docs/infrastructure-documents/project/pnkt-witness-audit-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the strict textual witness audit, checked against the sources named in that record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
