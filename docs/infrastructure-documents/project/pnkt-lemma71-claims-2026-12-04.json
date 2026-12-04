@@ -1,0 +1,82 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The record is itself an extraction pass inside the algebrization question: it states where the Lemma 71 conversions place the step F factors and prices nothing.",
+   "definition_collision": "The record keeps Lemma 67, Lemma 68, Lemma 69 and reference [67] apart throughout, and pins the n to the one half bound to the output length n.",
+   "finite_to_general": "No finite instance is used or claimed; the record is a scoping over the source text and the filed schema, stated as such.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the sources named in the record: the Goldberg paper read in full for the sections named, the Baker Gill and Solovay collapse filed on the multiply corroborated textbook presentation with the 1975 original verified bibliographically and not fetched in full, and the Aaronson and Wigderson definition material.",
+   "relativization": "The record is about the relativization barrier construction of Theorem 3 and its algebraic extension question; it states no new relativization result and changes none."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 62, 4 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 62, 4 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker against the source inspection findings: no defect overturning the statement, the two factor shape or the gap levels, eighteen verified items, six defects and six missed points, all defects corrected in the filed record before the push and named in the run record.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, arXiv 2610.20188 version 1, section 7, Lemma 71, read in full in this cycle, with Lemma 70, Theorem 28 and Corollary 54 at the scopes stated in the record",
+   "the pnKt Lemmas 68 and 69 extraction record of 4 December 2026, docs/infrastructure-documents/project/pnkt-lemma6869-2026-12-04.md",
+   "the pnKt step F extension setup specification record of 4 December 2026, docs/infrastructure-documents/project/pnkt-stepf-setup-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the source inspection findings of this cycle over section 7 Lemma 71 of the arXiv HTML rendering, and the filed records of cycles 56 to 61 at their filed scopes. Not checked: the paper PDF; any factor pricing, none being attempted; and Corollary 72 and Claim 73 beyond the interface note, held for cycle 63.",
+  "statement": "The Lemma 71 extraction pass: Lemma 71 of Goldberg and coauthors section 7 gives, for one oracle and an existential constant a, for every ell at most n a sequence of ell strings of length n whose conditional pnKt complexities relative to the oracle sum above ell times n over a while the joint Kt complexity is below a times n; its proof runs the Lemma 70 tester relative to the NP relativized oracle, derandomizes it with the Theorem 28 generator at epsilon one half built from a Lemma 69 hard string at length 2 to the bcn with hardness 2 to the bcn over 2, selects strings by exact averaging over generator seeds at threshold one third plus one tenth, converts the lower bound through Corollary 54 at cost k and the upper bound through the collapse at cost 2a prime, with eleven glossed steps flagged, the success parameter identification a definition level gap and the 2a prime factor a gloss level gap, no constant priced anywhere in the chain, and the step F two factor shape confirmed on the paper side with a third unpriced source in the construction time constant",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 62 adds the Lemma 71 extraction record, which makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 62 adds the Lemma 71 extraction record, which states the Theorem 3 sequence construction mechanism and makes no relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 62, 4 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 62, 4 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker against the source inspection findings: no defect overturning the statement, the two factor shape or the gap levels, eighteen verified items, six defects and six missed points, all defects corrected in the filed record before the push and named in the run record.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt Lemma 71 extraction record of 4 December 2026, docs/infrastructure-documents/project/pnkt-lemma71-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the Lemma 71 extraction record, checked against the sources named in that record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
