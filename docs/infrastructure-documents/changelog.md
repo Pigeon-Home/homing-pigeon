@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.41 - 2026-12-04
+
+- Land on main (since 4.0.38.40) -- 2 commits: pnKt dual specification landed (disproof half specified, checker unpinned dependency only on the premise), and the master bug dossier of 3 December 2026 archived in docs/archive beside the storage postmortem (72 entries in five lanes, six weeks of filings, assembled at Andrew's direction for the Muse support team).
+- The version was computed by runner/ops/version4.py next 4.0.38.40 --fresh on a fresh uncached recount over head 7019d564c8464dad5337dc78ced68093bf34d658 (log ~/workspace/ship-work/recount-403841.log), next = 4.0.38.41. Ship claimed 1796354430 by dossier-ship-lane in ship-state.txt; no other ship in flight at claim time.
+
 ## 4.0.38.40 - 2026-12-04
 
 - Land on main (since 4.0.38.39) -- 4 commits: build watch ladder cross step fix (small figures at a 3 second floor, per assertion votes), ComChat record of five hours of outages and seventy filings with a seat for the conductor (the 3 December record), ComChat correction that the dossier email went out at 6:34 PM with its full text standing public, and pnKt dual specification supposition stated before the record is filed.
