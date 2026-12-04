@@ -98,6 +98,18 @@ debugged something by running it, reading the output, and trying again
 with what you learned, that's the whole product. The SI is just the part
 that writes the next attempt.
 
+## Context ownership
+
+The context that steers the agent belongs to the person who runs it:
+their files, their machines, their records, kept where they can read
+them, correct them, and hold them. Execution happens on infrastructure
+the owner controls, and the record of the work lives on the owner's
+disk, in the open, where it can be inspected. What a customer hands a
+model is theirs; this project was built from its first night so that
+handing it over is never the price of using it. The principle, its
+history, and where it is going stand on one page:
+[Context ownership: the founding constraint](docs/infrastructure-documents/project/context-ownership-2026-12-03.md).
+
 ## The Oracle: the witness on your side of the wire
 
 The runner faces the SI. The **Oracle** faces you. It is the part of
