@@ -20,7 +20,7 @@ The obstruction checker over the two claim records returned UNPINNED_DEPENDENCY 
 
 ## 5. The landing
 
-The supposition landed first, pushed as soon as it was written in its corrected form, at 04:14 PST on 2026-12-04, verified by foreground git ls-remote plus a content check at the remote ref in the same call. The closing set (this record, the pinning record, the claim records and the standing brief section 7 update) landed at 04:22 PST, verified the same way, from the scratch clone hp-cycle52 reset to the remote head.
+The supposition landed first, pushed as soon as it was written in its corrected form, at 04:14 PST on 2026-12-04, verified by foreground git ls-remote plus a content check at the remote ref in the same call. The closing set (this record, the pinning record, the claim records and the standing brief section 7 update) landed at 04:21 PST, verified the same way, from the scratch clone hp-cycle52 reset to the remote head.
 
 ## 6. What stands open
 
