@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.38 - 2026-12-04
+
+- pnKt non relativizing property specification: supposition stated before the record, then landed clean, checker unpinned dependency only on the premise
+- Storage lockout postmortem of December 3 filed in the archive
+
 ## 4.0.38.37 - 2026-12-04
 
 - Land on main (since 4.0.38.36) -- 13 commits: pnKt premise to R(c) implication supposition and its landing (premise implies R(c) at large c, project derivation with padding conversions), build watch oracle temp dir cleanup fix, DRU FUTURE.md edits (7 commits), pnKt allowance scaling audit supposition and its landing (Claim 64 tolerates exactly k above 2, Corollary 72 comparison parametrised not bypassed), and the build watch ladder paired rounds fix (assertions per round, 2 of 3 majority, platinum oracle timeout 30).
