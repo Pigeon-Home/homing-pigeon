@@ -474,7 +474,7 @@ The runner is fully inspectable, so audit what it would do before it does it, an
   rule gives each, drawn again on 2026-12-04 and marked up with the
   fuzzing campaigns that fed the 2 lines:
 
-![2 lines, 2 limits, marked up with all the fuzzing campaigns: the 2 parts of the security-token count counted to 1 December 2026, everything else under its line toward 17.9 million and the fuzz run log toward 27.5 million if it keeps the same rule, with the campaigns that fed each line named on the chart, from the blueMonday banks that opened the run log in late October to the Germany banks, the fy_iceworld F series and the late November pushes of Grok](assets/security-tokens-two-limits-campaigns-2026-12-04.png)
+![2 lines, 2 limits, marked up with all the fuzzing campaigns: the 2 parts of the security-token count counted to 1 December 2026, everything else under its line toward 17.9 million and the fuzz run log toward 27.5 million if it keeps the same rule, with the campaigns that fed each line named on the chart, from the late October banks that opened the run log to the Germany banks, the fy_iceworld F series and the late November pushes of Grok](assets/security-tokens-two-limits-campaigns-2026-12-04.png)
 
 ## Questions people ask
 
