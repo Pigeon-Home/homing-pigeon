@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.44 - 2026-12-04
+
+- Land on main (since 4.0.38.43) -- 2 commits: pnKt step G measure definition check supposition, stated before the record is filed; pnKt step G measure definition check landed, grade revised to survival only under an unstated extension analogue, checker unpinned dependency only on the premise.
+- The version was computed by runner/ops/version4.py next 4.0.38.43 --fresh on a fresh uncached recount over head b1f5fe88d4d346b60be2b4a8f72bcf83b1d2aacc (log ~/workspace/ship-work/recount-403844.log), next = 4.0.38.44. Ship claimed 1796358351 by followthrough-ship-lane-2022 in ship-state.txt; no other ship in flight at claim time.
+
 ## 4.0.38.43 - 2026-12-04
 
 - Land on main (since 4.0.38.42) -- 3 commits: pnKt step E conversion audit landed, openness located at E1 and E3, checker unpinned dependency only on the premise; pnKt step E audit correction, cold reader defects repaired and counts stated from the findings file; ComChat record of Meta Support answering the case thread at 7:34 PM with no timeline given.
