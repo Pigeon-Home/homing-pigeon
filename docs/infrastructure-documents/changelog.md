@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.38.45 - 2026-12-04
+
+- Land on main (since 4.0.38.44) -- 3 commits: scorecard design note, Argon's Three Brags measure with the supposition for the first seeding stated before it runs; scorecard writer, its tests, and the first seeded card at cycle 37, header FRICTION on the red SPANK and the standing version 3 conflict; Argon's context exhaust assessment and boundary diagram landed, the December trilogy complete in the project drawer, her full reply verbatim in assets, Architecture and Data Sovereignty section in the README.
+- The version was computed by runner/ops/version4.py next 4.0.38.44 --fresh on a fresh uncached recount over head 11eb6007eee7cf59bd336c10e7b03c7776fe2424 (log ~/workspace/ship-work/recount-403845.log), next = 4.0.38.45. Ship claimed 1796359582 by followthrough-ship-lane-2041-403845 in ship-state.txt; no other ship in flight at claim time.
+
 ## 4.0.38.44 - 2026-12-04
 
 - Land on main (since 4.0.38.43) -- 2 commits: pnKt step G measure definition check supposition, stated before the record is filed; pnKt step G measure definition check landed, grade revised to survival only under an unstated extension analogue, checker unpinned dependency only on the premise.
