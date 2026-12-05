@@ -1,0 +1,10 @@
+# Cycle 111: supposition for the Lemma 60 threshold subscript triage
+
+Written before any measurement in this cycle, per the standing rule, as revised by Argon review 1 of this cycle before the push.
+
+1. The Lemma 60 threshold subscript locus is genuinely independent of the frozen Lemma 67, Lemma 71 step 10 and Delta A limb: no supply for it routes through a prime, Delta A, or any of the interface rows T1 to T6, and discharging it supplies nothing for that limb.
+2. The filed record carries the locus at paraphrase strength only: the tester shape, the two threshold cases, the Definition 22 formula for general lambda, the Definition 18 inner measure form, and the unsubscripted equals 2/3 convention with its basis labelled as convention and not quotation. Every deciding supply stands at zero: the verbatim Lemma 60 statement, the verbatim Definition 18, Definition 22 and section 1.2 texts, any argument relating the 1/3 and 2/3 values beyond definitional monotonicity, and the proof of Lemma 60. Triage can therefore be filed at interface strength, with the verbatim supplies named first as the priority missing fields.
+3. Lambda in Definition 22 is a success probability threshold, the probability over r that the inner measure is at most s, and not a gap or confidence parameter of the tester. The 1/3 subscript is not assumed to be an amplification of the 2/3 case: amplification would act on the tester success probability, a separate number the record keeps distinct, and no amplification argument is filed. The one relation that follows definitionally is monotonicity: a larger lambda makes the threshold condition harder, so pnKt at 1/3 is at most pnKt at 2/3, and the tester of Lemma 60 distinguishes the strong case, pnKt at 2/3 at most m over 2, from the weak case, pnKt at 1/3 above m over 2, leaving the middle zone as its promise gap.
+4. The checker over the new claim records returns UNPINNED_DEPENDENCY only on the premise record, the triage record clean as a meta audit record pointed at the premise record and not placed in its dependency chain.
+
+<!-- Agent-Stamp: 00000000-muse-7e57-d0c5-58316a922026 -->
