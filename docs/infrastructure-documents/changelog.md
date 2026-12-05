@@ -4,6 +4,12 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.43.2 - 2026-12-04
+
+- Land on main (since 4.0.38.46) -- 103 commits: everything the 4.0.43.1 section below records, plus pnkt cycle 78, the minimum viable patch scoping on item 6 under symbolic k and a, P1 to P6 scoped with no item closed, and the figure re-record that repaired the shape guard.
+- 4.0.43.1 was cut on this same land, tagged, and never published: its tag build and its main build both went red on the shape guard, three CoreZipTest failures on one assertion, the recorded as assembled zip figure reading 946131 against a live build of 946128 on the release tree. The recorded figure had gone stale when the release commit's own version carriers changed the zipped bytes. The release was not forced, no GitHub release exists for it, and its tag stands as the record of the failed cut; this release replaces it at the next counter and never reuses its number. The fix landed ahead of this commit on a complete clone: runner/tools/release_train.py measure re-recorded the as assembled zip at 946128, and runner/tools/refresh_figures.py --write refreshed the statistics record and its figure slots to the 43 million measure over the current head; test_core and both regression guard modules pass in full.
+- The version was computed by runner/ops/version4.py next 4.0.43.1 --fresh on a fresh uncached recount at the cut; the 43 million line holds and the counter advances to 2.
+
 ## 4.0.43.1 - 2026-12-04
 
 - Land on main (since 4.0.38.46) -- 99 commits: the pnkt research line ran cycles 40 to 77, from the step I padding check through the step F accounting ledger of cycle 65, the narrowing of all six ledger items in cycles 66 to 73, the pre instantiation synthesis, the strict textual witness audit, the native Boolean interface and budget audit, and the synthesis and gate lock of cycle 77, which froze the section 7 audit with all six items open and unpriced; the version 3 third split count at cycle 45; the fuzzing campaigns chart drawn by Argon on the README; Germany bank 78 with 2,790 entries; DRU's own FAQ.md paragraphs and FUTURE.md vision line, landed by his hand; the Discord dossier entries and the ChatGPT proof week relays.
