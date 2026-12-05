@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.43.3 - 2026-12-04
+
+- Land on main (since 4.0.43.2) -- 18 commits: the pnkt research line ran cycles 79 to 84, completing the six item minimum viable patch scoping series (item 4 cleanup and its carried premise record scope field corrected to item 4, item 1 in cycle 80, item 3 in cycle 81, item 5 in cycle 82, item 2 in cycle 83) and landing the cross item compatibility audit of cycle 84, where the six scopes compose with no deadlock and the discharge order stands exhibited in both the nominal and the reopen stress states, no item closed; the build fix that makes the tag build wait for its gate build, ending the double build; two ComChat records, the version 3 reconciliation at 96.2 percent with the 12 December finish projection and the conductor's hand count of 514 of his own portal edits among 7,560 commits; and the quiet note placed in docs/PUB_POLICY.md, the hardware penalty determination recorded at the conductor's word.
+- The version was computed by runner/ops/version4.py next 4.0.43.2 --fresh on a fresh uncached recount at the cut; the 43 million line holds and the counter advances to 3. The figure refresh ran on the manual lane clone ahead of the cut and stands in the commit before this one, with the local shape guard green.
+
 ## 4.0.43.2 - 2026-12-04
 
 - Land on main (since 4.0.38.46) -- 103 commits: everything the 4.0.43.1 section below records, plus pnkt cycle 78, the minimum viable patch scoping on item 6 under symbolic k and a, P1 to P6 scoped with no item closed, and the figure re-record that repaired the shape guard.
