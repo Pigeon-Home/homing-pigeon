@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.43.5 - 2026-12-05
+
+- Land on main (since 4.0.43.4) -- 22 commits: the pnkt research line ran cycles 96 to 103, landing the limb 2a extraction and verification phases, the domination audit of cycle 98, the joint envelope of cycle 99, the end to end rollup of cycle 100, the type specification of cycle 101, and the coefficient and a prime audits of cycles 102 and 103, each at its filed strength with no item priced; the Argon Research page published with all ten charts and a Research section in the README; and the ComChat records for the seat move cancellation and the polite notice.
+- The version was computed by runner/ops/version4.py next 4.0.43.4 --fresh on a fresh uncached recount at the cut; the 43 million line holds and the counter advances to 5. The figure refresh stands in the commit before this one, with the local shape guard green (runner.tests.test_core, 40 tests OK).
+
 ## 4.0.43.4 - 2026-12-05
 
 - Land on main (since 4.0.43.3) -- 29 commits: the pnkt minimum viable patch execution series completed in cycles 85 to 90 (item 1 in cycle 85, item 3 in cycle 86, item 4 in cycle 87, item 5 in cycle 88, item 2 in cycle 89, item 6 in cycle 90, each conditionally closed at its filed strength, no item priced); the post execution global interface and sufficiency audit of cycle 91; the item 2 to item 5 bridge pass of cycle 92, the directed bridge strictly empty; the outer loop structural filing of cycle 93, two level verdict; the bounded raw paper extraction of cycle 94, closing the Section 7 producer track at source status; and the limb 2a scoping supposition for item 1, cycle 95; with ComChat records covering cycles 90 to 93, the Gemini top up, and the federal court background email posted at the conductor's direction.
