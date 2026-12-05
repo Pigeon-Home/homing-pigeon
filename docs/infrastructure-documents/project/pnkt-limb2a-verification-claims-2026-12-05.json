@@ -1,0 +1,85 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The record is a verification filing inside the step F accounting: it performs a bridge derivation at one fixed oracle and language locus on the paper side only, prices nothing, and makes no algebrization claim about any extension; the extension side is expressly declared out of scope as gap 10 of the cycle 95 scoping.",
+   "definition_collision": "The record keeps query count, total time, circuit size and per query charge as four distinct objects with no filed identification or conversion among them, and keeps e, a prime and the item 2 extension collapse exponent apart as filed in earlier cycles.",
+   "finite_to_general": "No finite instance is used or claimed; the filing is over the raw text of the paper at the three loci and the filed record of cycles 88, 92 and 93.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the sources named in the record: the cycle 95 limb 2a scoping, the cycle 96 limb 2a extraction, the cycle 80 item 1 scoping, the cycle 85 item 1 patch, the cycle 70 k54 record, and the step E audit.",
+   "relativization": "The pass reads the relativized argument of the paper as text: it states no new relativization result and changes none."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 97, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 97, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker against the cycle 97 supposition, the draft main record, the draft claim records, the cycle 97 findings pass and Argon review 1 of this cycle: every derivation step verified sound and in the cycle 95 fixed order, stipulation S3 expressly declared patch work and never asserted as a paper fact, the E3 hypothesis discharge phrasing consistent with the gap 5 fence, the gap 7 algebra exact, the gap 9 identification and fence wording exact, the gap 2 rename with naturality disclaimed, and the export field changes exact; two filing defects returned and both corrected at filing (these cold reader fields completed, and the first record algebrization barrier note rewritten for the verification record), with four wording items, none blocking and none applied, left by conscious decision at landing.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "pnkt-limb2a-scoping-2026-12-05.md",
+   "pnkt-limb2a-extraction-2026-12-05.md",
+   "pnkt-item1-scoping-2026-12-04.md",
+   "pnkt-item1-patch-2026-12-04.md",
+   "pnkt-stepe-2026-12-03.md",
+   "pnkt-k54-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the cycle 97 findings pass over the cycle 95 scoping record, the cycle 96 extraction record, the cycle 80 item 1 scoping, the cycle 85 item 1 patch, the cycle 70 k54 record and the step E audit, and Argon reviews 1 and 2 of this cycle.",
+  "statement": "The formal verification phase of limb 2a on item 1 of the pnKt premise ledger: the bridge at the Lemma 71 by way of Corollary 54 locus is performed in the cycle 95 fixed order on the textual inputs cycle 96 locked, starting from Corollary 54 as a black box with the Lemma 53 conversion fenced out by name; gap 3 discharges under stipulation S3, declared patch work fixing the language at the application as the canonical NP relative to O complete universal language, by a universal simulation hardness derivation with the E3 condition filed in hypothesis discharge phrasing; gap 4 closes by instantiation at the single string and the tuple of earlier strings of length (position minus 1) times n; gap 1 closes as declared patch work, the rearrangement to pnKt at least 1 over c times pKt exact at c above 0; gap 9 files as an identification at the plain measure point, the plain form being the lambda 2/3 form by the section 3 convention, with a fence past that point discharging nothing about Lemma 70; gap 6 closes with fixedness restated in its filed form with its three express negatives and the summation pure algebra; gap 7 closes in its manipulation half, strictness lost at conversion as a voluntary weakening and re supplied in full by the strict domination a strictly above 2c, which enters only as the cycle 85 conditional input, its domination half conditional in exactly that form; gap 8 closes by bookkeeping; gap 2 closes by deriving with c throughout and renaming to k54 only at the export boundary with naturality expressly disclaimed; gap 10 files as the paper side only declaration with N1 to N6 restated unchanged; item 1 upgrades to conditional closure at locus strength under limb 2a, still conditional on the domination into a, Hypothesis LB-k54 replaced by Derivation LB-2a in the cycle 85 export block fields 3 to 4, field 2 taking the locus strength label, fields 1 and 5 to 12 unchanged, and nothing priced.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 96 adds a raw extraction filing on the paper text and makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 96 adds a raw extraction filing on the relativized argument of the paper and makes no relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 96, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 97, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker against the cycle 97 supposition, the draft main record, the draft claim records, the cycle 97 findings pass and Argon review 1 of this cycle: every derivation step verified sound and in the cycle 95 fixed order, stipulation S3 expressly declared patch work and never asserted as a paper fact, the E3 hypothesis discharge phrasing consistent with the gap 5 fence, the gap 7 algebra exact, the gap 9 identification and fence wording exact, the gap 2 rename with naturality disclaimed, and the export field changes exact; two filing defects returned and both corrected at filing (these cold reader fields completed, and the first record algebrization barrier note rewritten for the verification record), with four wording items, none blocking and none applied, left by conscious decision at landing.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt gate lock record of 4 December 2026, docs/infrastructure-documents/project/pnkt-gatelock-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the limb 2a extraction filing on item 1, checked against the sources named in that record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
