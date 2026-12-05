@@ -1,0 +1,86 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The record is a raw extraction filing inside the step F accounting: it reads the paper text at one fixed oracle and language locus, prices nothing, attempts no instantiation, and makes no algebrization claim about any extension; the extension side is expressly declared out of scope as gap 10 of the cycle 95 scoping.",
+   "definition_collision": "The record keeps query count, total time, circuit size and per query charge as four distinct objects with no filed identification or conversion among them, and keeps e, a prime and the item 2 extension collapse exponent apart as filed in earlier cycles.",
+   "finite_to_general": "No finite instance is used or claimed; the filing is over the raw text of the paper at the three loci and the filed record of cycles 88, 92 and 93.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the sources named in the record: the raw paper at the named loci, the cycle 95 limb 2a scoping, the cycle 80 item 1 scoping, the cycle 85 item 1 patch, the cycle 36 step E audit, and the Lemma 71 and k54 records.",
+   "relativization": "The pass reads the relativized argument of the paper as text: it states no new relativization result and changes none."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 96, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 96, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker against the cycle 96 draft main record, the supposition, the draft claim records, the cycle 96 findings pass with its governing raw supplement, Argon review 1 of this cycle and the cycle 95 scoping record: the raw forms, line anchors, gap verdicts, bounded loci absence, conditional point 2 accounting and the three Argon adjustments verified in fifteen groups; three defects returned and all corrected at filing (the Corollary 72 anchor corrected to lines 2769 to 2783, the Lemma 53 proof paraphrase corrected to the L0 wording, and these cold reader fields completed), with four wording items, one applied in the claim statement (the Lemma 70 subscripts named as on the pKt measure) and the supposition wording on the named language restored in the main record accounting.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, arXiv 2610.20188 version 1 HTML rendering, sections 3, 4.3 and 7 at the lines named in the record",
+   "pnkt-limb2a-scoping-2026-12-05.md",
+   "pnkt-item1-scoping-2026-12-04.md",
+   "pnkt-item1-patch-2026-12-04.md",
+   "pnkt-stepe-2026-12-03.md",
+   "pnkt-lemma71-2026-12-04.md",
+   "pnkt-k54-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the cycle 96 findings pass over the raw arXiv 2610.20188 version 1 HTML rendering at the named loci (section 4.3 lines 1994 to 2046, section 7 lines 2640 to 2783, section 3 lines 1060 to 1190), the cycle 95 limb 2a scoping record, and Argon reviews 1 and 2 of this cycle, review 2 confirming the four locus gap 7 filing and the gap 9 handling. Raw reading performed directly by the cycle coordinator after the findings worker fetch failed; the governing raw supplement stands in the findings pass.",
+  "statement": "The bounded raw extraction phase of limb 2a on item 1 of the pnKt premise ledger: at the bounded loci (section 4.3, the Lemma 71 spending text in section 7 with the Lemma 70 statement and the Corollary 72 statement, and the section 3 measure definitions), the raw paper text identifies neither the constant Lemma 71 attributes to Corollary 54 with the constant Corollary 54 names nor any language at the Lemma 71 application; Corollary 54 stands as its own stated statement with no derivation printed; both section 4.3 statements quantify over all strings without restriction and section 7 prints the tuple conditioning in full; one citation of Corollary 54 is applied to each position in the same sentence; the strictness positions print at four typographical loci, strict at the statement sum against a, strict at the input bound before conversion, non strict at the converted per string bound, and non strict at the proof sum; Lemma 70 prints the 2/3 and 1/3 success subscripts on the pKt measure while the Lemma 71 key step prints the plain measure, with the section 3 convention omitting the subscript at lambda 2/3 standing extracted as the gap 9 fence data; item 1 keeping its cycle 85 conditional closure at interface strength only, gate 1 still not discharged, and nothing priced.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 96 adds a raw extraction filing on the paper text and makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 96 adds a raw extraction filing on the relativized argument of the paper and makes no relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 96, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 96, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker against the cycle 96 draft main record, the supposition, the draft claim records, the cycle 96 findings pass with its governing raw supplement, Argon review 1 of this cycle and the cycle 95 scoping record: the raw forms, line anchors, gap verdicts, bounded loci absence, conditional point 2 accounting and the three Argon adjustments verified in fifteen groups; three defects returned and all corrected at filing (the Corollary 72 anchor corrected to lines 2769 to 2783, the Lemma 53 proof paraphrase corrected to the L0 wording, and these cold reader fields completed), with four wording items, one applied in the claim statement (the Lemma 70 subscripts named as on the pKt measure) and the supposition wording on the named language restored in the main record accounting.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt gate lock record of 4 December 2026, docs/infrastructure-documents/project/pnkt-gatelock-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the limb 2a extraction filing on item 1, checked against the sources named in that record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
