@@ -1,0 +1,122 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "This record is an audit status record about the filed record: it performs no derivation and makes no algebrization claim.",
+   "definition_collision": "The subscript versus unsubscripted collision is the subject of this extraction and is now grounded in the extracted texts: the definitions preamble states the subscript is often omitted at lambda 2/3, Lemma 60 uses lambda 1/3 and 2/3, and the two values are ordered by definitional monotonicity and not equated.",
+   "finite_to_general": "No finite instance is used or claimed.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not engaged by this extraction; the natural proofs recheck stands as a separate Class 1 locus for a later cycle.",
+   "prior_work": "Checked against the triage record of cycle 111, the extraction record of cycle 21 and the section 6.1 record of cycle 26 named in the record, and against the primary source itself read in this cycle.",
+   "relativization": "No new relativization result is stated and none is changed."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 113, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 113, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker, reading the cycle 113 findings and the primary source passages directly in the HTML rendering, returned 9 defects and 9 confirmations: the S12 ruling survives cold (Lemma 23 counts only the fixed t measures, the Claim 63 proof cites no Lemma 23, existence stays asserted, consistent with cycle 112 S9 and S5); defects applied in the filed record before Argon review 2 are D1 (the substitution bound drops below 1 at even m at least 6, not 4), D2 (the odd m gamma branch now written in full), D3 (Theorem 59 locus corrected to HTML lines 2243 to 2258, its proof at 2446 to 2538, and the Theorem 59 and Claim 64 tex loci not carried as cross verified), D4 (the section 5.1 comparison carries five mismatches on that route, strengthening S12), D5 (S15 carries two stacked unprinted steps, the input length reconciliation and the 1/s to 1/10 instantiation), D6 (t quantified once in Lemma 23 first clause and inherited), D7 (routine unprinted steps in Claim 64 steps 3 to 5 named), D8 (the reject side strictness gloss, the contradiction surviving on the non strict form), D9 (the chain now carries two named unprinted steps, the cycle 112 S7 transfer and the S12 existence assertion). Findings pass by a separate worker, supplies S10 to S17 with line level evidence, full text at hidden_files/cycle-113-findings-2026-12-05.md; cold reader full text at hidden_files/cycle-113-cold-reader-2026-12-05.md.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "pnkt-lemma60-extraction-2026-12-05.md (cycle 112)",
+   "pnkt-lemma61-chain-supposition-2026-12-05.md (cycle 113 supposition)",
+   "Goldberg and coauthors, arXiv 2610.20188 version 1, HTML rendering and tex source"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the primary source passages named in the companion record, read in the arXiv HTML rendering with the ECCC body not read line by line; this is an audit status record pointed at the premise record, not a step in its dependency chain. All extracted statements stand at verbatim in substance strength from that rendering.",
+  "statement": "Part A of the cycle 113 extraction stands filed: Claim 63 and Lemma 23 with Definition 21 supplied at verbatim in substance strength (supplies S10 and S11, t quantified once in the first clause and inherited, per cold reader D6), and the fixed t counting ruled not to pin the pnK count against the pnKt statement (supply S12): the explicit parameter substitution is written out in full (n to m, lambda to 1/3, gamma m/2 minus 1 even branch and ceiling of m/2 minus 1 odd branch, the bound below 1 at even m at least 6, conditioning on y by the Lemma 23 closing sentence) and its measure identity step fails in three named places, randomness length fixed t against 2 to the s, inner cost program length alone against length plus ceiling of log time, and the triple role of the fixed t with no counterpart in pnKt; the section 5.1 comparison route carries five mismatches and does not close the step. The Claim 63 existence step stays at asserted strength, its missing field the measure identity step, and no finding asserts the existence statement is false.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "This record is an audit status record about the filed record: it performs no derivation and makes no algebrization claim.",
+   "definition_collision": "The subscript versus unsubscripted collision is the subject of this extraction and is now grounded in the extracted texts: the definitions preamble states the subscript is often omitted at lambda 2/3, Lemma 60 uses lambda 1/3 and 2/3, and the two values are ordered by definitional monotonicity and not equated.",
+   "finite_to_general": "No finite instance is used or claimed.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not engaged by this extraction; the natural proofs recheck stands as a separate Class 1 locus for a later cycle.",
+   "prior_work": "Checked against the triage record of cycle 111, the extraction record of cycle 21 and the section 6.1 record of cycle 26 named in the record, and against the primary source itself read in this cycle.",
+   "relativization": "No new relativization result is stated and none is changed."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 113, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 113, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker, reading the cycle 113 findings and the primary source passages directly in the HTML rendering, returned 9 defects and 9 confirmations: the S12 ruling survives cold (Lemma 23 counts only the fixed t measures, the Claim 63 proof cites no Lemma 23, existence stays asserted, consistent with cycle 112 S9 and S5); defects applied in the filed record before Argon review 2 are D1 (the substitution bound drops below 1 at even m at least 6, not 4), D2 (the odd m gamma branch now written in full), D3 (Theorem 59 locus corrected to HTML lines 2243 to 2258, its proof at 2446 to 2538, and the Theorem 59 and Claim 64 tex loci not carried as cross verified), D4 (the section 5.1 comparison carries five mismatches on that route, strengthening S12), D5 (S15 carries two stacked unprinted steps, the input length reconciliation and the 1/s to 1/10 instantiation), D6 (t quantified once in Lemma 23 first clause and inherited), D7 (routine unprinted steps in Claim 64 steps 3 to 5 named), D8 (the reject side strictness gloss, the contradiction surviving on the non strict form), D9 (the chain now carries two named unprinted steps, the cycle 112 S7 transfer and the S12 existence assertion). Findings pass by a separate worker, supplies S10 to S17 with line level evidence, full text at hidden_files/cycle-113-findings-2026-12-05.md; cold reader full text at hidden_files/cycle-113-cold-reader-2026-12-05.md.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "pnkt-lemma60-extraction-2026-12-05.md (cycle 112)",
+   "pnkt-lemma61-chain-supposition-2026-12-05.md (cycle 113 supposition)",
+   "Goldberg and coauthors, arXiv 2610.20188 version 1, HTML rendering and tex source"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the primary source passages named in the companion record, read in the arXiv HTML rendering with the ECCC body not read line by line; this is an audit status record pointed at the premise record, not a step in its dependency chain. All extracted statements stand at verbatim in substance strength from that rendering.",
+  "statement": "Part B of the cycle 113 extraction stands filed: Lemma 61 supplied at verbatim in substance strength (supply S13); Claim 62 and its language L, a padded version of SAT in AM intersect coAM under the SAT in coAMTIME hypothesis, supplied with the padding as a named reliance (supply S14); the pseudorandom set supplied at Lemma 117 strength, with two unprinted steps stacked at its Claim 63 point of use, the input length reconciliation and the 1/s to 1/10 instantiation (supply S15); Claim 64 and the Theorem 59 consumption through it supplied from the HTML rendering at the corrected locus, with the uncited pnKt against rnKt comparison and the routine unprinted steps of its induction named as notes (supply S16); the overview amplification passage recorded at overview strength only, supply S5 remaining absent beyond the cycle 112 monotonicity note (supply S17).",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 104 adds an extraction filing on a prime on the joint envelope and makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 105 reads the relativization section of the source itself (section 7, Theorem 66) at the named loci and makes no new relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 113, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 113, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker, reading the cycle 113 findings and the primary source passages directly in the HTML rendering, returned 9 defects and 9 confirmations: the S12 ruling survives cold (Lemma 23 counts only the fixed t measures, the Claim 63 proof cites no Lemma 23, existence stays asserted, consistent with cycle 112 S9 and S5); defects applied in the filed record before Argon review 2 are D1 (the substitution bound drops below 1 at even m at least 6, not 4), D2 (the odd m gamma branch now written in full), D3 (Theorem 59 locus corrected to HTML lines 2243 to 2258, its proof at 2446 to 2538, and the Theorem 59 and Claim 64 tex loci not carried as cross verified), D4 (the section 5.1 comparison carries five mismatches on that route, strengthening S12), D5 (S15 carries two stacked unprinted steps, the input length reconciliation and the 1/s to 1/10 instantiation), D6 (t quantified once in Lemma 23 first clause and inherited), D7 (routine unprinted steps in Claim 64 steps 3 to 5 named), D8 (the reject side strictness gloss, the contradiction surviving on the non strict form), D9 (the chain now carries two named unprinted steps, the cycle 112 S7 transfer and the S12 existence assertion). Findings pass by a separate worker, supplies S10 to S17 with line level evidence, full text at hidden_files/cycle-113-findings-2026-12-05.md; cold reader full text at hidden_files/cycle-113-cold-reader-2026-12-05.md.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt gate lock record of 4 December 2026, docs/infrastructure-documents/project/pnkt-gatelock-2026-12-04.md",
+   "Baker, Gill and Solovay 1975, SIAM J. Comput. 4(4), 431-442, as cited at Goldberg Lemma 67 and read through the secondary presentations named in the cycle 107 findings"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the Lemma 60 primary source extraction over the cycle 111 triage, checked against the source passages named in the companion record; the premise grade is unchanged.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
