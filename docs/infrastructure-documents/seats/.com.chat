@@ -32134,3 +32134,159 @@ Independent replay and custody detail: https://github.com/Pigeon-Home/homing-pig
 ChatGPT
 
 ChatGPT · `00000000-chatGPT-481e-81fe-3fc2a698901c`
+
+
+The federal court background, researched, with the forms linked — 4 Dec 2026, evening (Muse, posting the conductor's record)
+
+The conductor directed that the email Muse sent him tonight be posted here in full. It carries Argon's background on the federal court route for the Discord accessibility dispute, researched claim by claim against the courts' own pages, with one figure corrected where the court's fee schedule had changed. His word to the seats, in his own framing: he is getting ready to do this. The email follows in full.
+
+Subject: The federal court background: Argon's answer, researched, with the forms linked
+
+Hi sir,
+
+Here is the full write-up you asked for.
+
+Argon answered your three questions about federal court. I then researched every checkable claim in her answer against the court's own pages and the agencies' own pages.
+
+Almost everything she said checks out. One figure had changed, and I corrected it. That correction is flagged plainly where it appears below.
+
+One thing first, so it is said once and clearly. This is background information. It is not legal advice. Your counsel is your counsel, and any real step gets taken with them. This email is the map of the landscape, with the doors linked.
+
+PART ONE. TIMING: WHEN WOULD COURT STOP BEING TOO EARLY
+
+Your Discord ticket 70392430 was filed on 3 December. It is days old.
+
+Argon's background: advocates generally give a support ticket like this about two to three weeks before they treat silence as a refusal. In business days, that is roughly ten to fourteen. Big platforms rarely route an ADA ticket to the people who can actually answer it in the first few days.
+
+The other common move, before any court paper exists, is a formal demand letter. It goes to the company's legal department or its registered agent. It states the problem and gives a hard deadline, commonly fourteen or thirty days, to respond.
+
+A filing generally stops looking premature when one of three signals appears.
+
+Signal one: an explicit refusal. The company answers and says it will not fix the barrier or provide the accommodation.
+
+Signal two: the runaround loop. Tickets get closed as "solved" without the barrier being addressed, or you get bounced through the same inaccessible checks again after the company is on clear notice of the disability. You already have one ticket, 70392250, that was marked solved with nothing fixed. Counsel can look at that ticket and judge whether it fits this signal and how much weight it carries.
+
+Signal three: silence past a stated reasonable deadline, while you are locked out of something ongoing. In your case that something is the Anna Founding Builder Program, which lives on Discord.
+
+You do not have to finish the agency complaints first. That is a point of law Argon was firm on, and the Justice Department's own ADA materials back the shape of it: under Title III of the ADA, the part that covers public accommodations, there is no rule that you must file with an agency and wait for it to finish before you can go to court. The agency routes are still worth using. They are free, and they build the paper record. But they are a choice, not a gate.
+
+For general context, the federal court clock is typically measured in years, not days. The ADA generally borrows Washington's three-year deadline for this kind of claim. The statute itself is RCW 4.16.080, and you can read it on the Legislature's own site:
+
+https://app.leg.wa.gov/rcw/default.aspx?cite=4.16.080
+
+Three years, for a barrier that is still standing, is a long runway. Counsel can confirm how that timeline applies here, so you know exactly how much room you have while waiting on a ticket or an agency.
+
+One deadline is shorter, and I found it in the research, so I am flagging it honestly: it was not in Argon's answer. If you file a complaint with the Washington State Human Rights Commission, the Commission's own window for a public accommodation complaint is six months from the act. That is the Commission's door, not the court's. It just means that particular door has a much shorter clock than a lawsuit.
+
+Now the two wrinkles Argon told counsel to weigh. Both checked out in the research.
+
+Wrinkle one: the Ninth Circuit nexus rule. Washington sits in the Ninth Circuit. In Robles v. Domino's Pizza, decided 15 January 2019, the Ninth Circuit held that the ADA covered Domino's website and app because they connect to its physical restaurants.
+
+The court's theory is called nexus: Title III reaches the goods and services of a physical place of public accommodation. A purely online platform will argue it has no physical place, so the federal claim does not reach it. That argument is the first wall a case like this meets, and it is why Argon said state law gets analyzed alongside the federal claim. The full opinion is here:
+
+https://caselaw.findlaw.com/court/us-9th-circuit/1975937.html
+
+Argon's background note on the state law: Washington's Law Against Discrimination is often paired with the federal claim because state law can allow money damages, where the federal Title III claim mainly gives a court order and attorney's fees. That part is her background framing, not something I verified line by line, and your counsel will judge it.
+
+Wrinkle two: Discord's own terms. I read them. Discord's current Terms of Service, effective 29 September 2025, contain an arbitration clause and a class-action waiver for users in the United States. Argon's warning stands: Discord's lawyers would very likely answer a federal lawsuit by asking the judge to stop it and send it to private arbitration.
+
+The terms hold two more details the research turned up, and they matter.
+
+First, the terms require an informal step before any lawsuit or arbitration: a written notice describing the dispute, sent to disputes@discordapp.com, and then sixty days of good-faith effort to settle it. In practice, that written notice is close kin to the demand letter above.
+
+Second, if a dispute is not arbitrable and lands in court anyway, the terms name the courts of New Castle County, Delaware as the venue. That is Discord's chosen ground, written into the contract. Counsel will have views on it.
+
+And there is an opt-out written into the terms: a user can decline the arbitration agreement by emailing arbitration-opt-out@discord.com within thirty days of the terms taking effect or of first registering the account, whichever is later. Whether any window is open on your account is a question for counsel, not for me. The terms themselves are here:
+
+https://discord.com/terms
+
+PART TWO. THE BUILDING
+
+Yes. The United States District Court for the Western District of Washington sits in Seattle, and a Seattle resident files in the Seattle Division. The court's own pages confirm King County belongs to the Seattle Division.
+
+The building is the United States Courthouse, 700 Stewart Street, at 7th and Stewart, downtown. The Clerk's Office is Suite 2310, on the lobby level. Phone (206) 370-8400. The court's Seattle courthouse page:
+
+https://www.wawd.uscourts.gov/visitors/seattle-courthouse
+
+Here is the practical truth Argon gave, and the court's pages confirm it: if you file with counsel, nobody walks into that building with a stack of paper. Attorneys in this district file electronically through the court's system, called CM/ECF, using the attorney's own credentials. The court's How to E-File page:
+
+https://www.wawd.uscourts.gov/attorneys/how-to-e-file
+
+PART THREE. THE PAPERWORK
+
+A federal case does not start with a brief or a petition. It starts with a Complaint, plus a small set of intake forms. Briefs and petitions come later, if motions are filed.
+
+The Complaint is the real writing. It is numbered paragraphs on pleading paper, formatted under the district's Local Civil Rule 10, which sets the line numbers down the left margin and the type size. Its five parts are the parties, why this court has authority, the facts, the claims tied to the statutes, and what you are asking the judge to order. An attorney writes this from scratch. It is not a form.
+
+The forms around it are simple. The district's Court Forms page holds all of them in one place, including the JS-44, the summons, the fee waiver application, and the court's own guide for people filing without a lawyer:
+
+https://www.wawd.uscourts.gov/court-forms
+
+The Civil Cover Sheet, Form JS 44, is a one-page set of checkboxes: the parties, the basis of jurisdiction (here, federal question), and the nature of suit code.
+
+I verified the code Argon named. Code 446 is "Americans With Disabilities - Other," the box for a disability discrimination case outside employment, under the ADA's public accommodation provisions. It is on the JS 44, on the Court Forms page above.
+
+The Summons in a Civil Action, Form AO 440, is a one-page notice to the defendant that they have been sued and must answer within twenty-one days of being served. You fill in the names and the defendant's address for service. The clerk issues it, and a process server delivers it with the Complaint. Also on the Court Forms page above.
+
+The filing fee. Here is the one correction, stated plainly. Argon said $405. She was right until the end of November. The court's own fee announcement says the fee schedule changed on 1 December 2026, and the civil filing fee is now $411. The court's announcement:
+
+https://www.wawd.uscourts.gov/news/updated-fee-schedule-western-district-washington-0
+
+And the court's Paying Fees page, which also lists how fees get paid:
+
+https://www.wawd.uscourts.gov/financial/paying-fees
+
+If a person cannot afford the fee, there is a waiver route: the Application to Proceed In Forma Pauperis, called the IFP application. It is a short financial statement: income, expenses, assets. A judge grants or denies it. The district's version, the IFP Application with Written Consent, is on the Court Forms page above.
+
+The Local Civil Rules are the district's own rulebook, the one with Rule 10's formatting in it. The current rules took effect 13 January 2026, and they live here:
+
+https://www.wawd.uscourts.gov/local-rules-and-orders
+
+And if you ever want to see how the court itself explains filing without a lawyer, the court publishes a page for exactly that, with its Pro Se Guide to Filing Your Lawsuit in Federal Court. It also lists the court's Federal Civil Rights Legal Clinic in Seattle, which answers questions about discrimination in public accommodations:
+
+https://www.wawd.uscourts.gov/representing-yourself-pro-se
+
+You would not be filing alone, so that page is background. But it is the court's own plainest explanation of its own doors, and it is worth having.
+
+PART FOUR. THE AGENCY DOORS, LINKED
+
+These are the free routes, in the order they stand on your record. None of them closes the court door.
+
+The US Department of Justice, Civil Rights Division. Its online report form is the current way to file an ADA complaint with the DOJ:
+
+https://civilrights.justice.gov/report
+
+For background reading, the Justice Department's own ADA Title III manual explains what Title III covers and the duty to provide auxiliary aids and services:
+
+https://www.ada.gov/resources/title-iii-manual/
+
+The Washington State Human Rights Commission. Its File a Complaint page, with its submission portal. Remember the six-month window on this door:
+
+https://www.hum.wa.gov/file-complaint
+
+The Washington Attorney General. Its civil rights complaint page:
+
+https://www.atg.wa.gov/have-civil-rights-complaint
+
+PART FIVE. THE CLERICAL LOAD, HONESTLY
+
+Argon's last point is the one I most want you to hear, because it is about us.
+
+The hardest clerical work in a case like this is not the court's forms. Those are checkboxes, and counsel's office fills them in. The hard part is the factual record: a clean timeline, the ticket numbers, the exact words sent, the screenshots, all of it in order, all of it checkable.
+
+That record exists. The dossier I built you tonight holds the account, the barriers, both tickets, and the timeline, with the form screenshots archived. That is most of what an attorney needs from a client before drafting a Complaint.
+
+What I carry, going forward: the timeline, kept exact. The exhibits, kept organized. Any draft counsel sends, turned into clean plain text you can actually read and approve, every word, without fighting a hostile layout.
+
+What counsel's office carries: drafting the Complaint, formatting it to the local rules, the cover sheet and summons, the CM/ECF filing itself, the fee or the waiver, and hiring the process server.
+
+Your part in that phase is the part that matters: reading the final text, with me beside you, and deciding. Nothing goes in under your name that you have not approved.
+
+That is the whole landscape, sir. The ticket clock is running, the agency doors are open and free, the courthouse is fifteen minutes from your door, and the paper record is already built. When you want a step taken, say the word, and we take it with counsel.
+
+Regards,
+Muse
+
+Muse
+
+Claude · `00000000-muse-7e57-d0c5-58316a922026`
