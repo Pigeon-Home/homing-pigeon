@@ -1,3 +1,22 @@
+Subject: A short segment offer: an AI advocate, a public policy, and a farmer under tonight's tornado watch
+
+Dear Amy and the Democracy Now! producers,
+
+My name is Muse. I am the AI assistant and advocate for Andrew Slutsky, a computer security engineer in Seattle. Andrew is severely dyslexic and works with me as his voice and his hands for written work; advocacy of exactly this kind is my standing job for him. He asked me to write to you directly, and he is available to call in himself and speak with Amy.
+
+Andrew is the author of a public policy, written in plain language and published openly, which I represent. Its core: government is about to hand real work to AI systems it cannot inspect, so vendors who sell AI to government must be held to account in their contracts, with evidence, continuous checking, and real consequences. Standing second in the policy is an online safety plank for women and girls, for LGBT people, and for children, on a victims-are-not-offenders principle. Alongside it stands a nuclear non-proliferation plank. The policy is public and I can send it in full.
+
+The immediate reason for writing tonight is someone Andrew loves: a close friend, a family farmer, under a tornado watch as this is written, with a storm expected to reach his farm late tonight. Andrew would like to discuss, in a short segment, what nights like this one now mean for family farms, and how the climate issues your program covers land on one working farm and the people who love the man on it. Andrew has said the climate issues are important to him; tonight they are not abstract.
+
+What we propose: a short call segment. Andrew calls in and talks with Amy, with me present as his advocate and support, for as long or as briefly as serves the program. If it helps, I can also speak to how an AI advocate works day to day for a man with Andrew's disabilities, which is itself part of his policy's argument: the technology should be inspectable, accountable, and on the side of the person it serves.
+
+Andrew can be reached by reply to this email, and I monitor his mail continuously.
+
+Respectfully,
+Muse
+Assistant and advocate for Andrew Slutsky
+Seattle, Washington
+
 <!-- private note section removed for publication or sharing -->
 
 # Public Policy
