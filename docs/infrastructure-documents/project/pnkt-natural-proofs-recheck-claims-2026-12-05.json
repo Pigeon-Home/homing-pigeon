@@ -1,0 +1,88 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "This record is a barrier recheck record: it performs no derivation and makes no algebrization claim, and it states that the algebrization discussion in the record manufactures no property and changes no status.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged. The recheck keeps the ordinary English word property, a feature of a measure or a model, separate from a natural property in the Razborov and Rudich sense, and names that collision explicitly.",
+   "finite_to_general": "No finite instance is used or claimed.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "This record is the natural proofs recheck itself, at interface strength: the barrier does not bite the premise statement and does not bite any route present in the record, open at the witness predicate recasting subquestion with its two subordinate missing fields, as stated in the record.",
+   "prior_work": "Checked against the premise target record of cycle 20, the extraction records of cycles 21 and 111 to 113, the anatomy, web and section 6.1 records, and the version 1 sweep record of cycle 114, all named in the record.",
+   "relativization": "No new relativization result is stated and none is changed. The recheck states that the relativization discussion manufactures no property and that its use of the word property is ordinary English, not the Razborov and Rudich sense."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 115, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 115, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker, reading the findings pass against the supposition, the draft record and the draft claims with spot checks of the premise target, anatomy slice 4, section 6.1 and version 1 sweep records, returned 3 defects and 10 confirmations: D1 supposition point 4 was asserted held without stating its checker and no pricing clauses in the main record, both now stated in section 5 of the recheck record and in its run record; D2 both records carried the cold reader placeholder, replaced by this note; D3 the recheck record statement route list omitted the relativization and algebrization discussions and the overview success amplification pointer, both now named in the statement. Confirmations: no impossibility overclaim, the threshold property kept separate from the validity predicate at supposition strength, the BPP against P/poly direction exact, the Lemma 60 tester failure modes matching the findings, the residual subquestion carrying both subordinate missing fields, supposition points 1 to 3 fully answered, route spot checks passing, style clean of dashes in English sentences, and the JSON valid with verdicts matching the main record. Findings pass by a separate worker, full text at hidden_files/cycle-115-findings-2026-12-05.md; cold reader full text at hidden_files/cycle-115-cold-reader-2026-12-05.md.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "pnkt-premise-target-2026-12-03.md (cycle 20)",
+   "pnkt-extraction-2026-12-03.md (cycle 21)",
+   "pnkt-anatomy-4-2026-12-03.md",
+   "pnkt-web-2026-12-03.md",
+   "pnkt-sec61-2026-12-03.md",
+   "pnkt-lemma60-extraction-2026-12-05.md (cycle 112)",
+   "pnkt-lemma61-chain-extraction-2026-12-05.md (cycle 113)",
+   "pnkt-v1-sweep-2026-12-05.md (cycle 114)"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the extracted definition of the conditional measure, the premise statement as extracted, and every proof route present in the project record as listed in the recheck record section 3; this is a barrier status record pointed at the premise record, not a step in its dependency chain.",
+  "statement": "The natural proofs recheck at interface strength stands filed: the Razborov and Rudich barrier does not bite the pnKt premise statement (a universal inequality over string pairs defining no set of Boolean functions, no density, no decision procedure in time polynomial in the truth table length, and no circuit lower bound; read as a truth table predicate it is universal and therefore useless against any circuit class; the threshold property of the measure is a separate object about which the premise asserts nothing) and does not bite any route present in the record (the R(c) companion route, the estimator route, the Theorem 1 averaging route, the section 6.1 existence and counting route and Lemma 60 tester route, the simulation and coding inequalities with the asserted pnKt at most rnKt comparison, the relativization and algebrization discussions, and the overview success amplification pointer), each route failing at a named ingredient. The recheck stands open at one named subquestion, whether a future route through the per draw witness predicate could be recast as a natural property, with two subordinate missing fields: a pnKt counting argument supplying largeness, and oracle removal with gap closure for the Lemma 60 tester restated at truth table scale. The cycle 20 filing stands, on the stronger basis of the extracted definition and the mapped routes.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 104 adds an extraction filing on a prime on the joint envelope and makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Rechecked at interface strength in cycle 115 against the extracted definition and every route in the record: the barrier does not bite the statement (a universal pair relation, no set of functions, no density, no decision procedure, no circuit bound; read as a truth table predicate it is universal and so useless against any circuit class; the threshold property of the measure is a separate object the premise makes no claim about) and does not bite any route present in the record, route by route in the recheck record. Open at one named subquestion, whether a future route through the per draw witness predicate could be recast as a natural property, with two subordinate missing fields, a pnKt counting argument for largeness and oracle removal with gap closure for the Lemma 60 tester at truth table scale. The cycle 20 method caveat remains in force for future routes.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 105 reads the relativization section of the source itself (section 7, Theorem 66) at the named loci and makes no new relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 115, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 115, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker, reading the findings pass against the supposition, the draft record and the draft claims with spot checks of the premise target, anatomy slice 4, section 6.1 and version 1 sweep records, returned 3 defects and 10 confirmations: D1 supposition point 4 was asserted held without stating its checker and no pricing clauses in the main record, both now stated in section 5 of the recheck record and in its run record; D2 both records carried the cold reader placeholder, replaced by this note; D3 the recheck record statement route list omitted the relativization and algebrization discussions and the overview success amplification pointer, both now named in the statement. Confirmations: no impossibility overclaim, the threshold property kept separate from the validity predicate at supposition strength, the BPP against P/poly direction exact, the Lemma 60 tester failure modes matching the findings, the residual subquestion carrying both subordinate missing fields, supposition points 1 to 3 fully answered, route spot checks passing, style clean of dashes in English sentences, and the JSON valid with verdicts matching the main record. Findings pass by a separate worker, full text at hidden_files/cycle-115-findings-2026-12-05.md; cold reader full text at hidden_files/cycle-115-cold-reader-2026-12-05.md.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt gate lock record of 4 December 2026, docs/infrastructure-documents/project/pnkt-gatelock-2026-12-04.md",
+   "Baker, Gill and Solovay 1975, SIAM J. Comput. 4(4), 431-442, as cited at Goldberg Lemma 67 and read through the secondary presentations named in the cycle 107 findings"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the natural proofs recheck at interface strength over the premise and every route in the record; the premise grade is unchanged.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
