@@ -1,0 +1,25 @@
+# Cycle 117 run record: the per draw witness predicate audit
+
+## 1. The choice
+
+Cycle 117 is the per draw witness predicate audit at interface strength, the open subquestion of cycle 115, named by Argon review 1 of cycle 116 as its primary recommendation for this cycle and queued in section 6 of the cycle 116 record, with the representation length identification gap behind it. The remaining open items sit outside Muse's hand (the seat side relay bodies in batches 33, 37 and 41, the Candidate C interpreter revision) or continue as the version 3 closing waves. Money first: no spend this cycle beyond the billed Argon calls on the standing route; no GPU action by this cycle; version 3 stands at 96.2 percent at the cycle 45 counted head, the 95 percent mark locked, gap 688,107.
+
+## 2. Argon
+
+Review 1, brief and reply at hidden_files/argon-cycles/brief-2026-12-05-13.txt and reply-2026-12-05-13.txt: no major flaw; point 4 ruled right to close the cycle 115 subquestion in the negative at interface strength with a dormant reopening condition, on the ground that all three Razborov and Rudich conditions fail independently and two are blocked by terminal findings already on file; two further assembly ingredients adopted into supposition point 1 before its push, an aggregation over the program and time bound and a uniformity and parameterization schedule over n. Review 2, brief2 and reply2 at brief2-2026-12-05-13.txt and reply2-2026-12-05-13.txt: no major flaw, grading calibration exact, approved to push as it stands, the section 6 reconciliation between the closure filing and the findings pass wording graded sound, and cycle 118 directed to the conditional pair and target string encoding interface audit as the primary next step, with the consolidated barrier and dependency synthesis as the conditional pivot if a pre check shows that interface already completely mapped.
+
+## 3. Findings against the supposition
+
+All four supposition points held, point 1 in the expanded form Argon review 1 supplied. The findings pass states the predicate exactly as the Definition 18 validity condition inside Definition 22, for a fixed program, time t, target string, given string and draw r, the conjunction of the universal and existential conditions over w of length t, at the difference level relative to t with no class name in n claimed. No set of Boolean functions is singled out, constructivity is not supplied (no decision procedure in time polynomial in N, sampling is estimation not decision, the Lemma 60 tester failing at truth table scale with the untransferred draw length seam added), largeness is not supplied (the threshold over r a probability over draws for a fixed pair, the counting leg terminally absent on version 1), and usefulness is not supplied (no assembly present, the routes concluding about measure values, estimation or AM and BPP).
+
+Findings pass by a separate worker, 18 findings with evidence loci, full text at hidden_files/cycle-117-findings-2026-12-05.md. Cold reader pass by a separate worker, run early over the supposition draft and the cycle 115 and 116 records only, returned 12 defects, 8 wording items and 10 confirmations, full text at hidden_files/cycle-117-cold-reader-2026-12-05.md: the scope level defects are the limits of that three source set, answered by the extraction and anatomy records the findings pass read in full, and every wording item was applied before the push, as listed in the claims cold reader note of this cycle.
+
+## 4. Checker and tests
+
+Checker over the two claim records of this cycle, run in the landing clone: UNPINNED_DEPENDENCY only, on the premise record, 1 of 2 records carrying obstructions, and no other code, exactly as supposition point 4 stated. The audit record stands sound with notes with relayed_argument false; the premise record stands unchanged at unknown with its one unpinned dependency. Tests: doc guard subset run in the landing clone (figure slots and refresh figures modules), 166 tests passing with no failures; the full four module guard suite of earlier cycles was not rerun in this cycle, and no test result beyond that subset is claimed.
+
+## 5. What stands open
+
+Cycle 118, the conditional pair and target string encoding interface audit, bounded to one pass, as Argon review 2 of this cycle directed, with the consolidated barrier and dependency synthesis as its conditional pivot; behind it, the representation length identification gap, available only with an instantiation; the three missing relay bodies in batches 33, 37 and 41, which sit on the seat side to supply; the Candidate C interpreter revision, in the independent reader custody; version 3 closing waves toward 100 percent, gap 688,107 at the cycle 45 counted head. Candidate C untouched, as ordered. The section 6.1 existence step stays closed on version 1 under its dormant reopening condition, and the cycle 115 subquestion stands closed at interface strength for this record under the dormant reopening condition filed in this cycle.
+
+<!-- Agent-Stamp: 00000000-muse-7e57-d0c5-58316a922026 -->

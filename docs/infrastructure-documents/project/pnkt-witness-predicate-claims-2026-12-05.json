@@ -1,0 +1,86 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "This record is an onset threshold audit record: it performs no derivation and makes no algebrization claim, and no algebrization discussion in the record states or implies an onset threshold.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged. The audit keeps the premise onset parameter n, the common length of x and y, separate from every local threshold parameter in the record (m in Lemma 23, Claim 64 and R(c), and t in Theorem 55), and names that separation explicitly.",
+   "finite_to_general": "The audit states the finite to general seam at this locus exactly: the unquantified threshold is one of the escapes by which finite lengths give no evidence about the premise, as filed in the bounded test record; an onset, if supplied, would remove only that one escape and leave the other independent reasons of that filing intact.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "This record is the per draw witness predicate audit that closes the cycle 115 subquestion at interface strength: no recast of the per draw witness predicate in the record supplies constructivity, largeness or usefulness, each failing independently, and the subquestion reopens only if a concrete recast assembly is supplied in full under the dormant reopening condition filed in this cycle.",
+   "prior_work": "Checked against the premise target and extraction records, the anatomy records, the Lemma 60 extraction and triage records, the version 1 sweep, the natural proofs recheck and the onset threshold audit, all named in the record.",
+   "relativization": "No new relativization result is stated and none is changed. The anatomy oracle failure statements carry their own sufficiently large phrase for other measures, catalogued in the audit record and kept separate from the premise onset."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 117, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 117, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker, run early over the supposition draft and the cycle 115 and cycle 116 records only, returned 12 defects, 8 wording items and 10 confirmations, full text at hidden_files/cycle-117-cold-reader-2026-12-05.md: the defects at scope level are the limits of that three source set (the exact tuple, the conditioning string, the s separation and the fixed pair wording are settled in the extraction and anatomy records the findings pass read in full); the wording defects were all applied before the push (fixing r stated on its own terms, uniformity answered in supposition point 1 as a separate missing field, the tuple marked as audit framing over the extracted minimum, the conditioning string included, the s inside the measure separated from the recast use of s, the encoding step named, point 4 reworded to no assembly present and to an absence finding over the current record, the dormant condition marked as a new filing choice of cycle 117, and the three Lemma 60 tester reasons listed in place); the filing and checker items are proposed in a supposition by its nature and stand confirmed by the checker run recorded in the run record of this cycle. Findings pass by a separate worker, 18 findings with evidence loci, full text at hidden_files/cycle-117-findings-2026-12-05.md.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "pnkt-premise-target-2026-12-03.md (cycle 20)",
+   "pnkt-extraction-2026-12-03.md (cycle 21)",
+   "pnkt-lemma60-extraction-2026-12-05.md (cycle 112)",
+   "pnkt-v1-sweep-2026-12-05.md (cycle 114)",
+   "pnkt-natural-proofs-recheck-2026-12-05.md (cycle 115)",
+   "pnkt-onset-threshold-2026-12-05.md (cycle 116)"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the extracted Definition 18 and Definition 22 material, the anatomy per draw task placement, the Lemma 60 tester filing of cycle 115, the counting absence of cycle 114 and the route conclusions of cycle 115, at the strength their carrying records give them; this is an audit status record pointed at the premise record, not a step in its dependency chain.",
+  "statement": "The per draw witness predicate audit at interface strength stands filed: the per draw witness predicate (the Definition 18 validity condition inside Definition 22, for a fixed program, time t, target string, given string and draw r, the conjunction of the universal condition over w of length t and the existential condition over w, placed by the anatomy record at the difference level relative to t with no class name in n claimed) singles out no set of Boolean functions or truth tables on its own; a natural property recast would need an assembly the record does not supply (a truth table encoding with scale conversion, the threshold structure over r assembled with a stated use of s, an aggregation over the program and time bound, a uniformity and parameterization schedule over n, a decision procedure in time polynomial in N with oracle removal and gap closure, a pnKt counting argument for the required density, and a usefulness argument against a named circuit class); constructivity is not supplied (no decision procedure in time polynomial in N stands in the record, sampling over r is estimation not decision, and the Lemma 60 tester fails at truth table scale as filed in cycle 115); largeness is not supplied (the threshold over r is a probability over draws, not a density over functions, and the counting leg is absent from version 1 under the cycle 114 terminal finding); usefulness is not supplied (no assembly is present and the routes present conclude about measure values, estimation or AM and BPP, not about a named circuit class); the cycle 115 subquestion is closed at interface strength for this record as an absence finding, reopening only if a concrete recast assembly is supplied in full.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 104 adds an extraction filing on a prime on the joint envelope and makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Rechecked at interface strength in cycle 115 and completed in cycle 117: the barrier does not bite the statement and does not bite any route present in the record, and the one subquestion left open in cycle 115, the per draw witness predicate recasting, stands closed at interface strength in cycle 117 as an absence finding over the current record (no recast supplies constructivity, largeness or usefulness, each failing independently), reopening only if a concrete recast assembly is supplied in full. The cycle 20 method caveat remains in force for future routes.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged. Cycle 117 adds the per draw witness predicate audit closing the cycle 115 natural proofs subquestion at interface strength for this record.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 105 reads the relativization section of the source itself (section 7, Theorem 66) at the named loci and makes no new relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 117, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 117, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker, run early over the supposition draft and the cycle 115 and cycle 116 records only, returned 12 defects, 8 wording items and 10 confirmations, full text at hidden_files/cycle-117-cold-reader-2026-12-05.md: the defects at scope level are the limits of that three source set (the exact tuple, the conditioning string, the s separation and the fixed pair wording are settled in the extraction and anatomy records the findings pass read in full); the wording defects were all applied before the push (fixing r stated on its own terms, uniformity answered in supposition point 1 as a separate missing field, the tuple marked as audit framing over the extracted minimum, the conditioning string included, the s inside the measure separated from the recast use of s, the encoding step named, point 4 reworded to no assembly present and to an absence finding over the current record, the dormant condition marked as a new filing choice of cycle 117, and the three Lemma 60 tester reasons listed in place); the filing and checker items are proposed in a supposition by its nature and stand confirmed by the checker run recorded in the run record of this cycle. Findings pass by a separate worker, 18 findings with evidence loci, full text at hidden_files/cycle-117-findings-2026-12-05.md.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt gate lock record of 4 December 2026, docs/infrastructure-documents/project/pnkt-gatelock-2026-12-04.md",
+   "Baker, Gill and Solovay 1975, SIAM J. Comput. 4(4), 431-442, as cited at Goldberg Lemma 67 and read through the secondary presentations named in the cycle 107 findings"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the large enough n onset threshold audit at interface strength over the premise quantifier phrase; the premise grade is unchanged, and the unquantified threshold rides as a subordinate note, not a second unpinned dependency, since the premise quantifies existentially over c and over the threshold jointly.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
