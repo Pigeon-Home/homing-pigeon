@@ -67,7 +67,7 @@ the as-assembled set stands at
 <!--hp-fig:core_assembled_lines-->73,495<!--/hp-fig--> lines
 (<!--hp-fig:core_assembled_nonblank-->66,690<!--/hp-fig-->
 non-blank) and a
-<!--hp-fig:core_assembled_zip_bytes-->946,131<!--/hp-fig-->-byte
+<!--hp-fig:core_assembled_zip_bytes-->946,128<!--/hp-fig-->-byte
 zip, and the project's own estimator counts it at
 <!--hp-fig:core_assembled_tokens-->805,977<!--/hp-fig--> tokens;
 the Gemini figure above still describes the 2026-11-04 assembly.
@@ -92,7 +92,7 @@ them.
 
 The runner proper is 7,444 lines; the core around it is
 66,051. The set as assembled, part by part (re-measured
-2026-12-04):
+2026-12-05):
 
 - runner/ops: 24,487 lines
 - runner/tools: 10,129
