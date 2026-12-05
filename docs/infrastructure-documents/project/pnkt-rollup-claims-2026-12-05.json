@@ -1,0 +1,87 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The record is a roll up filing over the filed records of cycles 85 to 99: it reads those records, prices nothing, performs no domination, and makes no algebrization claim about any extension.",
+   "definition_collision": "The record keeps the chain constants apart as filed in earlier cycles, counts every ledger condition once, and keeps stipulation S3 as declared patch work, not a theorem.",
+   "finite_to_general": "No finite instance is used or claimed; the filing is over the filed record of cycles 85 to 99.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the sources named in the record: the six item patch executions of cycles 85 to 90, the cycle 91 ledger audit, the cycle 92 bridge, the cycle 93 outer loop filing, the cycle 94 extraction, and the limb 2a sequence of cycles 95 to 99.",
+   "relativization": "The pass reads the filed records as text: it states no new relativization result and changes none."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 100, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 100, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker returned 4 defects, 6 wording items and 9 verified items, full text at hidden_files/cycle-100-cold-reader-2026-12-05.md; every defect repaired in the filed text (the item 6 P1 to P3 regime row restored to the supposition point 3 and main record section 3 enumerations, stipulation S3 restated as constituent patch work of Derivation LB-2a and not a parallel condition or ledger row, and the fixedness absence scoped to the records read in the cycle 99 audit with the construction record caveat carried), and the wording items applied or carried.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "pnkt-item1-patch-2026-12-04.md",
+   "pnkt-audit-2026-12-05.md",
+   "pnkt-bridge-2026-12-05.md",
+   "pnkt-outerloop-2026-12-05.md",
+   "pnkt-extraction2-2026-12-05.md",
+   "pnkt-limb2a-verification-2026-12-05.md",
+   "pnkt-domination-audit-2026-12-05.md",
+   "pnkt-joint-envelope-2026-12-05.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the cycle 100 findings pass over the filed records of cycles 85 to 99, the cycle 91 master conditional ledger, and Argon review 1 of this cycle.",
+  "statement": "The end to end dependency and locus roll up over cycles 85 to 99: the chain forms a partitioned dependency graph, a forest of conditional sub graphs with explicitly unbridged air gaps at the strictly empty item 2 to item 5 bridge of cycle 92 and the unlinked cycle 91 sufficiency buckets, acyclic in every part, with d as nominal terminal sink of the accounting limbs only; the completed side of the boundary is exactly the Lemma 71 by way of Corollary 54 locus, gate 1 discharged there at locus strength only by Derivation LB-2a under stipulation S3 as declared patch work and strictly conditional on the unperformed domination into a under Hypothesis H-Env-a, no item among items 1 to 6 closed above its filed conditional strength; the open side is exactly the filed open set with every row of the cycle 91 nine row ledger carried forward and counted once, the joint envelope discharge interface R1 to R7 with no supplier for a, a prime, or the item 4 coefficient, the item 5 count objects with their producer track exhausted at source, the outer loop internal re invocation underdetermined, and the cycle 65 sufficiency obligations in two buckets; the joint limb presents a type filing vacuum and no fixedness derivation for a prime or the coefficient stands in the record, both owed under R4 and R6 and unadvanced by this roll up; no domination is performed, nothing is priced, and no grade changes.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 96 adds a raw extraction filing on the paper text and makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 96 adds a raw extraction filing on the relativized argument of the paper and makes no relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 96, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 100, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker returned 4 defects, 6 wording items and 9 verified items, full text at hidden_files/cycle-100-cold-reader-2026-12-05.md; every defect repaired in the filed text (the item 6 P1 to P3 regime row restored to the supposition point 3 and main record section 3 enumerations, stipulation S3 restated as constituent patch work of Derivation LB-2a and not a parallel condition or ledger row, and the fixedness absence scoped to the records read in the cycle 99 audit with the construction record caveat carried), and the wording items applied or carried.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt gate lock record of 4 December 2026, docs/infrastructure-documents/project/pnkt-gatelock-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the end to end dependency and locus roll up over cycles 85 to 99, checked against the sources named in that record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
