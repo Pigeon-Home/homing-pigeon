@@ -145,8 +145,24 @@ jobs:
           # names and refuses a run whose legs are not green. None
           # found leaves the input empty and the tag builds
           # everything, as a hand-placed tag always did.
-          run=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/build.yml/runs?head_sha=${GITHUB_SHA}&per_page=20" \
-                --jq '[.workflow_runs[] | select(.head_branch == "main" and (.event == "push" or .event == "workflow_dispatch") and .conclusion != "cancelled")] | sort_by(.run_number) | last | .id // empty' 2>/dev/null || true)
+          # The read waits for the run to exist (the Pre-Cleared
+          # Train, 2026-12-04): a train cut pushes main and its tag
+          # in one push, and the tag's run can start before the main
+          # run on the same commit has been created. A single read
+          # then found nothing, and the tag built everything a
+          # second time, the Windows suite and all: the double build
+          # the train exists to end. The lookup polls for up to
+          # about 10 minutes and takes the first gate build it
+          # finds; a tag with no main build behind it (one placed by
+          # hand) still falls back to the full build, only slower to
+          # decide.
+          run=""
+          for attempt in $(seq 1 21); do
+            run=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/build.yml/runs?head_sha=${GITHUB_SHA}&per_page=20" \
+                  --jq '[.workflow_runs[] | select(.head_branch == "main" and (.event == "push" or .event == "workflow_dispatch") and .conclusion != "cancelled")] | sort_by(.run_number) | last | .id // empty' 2>/dev/null || true)
+            if [ -n "${run:-}" ]; then break; fi
+            if [ "$attempt" -lt 21 ]; then sleep 30; fi
+          done
           echo "run=${run:-}" >> "$GITHUB_OUTPUT"
           echo "gate build on ${GITHUB_SHA}: ${run:-none}"
       - id: scope
