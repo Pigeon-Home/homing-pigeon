@@ -1,0 +1,84 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The record is a minimum viable patch scoping inside the step F accounting of the algebrization question: it scopes what a patch on the construction time constant must state, exhibits no extension, prices no item, and makes no algebrization claim about any extension.",
+   "definition_collision": "The record keeps e, a prime and the item 2 extension collapse exponent as three distinct objects with no filed identification between any two of them, stated strictly as written in version 1 as the lack of a filed identification and never as an impossibility, keeps the coefficient of item 4 as one unified object under its four filed names, and keeps every shared channel counted once.",
+   "finite_to_general": "No finite instance is used or claimed; the audit is over the filed general record of the Lemma 69 to 71 chain.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the sources named in the record: the cycle 77 gate lock, the cycle 78 patch scoping, the cycle 76 budget audit, the cycle 74 synthesis, the cycle 65 ledger, and the extraction and derivation records of cycles 62 and 72, at their filed scopes.",
+   "relativization": "The scoping concerns relativized objects as printed in the paper: the coefficient is measured before collapse with the NP relativized oracle as Lemma 71 states it, it states no new relativization result and changes none, and files the extension side of item 4 as an instantiation obligation owed, not supplied."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 79, 4 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 79, 4 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker against the item 4 scoping draft, the supposition and the cycle 77, cycle 78, cycle 74 and cycle 76 ground truth records: no defects, four wording items, none changing a claim, a grade or a gate outcome, and twenty verified items covering the grading order, the item 4 grade and locus, the four name unification, the pre collapse definition, Delta A as unstated absorption with its omitted tally, the iteration absorption, the external 2a prime multiplication, both unperformed dominations, the gate structure with gate 5 binding on the domination side, gate 3 as binding interface gate and gate 4 not applicable, the Q5 boundary on Delta A, the cycle 78 handoff, the no price, no closure, no instantiation and no proof posture, the collapse exponent separation, and the thirteen channels counted once.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, arXiv 2610.20188 version 1, as filed in the extraction and derivation records named in the scoping record, with no new source inspection in this cycle",
+   "the pnKt gate lock record of 4 December 2026, docs/infrastructure-documents/project/pnkt-gatelock-2026-12-04.md",
+   "the pnKt patch scoping record of 4 December 2026, docs/infrastructure-documents/project/pnkt-patch-scoping-2026-12-04.md",
+   "the pnKt synthesis record of 4 December 2026, docs/infrastructure-documents/project/pnkt-synthesis-2026-12-04.md",
+   "the pnKt step F accounting ledger of 4 December 2026, docs/infrastructure-documents/project/pnkt-stepf-accounting-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the filed records named in the scoping record: the cycle 62 extraction, the cycle 65 ledger, the cycle 72 derivation as carried in the synthesis and budget audit, the cycle 74 synthesis, the cycle 76 budget audit, the cycle 77 gate lock, the cycle 78 patch scoping, and Argon review 1 of this cycle. Not checked: any new source inspection of the paper; no new paper inspection was performed in this cycle.",
+  "statement": "The minimum viable patch scoping on item 4 of the pnKt step F accounting, over Goldberg and coauthors, arXiv 2610.20188 version 1, section 7: a minimum viable patch must supply Q1 the selector tally for one run of A or an explicitly named selector constant inside the coefficient, Q2 the channel filing at filed strengths with the log n term absorbed by the convention channel, Q3 the pre collapse coefficient statement with the four name unification declared, Q4 the external multiplication filing with a at least 2a prime times the coefficient, Q5 the domination into a in one of its two forms for the external envelope only, with the coefficient filed into a and a filed into item 6 at the P1 to P3 and P5 interfaces of cycle 78 and the trace to d, and Q6 a scope declaration, and must claim none of N1 to N6. The scoped patch passes gate 5 only by supplying Q1 by tally or named constant and Q5 in one of its two forms, passes gate 3 conditionally by Q5, and passes gate 1 only as a declared external patch at the Lemma 71 construction locus, gate 1 and gate 5 standing coupled on Q1, and gate 4 standing not applicable as item 6 only. Notes: the scoping is not the patch and closes no item; the coefficient, a, a prime, k and d stand unpriced; Delta A is counted once inside item 4 and never satisfied by hypothesis; and the representation length identification gap stands open, available only with an instantiation.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 79 adds the minimum viable patch scoping on item 4 and makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 79 adds a patch scoping on the relativized argument of the paper and makes no relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 79, 4 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 79, 4 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker against the item 4 scoping draft, the supposition and the cycle 77, cycle 78, cycle 74 and cycle 76 ground truth records: no defects, four wording items, none changing a claim, a grade or a gate outcome, and twenty verified items covering the grading order, the item 4 grade and locus, the four name unification, the pre collapse definition, Delta A as unstated absorption with its omitted tally, the iteration absorption, the external 2a prime multiplication, both unperformed dominations, the gate structure with gate 5 binding on the domination side, gate 3 as binding interface gate and gate 4 not applicable, the Q5 boundary on Delta A, the cycle 78 handoff, the no price, no closure, no instantiation and no proof posture, the collapse exponent separation, and the thirteen channels counted once.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt gate lock record of 4 December 2026, docs/infrastructure-documents/project/pnkt-gatelock-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the minimum viable patch scoping on item 6, checked against the sources named in that record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
