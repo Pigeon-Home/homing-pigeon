@@ -1,0 +1,91 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "This record is an onset threshold audit record: it performs no derivation and makes no algebrization claim, and no algebrization discussion in the record states or implies an onset threshold.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged. The audit keeps the premise common length n separate from the R(c) window parameters m and n, the Lemma 60 parameter m, and the Theorem 66 parameters m, j and n, and carries the filed letter role swap between the definitions and Theorem 2 explicitly.",
+   "finite_to_general": "The audit states the finite to general seam at this locus exactly: the numeric scale shift before the premise is invoked is unanswerable from the record because every conversion constant stands unvalued, while its order class, O(log n) in measure value at every priced crossing, stands mapped.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "This record is the conditional pair and target string encoding interface audit that Argon review 2 of cycle 117 directed: the pair interface stands assembled in one place at interface strength, mapped at order class (no length relation in Definitions 18 and 22, common length n only at the premise, O(log n) measure shift at every priced crossing) and unmapped at U1 to U6 (the joint pair encoding, the predecessors encoding with its filed first index inconsistency, the Theorem 59 pad symbol, every conversion constant, three draw length seams, and, before this cycle, any single interface table). The natural proofs track stands complete and dormant as filed in cycle 117 and is untouched by this audit.",
+   "prior_work": "Checked against the extraction, implication, section 6.1, scaling, step I, anatomy, algebrization, projection, Lemma 60 extraction and Lemma 61 chain extraction records, and the onset threshold, natural proofs recheck and witness predicate records of cycles 115 to 117, all named in the record.",
+   "relativization": "No new relativization result is stated and none is changed. The anatomy oracle failure statements carry their own sufficiently large phrase for other measures, catalogued in the audit record and kept separate from the premise onset."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 118, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 118, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker over the supposition, the cycle 118 findings file and the cycle 117 record only, returned 7 defects, 6 wording items and 7 confirmations, full text at hidden_files/cycle-118-cold-reader-2026-12-05.md: no derivation defect in points 1, 3 or 4; point 2 carried one central derivation defect (D1, the prefix discharge of the draw length shift stands filed only at the implication and Theorem 66 crossings, not at the Theorem 59 crossing) and two further derivation defects (D2, the three named crossings are the priced crossings only, the Lemma 60 and R(c) consumption boundaries being unpriced; D3, the O(m to the 1 over 2c) bound is derived in this cycle from the R(c) window and attaches to that crossing only), with four wording and filing defects (D4 absorption qualifications, D5 point 3 naming four fields against the U1 to U6 inventory, D6 the empty prefix first index softened from a filed inconsistency, D7 the checker outcome asserted in the supposition before its run, confirmed by the actual checker run recorded in the run record of this cycle). Every defect is repaired or carried at full strength in the audit record: the corrections stand stated in its section 4, the first index item at filed inconsistency strength in U2, and the full inventory as U1 to U6. Findings pass by a separate worker, pre check verdict PARTIAL with findings F1 to F13 and the unmapped list U1 to U6, full text at hidden_files/cycle-118-findings-2026-12-05.md.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "pnkt-extraction-2026-12-03.md (cycle 21)",
+   "pnkt-implication-2026-12-03.md (cycle 28)",
+   "pnkt-sec61-2026-12-03.md",
+   "pnkt-scaling-2026-12-03.md",
+   "pnkt-stepi-2026-12-03.md",
+   "pnkt-anatomy-2026-12-03.md",
+   "pnkt-projection-2026-12-04.md",
+   "pnkt-lemma60-extraction-2026-12-05.md (cycle 112)",
+   "pnkt-lemma61-chain-extraction-2026-12-05.md",
+   "pnkt-onset-threshold-2026-12-05.md (cycle 116)",
+   "pnkt-witness-predicate-2026-12-05.md (cycle 117)"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the extracted Definition 18 and Definition 22 material, the premise length parameterization, the R(c) window and its consumption, the project implication conversions, the Theorem 59 and Theorem 66 padding steps and the Lemma 60 tester parameterization, at the strength their carrying records give them; this is an audit status record pointed at the premise record, not a step in its dependency chain.",
+  "statement": "The conditional pair and target string encoding interface audit at interface strength stands filed: Definitions 18 and 22 impose no length relation between given and target (draw length 2 to the s with s minimised inside the definition, witness length t, probability over r only), and the equal length restriction enters only at the premise, where given and target both have length n with no conversion preceding the statement and a filed letter role swap between the definitions and Theorem 2; every priced crossing of the interface (premise to R(c) by zero padding in the project implication, Claim 64 to premise failure in Theorem 59, Claim 73 to Theorem 66 by ones padding) carries a measure shift of O(log n) with the draw length shift discharged by a prefix argument at the implication and Theorem 66 crossings only, the large length multiplications absorbed by allowances linear in m for fixed c inside their filed windows and thresholds; the interface is not completely mapped (U1 the joint pair encoding with three unreconciled stances, U2 the predecessors encoding into u with the filed empty prefix first index inconsistency against R(c) as stated, U3 the Theorem 59 pad symbol never stated, U4 every conversion constant unvalued so no numeric scale shift can be computed, U5 three draw length seams, U6 no prior single interface table), so the pre check verdict is PARTIAL and the conditional pivot to the consolidated barrier and dependency synthesis does not fire this cycle; the Theorem 59 proof never uses the premise and pads only after Claim 64 to state a premise failure, the only genuine premise invocation across a padding being the project implication at the padded length n.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 104 adds an extraction filing on a prime on the joint envelope and makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Rechecked at interface strength in cycle 115 and completed in cycle 117, and carried unchanged in cycle 118: the barrier does not bite the statement and does not bite any route present in the record, and the per draw witness predicate recasting subquestion stands closed at interface strength as an absence finding, reopening only if a concrete recast assembly is supplied in full. Cycle 118 adds the pair encoding interface audit: the premise pair enters at common length n by quantification with no conversion inside the statement, and every priced crossing toward or away from it stands mapped at O(log n) order class with U1 to U6 unmapped.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged. Cycle 118 adds the conditional pair and target string encoding interface audit at interface strength over the premise pair parameterization.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 105 reads the relativization section of the source itself (section 7, Theorem 66) at the named loci and makes no new relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 118, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 118, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker over the supposition, the cycle 118 findings file and the cycle 117 record only, returned 7 defects, 6 wording items and 7 confirmations, full text at hidden_files/cycle-118-cold-reader-2026-12-05.md: no derivation defect in points 1, 3 or 4; point 2 carried one central derivation defect (D1, the prefix discharge of the draw length shift stands filed only at the implication and Theorem 66 crossings, not at the Theorem 59 crossing) and two further derivation defects (D2, the three named crossings are the priced crossings only, the Lemma 60 and R(c) consumption boundaries being unpriced; D3, the O(m to the 1 over 2c) bound is derived in this cycle from the R(c) window and attaches to that crossing only), with four wording and filing defects (D4 absorption qualifications, D5 point 3 naming four fields against the U1 to U6 inventory, D6 the empty prefix first index softened from a filed inconsistency, D7 the checker outcome asserted in the supposition before its run, confirmed by the actual checker run recorded in the run record of this cycle). Every defect is repaired or carried at full strength in the audit record: the corrections stand stated in its section 4, the first index item at filed inconsistency strength in U2, and the full inventory as U1 to U6. Findings pass by a separate worker, pre check verdict PARTIAL with findings F1 to F13 and the unmapped list U1 to U6, full text at hidden_files/cycle-118-findings-2026-12-05.md.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt gate lock record of 4 December 2026, docs/infrastructure-documents/project/pnkt-gatelock-2026-12-04.md",
+   "Baker, Gill and Solovay 1975, SIAM J. Comput. 4(4), 431-442, as cited at Goldberg Lemma 67 and read through the secondary presentations named in the cycle 107 findings"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the pair encoding interface audit at interface strength over the premise length parameterization and its crossings; the premise grade is unchanged, with its one unpinned dependency.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
