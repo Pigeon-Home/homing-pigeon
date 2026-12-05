@@ -1,0 +1,39 @@
+# Cycle 111: interface triage of the Lemma 60 threshold subscript locus
+
+## 1. What this cycle did
+
+Cycle 111 performed interface triage only on the Lemma 60 threshold subscript locus in section 6.1 of Goldberg and coauthors, ECCC TR26-290, the first Class 1 pivot locus cycle 110 named. It mapped the supplies an audit of this locus requires, graded each supply present in the filed record or absent, and performed no deep audit. This record is an audit status record pointed at the premise record; it is not placed in the dependency chain of the premise record and it carries no object level step in the derivation graph. The one derived statement it files, the monotonicity note under supply S5 in section 3, is a definitional derivation from the paraphrased Definition 22 form, is labelled as such wherever it appears, and is fed into no premise argument.
+
+## 2. The locus, at the strength filed
+
+Lemma 60 is a tester: a probabilistic oracle algorithm with SAT oracle access, running in time 2 to the O(m), that distinguishes two cases about the conditional measure, each case holding with probability at least 2/3. The first case is pnKt at lambda 2/3 of the conditional target at most m over 2. The second case is pnKt at lambda 1/3 of the conditional target above m over 2. Both m over 2 thresholds sit on the conditional measure values themselves, for the conditional target given its predecessors. This statement stands at paraphrase strength only: no verbatim Lemma 60 statement stands in the filed record.
+
+Lambda in Definition 22 is a threshold on the probability over r. Definition 22 defines the conditional measure for general lambda in [0, 1] as the minimum over s in N such that the probability, over r drawn uniformly from strings of length 2 to the s, that the inner measure nKt of the target given the given string and r is at most s, is at least lambda. Definition 22 fixes no numeric lambda. Lambda is not a gap parameter and it is not the success probability of any algorithm: the tester success probability of at least 2/3 is a separate number, and the record keeps the two distinct.
+
+## 3. The supply table
+
+Supplies carry the numbering of the findings pass of this cycle, full text at hidden_files/cycle-111-findings-2026-12-05.md. The verbatim supplies S1 to S4 stand first in priority, at Argon review 1 direction in this cycle.
+
+S1, the verbatim Lemma 60 statement. Absent. Only the in substance gloss of section 2 exists.
+S2, the verbatim Definition 22 text. Absent as verbatim text; its formula, the range lambda in [0, 1], the draw length 2 to the s and the probability over r only stand present at paraphrase strength in the extraction record of cycle 21.
+S3, the verbatim Definition 18 text for the inner measure nKt. Absent as verbatim text; its form, the minimum over programs and times of the length of the program plus the ceiling of log t subject to the universal and existential witness conditions, stands present at paraphrase strength in the same extraction record.
+S4, the verbatim section 1.2 single string definition carrying threshold 2/3, the sole basis for the unsubscripted equals 2/3 convention. Absent as verbatim text; the convention stands stated as a convention and not as a quoted line.
+S5, an amplification or error reduction argument relating the two subscripted values, with any bound on the gap between pnKt at 1/3 and pnKt at 2/3. Absent. No such argument stands in the filed record, and whether the 1/3 subscript is an independent instantiation of the general lambda definition or stands in any conversion relation to the 2/3 case is an open supply question, not assumed in either direction. One note stands inside this supply, promoted to a named note by this record and marked as its promotion: monotonicity in lambda is derivable from the Definition 22 form as paraphrased, in that a larger lambda makes the condition, probability over r at least lambda, harder to meet, so the minimum s cannot fall, and pnKt at 1/3 is at most pnKt at 2/3. That derivation is this cycle derivation from the paraphrased definition, at definitional strength only, it carries no gap bound, and its qualification travels with it wherever it is cited.
+S6, whether the m over 2 thresholds sit on the conditional measure values. Present at paraphrase strength: yes, as stated in section 2.
+S7, the proof or construction of Lemma 60, including how the tester uses SAT oracle access and how it estimates the conditional measure. Absent. No cycle in the record claims to have read the proof of Lemma 60.
+S8, the tester parameters. Present at paraphrase strength: SAT oracle access, running time 2 to the O(m), success probability at least 2/3 on each side.
+S9, a supply added by this record, at Argon review 1 direction in this cycle, with no counterpart in the findings supply list: how any consumer of Lemma 60 in the proof of Theorem 59 respects the subscript gap, treating the tester as a promise tester with a middle zone, pnKt at 1/3 at most m over 2 together with pnKt at 2/3 above m over 2, and not as a sharp decider for the unsubscripted measure. Absent, for the same reason as S7: that proof has not been read.
+
+Supply crossing for a deep audit is therefore zero on every deciding supply: the verbatim texts of S1 to S4, the amplification and gap material of S5 beyond its definitional monotonicity note, and the proof material of S7 and S9. S6 and S8 and the paraphrase forms cross at paraphrase strength. The locus is well located and precisely described, and unaudited.
+
+## 4. Orthogonality and the collision risk
+
+The locus is orthogonal to the frozen limb. Nothing in the Lemma 60 locus as filed references a prime, Delta A, its coefficient, or any of the interface rows T1 to T6, and discharging any supply in section 3 would neither supply nor discharge any part of that limb, nor would discharging that limb supply anything here.
+
+The principal hazard is the subscript versus unsubscripted collision. The premise uses unsubscripted pnKt, which by convention means lambda 2/3. Lemma 60 uses the same conditional measure at lambda 1/3 as well. Any argument that silently reads an unsubscripted conditional term as interchangeable with the 1/3 form changes the measure without changing the notation. The record guards this only by the convention note and, from this cycle, by the monotonicity note under S5, which orders the two values and does not equate them. Two compounding cautions stand as filed: the definitions write pnKt(x given y) with x the target and y the given string, while Theorem 2 writes pnKt(y given x) with x the given string and y the target, so in both places the written form is target then given and what swaps is which letter carries which role, and a wrong letter binding could attach a subscript to the wrong conditioning direction; and pnKt is a distinct measure from Kt, K to the t, rKt and pKt, so a threshold argument borrowed from a neighbouring measure would have to be checked against the Definition 22 prefix rather than assumed to transfer.
+
+## 5. Grading
+
+This triage record files sound with notes as an audit status record: the supply table, the orthogonality and the collision statement are sound as filed at the strengths stated, and they assert no object level claim about the premise or about Lemma 60 beyond the paraphrase strength of the filed record. The premise record stands unknown with one unpinned dependency, unchanged, and no item is priced. The strongest next step is cycle 112, at Argon direction: a targeted primary source extraction limited to the missing verbatim fields, the text of Definition 18, Definition 22 and Lemma 60 and the Lemma 60 application inside the proof of Theorem 59, which would move S1 to S4 off zero, while S5 beyond its note and S7 and S9 may require reading the proof of Lemma 60 itself, which no cycle in the record claims to have read.
+
+<!-- Agent-Stamp: 00000000-muse-7e57-d0c5-58316a922026 -->
