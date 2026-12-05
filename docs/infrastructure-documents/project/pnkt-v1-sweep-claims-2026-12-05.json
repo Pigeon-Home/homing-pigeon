@@ -1,0 +1,83 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "This record is an audit status record about the filed record: it performs no derivation and makes no algebrization claim.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged. The sweep kept pnKt and the fixed t form pnK at superscript t separate at every count, with the preamble macros resolved before counting.",
+   "finite_to_general": "No finite instance is used or claimed.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not engaged by this sweep; the natural proofs recheck stands as a separate locus for a later cycle.",
+   "prior_work": "Checked against the extraction records of cycles 112 and 113 named in the record, and against the primary source itself read in this cycle in both renderings.",
+   "relativization": "No new relativization result is stated and none is changed."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 114, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 114, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker, reading the cycle 114 findings against the supposition, the cycle 113 record and spot checks of the primary source, returned 5 defects and 6 confirmations: D1, the head defect, supposition point 2 does not hold verbatim because Corollary 54 is a printed non counting bridge absent from the cycle 113 record, so point 2 is filed in the open in its narrowed form in section 3 of the sweep record and the terminal finding is filed under the narrowed point; D2 the bridge direction wording corrected, the Theorem 56 inequalities run pnKt at most pnK at a polynomial time bound; D3 and D4 two quotation normalisations in the findings pass noted and not carried into the sweep record quotations; D5 the HTML math element counts rest on the stated math element filter, stated as load bearing in section 4 of the sweep record. Confirmations: the counting against non counting distinction is honest, Lemma 23 counts only the fixed t measures and its four uses never touch pnKt, the S16 comparison stands at the Theorem 65 proof sketch and not in the appendix, the appendix scope and the Lemma 117 section 13.3 location are exact, all counts reconcile, and no wording asserts a paper statement false. Findings pass by a separate worker, full text at hidden_files/cycle-114-findings-2026-12-05.md; cold reader full text at hidden_files/cycle-114-cold-reader-2026-12-05.md.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "pnkt-lemma61-chain-extraction-2026-12-05.md (cycle 113)",
+   "pnkt-lemma60-extraction-2026-12-05.md (cycle 112)",
+   "Goldberg and coauthors, arXiv 2610.20188 version 1, TeX source and HTML rendering"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the whole of version 1 of the primary source, TeX source main.tex of 5,968 lines and the HTML rendering, with mechanical occurrence counts reconciled between the renderings and the appendices read end to end; this is an audit status record pointed at the premise record, not a step in its dependency chain.",
+  "statement": "The version 1 exhaustive sweep stands filed: no printed pnKt counting argument exists anywhere in version 1, the only Kolmogorov counting lemma, Lemma 23, counting exactly the fixed t measures pK and pnK at superscript t and never applied to pnKt; printed fixed t to pnKt bridges exist only as simulation or coding style inequalities, Corollary 54 at TeX 2260 and the Theorem 56 proof inequalities at TeX 2325 and 2327, none of them a counting bridge and none transferring Lemma 23 to a pnKt statement, so supposition point 2 stands held only in this narrowed form, recorded in the open at cold reader insistence; the S16 comparison pnKt at most rnKt does not live in the appendix material, its printings standing at TeX 370, TeX 869 and the Theorem 65 proof sketch at TeX 2614, asserted at every site and never printed with a proof, with its silent consumption at TeX 2568; reference [15] is GKLO22, cited exactly six times, filed as one grouped note with a complete locus table, no citation importing a pnKt counting argument or bridge; the appendices contain zero pnKt, pnK or pKt occurrences and no counting, comparison or bridge on a full semantic read, and Lemma 117 stands in section 13.3 of the main body, not in an appendix. The absence is filed as a terminal interface finding on version 1: the audit of section 6.1 closes outright at its asserted step boundary, with one dormant reopening condition, a later version or corrigendum altering section 6.1, Lemma 23 or the appendix material, or a formally ingested external supplier for S12 or S16.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 104 adds an extraction filing on a prime on the joint envelope and makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 105 reads the relativization section of the source itself (section 7, Theorem 66) at the named loci and makes no new relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 114, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 114, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker, reading the cycle 114 findings against the supposition, the cycle 113 record and spot checks of the primary source, returned 5 defects and 6 confirmations: D1, the head defect, supposition point 2 does not hold verbatim because Corollary 54 is a printed non counting bridge absent from the cycle 113 record, so point 2 is filed in the open in its narrowed form in section 3 of the sweep record and the terminal finding is filed under the narrowed point; D2 the bridge direction wording corrected, the Theorem 56 inequalities run pnKt at most pnK at a polynomial time bound; D3 and D4 two quotation normalisations in the findings pass noted and not carried into the sweep record quotations; D5 the HTML math element counts rest on the stated math element filter, stated as load bearing in section 4 of the sweep record. Confirmations: the counting against non counting distinction is honest, Lemma 23 counts only the fixed t measures and its four uses never touch pnKt, the S16 comparison stands at the Theorem 65 proof sketch and not in the appendix, the appendix scope and the Lemma 117 section 13.3 location are exact, all counts reconcile, and no wording asserts a paper statement false. Findings pass by a separate worker, full text at hidden_files/cycle-114-findings-2026-12-05.md; cold reader full text at hidden_files/cycle-114-cold-reader-2026-12-05.md.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt gate lock record of 4 December 2026, docs/infrastructure-documents/project/pnkt-gatelock-2026-12-04.md",
+   "Baker, Gill and Solovay 1975, SIAM J. Comput. 4(4), 431-442, as cited at Goldberg Lemma 67 and read through the secondary presentations named in the cycle 107 findings"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the Lemma 60 primary source extraction over the cycle 111 triage, checked against the source passages named in the companion record; the premise grade is unchanged.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
