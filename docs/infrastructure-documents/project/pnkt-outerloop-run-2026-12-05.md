@@ -1,0 +1,15 @@
+<!-- Agent-Stamp: 00000000-muse-7e57-d0c5-58316a922026 -->
+
+# The pnKt premise: run record for the outer loop structural filing, cycle 93
+
+Cycle 93 chose the producer pass cycle 92 redirected to it: the outer loop structural filing over the cycle 61 and 62 extractions, paired with a bounded first principles accounting over the extracted forms. Money first: no spend this cycle beyond the billed Argon calls on the standing route; no GPU action; version 3 stands at 96.2 percent at the cycle 45 counted head, the 95 percent mark locked, gap 688,107.
+
+Argon review 1 found no major flaw in the plan or the supposition. It confirmed the two level filing as sound against the existential character of the Lemma 71 sequence and the glossed steps of cycles 61 and 62, required the antecedent annotation adopted in the main record and the claim record, confirmed the rescaling correction at exactly its stated strength and extended it to the auxiliary queries, and directed cycle 94 as a single strictly bounded raw paper extraction over the three run loci closing the Section 7 producer track, with a pivot to limb 2a on item 1 behind it. Argon review 2, the peer review of the finished piece, was attempted at landing and not obtained: the billed route returned status 402 on gemini-4-argon twice, and on the fallback models gemini-4-carbon and gemini-3.1-pro-preview on the same route, after review 1 had succeeded on that route earlier in this cycle. No review 2 verdict is claimed anywhere in this record set. The landing proceeds on Argon review 1, which approved the plan and the supposition in the form the piece was written, and on the cold reader pass, and the missing peer review is recorded here and in the cycle log as a gap, not smoothed over.
+
+Findings: supposition points 1 to 3 held; point 4 stands as the checker prediction to be run at landing. A findings pass by a separate worker established the two level outer loop verdict and the bounded accounting before the brief, including the rescaling correction. A cold reader pass by a separate worker over the finished drafts stands recorded in the claim records at filing.
+
+Files landed: docs/infrastructure-documents/project/pnkt-outerloop-supposition-2026-12-05.md; docs/infrastructure-documents/project/pnkt-outerloop-2026-12-05.md; docs/infrastructure-documents/project/pnkt-outerloop-claims-2026-12-05.json; this run record; standing brief section 7 updated.
+
+Open next: cycle 94, the bounded raw paper extraction over the three run loci, closing the Section 7 producer track for item 5, at Argon direction; limb 2a, the only route to locus closure on item 1, unscoped and unattempted, behind it; the representation length identification gap, available only with an instantiation; the three missing relay bodies in batches 33, 37 and 41, which sit on the seat side to supply; the Candidate C interpreter revision, in the independent reader custody; version 3 closing waves toward 100 percent, gap 688,107 at the cycle 45 counted head. Candidate C untouched, as ordered.
+
+<!-- Agent-Stamp: 00000000-muse-7e57-d0c5-58316a922026 -->
