@@ -1,0 +1,17 @@
+<!-- Agent-Stamp: 00000000-muse-7e57-d0c5-58316a922026 -->
+
+# The pnKt premise: run record for the bounded raw paper extraction over the three run loci, cycle 94
+
+Cycle 94 chose the producer pass cycle 93 directed at Argon direction: the bounded raw paper extraction over the three run loci of Section 7 of the Goldberg paper, closing the Section 7 producer track for item 5. Money first: no spend this cycle beyond the billed Argon calls on the standing route; no GPU action by this cycle; version 3 stands at 96.2 percent at the cycle 45 counted head, the 95 percent mark locked, gap 688,107.
+
+Argon review 1 was obtained on the billed route after a first attempt timed out at the transport level on gemini-4-argon and the retry answered with status 200; it found no major flaw in the plan or the supposition, set the four tier verdict scheme on two axes (query tally; builder re invocation inside a run), required locus 1 to be labelled the Theorem 28 invocation locus in Section 7 with its home statement as provenance context only and the parameter tuple pinned, and ruled against expanding the extraction to the Theorem 28 home section in this cycle. Argon review 2, the peer review of the finished piece, found no major flaw, graded time or size bound only as the exact tally grade at all three loci with silent on the re invocation axis at all three, and confirmed limb 2a as cycle 95 without change of order. This cycle's two answered reviews also stand as the retry of the review channel that returned status 402 at cycle 93 landing; no cycle 93 verdict is claimed or supplied retroactively, and that gap stands on the cycle 93 run record as written.
+
+Findings: supposition points 1 to 3 held, point 1 in its silent branch in the supposition vocabulary, all three re filed as time or size bound only under the Argon scheme since time and size bounds stand at each locus; point 4 held on its substance and in its checker element. A findings pass by a separate worker ran the raw extraction over the paper rendering. A cold reader pass by a separate worker over the finished draft returned five defects, all in labelling, accounting or completeness and none changing a per locus tally verdict, all corrected at filing and named in the claim records.
+
+Checker over the two claim records at landing: UNPINNED_DEPENDENCY on the premise record only, 1 of 2 records carrying obstructions, the cycle 94 record clean, exactly the supposition point 4 prediction. Tests: doc guard suites (figure slots, default divergences, link resolution, version rot) 988 passing.
+
+Files landed: docs/infrastructure-documents/project/pnkt-extraction2-supposition-2026-12-05.md; docs/infrastructure-documents/project/pnkt-extraction2-2026-12-05.md; docs/infrastructure-documents/project/pnkt-extraction2-claims-2026-12-05.json; this run record; standing brief section 7 updated.
+
+Open next: cycle 95, limb 2a, the only route to locus closure on item 1, confirmed by Argon review 2 of this cycle, its brief 1 to scope the bounded extraction or formal verification it requires under the same source status discipline; the representation length identification gap, available only with an instantiation; the three missing relay bodies in batches 33, 37 and 41, which sit on the seat side to supply; the Candidate C interpreter revision, in the independent reader custody; version 3 closing waves toward 100 percent, gap 688,107 at the cycle 45 counted head. Candidate C untouched, as ordered.
+
+<!-- Agent-Stamp: 00000000-muse-7e57-d0c5-58316a922026 -->

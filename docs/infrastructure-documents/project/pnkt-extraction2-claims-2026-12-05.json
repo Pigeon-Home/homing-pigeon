@@ -1,0 +1,83 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The record is a raw extraction filing inside the step F accounting of the algebrization question: it reads the paper text at three loci, prices nothing, attempts no instantiation, and makes no algebrization claim about any extension.",
+   "definition_collision": "The record keeps query count, total time, circuit size and per query charge as four distinct objects with no filed identification or conversion among them, and keeps e, a prime and the item 2 extension collapse exponent apart as filed in earlier cycles.",
+   "finite_to_general": "No finite instance is used or claimed; the filing is over the raw text of the paper at the three loci and the filed record of cycles 88, 92 and 93.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the sources named in the record: the cycle 88 item 5 patch, the cycle 92 bridge record, the cycle 93 outer loop filing, and the raw text of Section 7 of the Goldberg paper at the three loci, read directly in this cycle.",
+   "relativization": "The pass reads the relativized argument of the paper as text: it states no new relativization result and changes none."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 94, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 94, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker against the cycle 94 draft main record, the cycle 94 findings pass and Argon review 1 of this cycle: the draft faithfully carries the per locus verdicts under the four tier scheme on both axes, locus 1 respected as the Theorem 28 invocation locus with its home statement as provenance context only, no unsupported count claim, no pricing, no conversion of any time bound into a query count, and no item closed or reopened; five defects returned, all in labelling, accounting or completeness and none changing a per locus tally verdict (the re invocation axis given its express silent label at each locus, the section 6 accounting of supposition point 1 rewritten and point 4 accounted on its substance in the record, the section 5 summary corrected to time and size bounds, and the locus 2 simulated programs qualification carried), all corrected at filing.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "pnkt-item5-patch-2026-12-04.md",
+   "pnkt-bridge-2026-12-05.md",
+   "pnkt-outerloop-2026-12-05.md",
+   "Goldberg and coauthors, arXiv 2610.20188 version 1, Section 7, read directly in this cycle"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the cycle 94 findings pass over the raw text of Section 7 at the three run loci, the cycle 88 item 5 patch, the cycle 92 bridge record, the cycle 93 outer loop filing, and Argon review 1 of this cycle. The Theorem 28 statement outside Section 7 was read as provenance context only, per Argon review 1, and no verdict rests on it.",
+  "statement": "The bounded raw paper extraction over the three run loci of Section 7 of the Goldberg paper, closing the Section 7 producer track for item 5: at the Theorem 28 invocation locus in Lemma 71, at the Lemma 70 tester locus, and at the procedure A locus, the raw text supplies neither the caller side query count item 5 demands nor a bound stated in query terms short of it, each locus filing as time or size bound only on the four tier verdict scheme of Argon review 1 of this cycle, with builder re invocation inside a single run absent at all three loci, neither stated nor bounded; the generator locus additionally blocked by the unfolded external citation behind Theorem 28; the one exact count at the procedure A locus being the outer count of ell at most n invocations, already filed in cycle 93; item 5 keeping its conditional closure of cycle 88 with the three count objects still missing, the outer loop answer standing at orchestration strength, and nothing priced, closed or reopened.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 94 adds a raw extraction filing on the paper text and makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 94 adds a raw extraction filing on the relativized argument of the paper and makes no relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 94, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 94, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker against the cycle 94 draft main record, the cycle 94 findings pass and Argon review 1 of this cycle: the draft faithfully carries the per locus verdicts under the four tier scheme on both axes, locus 1 respected as the Theorem 28 invocation locus with its home statement as provenance context only, no unsupported count claim, no pricing, no conversion of any time bound into a query count, and no item closed or reopened; five defects returned, all in labelling, accounting or completeness and none changing a per locus tally verdict (the re invocation axis given its express silent label at each locus, the section 6 accounting of supposition point 1 rewritten and point 4 accounted on its substance in the record, the section 5 summary corrected to time and size bounds, and the locus 2 simulated programs qualification carried), all corrected at filing.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt gate lock record of 4 December 2026, docs/infrastructure-documents/project/pnkt-gatelock-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the raw extraction filing over the three run loci, checked against the sources named in that record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
