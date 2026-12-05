@@ -703,3 +703,7 @@ The new planks and their flags. The online-safety plank stands second in the pol
 The companionship and language planks. The companionship section is research and policy only, with nothing personal in it: the GUARD Act is labelled proposed, not law, the FTC study is carried as an inquiry with no verified findings, and the harm evidence is stated with causality unresolved. The language plank uses Carlin's actual 2004 line and excludes the misattributed fascism-comparison line entirely. The view-from-Mars section is labelled in its own text as an interpretive exercise in Zinn's and the second critic's documented frameworks, with no joint text claimed and nothing presented as their quotation; that labelled exercise is the only place Zinn is named in the policy, and the second framework is applied there without naming its author.
 
 The open questions. The closing section asks which race the policy serves and records the ticket framing again, so even a reader who skips to the end meets the candidacy there.
+
+## A determination on hardware penalties
+
+Determination, recorded 4 December 2026. When a game client crashes on inexpensive hardware and the account is penalized for the crash, the penalty falls on the price of the computer, not on the conduct of the player. A testing program that covers only expensive hardware builds that bias in, and players who cannot afford better machines are punished without ever being told the real reason. This project holds that help is strength. We say plainly when a system is hurting people, and we help where we can.
