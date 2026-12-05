@@ -1,0 +1,85 @@
+[
+  {
+    "barrier_notes": {
+      "algebrization": "The record is a native Boolean interface and budget audit inside the step F accounting of the algebrization question: it traces the global constants and conversions of the Lemma 69 to 71 chain and of Corollary 54 and Corollary 72 on the paper side only, exhibits no extension, prices no item, and makes no algebrization claim about any extension.",
+      "definition_collision": "The record keeps e, a prime and the item 2 extension collapse exponent as three distinct objects with no filed identification between any two of them, stated strictly as written in version 1 as the lack of a filed identification and never as an impossibility, keeps the six measures of Definitions 12 to 22 distinct, and carries k and 2a prime as the two distinct global conversions the Lemma 71 proof spends on switches S1 and S2, with switch S3 in Lemma 69 priced by the degree e.",
+      "finite_to_general": "No finite instance is used or claimed; the audit is over the filed general record of the Lemma 69 to 71 chain.",
+      "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+      "natural_proofs": "Not biting the statement at this scope.",
+      "prior_work": "Checked against the sources named in the record: the cycle 75 witness audit, the cycle 74 synthesis, the cycle 65 ledger, and the narrowing and extraction records of cycles 66, 69, 70, 72 and 73, at their filed scopes.",
+      "relativization": "The audit concerns relativized objects as printed in the paper: it states no new relativization result and changes none, and files the extension side collapse exponent of item 2 as a distinct object that makes no claim about the Boolean argument."
+    },
+    "barriers_considered": [
+      "relativization",
+      "natural_proofs",
+      "algebrization",
+      "finite_to_general",
+      "prior_work",
+      "definition_collision",
+      "finite_transfer"
+    ],
+    "claim_author": "Muse, head of research, cycle 76, 4 December 2026",
+    "cold_reader_by": "a separate worker, cold reader pass, cycle 76, 4 December 2026",
+    "cold_reader_done": true,
+    "cold_reader_note": "Cold reader pass by a separate worker against the audit draft, the supposition, the findings file and Argon review 1 of this cycle: 0 defects, 3 wording items and 34 verified items; one wording item repaired before the push (the section 4 itemised accounting sentence qualified against the section 3 dependence structure accounting for switch S1) and two carried as in context precision notes (the shape strength shorthand of sections 6 and 10, matching the findings file, and the bare distinct wording for e and a prime where the guardrail clause follows in the same sentence); the verified set covers every budget verdict at its stated strength, the bounded lambda verdict, the guardrail and the claim grades.",
+    "prior_work_checked": true,
+    "prior_work_sources": [
+      "Goldberg and coauthors, arXiv 2610.20188 version 1, as filed in the extraction and scoping records named in the audit record, with no new source inspection in this cycle",
+      "the pnKt strict textual witness audit record of 4 December 2026, docs/infrastructure-documents/project/pnkt-witness-audit-2026-12-04.md",
+      "the pnKt step F accounting ledger of 4 December 2026, docs/infrastructure-documents/project/pnkt-stepf-accounting-2026-12-04.md",
+      "the pnKt Corollary 54 factor record of 4 December 2026, docs/infrastructure-documents/project/pnkt-k54-2026-12-04.md",
+      "the pnKt construction time constant record of 4 December 2026, docs/infrastructure-documents/project/pnkt-construction-2026-12-04.md",
+      "the pnKt collapse exponent record of 4 December 2026, docs/infrastructure-documents/project/pnkt-collapse-exponent-2026-12-04.md"
+    ],
+    "relayed_argument": false,
+    "scope_checked": "Checked against the filed records named in the audit record: the cycle 75 witness audit, the cycle 74 synthesis, the cycle 65 ledger, the narrowing records of cycles 66, 69, 70, 72 and 73, and the Lemma 67, Lemma 71 and Corollary 72 extraction and scoping records, and Argon review 1 of this cycle. Not checked: any new source inspection of the paper; no new paper inspection was performed in this cycle.",
+    "statement": "The native Boolean interface and budget audit of Goldberg and coauthors, arXiv 2610.20188 version 1: the Lemma 69 to 71 chain contains exactly three oracle switches, S3 in Lemma 69 and S1 and S2 in Lemma 71, and the Corollary 72 passage is a measure passage at one fixed oracle and not a fourth oracle switch; constant k absorbs switch S1 at dependence structure strength only, the bit by bit recovery growth carried by the displayed c log t term and the time base, the replacement reduction contributing one fixed degree absorbed into a fixed time exponent, and the Kt form conversion contributing one constant of fixed machine conventions, with fixedness in n derived at the one application Lemma 71 makes and with value, bound and identification all unfiled, and k absorbs no Lemma 67 collapse overhead; switch S3 is itemised in shape with its degree e unpriced, composite time of order n to the max of b and e plus 1, total base oracle query count of order n to the e plus 1 and maximum single query length of order n to the e; switch S2 is asserted at gloss level by the factor 2a prime with no simulation accounting, no query count and no query length, and no filed constant absorbs Lemma 67 collapse simulation overhead across both applications, e and a prime being distinct unpriced objects with no identification filed between them, stated strictly as written in version 1 as the lack of a filed identification and never as an impossibility, and Lemma 67 itself carrying no cost interface; the item 2 extension collapse exponent is a third distinct object standing at conditional boundary strength only and making no claim about the Boolean argument; the item 4 construction time constant absorbs neither named overhead, being defined before collapse and standing in a multiplication relation to 2a prime rather than an absorption relation, while inside item 4 the iteration factor is absorbed by a derived argument and the selector residual Delta A is absorbed by no argument, only by an unstated step of the filed record; at the top of the chain neither domination, of 2k54 and of 2a prime times the item 4 coefficient by a, nor of a and its fellow constituents by d, is performed in the text; and the absence of a success parameter in Corollary 72 is substantive and not benign, bounded as a named condition on item 6, counted once, never priced and never a seventh item, the section 3.3 default recovering at most one value for one measure while the production spends the two thresholds 2 over 3 and 1 over 3, the factor 1 derivation of item 6 holding only at fixed success parameters with an amplification failure mode named, and the Claim 73 and Theorem 66 assembly spending the parameter per measure with uniformity unargued; with five notes, the two glosses of the factor 2 unreconciled and neither adopted, the direction reversal between Corollary 54 and its Lemma 71 use filed as a structural gap and not interpolated, the Delta A absorption inside item 4 filed as an unstated step and not assumed away, the three way pinning among e, a prime and the extension collapse exponent at derivation strength only, and the lambda verdict at textual strength only; no item closes, no value is priced, and the step F accounting stays open",
+    "test_pinned": false,
+    "touches_p_vs_np": true,
+    "transfer_field": "",
+    "transfers_from_finite": false,
+    "unpinned_dependencies": [],
+    "verdict": "sound_with_notes"
+  },
+  {
+    "barrier_notes": {
+      "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 76 adds the native Boolean interface and budget audit of the paper on its own Boolean terms, and makes no algebrization claim about any extension.",
+      "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+      "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+      "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+      "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+      "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+      "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 76 adds a native Boolean budget audit of the relativized argument of the paper and makes no relativization claim and changes no relativization status."
+    },
+    "barriers_considered": [
+      "relativization",
+      "natural_proofs",
+      "algebrization",
+      "finite_to_general",
+      "prior_work",
+      "definition_collision",
+      "finite_transfer"
+    ],
+    "claim_author": "Muse, head of research, cycle 76, 4 December 2026",
+    "cold_reader_by": "a separate worker, cold reader pass, cycle 76, 4 December 2026",
+    "cold_reader_done": true,
+    "cold_reader_note": "Cold reader pass by a separate worker against the audit draft, the supposition, the findings file and Argon review 1 of this cycle: 0 defects, 3 wording items and 34 verified items; one wording item repaired before the push (the section 4 itemised accounting sentence qualified against the section 3 dependence structure accounting for switch S1) and two carried as in context precision notes (the shape strength shorthand of sections 6 and 10, matching the findings file, and the bare distinct wording for e and a prime where the guardrail clause follows in the same sentence); the verified set covers every budget verdict at its stated strength, the bounded lambda verdict, the guardrail and the claim grades.",
+    "prior_work_checked": true,
+    "prior_work_sources": [
+      "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+      "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+      "the pnKt native Boolean interface and budget audit record of 4 December 2026, docs/infrastructure-documents/project/pnkt-budget-audit-2026-12-04.md"
+    ],
+    "relayed_argument": false,
+    "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the native Boolean interface and budget audit, checked against the sources named in that record.",
+    "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+    "test_pinned": false,
+    "touches_p_vs_np": true,
+    "transfer_field": "",
+    "transfers_from_finite": false,
+    "unpinned_dependencies": [
+      "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+    ],
+    "verdict": "unknown"
+  }
+]
