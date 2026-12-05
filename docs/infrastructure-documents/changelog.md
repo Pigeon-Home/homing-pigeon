@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.44.1 - 2026-12-05
+
+- Land on main (since 4.0.43.5) -- 11 commits: the pnkt research line ran cycles 108 to 111, landing the deep reconstruction of Delta A in cycle 108 with the cycles 104 to 107 backlog, the joint interface and absorption synthesis of cycle 109, the branch summary and limb freeze of cycle 110, and the Lemma 60 threshold subscript triage of cycle 111, each at its filed strength with no item priced; the extensions upstream pins refreshed; and the coverage CI pin bumped from 7.17.5 to 7.18.0 in /.github.
+- The version was computed by runner/ops/version4.py next 4.0.43.5 --fresh on a fresh uncached recount at the cut; the tree crosses to 44 million and the counter restarts at 1. The figure refresh stands in the commit before this one, with the local shape guard green (runner.tests.test_core, 40 tests OK).
+
 ## 4.0.43.5 - 2026-12-05
 
 - Land on main (since 4.0.43.4) -- 22 commits: the pnkt research line ran cycles 96 to 103, landing the limb 2a extraction and verification phases, the domination audit of cycle 98, the joint envelope of cycle 99, the end to end rollup of cycle 100, the type specification of cycle 101, and the coefficient and a prime audits of cycles 102 and 103, each at its filed strength with no item priced; the Argon Research page published with all ten charts and a Research section in the README; and the ComChat records for the seat move cancellation and the polite notice.
