@@ -1,0 +1,83 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The record is an audit filing over the filed records of cycles 72, 99, 100 and 101: it reads those records, performs no derivation, and makes no algebrization claim about any extension.",
+   "definition_collision": "The record keeps the chain constants apart as filed in earlier cycles, keeps a prime, the Lemma 69 degree e and the item 2 extension collapse exponent unidentified, and keeps the two numerals 2 apart.",
+   "finite_to_general": "No finite instance is used or claimed; the filing is over the filed record.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the sources named in the record: the cycle 72 construction record, the cycle 99 joint envelope record, the cycle 101 type and fixedness specification, and the cycle 100 roll up.",
+   "relativization": "The pass reads the filed records as text: it states no new relativization result and changes none."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 102, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 102, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker returned 0 defects, 4 wording items and 20 verified items, full text at hidden_files/cycle-102-cold-reader-2026-12-05.md; one wording item repaired in the filed text before Argon review 2, three carried as precision notes.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "pnkt-construction-2026-12-04.md",
+   "pnkt-joint-envelope-2026-12-05.md",
+   "pnkt-typespec-2026-12-05.md",
+   "pnkt-rollup-2026-12-05.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the cycle 102 findings pass over the filed records of cycles 32, 57, 62, 66, 72, 99 and 101, and Argon review 1 of this cycle.",
+  "statement": "The R4 and R6 extraction and fixedness audit on the coefficient C of the joint envelope, channel by channel, a prime kept out: the four derived channels file at graded audit strengths (machine conventions structural; tester parameterized scope conditional, b test a free parameter; Theorem 28 pair citation conditional behind an unfolded citation and an unwritten rescaling; iteration cross item conditional, deferred to item 3 with zero local contribution), none a positive fixedness derivation; the audit terminates exactly at Delta A with its gap as the triad (tally omitted, absorption unstated, both fixedness directions underived), circularity unjudgeable and localised to the selector channel; the R6 check terminates at the absence of a type filing for C, neither route adopted.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 101 adds a specification filing on the joint envelope and makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 101 adds a specification filing over the filed records and makes no relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 102, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 102, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker returned 0 defects, 4 wording items and 20 verified items, full text at hidden_files/cycle-102-cold-reader-2026-12-05.md; one wording item repaired in the filed text before Argon review 2, three carried as precision notes.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt gate lock record of 4 December 2026, docs/infrastructure-documents/project/pnkt-gatelock-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the type and fixedness synthetic patch specification on the joint envelope, checked against the sources named in that record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]

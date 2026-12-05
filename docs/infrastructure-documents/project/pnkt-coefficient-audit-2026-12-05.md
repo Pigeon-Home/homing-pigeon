@@ -1,0 +1,35 @@
+<!-- Agent-Stamp: 00000000-muse-7e57-d0c5-58316a922026 -->
+
+# The pnKt premise: the R4 and R6 extraction and fixedness audit on the coefficient, cycle 102
+
+## 1. What this record is
+
+Cycle 101 specified, at specification strength only, what R4 and R6 of the cycle 99 merged discharge interface require on the joint envelope, and its review 2 directed this cycle: the R4 and R6 execution on the coefficient C only, channel by channel, under three execution boundaries, the four derived channels first, exact termination at the selector channel Delta A, and a prime kept out of this cycle entirely. This record is that audit. It files audit strength filings over the filed record, graded channel by channel at the strengths Argon review 1 of this cycle required. It performs no positive fixedness derivation in the R4 sense on any channel, supplies no supplier, performs no domination, prices nothing, and closes no item. The findings pass for this cycle stands at the cycle 102 findings file in the project working record, 10 numbered findings, each tied to its source record.
+
+## 2. The four derived channels, at graded strengths
+
+Fixed machine conventions, derived audit strength, structural. The dependence is the universal machine and simulation convention set, filed at category strength only, with no itemised enumeration in any record read. The conventions are fixed by the ambient computational model prior to any application of the Lemma 71 production, and no filed condition on this channel names a, ell, n varying quantities, or the strings. This is the strongest of the four filings, and it is an audit filing, not a derivation: the specification of cycle 101 is not discharged on this channel, it is filed at the strength the record supports.
+
+Tester channel, parameterized audit strength, scope conditional. The dependence is the Lemma 70 tester and its hidden running time constant as a lower bound on b test, with the two filed conditions carried separately, the randomness length condition and the condition on b test itself, the growth carried by the displayed forms. The text presents b test as arbitrary, so prior to a fixedness on this channel holds as a free parameter declaration only: fixed as a free parameter, pending verification that its selection rule does not read a. Argon review 1 named the residual risk exactly, a hidden quantifier inversion in which a downstream soundness condition fixes b test as a function of a; no filed record states such a condition, and none is excluded at derivation strength.
+
+Theorem 28 pair, citation conditional audit strength. The dependence is c28 and d28 themselves, b test as filed cross multiplier in the seed, output, error and hard string lengths, the epsilon equal to one half instantiation, and Theorem 28 itself. Theorem 28 stands behind an unfolded citation, and its instantiation at the Lemma 71 locus is exact only under an unwritten rescaling, so this filing trusts the citation interface and does not audit the internal quantifier prefix of Theorem 28. No value and no bound in either direction.
+
+Iteration channel, cross item conditional strength, deferred to item 3. The Lemma 69 run contributes zero local contribution to C under the conditional accounting of item 3, where it is counted once; it is not a clean derived channel inside C, and this record files it as an externalised channel bound to the item 3 patch. The iteration count itself, ell at most n, is a displayed variable; its per run cost is not filed on this channel and stands with the selector channel below.
+
+## 3. Termination at Delta A
+
+The audit terminates exactly at Delta A, the selector residual. The records file two namings of one object. The item 4 naming: Delta A equals c cand plus c check, charged once inside the coefficient, with no value claimed. The construction naming: the selector candidate search and fooling check overhead not already parameterised by b test, c28 and d28. Their relation stands filed at naming level only, a symbolic decomposition against a functional description, with no per summand values, bounds, or dependence lists. The gap files as the exact triad Argon review 1 graded the exact honest filing: the per summand tally omitted, the absorption mechanics into C unstated, and both fixedness directions underived, n fixedness standing asserted form conditional only in the cycle 72 record, and prior to a fixedness requiring derivation from scratch under the cycle 101 specification, not performed here. No step past Delta A is taken in this cycle.
+
+## 4. The composed position on C, and R6
+
+C as a whole files no higher than its weakest channel. Prior to a fixedness stands fileable at the graded strengths of section 2 on the derived channels, and blocked at Delta A alone. Circularity remains unjudgeable in both directions, as cycle 101 filed it, now localised to the selector channel: no filed channel outside the selector channel names a as a dependence of any constituent of C, and the selector channel, its tally omitted and its absorption unstated, cannot exclude one. R6 in this cycle only as it bears on the coefficient: no type is filed for C or for any channel constant, and none may be inferred from their roles, so no passage check can be performed; the check terminates at the absence of a type filing, not at a pass or a fail. Neither R6 route is adopted, and the joint limb product stands unevaluated, its audit owed on the a prime side at the parity Argon review 1 of this cycle named as the strongest next step, cycle 103, the parallel R4 and R6 audit on a prime, with the deep reconstruction of Delta A behind it.
+
+## 5. Non claims
+
+A prime untouched in this cycle. No pricing of any parameter. No supplier supplied for a, for a prime, or for C. No closure of any item, no grade change, no domination performed. Nothing about the minimal constant or any threshold. No positive fixedness derivation claimed on any channel. The premise record keeps its standing unpinned dependency. Whether this audit record files clean, as supposition point 4 predicted, is verified at landing and stands in the run record of this cycle and nowhere else in this record.
+
+## 6. Against the supposition
+
+Point 1 held, in the graded form Argon review 1 required before the supposition push: the four derived channels file at structural, parameterized scope conditional, citation conditional, and cross item conditional strengths respectively, none at a uniform derived strength and none as a positive derivation. Point 2 held: the audit terminates exactly at Delta A with the gap filed as the triad, and the composed position and the localised circularity stand as filed. Point 3 held: the R6 check terminates at the absence of a type filing, neither route adopted. Point 4 held in its filing half: two claim records file at the grades stated. Its checker element is verified at landing and stands in the run record of this cycle and nowhere else in this record.
+
+<!-- Agent-Stamp: 00000000-muse-7e57-d0c5-58316a922026 -->
