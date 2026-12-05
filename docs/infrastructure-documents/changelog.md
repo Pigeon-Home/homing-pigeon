@@ -4,6 +4,12 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.43.1 - 2026-12-04
+
+- Land on main (since 4.0.38.46) -- 99 commits: the pnkt research line ran cycles 40 to 77, from the step I padding check through the step F accounting ledger of cycle 65, the narrowing of all six ledger items in cycles 66 to 73, the pre instantiation synthesis, the strict textual witness audit, the native Boolean interface and budget audit, and the synthesis and gate lock of cycle 77, which froze the section 7 audit with all six items open and unpriced; the version 3 third split count at cycle 45; the fuzzing campaigns chart drawn by Argon on the README; Germany bank 78 with 2,790 entries; DRU's own FAQ.md paragraphs and FUTURE.md vision line, landed by his hand; the Discord dossier entries and the ChatGPT proof week relays.
+- 4.0.38.47 was cut on the 38 line and never published: its main build went red on test-windows timing assertions across 3 attempts, no runner code had changed since 4.0.38.46, and the release was not forced. The number is spent as a failure and is not reused; this release replaces it.
+- The token figure moved. A fresh uncached recount over the tree being shipped measured 43,789,440 tokens, so the odometer restarts the counter at 1 on the 43 line: the version was computed by runner/ops/version4.py next 4.0.38.47 --fresh, next = 4.0.43.1. The figure refresh was skipped for this cut because the ship clone is shallow, and a shallow clone undercounts history; the hp-fig slots and the statistics record keep the last refreshed figures for this release, and the skip stands recorded in ship-state.txt.
+
 ## 4.0.38.47 - 2026-12-04
 
 - Land on main (since 4.0.38.46) -- 1 commit: pnkt step I supposition for the step I padding check, cycle 40, stated before the record is filed (docs only, 1 file, 19 insertions).
