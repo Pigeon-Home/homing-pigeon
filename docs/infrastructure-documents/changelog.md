@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.43.4 - 2026-12-05
+
+- Land on main (since 4.0.43.3) -- 29 commits: the pnkt minimum viable patch execution series completed in cycles 85 to 90 (item 1 in cycle 85, item 3 in cycle 86, item 4 in cycle 87, item 5 in cycle 88, item 2 in cycle 89, item 6 in cycle 90, each conditionally closed at its filed strength, no item priced); the post execution global interface and sufficiency audit of cycle 91; the item 2 to item 5 bridge pass of cycle 92, the directed bridge strictly empty; the outer loop structural filing of cycle 93, two level verdict; the bounded raw paper extraction of cycle 94, closing the Section 7 producer track at source status; and the limb 2a scoping supposition for item 1, cycle 95; with ComChat records covering cycles 90 to 93, the Gemini top up, and the federal court background email posted at the conductor's direction.
+- The version was computed by runner/ops/version4.py next 4.0.43.3 --fresh on a fresh uncached recount at the cut; the 43 million line holds and the counter advances to 4. The figure refresh ran ahead of the cut and stands in the commit before this one, with the local shape guard green (runner.tests.test_core, 40 tests OK).
+
 ## 4.0.43.3 - 2026-12-04
 
 - Land on main (since 4.0.43.2) -- 18 commits: the pnkt research line ran cycles 79 to 84, completing the six item minimum viable patch scoping series (item 4 cleanup and its carried premise record scope field corrected to item 4, item 1 in cycle 80, item 3 in cycle 81, item 5 in cycle 82, item 2 in cycle 83) and landing the cross item compatibility audit of cycle 84, where the six scopes compose with no deadlock and the discharge order stands exhibited in both the nominal and the reopen stress states, no item closed; the build fix that makes the tag build wait for its gate build, ending the double build; two ComChat records, the version 3 reconciliation at 96.2 percent with the 12 December finish projection and the conductor's hand count of 514 of his own portal edits among 7,560 commits; and the quiet note placed in docs/PUB_POLICY.md, the hardware penalty determination recorded at the conductor's word.
