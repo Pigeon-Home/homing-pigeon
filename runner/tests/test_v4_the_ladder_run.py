@@ -1233,7 +1233,23 @@ class TheGateOnTheLadder(unittest.TestCase):
             self.assertGreater(fixed[step] - base,
                                10 * (beside[step] - base), step)
         self.assertGreater(fixed[21], 10 * beside[21], 21)
-        self.assertGreater(reading(was), reading(now))
+        # The last comparison stands on the CPU reading, not
+        # the wall reading. On the wall clock it failed the
+        # main build twice with both readings squeezed to
+        # exactly 1.0 on heavily loaded Windows shards (runs
+        # 47252266338 on 2026-12-03 and 47566694937 on
+        # 2026-12-05, the second on a range touching no ladder
+        # code): the waiting a loaded machine adds inflates
+        # both climbs toward the same proportion and erases
+        # the difference this assertion exists to see. The
+        # climbs above already run on the CPU clock, and
+        # waiting does not enter a CPU ratio, so the CPU
+        # reading keeps the difference. The bar is unchanged:
+        # the old patterns' reading must stand strictly above
+        # the reading of the patterns that stand now. The
+        # supposition and its measurement stand in
+        # docs/infrastructure-documents/project/build-watch-gate-cpu-reading-supposition-2026-12-05.md.
+        self.assertGreater(reading_cpu(was), reading_cpu(now))
 
     def test_in_front_of_the_signature_the_work_has_a_law(self):
         # A message that fails at the signature, with a script
