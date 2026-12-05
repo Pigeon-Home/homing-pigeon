@@ -1,0 +1,10 @@
+# Cycle 113: supposition for the Lemma 61 proof chain extraction
+
+Written before the extraction records of this cycle are filed, per the standing rule, as revised by Argon review 1 of this cycle before the push. The source read itself, the arXiv HTML rendering of Goldberg and coauthors, arXiv 2610.20188 version 1, with the critical mathematical expressions in Claim 63 and Lemma 23 cross verified against the raw tex source or the compiled PDF per Argon review 1, is the measurement this supposition stands in front of for the filing.
+
+1. Part A supplies the exact Claim 63 text and the exact Lemma 23 text at verbatim in substance strength, and the fixed t counting either pins the pnK count against the pnKt statement or leaves a named seam, with no third outcome.
+2. The existence step either upgrades from the asserted strength cycle 112 filed, on the strength of an explicit parameter substitution between Lemma 23 and Claim 63 written out in this cycle (quantifiers, time bounds and t dependencies aligned), or stays at asserted strength with the missing field named exactly; no silent upgrade, and a pure read with a parameter translation in between does not upgrade.
+3. Part B supplies the Lemma 61 statement, the Claim 62 language L and the pseudorandom set behind the 1/10 fooling at verbatim in substance or paraphrase strength, and the Theorem 59 consumption through Claim 64 is present at a stated strength. The overview success amplification passage is recorded beside the section 6.1 route at overview strength only; it does not raise supply S5 above overview, and S5 stands absent at the technical proof level unless a formal passage in the technical body supplies it.
+4. The checker over the three claim records of this cycle (the Part A extraction record, the Part B extraction record and the premise record) returns UNPINNED_DEPENDENCY only on the premise record, both extraction records clean as audit status records pointed at the premise record and not placed in its dependency chain, the premise unchanged at unknown with one unpinned dependency, and no item priced.
+
+<!-- Agent-Stamp: 00000000-muse-7e57-d0c5-58316a922026 -->
