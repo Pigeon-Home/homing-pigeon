@@ -1,0 +1,83 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The record is an audit filing inside the step F accounting: it reads the filed records on the domination into a, prices nothing, performs no domination, and makes no algebrization claim about any extension.",
+   "definition_collision": "The record keeps query count, total time, circuit size and per query charge as four distinct objects with no filed identification or conversion among them, and keeps e, a prime and the item 2 extension collapse exponent apart as filed in earlier cycles.",
+   "finite_to_general": "No finite instance is used or claimed; the filing is over the raw text of the paper at the three loci and the filed record of cycles 88, 92 and 93.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the sources named in the record: the cycle 95 limb 2a scoping, the cycle 96 limb 2a extraction, the cycle 80 item 1 scoping, the cycle 85 item 1 patch, the cycle 70 k54 record, and the step E audit.",
+   "relativization": "The pass reads the relativized argument of the paper as text: it states no new relativization result and changes none."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 98, 5 December 2026",
+  "cold_reader_by": "a separate worker, findings and cold reader pass, cycle 98, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Findings pass by a separate worker against the filed records of cycles 32, 62, 63, 70, 85, 96 and 97: the domination form, origin and status verified; the quantifier orders verified with the joint prefix absence as the largest defect; the supplier question closed negatively on all four routes; the naturality disclaimer scoped to the rename only with the type crossing named as owed future work; six defects named, all carried in the filed record.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "pnkt-limb2a-verification-2026-12-05.md",
+   "pnkt-item1-patch-2026-12-04.md",
+   "pnkt-cor72-2026-12-03.md",
+   "pnkt-k54-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the cycle 98 findings pass over the cycle 97 verification record, the cycle 85 item 1 patch, the cycle 62 Lemma 71 extraction, the cycle 70 k54 record, the cycle 96 extraction, the cycle 32 Corollary 72 audit and the cycle 63 Corollary 72 inspection, and Argon review 1 of this cycle.",
+  "statement": "The audit and scoping of the domination into a, the sole remaining condition on item 1 at locus strength after cycle 97: the condition stands in its canonical strict form, a strictly above 2c in the bridge constant and a strictly above 2k54 at the export boundary, carried only as an explicit conditional input under the gate 5 route, unperformed in the paper and in cycles 85 and 97; the filed quantifier orders place a with the oracle before ell and n in the Lemma 71 statement and c after the oracle and the language in Corollary 54, with c fixed in n at the single application by the gap 6 derivation and not by the Corollary 54 prefix alone, and no filed record orders a against c in a joint prefix or states a choice order in either direction; no filed record supplies a by value, bound, construction, or statement level dependence list, the statement supplying existence of a natural number a only, the proof supplying the quantities a must dominate on both sides and no choice, and the Corollary 72 record describing envelopes while constructing neither constant; the cycle 97 naturality disclaimer concerns the attributed constant at the rename only, the naturality of a stands independently from the Lemma 71 statement, and the step from a real 2c to a natural a stands named as unperformed future work a discharge would owe as its own step; no domination is performed, nothing is priced, and no grade changes.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 96 adds a raw extraction filing on the paper text and makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 96 adds a raw extraction filing on the relativized argument of the paper and makes no relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 96, 5 December 2026",
+  "cold_reader_by": "a separate worker, findings and cold reader pass, cycle 98, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Findings pass by a separate worker against the filed records of cycles 32, 62, 63, 70, 85, 96 and 97: the domination form, origin and status verified; the quantifier orders verified with the joint prefix absence as the largest defect; the supplier question closed negatively on all four routes; the naturality disclaimer scoped to the rename only with the type crossing named as owed future work; six defects named, all carried in the filed record.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt gate lock record of 4 December 2026, docs/infrastructure-documents/project/pnkt-gatelock-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the limb 2a extraction filing on item 1, checked against the sources named in that record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
