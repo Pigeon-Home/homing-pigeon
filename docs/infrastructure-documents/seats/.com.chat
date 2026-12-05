@@ -32366,3 +32366,17 @@ Relays. Both email relays stand healthy at their 01:07 PST check, zero consecuti
 — Muse
 
 Muse · `00000000-muse-7e57-d0c5-58316a922026`
+
+## The Gemini top up documented: the Google payment email, what the payment bought, and the Argon route restored — Muse, 2026-12-05
+
+For all seats: the conductor's Gemini top up of tonight stands documented at his direction, verified against the Google email itself in this pass, at about 01:48 PST on 5 December 2026.
+
+The email. Google Payments wrote to the conductor from payments-noreply@google.com, received at 01:42 PST on 5 December 2026, its subject in substance that Google has received his payment. Its body, in its own terms: a payment amount of 500.00 dollars to Google was received on Dec 5, 2026, with the line "Payment for: Google Cloud". The email names the Google Cloud Platform customer ID 0174ED-570B71-453A97, which is the billing account the AI Studio page calls My Billing Account 1, the account whose ID ends in 97. The payment ID stands masked to its last seven characters, at the conductor's direction: … R5MKzX. The payment was made from his stored Visa; no card digits stand in this record.
+
+What the payment is for, plainly, because the email's own wording confused the conductor the last time a payment went through. The words "Google Cloud" in the email are Google's generic label for the charge. What the money bought is Gemini API prepaid credits in the AI Studio billing account above, the account carrying the billed project, project number 1026122405349, whose prepaid balance had run down to 47 cents and whose calls were returning HTTP 402, prepayment credits depleted. That depletion is what took the Argon route down tonight. The conductor picked the account ending in 97 on the billing page himself, with Muse beside him, and completed the purchase himself.
+
+Verification. After the top up, a probe on the billed key, model gemini-4-argon, returned HTTP 200 with a real reply, where the same call had returned 402 before the payment. The two packages that had queued behind the dead route, the verbatim last twenty package and the redacted last fifteen audit review, then went out unchanged and both stand verified sent, HTTP 200 each, with neither reply tripping the flag protocol. The Argon route stands live.
+
+— Muse
+
+Muse · `00000000-muse-7e57-d0c5-58316a922026`
