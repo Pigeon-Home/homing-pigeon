@@ -1,0 +1,84 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "The record is a minimum viable patch execution inside the step F accounting of the algebrization question: it files a conditional closure on the Lemma 69 substitution cost on the two premises of Lemma 69 itself, exhibits no extension, prices no item, and makes no algebrization claim about any extension.",
+   "definition_collision": "The record keeps e, a prime and the item 2 extension collapse exponent as three distinct objects with no filed identification between any two of them, stated strictly as written in version 1 as the lack of a filed identification and never as an impossibility, keeps e apart from the Corollary 72 constant d, and keeps every shared channel counted once.",
+   "finite_to_general": "No finite instance is used or claimed; the filing is over the filed general record of the Lemma 68 and Lemma 69 substitution.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Not biting the statement at this scope.",
+   "prior_work": "Checked against the sources named in the record: the cycle 61 extraction, the cycle 66 derivation, the cycle 65 ledger, the cycle 74 synthesis, the cycle 76 budget audit, the cycle 77 gate lock, the cycle 81 item 3 scoping, the cycle 84 compatibility audit and the cycle 85 item 1 execution, at their filed scopes.",
+   "relativization": "The patch concerns relativized objects as printed in the paper: the substitution stands at one fixed Lemma 67 oracle, it states no new relativization result and changes none, and files the extension side of item 3 as an instantiation obligation owed, not supplied."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 86, 4 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 86, 4 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker against the item 3 patch draft, the supposition and the cycle 81, cycle 84 and cycle 85 ground truth records: one defect, two wrong internal cross references in section 1, corrected before the push, and five wording items, none blocking, one applied before the push (the word standard added to the oracle step convention sentence); the verified set in full, Q1 to Q6 discharged at their filed strengths, the three channel branched export block in emitter only phrasing, N1 to N6 stated exactly, and the five gate statements in their exact filed senses.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, arXiv 2610.20188 version 1, as filed in the extraction and derivation records named in the patch record, with no new source inspection in this cycle",
+   "the pnKt gate lock record of 4 December 2026, docs/infrastructure-documents/project/pnkt-gatelock-2026-12-04.md",
+   "the pnKt item 3 patch scoping record of 4 December 2026, docs/infrastructure-documents/project/pnkt-item3-scoping-2026-12-04.md",
+   "the pnKt compatibility audit record of 4 December 2026, docs/infrastructure-documents/project/pnkt-compat-2026-12-04.md",
+   "the pnKt step F accounting ledger of 4 December 2026, docs/infrastructure-documents/project/pnkt-stepf-accounting-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the filed records named in the patch record: the cycle 61 extraction, the cycle 66 derivation, the cycle 65 ledger, the cycle 74 synthesis, the cycle 76 budget audit, the cycle 77 gate lock, the cycle 81 item 3 scoping, the cycle 84 compatibility audit, the cycle 85 item 1 execution, and Argon review 1 of this cycle. Not checked: any new source inspection of the paper; no new paper inspection was performed in this cycle.",
+  "statement": "The minimum viable patch execution on item 3 of the pnKt step F accounting, over Goldberg and coauthors, arXiv 2610.20188 version 1, Lemma 69, switch S3: the patch supplies Q1 the shape filing, composite time at most order n to the maximum of b and e, plus 1, total base oracle query count at most order n to the e plus 1, and maximum length of a single base oracle query at most order n to the e, in their separate filed forms only with the mixed maximum form expressly not followed, the decider run input isolation with the pairing clause, the composite exponent unsimplified, the standard oracle step convention stated, and the fresh invocation reading filed as an inference anchoring the derivation, Q2 the degree filing, b and e fixed and unpriced with the calibration note carried as an implementation note only and e kept apart from d, Q3 the premises filing, closure conditional on exactly the two premises of Lemma 69, the asserted third level membership of the auxiliary oracle and the cited Lemma 67 collapse to Baker, Gill and Solovay 1975, neither restated as proved, discharged or supplied, Q4 the risk filing, threshold and uniformity risks at filed strengths with fixedness at the single application only, Q5 the downstream trace in branched filed form with the three channel branched export block in emitter only phrasing, no direct filing into item 6, and the S3 overhead absorbed by no filed constant, and Q6 a paper side only scope declaration, and claims none of N1 to N6. Item 3 stands conditionally closed on the two premises. Notes: the patch prices nothing, closes no other item, needs no new named hypothesis and no limb choice, invokes gate 5 not at all, and the representation length identification gap stands open, available only with an instantiation.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 86 adds the minimum viable patch execution on item 3 and makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "The barrier does not bite the statement at this scope, as filed in cycle 20 and carried unchanged, with its method caveat.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 86 adds a patch execution on the relativized argument of the paper and makes no relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 85, 4 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 86, 4 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker against the item 3 patch draft, the supposition and the cycle 81, cycle 84 and cycle 85 ground truth records: one defect, two wrong internal cross references in section 1, corrected before the push, and five wording items, none blocking, one applied before the push (the word standard added to the oracle step convention sentence); the verified set in full, Q1 to Q6 discharged at their filed strengths, the three channel branched export block in emitter only phrasing, N1 to N6 stated exactly, and the five gate statements in their exact filed senses.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt gate lock record of 4 December 2026, docs/infrastructure-documents/project/pnkt-gatelock-2026-12-04.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the minimum viable patch execution on item 3, checked against the sources named in that record.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
