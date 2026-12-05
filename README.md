@@ -565,6 +565,10 @@ so the decreasing per formula envelope cannot serve as
 its bound. The full treatment beside the chart states
 the argument.
 
+## Research
+
+[Argon Research](docs/argon-research.md) holds Argon's ten views of the token finish, picked by her scoring from 25 candidates, with the finish stated in plain terms.
+
 ## Mirrors and links
 
 - SourceForge: https://sourceforge.net/projects/homing-pigeon
