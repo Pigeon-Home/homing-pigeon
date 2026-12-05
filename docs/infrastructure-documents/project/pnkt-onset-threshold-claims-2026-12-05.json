@@ -1,0 +1,89 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "This record is an onset threshold audit record: it performs no derivation and makes no algebrization claim, and no algebrization discussion in the record states or implies an onset threshold.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged. The audit keeps the premise onset parameter n, the common length of x and y, separate from every local threshold parameter in the record (m in Lemma 23, Claim 64 and R(c), and t in Theorem 55), and names that separation explicitly.",
+   "finite_to_general": "The audit states the finite to general seam at this locus exactly: the unquantified threshold is one of the escapes by which finite lengths give no evidence about the premise, as filed in the bounded test record; an onset, if supplied, would remove only that one escape and leave the other independent reasons of that filing intact.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "No natural property is defined, claimed or changed by this record. The cycle 115 recheck stands as filed, and its open subquestion, the per draw witness predicate recasting, is the next step this cycle points, not a subject of this audit.",
+   "prior_work": "Checked against the premise target and extraction records, the implication and dual records, the bounded test record, the Corollary 54 factor record, the Lemma 61 chain extraction, the version 1 sweep and the natural proofs recheck, all named in the record.",
+   "relativization": "No new relativization result is stated and none is changed. The anatomy oracle failure statements carry their own sufficiently large phrase for other measures, catalogued in the audit record and kept separate from the premise onset."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 116, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 116, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker, reading the findings pass against the supposition, the draft record and the draft claims with spot checks of the extraction, implication, bounded test and natural proofs recheck records, returned 7 defects and 11 confirmations: the version 1 sweep restatement claim narrowed to indirect strength, the scaling threshold parameter corrected to the fixed constant k, the Lemma 117 item corrected to the pseudorandom set instantiation at supply S15, the missing fields counted as four with the unprinted absorption steps added, the Argon review 2 attribution split from the cycle 115 section 6 queueing, the Theorem 55 bound gloss corrected to a time bound condition, and this note replacing the placeholder, all applied before the push. Confirmations: all four supposition points answered at stated strength, no onset claimed anywhere unsupported, local thresholds kept separate at parameter m, the subordinate note ruling correctly carried with Argon review 1 attributions accurate, the sole N0 treatment exact, verdicts matching the main record, and style clean of dashes in English sentences. Findings pass by a separate worker, full text at hidden_files/cycle-116-findings-2026-12-05.md; cold reader full text at hidden_files/cycle-116-cold-reader-2026-12-05.md.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "pnkt-premise-target-2026-12-03.md (cycle 20)",
+   "pnkt-extraction-2026-12-03.md (cycle 21)",
+   "pnkt-implication-2026-12-03.md",
+   "pnkt-dual-2026-12-03.md",
+   "pnkt-bounded-test-2026-12-04.md",
+   "pnkt-k54-2026-12-04.md (Corollary 54 factor record)",
+   "pnkt-lemma61-chain-extraction-2026-12-05.md (cycle 113)",
+   "pnkt-v1-sweep-2026-12-05.md (cycle 114)",
+   "pnkt-natural-proofs-recheck-2026-12-05.md (cycle 115)"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against every occurrence of the large enough phrase and the symbol N0 in the pnKt records named in the audit record, the overhead statements of Theorems 55, 56, 59 and 66, Lemma 53, Lemma 24 and Corollary 54 at the strength their carrying records give them, and the earlier bounded test, dual specification, cycle 114 and cycle 115 filings; this is an audit status record pointed at the premise record, not a step in its dependency chain.",
+  "statement": "The large enough n onset threshold audit at interface strength stands filed: no quantitative onset threshold for the pnKt premise exists anywhere in the project record (no explicit integer N0 and no formula for N0 in terms of c or any other constant; the extraction record states that large enough stands as the paper leaves it with no threshold named in the statement, and the sole N0 occurrence, in the implication record, assumes the threshold as part of assuming the premise and assigns it no value, its derived M0 depending on an unprinted conversion constant); the overheads that would govern an onset (the existential witness c, the three O(log n) terms of Theorem 56 with unprinted constants and the asserted Lemma 24 conversion with unvalued universal constant b, the unnamed polynomial p of Theorem 55, and the successive existential constants of Lemma 53 and Corollary 54 identified with none of each other and with no number) are present only at existential, big O, polynomial or asserted strength, so no inequality in the record can be solved for the onset; local numeric thresholds elsewhere (Lemma 23 for even m at least 6, Claim 64 m greater than 4, and others) are a separate catalogue, none an onset for the premise and none constraining one through any filed chain; earlier filings use the threshold only as an escape (bounded test, dual specification) or as the queued question of this cycle (cycle 115), and cycle 114 is a different absence, neither supplying nor reopened by an onset; an onset is available only with an instantiation or with a proof, the missing fields being the witness c, the explicit constants of the simulation and coding inequalities, and behind both a proof of the premise or an instantiation of the measure.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 104 adds an extraction filing on a prime on the joint envelope and makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Rechecked at interface strength in cycle 115 against the extracted definition and every route in the record: the barrier does not bite the statement (a universal pair relation, no set of functions, no density, no decision procedure, no circuit bound; read as a truth table predicate it is universal and so useless against any circuit class; the threshold property of the measure is a separate object the premise makes no claim about) and does not bite any route present in the record, route by route in the recheck record. Open at one named subquestion, whether a future route through the per draw witness predicate could be recast as a natural property, with two subordinate missing fields, a pnKt counting argument for largeness and oracle removal with gap closure for the Lemma 60 tester at truth table scale. The cycle 20 method caveat remains in force for future routes.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged. Cycle 116 adds the onset threshold audit: no quantitative onset for the large enough phrase stands in the record, the threshold assumed unvalued in the implication record, available only with an instantiation or a proof, carried as a subordinate note on this record and not as a second unpinned dependency.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 105 reads the relativization section of the source itself (section 7, Theorem 66) at the named loci and makes no new relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 116, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 116, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker, reading the findings pass against the supposition, the draft record and the draft claims with spot checks of the extraction, implication, bounded test and natural proofs recheck records, returned 7 defects and 11 confirmations: the version 1 sweep restatement claim narrowed to indirect strength, the scaling threshold parameter corrected to the fixed constant k, the Lemma 117 item corrected to the pseudorandom set instantiation at supply S15, the missing fields counted as four with the unprinted absorption steps added, the Argon review 2 attribution split from the cycle 115 section 6 queueing, the Theorem 55 bound gloss corrected to a time bound condition, and this note replacing the placeholder, all applied before the push. Confirmations: all four supposition points answered at stated strength, no onset claimed anywhere unsupported, local thresholds kept separate at parameter m, the subordinate note ruling correctly carried with Argon review 1 attributions accurate, the sole N0 treatment exact, verdicts matching the main record, and style clean of dashes in English sentences. Findings pass by a separate worker, full text at hidden_files/cycle-116-findings-2026-12-05.md; cold reader full text at hidden_files/cycle-116-cold-reader-2026-12-05.md.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt gate lock record of 4 December 2026, docs/infrastructure-documents/project/pnkt-gatelock-2026-12-04.md",
+   "Baker, Gill and Solovay 1975, SIAM J. Comput. 4(4), 431-442, as cited at Goldberg Lemma 67 and read through the secondary presentations named in the cycle 107 findings"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle adds the large enough n onset threshold audit at interface strength over the premise quantifier phrase; the premise grade is unchanged, and the unquantified threshold rides as a subordinate note, not a second unpinned dependency, since the premise quantifies existentially over c and over the threshold jointly.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
