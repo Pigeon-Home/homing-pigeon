@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.44.2 - 2026-12-05
+
+- Land on main (since 4.0.44.1) -- 26 commits: the pnkt research line ran cycles 112 to 120, landing the Lemma 60 primary source extraction of cycle 112, the Lemma 61 proof chain extraction of cycle 113, the version 1 exhaustive sweep of cycle 114, the natural proofs recheck of cycle 115, the onset threshold audit of cycle 116, the witness predicate audit of cycle 117, the pair encoding audit of cycle 118, the synthesis master of cycle 119, and the instantiation stress test of cycle 120, each at its filed strength with no item priced; the public policy Democracy Now segment offer letter at the top in its cleaned public version; the build watch gate CPU reading fix; and the CI pin bumps for hypothesis, mutmut, and softprops/action-gh-release.
+- The version was computed by runner/ops/version4.py next 4.0.44.1 --fresh on a fresh uncached recount at the cut; the 44 million line holds and the counter advances to 2. The figure refresh stands in the commit before this one, with the local shape guard green (runner.tests.test_core, 40 tests OK).
+
 ## 4.0.44.1 - 2026-12-05
 
 - Land on main (since 4.0.43.5) -- 11 commits: the pnkt research line ran cycles 108 to 111, landing the deep reconstruction of Delta A in cycle 108 with the cycles 104 to 107 backlog, the joint interface and absorption synthesis of cycle 109, the branch summary and limb freeze of cycle 110, and the Lemma 60 threshold subscript triage of cycle 111, each at its filed strength with no item priced; the extensions upstream pins refreshed; and the coverage CI pin bumped from 7.17.5 to 7.18.0 in /.github.
