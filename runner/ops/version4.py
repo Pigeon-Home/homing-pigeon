@@ -28,6 +28,16 @@ restarts at 0 and the counter at 1; when the minor increases, or
 when the token figure increases, the counter restarts at 1;
 otherwise it increments by 1. A major or minor below the standing
 one is refused: the odometer never runs backwards.
+
+Explicit target: a deliberate series opening may name its full
+version string instead of taking the computed next one, through
+next_version's explicit_target (the CLI's --target). The target
+is returned exactly as named, with no measurement taken, because
+the opening string is the owner's declaration rather than a
+measurement result. Its series, the major and minor pair, must
+stand strictly above the current series; a target on or below
+the standing series is refused, so the odometer rule holds for
+named targets exactly as it holds for computed ones.
 The token figure never decreases inside a minor line: a fresh
 measurement lower than the current figure is held (the current
 figure stays, the counter increments), so the ordering a reader
@@ -51,8 +61,8 @@ The release machinery's single entry point is the CLI:
         Print "<tokens> <millions>" for the tree at --root.
 
     python3 runner/ops/version4.py next CURRENT [--root .]
-            [--cache PATH] [--minor N] [--major N] [--now EPOCH]
-            [--fresh]
+            [--cache PATH] [--minor N] [--major N] [--target V]
+            [--now EPOCH] [--fresh]
         Print the next version after CURRENT, measuring the tree
         at --root only when the measure cache at --cache is
         missing or older than 24 hours (and rewriting the cache
@@ -228,8 +238,15 @@ def next_version(current: str,
                  last_tokens_millions: Optional[int],
                  fresh_tokens_millions: Optional[int] = None,
                  new_minor: Optional[int] = None,
-                 new_major: Optional[int] = None) -> str:
+                 new_major: Optional[int] = None,
+                 explicit_target: Optional[str] = None) -> str:
     """The version after `current`, under the scheme's rules.
+
+    explicit_target names a deliberate series opening in full:
+    it is parsed, its series (the major and minor pair) must
+    stand strictly above the current series, and it is returned
+    exactly as named, with no measurement consulted. A target on
+    or below the standing series is refused.
 
     now and last_measured_at are epoch seconds. The 24-hour rule:
     when last_measured_at is set and now is less than
@@ -250,6 +267,14 @@ def next_version(current: str,
     new_minor below the standing one is refused.
     """
     major, minor, cur_tokens, counter = parse(current)
+    if explicit_target is not None:
+        t_major, t_minor, t_tokens, t_counter = parse(explicit_target)
+        if (t_major, t_minor) <= (major, minor):
+            raise ValueError(
+                "explicit target %r does not open a series above "
+                "the current series %d.%d"
+                % (explicit_target, major, minor))
+        return format_version((t_major, t_minor, t_tokens, t_counter))
     if last_tokens_millions is not None:
         if not isinstance(last_tokens_millions, int) \
                 or last_tokens_millions < 0:
@@ -329,13 +354,15 @@ def main(argv: Optional[List[str]] = None) -> int:
     if not args:
         print("usage: version4.py measure [--root .] | "
               "next CURRENT [--root .] [--cache PATH] [--minor N] "
-              "[--major N] [--now EPOCH] [--fresh]", file=sys.stderr)
+              "[--major N] [--target V] [--now EPOCH] [--fresh]",
+              file=sys.stderr)
         return 2
     command, rest = args[0], args[1:]
     root = "."
     cache = None
     minor = None
     major = None
+    target = None
     now = None
     force_fresh = False
     positional = []
@@ -353,6 +380,9 @@ def main(argv: Optional[List[str]] = None) -> int:
             i += 2
         elif arg == "--major" and i + 1 < len(rest):
             major = int(rest[i + 1])
+            i += 2
+        elif arg == "--target" and i + 1 < len(rest):
+            target = rest[i + 1]
             i += 2
         elif arg == "--now" and i + 1 < len(rest):
             now = float(rest[i + 1])
@@ -378,13 +408,13 @@ def main(argv: Optional[List[str]] = None) -> int:
             else None
         last_at, last_millions = cached if cached else (None, None)
         fresh = None
-        measured = force_fresh or last_at is None \
-            or now - last_at >= MEASURE_WINDOW_SEC
+        measured = target is None and (force_fresh or last_at is None
+                                       or now - last_at >= MEASURE_WINDOW_SEC)
         if measured:
             fresh = tokens_millions(measure_repo_tokens(root))
         result = next_version(positional[0], now, last_at, last_millions,
                               fresh_tokens_millions=fresh, new_minor=minor,
-                              new_major=major)
+                              new_major=major, explicit_target=target)
         if measured and cache and fresh is not None:
             # The cache records the measure just taken — its epoch
             # and the millions that measure produced — whether or

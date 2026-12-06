@@ -129,6 +129,48 @@ class NextVersionTest(unittest.TestCase):
             version4.next_version("3.15.6.148", NOW, NOW - 3600, 6,
                                   new_minor=14)
 
+    def test_explicit_target_returned_exactly(self):
+        # A deliberate series opening names its full string: the
+        # target comes back exactly as named, its own components
+        # standing in place of the computed figure and counter.
+        got = version4.next_version("4.0.44.4", NOW, None, None,
+                                    explicit_target="4.1.0.0")
+        self.assertEqual(got, "4.1.0.0")
+
+    def test_explicit_target_needs_no_measurement(self):
+        # No cached figure and no fresh figure are required: the
+        # target path returns before any figure is consulted, so
+        # the call that would raise for a missing figure succeeds.
+        got = version4.next_version("3.15.6.148", NOW, None, None,
+                                    explicit_target="3.16.0.0")
+        self.assertEqual(got, "3.16.0.0")
+
+    def test_explicit_target_major_opening(self):
+        got = version4.next_version("4.1.44.1", NOW, None, None,
+                                    explicit_target="5.0.0.0")
+        self.assertEqual(got, "5.0.0.0")
+
+    def test_explicit_target_same_series_refused(self):
+        # A target on the standing series is not an opening: the
+        # odometer never stands still for a named target either.
+        with self.assertRaises(ValueError):
+            version4.next_version("4.0.44.4", NOW, None, None,
+                                  explicit_target="4.0.99.9")
+
+    def test_explicit_target_lower_series_refused(self):
+        with self.assertRaises(ValueError):
+            version4.next_version("4.1.44.1", NOW, None, None,
+                                  explicit_target="4.0.9.9")
+        with self.assertRaises(ValueError):
+            version4.next_version("4.1.44.1", NOW, None, None,
+                                  explicit_target="3.99.0.0")
+
+    def test_explicit_target_malformed_refused(self):
+        for bad in ["4.1.0", "4.1.0.0.0", "x.y.z.w", "4.1.0.-1", ""]:
+            with self.assertRaises(ValueError):
+                version4.next_version("4.0.44.4", NOW, None, None,
+                                      explicit_target=bad)
+
     def test_major_carried_through_without_a_bump(self):
         for got in [
                 version4.next_version("3.15.6.148", NOW, NOW - 3600, 6),
@@ -412,6 +454,14 @@ class CliTest(unittest.TestCase):
             ["next", "3.15.0.5", "--root", repo, "--fresh",
              "--now", str(NOW), "--minor", "16"])
         self.assertEqual((code, out), (0, "3.16.0.1"))
+
+    def test_next_command_explicit_target(self):
+        # The series opening driven through the CLI the ship flow
+        # calls: --target names the full string, no measure is
+        # taken, and the named string is the answer.
+        code, out = self._run_main(
+            ["next", "4.0.44.4", "--target", "4.1.0.0"])
+        self.assertEqual((code, out), (0, "4.1.0.0"))
 
     def test_next_command_minor_bump_takes_the_fresh_figure(self):
         # The ship flow's shape for a rev cut: --fresh recounts
