@@ -971,6 +971,44 @@ the velocity gate reads red as well. The full record of
 this recount, with its Argon peer review, stands at
 docs/infrastructure-documents/project/version-3-recount-3-run-2026-12-04.md.
 
+## The 2 lines read again: a tenth snapshot as of 2026-12-05
+
+The 2 limits chart was drawn again in count on 2026-12-05,
+Pacific, by the fourth recount of the version 3 plan, at the
+head of main that carries the recount 4 supposition itself,
+commit 845d7e59d. The count was taken the way the ninth
+snapshot was taken: the estimator rule of
+runner/ops/version4.py run as a fresh measure over the
+whole tree at that head, the run log counted by the same
+rule on its own, and everything else taken as the
+difference.
+
+| Counted at | Security tokens | In the run log | In everything else |
+|------------|-----------------|----------------|--------------------|
+| commit 845d7e59d, 2026-12-05 | 44,114,602 | 26,230,636 | 17,883,966 |
+
+Against the standing limit for everything else, 17,943,534,
+the counted line stands at 99.7 percent, and the remaining
+gap is 59,568. The 95 percent mark of the version 3 plan,
+17,046,357, stands 837,609 below the counted line, so the
+mark stays locked on this count, and the 100 percent line
+is not reached. The run log rose for the first time in the
+recount series, by 4,919,863, absorbing most of the whole
+tree rise of 5,548,402 since the ninth snapshot. The
+supposition the recount ran under, committed before the
+count at
+docs/infrastructure-documents/project/version-3-recount-4-supposition-2026-12-05.md,
+predicted everything else between 17,430,000 and
+17,750,000, and the count of 17,883,966 falls above that
+band by 133,966, a miss on the high side with its two part
+mechanism stated in the run record. The rolling pace from
+the count of 2026-11-24 is about 154,000 a day; the
+remaining required rate to 2026-12-07 is about 46,000 a
+day, which reads green, and the velocity gate does not
+read red. The full record of this recount, with its Argon
+peer review, stands at
+docs/infrastructure-documents/project/version-3-recount-4-run-2026-12-05.md.
+
 ## Where the project stands
 
 The longer series changes what the shape can say. Across the

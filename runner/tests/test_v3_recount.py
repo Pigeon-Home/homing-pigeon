@@ -237,5 +237,72 @@ class TestV3Recount3Arithmetic(unittest.TestCase):
         self.assertAlmostEqual(required, 229_369, delta=1)
 
 
+# Pins for the fourth recount, 2026-12-05 (cycle 124). The run
+# record is
+# docs/infrastructure-documents/project/version-3-recount-4-run-2026-12-05.md
+# and its supposition is
+# docs/infrastructure-documents/project/version-3-recount-4-supposition-2026-12-05.md.
+# The counted head is 845d7e59d, the head carrying the
+# supposition itself.
+
+WHOLE_TREE_4 = 44_114_602
+RUN_LOG_4 = 26_230_636
+EVERYTHING_ELSE_4 = 17_883_966
+BAND_LOW_4 = 17_430_000
+BAND_HIGH_4 = 17_750_000
+
+
+class TestV3Recount4Arithmetic(unittest.TestCase):
+    def test_split_adds_up(self):
+        self.assertEqual(RUN_LOG_4 + EVERYTHING_ELSE_4, WHOLE_TREE_4)
+
+    def test_gap_is_limit_minus_counted(self):
+        self.assertEqual(STANDING_LIMIT - EVERYTHING_ELSE_4, 59_568)
+
+    def test_share_rounds_to_one_decimal(self):
+        share = round(100.0 * EVERYTHING_ELSE_4 / STANDING_LIMIT, 1)
+        self.assertEqual(share, 99.7)
+
+    def test_ninety_five_mark_passed(self):
+        self.assertGreaterEqual(EVERYTHING_ELSE_4, NINETY_FIVE_MARK)
+        self.assertEqual(EVERYTHING_ELSE_4 - NINETY_FIVE_MARK, 837_609)
+
+    def test_hundred_percent_not_reached(self):
+        self.assertLess(EVERYTHING_ELSE_4, STANDING_LIMIT)
+
+    def test_count_above_supposition_band(self):
+        # Supposition point 1 missed high, by 133,966.
+        self.assertGreater(EVERYTHING_ELSE_4, BAND_HIGH_4)
+        self.assertEqual(EVERYTHING_ELSE_4 - BAND_HIGH_4, 133_966)
+
+    def test_growth_since_third_recount(self):
+        self.assertEqual(EVERYTHING_ELSE_4 - EVERYTHING_ELSE_3, 628_539)
+
+    def test_growth_since_last_count(self):
+        self.assertEqual(
+            EVERYTHING_ELSE_4 - LAST_COUNT_EVERYTHING_ELSE, 1_803_545)
+
+    def test_run_log_grew(self):
+        # Supposition point 2 held: the run log absorbed most of
+        # the whole tree rise since the third recount.
+        self.assertGreater(RUN_LOG_4, RUN_LOG_3)
+        self.assertEqual(RUN_LOG_4 - RUN_LOG_3, 4_919_863)
+
+    def test_whole_tree_growth_split(self):
+        whole_growth = WHOLE_TREE_4 - WHOLE_TREE_3
+        self.assertEqual(whole_growth, 5_548_402)
+        self.assertEqual(
+            (RUN_LOG_4 - RUN_LOG_3)
+            + (EVERYTHING_ELSE_4 - EVERYTHING_ELSE_3),
+            whole_growth)
+
+    def test_required_rate_to_dec_7_reads_green(self):
+        # The gap over the 1.3 days left, against the plan gates:
+        # green at or under 160,000 a day.
+        required = (STANDING_LIMIT - EVERYTHING_ELSE_4) / 1.3
+        self.assertLessEqual(required, 160_000)
+        self.assertAlmostEqual(required, 45_822, delta=1)
+
+
 if __name__ == "__main__":
     unittest.main()
