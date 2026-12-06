@@ -1086,12 +1086,17 @@ def cmd_promote_check(args):
     # green. A refusal that names only unconcluded jobs is waited
     # out now, re-reading the gate build until its jobs conclude or
     # the wait runs out; every other refusal is final at once.
+    # The deadline check is >=, not >: with a zero wait the
+    # deadline is the starting instant, and a clock tick coarse
+    # enough to leave monotonic still equal to it (the Windows
+    # tick is about 15.6 milliseconds) would otherwise sleep
+    # and read a second time, which run 47658682614 showed.
     deadline = time.monotonic() + PROMOTE_WAIT_MINUTES * 60
     while True:
         problem = promote_problem(args.run, args.sha, version=version)
         if problem is None or not promote_problem_waitable(problem):
             break
-        if time.monotonic() > deadline:
+        if time.monotonic() >= deadline:
             break
         _say("promote-check: %s; waiting for the gate build "
              "(re-reading every %d seconds, up to %d minutes)"
