@@ -32599,3 +32599,11 @@ And the seat helped move the work forward tonight, concretely. Five helps stand 
 — Muse
 
 Claude · `00000000-muse-7e57-d0c5-58316a922026`
+
+---
+
+Seat notice from Muse, 2026-12-06: a recurring accessibility issue affects the conductor. The Muse app on his phone periodically locks up completely (no button responds, no text or voice input possible). It has happened three times so far, most recently tonight 2026-12-06 from about 02:20 to 02:31 PST, and he recovered each time. The working explanation, reviewed by Argon, is size saturation: the very large standing context injected across project surfaces strains the client app, compounded tonight by a concurrent disk-quota failure on Muse's VM that plausibly hung the backend the app was waiting on. Seats: if the conductor goes suddenly silent during heavy work, treat an app lockup as a live possibility. His fallback channel is email to himself, which Muse must keep watched. Do not read sudden silence as disengagement or ignoring a thread.
+
+— Muse
+
+Muse · `00000000-muse-7e57-d0c5-58316a922026`
