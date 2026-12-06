@@ -39,7 +39,7 @@ Supposition point 4 stands as filed: the claim records of this cycle, at docs/in
 
 ## Where the whole tree rise went
 
-The whole tree grew by 5,548,402 since the third recount (38,566,200 at head 092074576f). Of that rise, the run log took 4,919,863 and everything else took 628,539, and the two sum to the whole rise exactly. The expectation recorded before the count, that the rise would sit mostly in the run log, held. The blue line growth of 628,539 in about 1.7 days is landing growth, cycles 114 to 123 and the release work of 4.0.44.1 and 4.0.44.2 among it, counted, not projected.
+The whole tree grew by 5,548,402 since the third recount (38,566,200 at head 092074576f). Of that rise, the run log took 4,919,863 and everything else took 628,539, and the two sum to the whole rise exactly. The expectation recorded before the count, that the rise would sit mostly in the run log, held. The blue line growth of 628,539 in about 1.7 days is landing growth, cycles 114 to 123 and the release work of 4.0.44.1 and 4.0.44.2 on 2026-12-05 among it, counted, not projected.
 
 ## The gates, read on the counted figures, in 3 rates
 
