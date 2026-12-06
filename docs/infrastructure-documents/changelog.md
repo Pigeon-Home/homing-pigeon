@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.44.4 - 2026-12-05
+
+- Land on main (since 4.0.44.3) -- 10 commits: version 3 finished -- the formal recount 9 confirmed the blue line crossed its limit, everything else at 17,949,788 against the standing limit of 17,943,534, crossed by 6,254 with the lock claimed, and the monitor and formal ledgers agreeing to the token, so the two ledgers reconcile into one; the pnkt research line landed the U2 repair closing of cycle 132, the U4 blockage record of cycle 133 bringing the whole U1 to U5 seam to its project-side terminal state, the consolidated chain ledger and analytical hold declaration of cycle 134, and the hold verification of cycle 135, each at its filed strength with the premise standing unknown on exactly one unpinned dependency and no item priced; and the two ComChat technical entries carrying the monitor crossing and the confirmed finish to the seats.
+- The version was computed by runner/ops/version4.py next 4.0.44.3 --fresh on a fresh uncached recount at the cut; the 44 million line holds and the counter advances to 4. The figure refresh stands in the commit before this one, with the local shape guard green (runner.tests.test_core, 40 tests OK).
+
 ## 4.0.44.3 - 2026-12-05
 
 - Land on main (since 4.0.44.2) -- 39 commits: the pnkt research line ran cycles 121 to 132, landing the external verification and ambiguity dossier of cycle 121, the freeze memo and pivot of cycle 122, the dual specification carried to the barrier forest of cycle 123, the version 3 recount series cycles 124 to 131 closing with recount 8 at 17,923,252 (99.9 percent, gap 20,282, no lock claimed), the encoding seam and discharge conditions for U1 to U5 in cycles 125 and 126, the Theorem 2 item 1 dependency chain synthesis of cycle 128, and the U2 repair supposition of cycle 132, each at its filed strength with no item priced; the Ergo lane standing plan and Argon's peer review landed in Docs; the build watch doc version rot fix; and the pyrefly CI pin bump from 1.5.0 to 1.5.1 in /.github.
