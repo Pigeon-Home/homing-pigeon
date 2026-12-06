@@ -454,3 +454,54 @@ class TestV3Recount7Arithmetic(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# Pins for the eighth recount, 2026-12-05 (cycle 131, completing
+# the closing landing cycle 130 left open). The run record is
+# docs/infrastructure-documents/project/version-3-recount-8-run-2026-12-05.md
+# and its supposition is
+# docs/infrastructure-documents/project/version-3-recount-8-supposition-2026-12-05.md.
+# The counted head is 6f14d64e4, the head carrying the
+# supposition itself.
+
+WHOLE_TREE_8 = 44_153_888
+RUN_LOG_8 = 26_230_636
+EVERYTHING_ELSE_8 = 17_923_252
+BAND_LOW_8 = 17_925_000
+BAND_HIGH_8 = 17_955_000
+
+
+class TestV3Recount8Arithmetic(unittest.TestCase):
+    def test_split_adds_up(self):
+        self.assertEqual(RUN_LOG_8 + EVERYTHING_ELSE_8, WHOLE_TREE_8)
+
+    def test_gap_is_limit_minus_counted(self):
+        self.assertEqual(STANDING_LIMIT - EVERYTHING_ELSE_8, 20_282)
+
+    def test_share_rounds_to_one_decimal(self):
+        share = round(100.0 * EVERYTHING_ELSE_8 / STANDING_LIMIT, 1)
+        self.assertEqual(share, 99.9)
+
+    def test_ninety_five_mark_passed(self):
+        self.assertGreaterEqual(EVERYTHING_ELSE_8, NINETY_FIVE_MARK)
+        self.assertEqual(EVERYTHING_ELSE_8 - NINETY_FIVE_MARK, 876_895)
+
+    def test_hundred_percent_not_reached(self):
+        self.assertLess(EVERYTHING_ELSE_8, STANDING_LIMIT)
+
+    def test_count_below_supposition_band(self):
+        self.assertLess(EVERYTHING_ELSE_8, BAND_LOW_8)
+        self.assertEqual(BAND_LOW_8 - EVERYTHING_ELSE_8, 1_748)
+
+    def test_growth_since_seventh_recount(self):
+        self.assertEqual(EVERYTHING_ELSE_8 - EVERYTHING_ELSE_7, 4_400)
+
+    def test_run_log_unchanged(self):
+        self.assertEqual(RUN_LOG_8, RUN_LOG_7)
+
+    def test_required_rate_to_dec_7_reads_green(self):
+        # The gap over the about 1.3 days left, against the plan
+        # gates: green at or under 160,000 a day.
+        required = (STANDING_LIMIT - EVERYTHING_ELSE_8) / 1.3
+        self.assertLessEqual(required, 160_000)
+        self.assertAlmostEqual(required, 15_602, delta=1)

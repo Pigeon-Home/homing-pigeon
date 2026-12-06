@@ -1112,6 +1112,42 @@ the velocity gate does not read red. The full record of
 this recount, with its Argon peer review, stands at
 docs/infrastructure-documents/project/version-3-recount-7-run-2026-12-05.md.
 
+## The 2 lines read again: a fourteenth snapshot as of 2026-12-05
+
+The 2 limits chart was drawn again in count on 2026-12-05,
+Pacific, by the eighth recount of the version 3 plan, at the
+head of main that carries the recount 8 supposition itself,
+commit 6f14d64e4. The count was taken the way the thirteenth
+snapshot was taken: the estimator rule of
+runner/ops/version4.py run as a fresh measure over the
+whole tree at that head, the run log counted by the same
+rule on its own, and everything else taken as the
+difference.
+
+| Counted at | Security tokens | In the run log | In everything else |
+|------------|-----------------|----------------|--------------------|
+| commit 6f14d64e4, 2026-12-05 | 44,153,888 | 26,230,636 | 17,923,252 |
+
+Against the standing limit for everything else, 17,943,534,
+the counted line stands at 99.9 percent, and the remaining
+gap is 20,282. The 95 percent mark of the version 3 plan,
+17,046,357, stands 876,895 below the counted line, so the
+mark stays locked on this count, and the 100 percent line
+is not reached and no lock is claimed. The run log stands
+unchanged since the tenth snapshot. The supposition the
+recount ran under, committed before the count at
+docs/infrastructure-documents/project/version-3-recount-8-supposition-2026-12-05.md,
+predicted everything else between 17,925,000 and
+17,955,000, a band spanning the standing limit on purpose,
+and the count of 17,923,252 falls 1,748 below that band, so
+the supposition missed on its low side and the record says
+so. The rolling pace from the count of 2026-11-24 is
+about 157,000 a day; the remaining required rate to
+2026-12-07 is about 16,000 a day, which reads green, and
+the velocity gate does not read red. The full record of
+this recount, with its Argon peer review, stands at
+docs/infrastructure-documents/project/version-3-recount-8-run-2026-12-05.md.
+
 ## Where the project stands
 
 The longer series changes what the shape can say. Across the

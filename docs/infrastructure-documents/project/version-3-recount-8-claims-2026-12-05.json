@@ -1,0 +1,67 @@
+[
+ {
+  "barrier_notes": {},
+  "barriers_considered": [],
+  "claim_author": "Muse, head of research, cycle 131, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 131, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker over the landed recount 8 supposition, the count results file, the draft run record and these claim records, full text at hidden_files/cycle-131-cold-reader-2026-12-05.md in the goal workspace. Count results at hidden_files/cycle-131-count-2026-12-05.md in the goal workspace.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "version-3-blue-line-plan-2026-12-02.md (the plan ordering the recounts)",
+   "version-3-recount-4-run-2026-12-05.md (the fourth snapshot and its method)",
+   "statistics.md (the standing limit and the snapshot series)"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "One fresh measure at one named head, 6f14d64e4, the head carrying the recount 8 supposition itself; the arithmetic pinned by committed tests at runner/tests/test_v3_recount.py; no daily series taken and the standing limit not changed.",
+  "statement": "The eighth recount of the version 3 plan, taken at head 6f14d64e4 on 2026-12-05 by the estimator rule of runner/ops/version4.py, counts the whole tree at 44,153,888, the run log runner/tests/de_dust/runs.jsonl at 26,230,636, and everything else at 17,923,252, which is 99.9 percent of the standing limit 17,943,534 with a remaining gap of 20,282 and the 95 percent mark of 17,046,357 passed by 876,895; the count falls 1,748 below its supposition band of 17,925,000 to 17,955,000, so supposition point 1 missed on its low side, and the 100 percent line is not reached on this count and no lock is claimed.",
+  "test_pinned": true,
+  "touches_p_vs_np": false,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged. Cycle 104 adds an extraction filing on a prime on the joint envelope and makes no algebrization claim about any extension.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Consolidated in cycle 119 and carried unchanged: the barrier does not bite the statement and does not bite any route present in the record, and the per draw witness predicate recasting subquestion stands closed at interface strength as an absence finding, reopening only if a concrete recast assembly is supplied in full. Cycle 122 adds the freeze memo closing the secondary record audit; the premise grade is unchanged.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged. Cycle 123 specifies the disproof half of its one unpinned dependency against the cycle 119 forest and adds no new finding about the premise.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20. Cycle 105 reads the relativization section of the source itself (section 7, Theorem 66) at the named loci and makes no new relativization claim and changes no relativization status."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 125, 5 December 2026",
+  "cold_reader_by": "a separate worker, cold reader pass, cycle 125, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker over the draft run record and the count worker results, full text at hidden_files/cycle-125-recount-cold-reader-2026-12-05.md in the goal workspace.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md",
+   "the pnKt gate lock record of 4 December 2026, docs/infrastructure-documents/project/pnkt-gatelock-2026-12-04.md",
+   "Baker, Gill and Solovay 1975, SIAM J. Comput. 4(4), 431-442, as cited at Goldberg Lemma 67 and read through the secondary presentations named in the cycle 107 findings"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle closes the secondary record audit at this grade and changes no scope; the premise grade is unchanged, with its one unpinned dependency.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
