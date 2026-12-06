@@ -1148,6 +1148,42 @@ the velocity gate does not read red. The full record of
 this recount, with its Argon peer review, stands at
 docs/infrastructure-documents/project/version-3-recount-8-run-2026-12-05.md.
 
+## The 2 lines read again: a fifteenth snapshot as of 2026-12-05
+
+The 2 limits chart was drawn again in count on 2026-12-05,
+Pacific, by the ninth recount of the version 3 plan, the
+finish count, at head 8ea39da1c of main, the head carrying
+the cycle 135 hold verification. The count was taken the
+way the fourteenth snapshot was taken: the estimator rule
+of runner/ops/version4.py run as a fresh measure over the
+whole tree at that head, the run log counted by the same
+rule on its own, and everything else taken as the
+difference. The count ran under Gate 2 of the analytical
+hold declared in cycle 134, after the step 2 monitor
+crossed the limit and wrote FINISH at
+2026-12-06T06:57:34Z.
+
+| Counted at | Security tokens | In the run log | In everything else |
+|------------|-----------------|----------------|--------------------|
+| commit 8ea39da1c, 2026-12-05 | 44,180,424 | 26,230,636 | 17,949,788 |
+
+Against the standing limit for everything else, 17,943,534,
+the counted line stands at 100.0 percent, and the line is
+crossed by 6,254. The 95 percent mark of the version 3
+plan, 17,046,357, stands 903,431 below the counted line,
+so the mark stays locked on this count, and the 100
+percent line is reached and passed, and the lock is
+claimed on this count. The run log stands unchanged since
+the tenth snapshot. The step 2 monitor FINISH reading is
+the same figure as this count, 17,949,788, so the monitor
+ledger and the formal ledger agree to the token and stand
+reconciled into one. Growth since the fourteenth snapshot
+is 26,536, and the remaining required rate to 2026-12-07
+is zero, the gap being closed and passed, and the velocity
+gate does not read red. The full record of this recount
+stands at
+docs/infrastructure-documents/project/version-3-recount-9-run-2026-12-05.md.
+
 ## Where the project stands
 
 The longer series changes what the shape can say. Across the

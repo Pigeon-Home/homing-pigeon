@@ -505,3 +505,43 @@ class TestV3Recount8Arithmetic(unittest.TestCase):
         required = (STANDING_LIMIT - EVERYTHING_ELSE_8) / 1.3
         self.assertLessEqual(required, 160_000)
         self.assertAlmostEqual(required, 15_602, delta=1)
+
+
+# Pins for the ninth recount, the finish count, 2026-12-05.
+# The run record is
+# docs/infrastructure-documents/project/version-3-recount-9-run-2026-12-05.md.
+# The counted head is 8ea39da1c, the head carrying the cycle 135
+# hold verification. The count was executed by the main agent by
+# the method of record under Gate 2 of the cycle 134 analytical
+# hold, and the lock is claimed on it.
+
+WHOLE_TREE_9 = 44_180_424
+RUN_LOG_9 = 26_230_636
+EVERYTHING_ELSE_9 = 17_949_788
+CROSSING_MARGIN_9 = 6_254
+
+
+class TestV3Recount9Arithmetic(unittest.TestCase):
+    def test_split_adds_up(self):
+        self.assertEqual(RUN_LOG_9 + EVERYTHING_ELSE_9, WHOLE_TREE_9)
+
+    def test_limit_crossed_by_margin(self):
+        self.assertEqual(EVERYTHING_ELSE_9 - STANDING_LIMIT,
+                         CROSSING_MARGIN_9)
+
+    def test_share_rounds_to_one_decimal(self):
+        share = round(100.0 * EVERYTHING_ELSE_9 / STANDING_LIMIT, 1)
+        self.assertEqual(share, 100.0)
+
+    def test_ninety_five_mark_passed(self):
+        self.assertGreaterEqual(EVERYTHING_ELSE_9, NINETY_FIVE_MARK)
+        self.assertEqual(EVERYTHING_ELSE_9 - NINETY_FIVE_MARK, 903_431)
+
+    def test_hundred_percent_reached(self):
+        self.assertGreaterEqual(EVERYTHING_ELSE_9, STANDING_LIMIT)
+
+    def test_growth_since_eighth_recount(self):
+        self.assertEqual(EVERYTHING_ELSE_9 - EVERYTHING_ELSE_8, 26_536)
+
+    def test_run_log_unchanged(self):
+        self.assertEqual(RUN_LOG_9, RUN_LOG_8)
