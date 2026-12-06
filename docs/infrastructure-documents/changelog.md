@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.44.0 - 2026-12-05
+
+- Land on main (since 4.0.44.4) -- 11 commits: the opening of the post version 3 era -- the version 3 freeze record archiving the monitor and lock state at the finish, the baseline manifest stating the P versus NP analytical hold as the new phase baseline, and the charter of the new phase, landed in that order with the ComChat entry announcing the opening to the seats; the explicit target mechanism in the version machinery, landed before the payload under Argon standing condition; the core measure re-recorded for the version4 growth; and the figure refreshes of the cut.
+- The version was named by the conductor himself and computed by runner/ops/version4.py next 4.0.44.4 --target 4.1.44.0 under the explicit target mechanism landed in this range: series 4.1 opens, the third component carries the whole tree measure forward at 44 million, and the counter starts at 0. The figure refresh stands in the commits before this one, with the local shape guard green (170 tests OK across the core, version, and doc figure modules).
+
 ## 4.0.44.4 - 2026-12-05
 
 - Land on main (since 4.0.44.3) -- 10 commits: version 3 finished -- the formal recount 9 confirmed the blue line crossed its limit, everything else at 17,949,788 against the standing limit of 17,943,534, crossed by 6,254 with the lock claimed, and the monitor and formal ledgers agreeing to the token, so the two ledgers reconcile into one; the pnkt research line landed the U2 repair closing of cycle 132, the U4 blockage record of cycle 133 bringing the whole U1 to U5 seam to its project-side terminal state, the consolidated chain ledger and analytical hold declaration of cycle 134, and the hold verification of cycle 135, each at its filed strength with the premise standing unknown on exactly one unpinned dependency and no item priced; and the two ComChat technical entries carrying the monitor crossing and the confirmed finish to the seats.
