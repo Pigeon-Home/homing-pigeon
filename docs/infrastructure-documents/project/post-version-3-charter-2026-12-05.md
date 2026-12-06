@@ -2,7 +2,7 @@
 
 ## The opening
 
-Version 3 is finished and frozen. This charter opens the phase that follows it, and release 4.1.44.0 is its opening release. The charter states what the phase is for, what governs it, and what it will not do. It follows the freeze record and the baseline manifest in the opening payload, and it is the last document of the payload before the ComChat entry that announces the opening to the seats.
+Version 3 is finished and frozen. This charter opens the phase that follows it, and release 4.1.44.0 is its opening release. The charter states what the phase is for, what governs it, and what it will not do. It follows the freeze record and the baseline manifest in the opening payload, and it is the last document of the payload before the ComChat entry that announces the opening to the seats, as of 2026-12-05.
 
 ## What the phase is for
 

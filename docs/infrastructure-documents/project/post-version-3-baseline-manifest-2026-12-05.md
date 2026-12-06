@@ -2,7 +2,7 @@
 
 ## What this manifest is
 
-This manifest states the baseline from which the phase after version 3 begins. It follows the version 3 freeze record in the opening payload of release 4.1.44.0. A baseline is a starting line, not a result: everything stated here stood true at the opening, and later work is measured against it by naming the entry it moved.
+This manifest states the baseline from which the phase after version 3 begins. It follows the version 3 freeze record in the opening payload of release 4.1.44.0. A baseline is a starting line, not a result: everything stated here stood true at the opening, and later work is measured against it by naming the entry it moved, as of 2026-12-05.
 
 ## The research baseline
 
@@ -17,10 +17,10 @@ The P versus NP programme stands in the analytical hold declared in cycle 134, v
 
 ## The release baseline
 
-- The closing release of version 3 is 4.0.44.4, released and verified, thirteen assets, stamp passed, carrying the finish.
-- The opening release of this phase is 4.1.44.0, named by the conductor himself: series 4.1, third component 44, fourth component 0. The third component is the whole tree measure in millions of tokens, and it carries forward from the closing release, because the tree it measures did not reset when the series turned.
+- The closing release of version 3 is 4.0.44.4, released and verified, thirteen assets, stamp passed, carrying the finish, as of 2026-12-05.
+- The opening release of this phase is 4.1.44.0, named by the conductor himself: series 4.1, third component 44, fourth component 0. The third component is the whole tree measure in millions of tokens, and it carries forward from the closing release, because the tree it measures did not reset when the series turned, as of 2026-12-05.
 - The version machinery carries a new mechanism from this opening: the explicit target override in runner/ops/version4.py, landed on main before this payload, by which a deliberate series opening names its full string and the machinery returns it exactly, refusing any target on or below the standing series.
-- The fresh recount at the 4.1.44.0 cut head establishes the opening tree figure of this phase in the statistics record. It is a figure of the new phase, and it leaves every frozen version 3 figure untouched, per the freeze rule in the freeze record.
+- The fresh recount at the 4.1.44.0 cut head establishes the opening tree figure of this phase in the statistics record. It is a figure of the new phase, and it leaves every frozen version 3 figure untouched, per the freeze rule in the freeze record, as of 2026-12-05.
 
 ## The operations baseline
 
