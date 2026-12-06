@@ -64,10 +64,10 @@ lines, which that landing left unrecorded, and again on
 (runner/guard/macos_confine.py) joined the canonical list and
 its wiring grew runner/ops, runner/guard and the runner proper,
 the as-assembled set stands at
-<!--hp-fig:core_assembled_lines-->73,495<!--/hp-fig--> lines
-(<!--hp-fig:core_assembled_nonblank-->66,690<!--/hp-fig-->
+<!--hp-fig:core_assembled_lines-->73,525<!--/hp-fig--> lines
+(<!--hp-fig:core_assembled_nonblank-->66,718<!--/hp-fig-->
 non-blank) and a
-<!--hp-fig:core_assembled_zip_bytes-->946,128<!--/hp-fig-->-byte
+<!--hp-fig:core_assembled_zip_bytes-->946,531<!--/hp-fig-->-byte
 zip, and the project's own estimator counts it at
 <!--hp-fig:core_assembled_tokens-->806,321<!--/hp-fig--> tokens;
 the Gemini figure above still describes the 2026-11-04 assembly.
@@ -91,10 +91,10 @@ no others, and a result reported for core covers exactly
 them.
 
 The runner proper is 7,444 lines; the core around it is
-66,051. The set as assembled, part by part (re-measured
-2026-12-05):
+66,081. The set as assembled, part by part (re-measured
+2026-12-06):
 
-- runner/ops: 24,487 lines
+- runner/ops: 24,517 lines
 - runner/tools: 10,129
 - runner/wire: 9,230
 - runner/runner.py: 7,444
