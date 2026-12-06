@@ -2,7 +2,7 @@
 
 ## What was chosen and why
 
-The Gate 2 programme synthesis, the direction the cycle 134 hold declaration sets and the only research item open after recount 9 landed. Cycle 136 had found every wake predicate false and landed nothing; since then the external commits carrying the monitor FINISH, recount 9 and release 4.0.44.4 landed on main, so the cycle 135 wake condition stood met and billed review was authorized for this cycle. Money first: no spend this cycle beyond the billed Argon calls on the standing route; no GPU action by this cycle; the burst guard floor stands untouched.
+The Gate 2 programme synthesis, the direction the cycle 134 hold declaration sets and the only research item open after recount 9 landed. Cycle 136 had found every wake predicate false and landed nothing; since then the external commits carrying the monitor FINISH, recount 9 and release 4.0.44.4 landed on main on 2026-12-06, so the cycle 135 wake condition stood met and billed review was authorized for this cycle. Money first: no spend this cycle beyond the billed Argon calls on the standing route; no GPU action by this cycle; the burst guard floor stands untouched.
 
 ## Argon
 
