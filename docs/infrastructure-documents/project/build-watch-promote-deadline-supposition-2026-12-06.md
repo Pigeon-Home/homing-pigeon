@@ -44,7 +44,7 @@ test_release_train module passed (75 tests); test_core passed
 (40 tests); test_regression_guard_verdicts passed (20 tests).
 test_regression_guard (25 tests) first failed only on a
 version rot gate naming this doc's own failure line, which
-named release 4.1.44.1 without its date on the same line;
+named that release without its date on the same line;
 the line now carries its date and test_doc_version_rot
 passes (with PromoteCheckTest, 9 tests). The guard rerun
 after that fix is the landing's own build.
