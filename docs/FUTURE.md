@@ -1,3 +1,4 @@
 - Follow up info@abdulforsenate.com
 - Anna AI OS Founding Builder Program 2026 (https://luma.com/kmc1ddf9) [funding secured]
 - Homing Pigeon is a self-hosted PvsNP-Proof-As-A-Service platform (Muse PaaS). The project enables continuous AI-SI-driven research, to proactively harden the secure runner (v3) until it is provably secure (v4), based on ... to ... prove; goto START. (https://raw.githubusercontent.com/Pigeon-Home/homing-pigeon/refs/heads/main/assets/context-exhaust-boundary-diagram-2026-12-03.svg) OKLETSGO
+- https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/images/argon-research/way-06.png
