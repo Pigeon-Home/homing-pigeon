@@ -304,5 +304,49 @@ class TestV3Recount4Arithmetic(unittest.TestCase):
         self.assertAlmostEqual(required, 45_822, delta=1)
 
 
+# Pins for the fifth recount, 2026-12-05 (cycle 125). The run
+# record is
+# docs/infrastructure-documents/project/version-3-recount-5-run-2026-12-05.md
+# and its supposition is
+# docs/infrastructure-documents/project/version-3-recount-5-supposition-2026-12-05.md.
+# The counted head is 586c2af3a, the head carrying the
+# supposition itself.
+
+WHOLE_TREE_5 = 44_126_605
+RUN_LOG_5 = 26_230_636
+EVERYTHING_ELSE_5 = 17_895_969
+BAND_LOW_5 = 17_885_000
+BAND_HIGH_5 = 17_940_000
+
+
+class TestV3Recount5Arithmetic(unittest.TestCase):
+    def test_split_adds_up(self):
+        self.assertEqual(RUN_LOG_5 + EVERYTHING_ELSE_5, WHOLE_TREE_5)
+
+    def test_gap_is_limit_minus_counted(self):
+        self.assertEqual(STANDING_LIMIT - EVERYTHING_ELSE_5, 47_565)
+
+    def test_share_rounds_to_one_decimal(self):
+        share = round(100.0 * EVERYTHING_ELSE_5 / STANDING_LIMIT, 1)
+        self.assertEqual(share, 99.7)
+
+    def test_ninety_five_mark_passed(self):
+        self.assertGreaterEqual(EVERYTHING_ELSE_5, NINETY_FIVE_MARK)
+        self.assertEqual(EVERYTHING_ELSE_5 - NINETY_FIVE_MARK, 849_612)
+
+    def test_hundred_percent_not_reached(self):
+        self.assertLess(EVERYTHING_ELSE_5, STANDING_LIMIT)
+
+    def test_count_inside_supposition_band(self):
+        self.assertGreaterEqual(EVERYTHING_ELSE_5, BAND_LOW_5)
+        self.assertLessEqual(EVERYTHING_ELSE_5, BAND_HIGH_5)
+
+    def test_growth_since_fourth_recount(self):
+        self.assertEqual(EVERYTHING_ELSE_5 - EVERYTHING_ELSE_4, 12_003)
+
+    def test_run_log_unchanged(self):
+        self.assertEqual(RUN_LOG_5, RUN_LOG_4)
+
+
 if __name__ == "__main__":
     unittest.main()
