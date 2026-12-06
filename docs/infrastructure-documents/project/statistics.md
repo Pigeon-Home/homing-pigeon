@@ -1077,6 +1077,41 @@ the velocity gate does not read red. The full record of
 this recount, with its Argon peer review, stands at
 docs/infrastructure-documents/project/version-3-recount-6-run-2026-12-05.md.
 
+## The 2 lines read again: a thirteenth snapshot as of 2026-12-05
+
+The 2 limits chart was drawn again in count on 2026-12-05,
+Pacific, by the seventh recount of the version 3 plan, at the
+head of main that carries the recount 7 supposition itself,
+commit 1fdb87d9f. The count was taken the way the twelfth
+snapshot was taken: the estimator rule of
+runner/ops/version4.py run as a fresh measure over the
+whole tree at that head, the run log counted by the same
+rule on its own, and everything else taken as the
+difference.
+
+| Counted at | Security tokens | In the run log | In everything else |
+|------------|-----------------|----------------|--------------------|
+| commit 1fdb87d9f, 2026-12-05 | 44,149,488 | 26,230,636 | 17,918,852 |
+
+Against the standing limit for everything else, 17,943,534,
+the counted line stands at 99.9 percent, and the remaining
+gap is 24,682. The 95 percent mark of the version 3 plan,
+17,046,357, stands 872,495 below the counted line, so the
+mark stays locked on this count, and the 100 percent line
+is not reached and no lock is claimed. The run log stands
+unchanged since the tenth snapshot. The supposition the
+recount ran under, committed before the count at
+docs/infrastructure-documents/project/version-3-recount-7-supposition-2026-12-05.md,
+predicted everything else between 17,915,000 and
+17,975,000, a band spanning the standing limit on purpose,
+and the count of 17,918,852 falls inside that band, on its
+short side. The rolling pace from the count of 2026-11-24 is
+about 157,000 a day; the remaining required rate to
+2026-12-07 is about 19,000 a day, which reads green, and
+the velocity gate does not read red. The full record of
+this recount, with its Argon peer review, stands at
+docs/infrastructure-documents/project/version-3-recount-7-run-2026-12-05.md.
+
 ## Where the project stands
 
 The longer series changes what the shape can say. Across the

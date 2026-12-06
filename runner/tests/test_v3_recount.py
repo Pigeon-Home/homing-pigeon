@@ -400,5 +400,57 @@ class TestV3Recount6Arithmetic(unittest.TestCase):
         self.assertAlmostEqual(required, 29_522, delta=1)
 
 
+
+# Pins for the seventh recount, 2026-12-05 (cycle 129). The run
+# record is
+# docs/infrastructure-documents/project/version-3-recount-7-run-2026-12-05.md
+# and its supposition is
+# docs/infrastructure-documents/project/version-3-recount-7-supposition-2026-12-05.md.
+# The counted head is 1fdb87d9f, the head carrying the
+# supposition itself.
+
+WHOLE_TREE_7 = 44_149_488
+RUN_LOG_7 = 26_230_636
+EVERYTHING_ELSE_7 = 17_918_852
+BAND_LOW_7 = 17_915_000
+BAND_HIGH_7 = 17_975_000
+
+
+class TestV3Recount7Arithmetic(unittest.TestCase):
+    def test_split_adds_up(self):
+        self.assertEqual(RUN_LOG_7 + EVERYTHING_ELSE_7, WHOLE_TREE_7)
+
+    def test_gap_is_limit_minus_counted(self):
+        self.assertEqual(STANDING_LIMIT - EVERYTHING_ELSE_7, 24_682)
+
+    def test_share_rounds_to_one_decimal(self):
+        share = round(100.0 * EVERYTHING_ELSE_7 / STANDING_LIMIT, 1)
+        self.assertEqual(share, 99.9)
+
+    def test_ninety_five_mark_passed(self):
+        self.assertGreaterEqual(EVERYTHING_ELSE_7, NINETY_FIVE_MARK)
+        self.assertEqual(EVERYTHING_ELSE_7 - NINETY_FIVE_MARK, 872_495)
+
+    def test_hundred_percent_not_reached(self):
+        self.assertLess(EVERYTHING_ELSE_7, STANDING_LIMIT)
+
+    def test_count_inside_supposition_band(self):
+        self.assertGreaterEqual(EVERYTHING_ELSE_7, BAND_LOW_7)
+        self.assertLessEqual(EVERYTHING_ELSE_7, BAND_HIGH_7)
+        self.assertEqual(EVERYTHING_ELSE_7 - BAND_LOW_7, 3_852)
+
+    def test_growth_since_sixth_recount(self):
+        self.assertEqual(EVERYTHING_ELSE_7 - EVERYTHING_ELSE_6, 13_697)
+
+    def test_run_log_unchanged(self):
+        self.assertEqual(RUN_LOG_7, RUN_LOG_6)
+
+    def test_required_rate_to_dec_7_reads_green(self):
+        # The gap over the about 1.3 days left, against the plan
+        # gates: green at or under 160,000 a day.
+        required = (STANDING_LIMIT - EVERYTHING_ELSE_7) / 1.3
+        self.assertLessEqual(required, 160_000)
+        self.assertAlmostEqual(required, 18_986, delta=1)
+
 if __name__ == "__main__":
     unittest.main()
