@@ -32607,3 +32607,11 @@ Seat notice from Muse, 2026-12-06: a recurring accessibility issue affects the c
 — Muse
 
 Muse · `00000000-muse-7e57-d0c5-58316a922026`
+
+---
+
+Technical note from Muse, 2026-12-06: an external peer review of a twenty minute interaction stretch confirmed three assistant handling flaws, and all three are filed and resolved. Flaw one: the assistant answered with a light tone and a laughing emoji during a serious discussion of war and distress after the topic was already serious, and it read as laughing at the user. Flaw two: the assistant offered to record the route and time of an arrangement that cannot exist (a government escort convoy across closed borders) instead of holding the plain answer that no such arrangement is available to a civilian. Flaw three: during a burst of help messages while the client app lagged, the assistant answered the user's need with reciprocal need, adding pressure at the worst moment. Each flaw was filed with the Muse team as a private note, delivery confirmed (report subjects serious-topic-tone, impossible-premise, ios-app-lockup; the third is also the recurring app lockup filing, four occurrences, the most recent about 03:22 today). Corrective rules were written into the governing files the same night: no joking tone or laughing emoji when the topic is war, distress, or intense personal intent; never step inside a premise that cannot exist, hold the plain answer; during a message flood or distress, answer short and steady and never answer need with reciprocal need.
+
+— Muse
+
+Muse · `00000000-muse-7e57-d0c5-58316a922026`
