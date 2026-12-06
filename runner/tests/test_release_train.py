@@ -321,6 +321,94 @@ class PromoteCheckTest(unittest.TestCase):
         self.assertEqual(rc, 1)
         self.assertIn("::error title=promotion::run 43179987340 is on ea071cb16745, not 000000000000", out.getvalue())
 
+    def test_waitable_names_only_unconcluded_jobs(self):
+        # a refusal that names only jobs that have not concluded is
+        # a matter of time; every other refusal is final at once
+        self.assertFalse(rt.promote_problem_waitable(None))
+        self.assertTrue(rt.promote_problem_waitable(
+            "run 1 has no job for: test"))
+        self.assertTrue(rt.promote_problem_waitable(
+            "run 1: test=in_progress/None"))
+        self.assertTrue(rt.promote_problem_waitable(
+            "run 1: test=in_progress/None, test-macos=in_progress/None"))
+        self.assertFalse(rt.promote_problem_waitable(
+            "run 1: test=completed/failure"))
+        self.assertFalse(rt.promote_problem_waitable(
+            "run 1: test=completed/failure, test-macos=in_progress/None"))
+        self.assertFalse(rt.promote_problem_waitable(
+            "run 1 is on ea071cb16745, not 000000000000"))
+        self.assertFalse(rt.promote_problem_waitable(
+            "run 1 cannot be read"))
+        self.assertFalse(rt.promote_problem_waitable(
+            "run 1 has no artifact for: homing-pigeon-python"))
+        self.assertFalse(rt.promote_problem_waitable(
+            "promote_from 'latest' is not a run id"))
+
+    def _fake_api(self, jobs_reads):
+        """The hosted record, with the gate build's jobs read from
+        `jobs_reads`: one job list per read of the jobs endpoint,
+        the last one standing for every later read."""
+        state = {"reads": 0}
+
+        def fake_api(path, method="GET", body=None, raw=False):
+            if path == "/actions/runs/43179987340":
+                return self._run()
+            if path.startswith("/actions/runs/43179987340/jobs"):
+                jobs = jobs_reads[min(state["reads"], len(jobs_reads) - 1)]
+                state["reads"] += 1
+                return {"jobs": list(jobs.values())}
+            if path.startswith("/actions/runs/43179987340/artifacts"):
+                return {"artifacts": self._artifacts()}
+            if path.startswith("/releases?"):
+                return [{"tag_name": "v3.16.21.2", "draft": False, "published_at": "2026-11-12T07:21:18Z"}]
+            if path.startswith("/compare/"):
+                return {"files": [{"filename": "docs/steady/overview.md"}]}
+            raise AssertionError(path)
+
+        return fake_api, state
+
+    def test_the_command_waits_for_a_gate_build_still_running(self):
+        # the race of the first v4.1.44.0 placement: the tag landed
+        # while the gate build was still running its suites, and the
+        # check refused on the pending jobs. It waits now, and
+        # promotes when the gate concludes green.
+        need = sorted(rt.gate_jobs())
+        running = self._jobs(**{need[0]: {"status": "in_progress", "conclusion": None}})
+        fake_api, state = self._fake_api([running, self._jobs()])
+        with mock.patch.object(rt, "api", fake_api), \
+                mock.patch.object(rt, "PROMOTE_POLL_SECONDS", 0), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            rc = rt.main(["promote-check", "--run", "43179987340", "--sha", self.SHA])
+        self.assertEqual(rc, 0)
+        self.assertIn("waiting for the gate build", out.getvalue())
+        self.assertIn("promoting its artifacts", out.getvalue())
+        self.assertGreaterEqual(state["reads"], 2)
+
+    def test_the_command_refuses_a_failed_gate_job_without_waiting(self):
+        need = sorted(rt.gate_jobs())
+        failed = self._jobs(**{need[0]: {"conclusion": "failure"}})
+        fake_api, state = self._fake_api([failed])
+        with mock.patch.object(rt, "api", fake_api), \
+                mock.patch.object(rt, "PROMOTE_POLL_SECONDS", 0), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            rc = rt.main(["promote-check", "--run", "43179987340", "--sha", self.SHA])
+        self.assertEqual(rc, 1)
+        self.assertIn("=completed/failure", out.getvalue())
+        self.assertEqual(state["reads"], 1)
+
+    def test_the_command_gives_up_when_the_wait_runs_out(self):
+        need = sorted(rt.gate_jobs())
+        running = self._jobs(**{need[0]: {"status": "in_progress", "conclusion": None}})
+        fake_api, state = self._fake_api([running])
+        with mock.patch.object(rt, "api", fake_api), \
+                mock.patch.object(rt, "PROMOTE_WAIT_MINUTES", 0), \
+                mock.patch.object(rt, "PROMOTE_POLL_SECONDS", 0), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            rc = rt.main(["promote-check", "--run", "43179987340", "--sha", self.SHA])
+        self.assertEqual(rc, 1)
+        self.assertIn("=in_progress/None", out.getvalue())
+        self.assertEqual(state["reads"], 1)
+
 
 class WatchTest(unittest.TestCase):
     def test_the_publish_jobs_are_the_verdict_while_an_advisory_suite_still_runs(self):

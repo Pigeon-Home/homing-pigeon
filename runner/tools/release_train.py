@@ -40,7 +40,11 @@ the tag build with the gate build's run id (build.yml's promote_from
 input), the tag build packages nothing, and before its release job
 downloads that run's artifacts it reads the run back -- a build.yml
 run on exactly the tag's commit, not cancelled, every gate job green
--- and refuses the release by name otherwise.
+-- and refuses the release by name otherwise. A tag placed by hand
+can land while that gate build is still running its suites, so a
+refusal that names only jobs that have not concluded yet is waited
+out (the gate build is re-read until its jobs conclude or the wait
+runs out); every other refusal is final at once.
 
 `measure` is prepare's re-measure on its own, for a landing that
 grows a core file: it re-records the core measure and the figures
@@ -1043,9 +1047,56 @@ def promote_problem(run_id, sha, run=None, jobs=None, artifacts=None, version=No
     return None
 
 
+# The promotion check's wait for a gate build still in flight: how
+# long it may run, and how often the gate build is re-read. The
+# normal path never waits at all (cut-release gates before it places
+# the tag, so the first read passes); the wait is for a tag placed by
+# hand ahead of its gate build. 180 minutes sits well inside the
+# release job's own limits, and the gate's suites, the long pole of
+# a build, are what is being waited on.
+PROMOTE_WAIT_MINUTES = 180
+PROMOTE_POLL_SECONDS = 60
+
+
+def promote_problem_waitable(problem):
+    """Whether a promote_problem refusal is only a matter of time:
+    it names gate jobs that have not concluded -- still running, or
+    not yet in the run's job list, since a run creates its jobs as
+    it goes. A refusal that shows a concluded failure, a wrong
+    commit, an unreadable record or a missing artifact is final,
+    and waiting would only delay it."""
+    if not problem:
+        return False
+    if " has no job for: " in problem:
+        return True
+    _head, sep, rest = problem.partition(": ")
+    if not sep or not rest:
+        return False
+    return all(item.endswith("=in_progress/None")
+               for item in rest.split(", "))
+
+
 def cmd_promote_check(args):
     version = (getattr(args, "version", None) or carriers()["pyproject.toml"] or "").lstrip("v")
-    problem = promote_problem(args.run, args.sha, version=version)
+    # The first placement of v4.1.44.0 (2026-12-06) was placed at
+    # 23:58 while the gate build on its commit was still running:
+    # this check read the pending suites, refused, and published
+    # nothing -- the safe answer, but the release then waited for a
+    # person to re-run the tag build by hand after the gate went
+    # green. A refusal that names only unconcluded jobs is waited
+    # out now, re-reading the gate build until its jobs conclude or
+    # the wait runs out; every other refusal is final at once.
+    deadline = time.monotonic() + PROMOTE_WAIT_MINUTES * 60
+    while True:
+        problem = promote_problem(args.run, args.sha, version=version)
+        if problem is None or not promote_problem_waitable(problem):
+            break
+        if time.monotonic() > deadline:
+            break
+        _say("promote-check: %s; waiting for the gate build "
+             "(re-reading every %d seconds, up to %d minutes)"
+             % (problem, PROMOTE_POLL_SECONDS, PROMOTE_WAIT_MINUTES))
+        time.sleep(PROMOTE_POLL_SECONDS)
     if problem:
         _say("::error title=promotion::%s" % problem)
         return 1
