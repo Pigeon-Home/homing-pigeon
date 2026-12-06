@@ -572,17 +572,37 @@ class CurrentTreeTest(unittest.TestCase):
             text = fh.read()
         current = re.search(r'^version\s*=\s*"([^"]+)"', text, re.M).group(1)
         parts = version4.parse(current)
-        # The standing shape every release keeps: the major is the 4 line,
-        # the minor is the 1 line, opened by the conductor himself at
-        # release 4.1.44.0 on 2026-12-05 (the 4.0 line closed at
-        # 4.0.44.4), the token figure is measured, and the counter is
-        # a live release counter that starts at 0 on the opening
-        # release of a series. The 3.15.148 conversion itself
-        # (counter 148 carried over) is pinned by the convert_legacy
-        # tests above with fixed inputs; pinning the counter here
-        # would fail every later release.
-        self.assertEqual(parts[0], 4)
-        self.assertEqual(parts[1], 1)
+        # The standing shape every release keeps, with the series
+        # derived from the other carriers instead of named here.
+        # This pin used to name the series literally: it asserted
+        # the 4.0 line, and the gate build of the 4.1.44.0 release
+        # head failed on all three test legs when the conductor
+        # opened the 4.1 series, until the pin was re-pointed at
+        # 4.1 the same night -- the same trip waiting at every
+        # future opening. A deliberate series opening moves every
+        # carrier in one commit (version4's --target rule refuses a
+        # target that does not open above the standing series), so
+        # the shape expected here is the series the runtime and
+        # install carriers stand on, read from them: an opening
+        # passes by construction, and a carrier left behind by a
+        # hand edit still trips the pin. What stays literal is the
+        # series-free shape: the token figure is measured (never
+        # below a million) and the counter is a live release counter
+        # that starts at 0 on the opening release of a series. The
+        # 3.15.148 conversion itself (counter 148 carried over) is
+        # pinned by the convert_legacy tests above with fixed
+        # inputs; pinning the counter here would fail every later
+        # release.
+        for carrier in ("runner/_version.py", "runner/ops/install.py"):
+            with open(os.path.join(root, carrier),
+                      encoding="utf-8") as fh:
+                carried = re.search(r'__version__\s*=\s*"([^"]+)"',
+                                    fh.read()).group(1)
+            cparts = version4.parse(carried)
+            self.assertEqual(parts[:2], cparts[:2],
+                             "%s stands on series %d.%d, pyproject.toml "
+                             "on %d.%d" % (carrier, cparts[0], cparts[1],
+                                           parts[0], parts[1]))
         self.assertGreaterEqual(parts[2], 1)
         self.assertGreaterEqual(parts[3], 0)
 
