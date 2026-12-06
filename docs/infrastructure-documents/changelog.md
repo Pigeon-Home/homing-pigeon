@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.44.2 - 2026-12-06
+
+- Land on main (since 4.1.44.1) -- 6 commits: the build watch promote-check deadline fix, where a zero wait reads exactly once; the date-free reference fix in the build watch supposition doc that keeps the version rot guard green; the extensions upstream pins refresh; the ComChat relay of the ChatGPT proof month entry of 6 December 2026; the figure refreshes of this cut; and the core measure re-recorded for the release tree.
+- The version was computed by runner/ops/version4.py next 4.1.44.1 --fresh on a fresh uncached recount at the cut, counting the whole tree at 44,203,121 tokens in 1,806,778 tracked lines over 7,744 commits; the 44 million line holds and the counter advances to 2. The figure refresh stands in the commit before this one, with the local shape guard green (runner.tests.test_core, 40 tests OK).
+
 ## 4.1.44.1 - 2026-12-06
 
 - Land on main (since 4.1.44.0) -- 8 commits: the release train fix that makes the tag build wait for its gate build; the version shape pin that derives its series from the carriers; the Ergo step 1 landing, the 32B baseline run of 6 December 2026 with the baseline and soak answers kept whole beside it; three ComChat entries (the recurring app lockup seat notice, the three peer review flaws technical note, and the fifth app lockup occurrence seat notice); and the figure refreshes of this cut.
