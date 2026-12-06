@@ -573,15 +573,18 @@ class CurrentTreeTest(unittest.TestCase):
         current = re.search(r'^version\s*=\s*"([^"]+)"', text, re.M).group(1)
         parts = version4.parse(current)
         # The standing shape every release keeps: the major is the 4 line,
-        # the minor is the 0 line, the token figure is measured, and
-        # the counter is a live release counter. The 3.15.148
-        # conversion itself (counter 148 carried over) is pinned by
-        # the convert_legacy tests above with fixed inputs; pinning
-        # the counter here would fail every later release.
+        # the minor is the 1 line, opened by the conductor himself at
+        # release 4.1.44.0 on 2026-12-05 (the 4.0 line closed at
+        # 4.0.44.4), the token figure is measured, and the counter is
+        # a live release counter that starts at 0 on the opening
+        # release of a series. The 3.15.148 conversion itself
+        # (counter 148 carried over) is pinned by the convert_legacy
+        # tests above with fixed inputs; pinning the counter here
+        # would fail every later release.
         self.assertEqual(parts[0], 4)
-        self.assertEqual(parts[1], 0)
+        self.assertEqual(parts[1], 1)
         self.assertGreaterEqual(parts[2], 1)
-        self.assertGreaterEqual(parts[3], 1)
+        self.assertGreaterEqual(parts[3], 0)
 
 
 if __name__ == "__main__":

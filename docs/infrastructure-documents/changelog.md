@@ -6,7 +6,7 @@ facts a reader may need to cite. Git history carries the rest.
 
 ## 4.1.44.0 - 2026-12-05
 
-- Land on main (since 4.0.44.4) -- 11 commits: the opening of the post version 3 era -- the version 3 freeze record archiving the monitor and lock state at the finish, the baseline manifest stating the P versus NP analytical hold as the new phase baseline, and the charter of the new phase, landed in that order with the ComChat entry announcing the opening to the seats; the explicit target mechanism in the version machinery, landed before the payload under Argon standing condition; the core measure re-recorded for the version4 growth; and the figure refreshes of the cut.
+- Land on main (since 4.0.44.4) -- 12 commits: the opening of the post version 3 era -- the version 3 freeze record archiving the monitor and lock state at the finish, the baseline manifest stating the P versus NP analytical hold as the new phase baseline, and the charter of the new phase, landed in that order with the ComChat entry announcing the opening to the seats; the explicit target mechanism in the version machinery, landed before the payload under Argon standing condition; the core measure re-recorded for the version4 growth; and the figure refreshes of the cut.
 - The version was named by the conductor himself and computed by runner/ops/version4.py next 4.0.44.4 --target 4.1.44.0 under the explicit target mechanism landed in this range: series 4.1 opens, the third component carries the whole tree measure forward at 44 million, and the counter starts at 0. The figure refresh stands in the commits before this one, with the local shape guard green (170 tests OK across the core, version, and doc figure modules).
 
 ## 4.0.44.4 - 2026-12-05
