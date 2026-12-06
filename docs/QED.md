@@ -1,4 +1,4 @@
-# QED
+# [QED](https://www.youtube.com/watch?v=C-m3RtoguAQ&t=65s)
 
 ## What this page is
 
