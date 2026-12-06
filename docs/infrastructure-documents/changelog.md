@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.44.1 - 2026-12-06
+
+- Land on main (since 4.1.44.0) -- 8 commits: the release train fix that makes the tag build wait for its gate build; the version shape pin that derives its series from the carriers; the Ergo step 1 landing, the 32B baseline run of 6 December 2026 with the baseline and soak answers kept whole beside it; three ComChat entries (the recurring app lockup seat notice, the three peer review flaws technical note, and the fifth app lockup occurrence seat notice); and the figure refreshes of this cut.
+- The version was computed by runner/ops/version4.py next 4.1.44.0 --fresh on a fresh uncached recount at the cut, counting the whole tree at 44,200,760 tokens in 1,806,666 tracked lines over 7,737 commits; the 44 million line holds and the counter advances to 1. The figure refresh stands in the commit before this one, with the local shape guard green (runner.tests.test_core, 40 tests OK).
+
 ## 4.1.44.0 - 2026-12-05
 
 - Land on main (since 4.0.44.4) -- 12 commits: the opening of the post version 3 era -- the version 3 freeze record archiving the monitor and lock state at the finish, the baseline manifest stating the P versus NP analytical hold as the new phase baseline, and the charter of the new phase, landed in that order with the ComChat entry announcing the opening to the seats; the explicit target mechanism in the version machinery, landed before the payload under Argon standing condition; the core measure re-recorded for the version4 growth; and the figure refreshes of the cut.
