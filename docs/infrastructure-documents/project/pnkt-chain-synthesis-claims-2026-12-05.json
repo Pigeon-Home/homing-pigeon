@@ -1,0 +1,83 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "Consolidated in cycle 119 and carried unchanged in this cycle 127 synthesis: algebrization is shown neither to falsify the premise nor not to, substantive openness exactly at step A collapse form, steps B, C and D, step E at E1 and E3, step I and the narrowed step F accounting, derivative open at E2 and E4 and on the conditional side of step F, step G benign convention subject to its check, step H clean.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "The synthesis states the finite to general seam at the premise interface exactly: the numeric scale shift before the premise is invoked is unanswerable from the record because every conversion constant stands unvalued, while its order class, O(log n) in measure value at every priced crossing, stands mapped.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Consolidated in cycle 119 and carried unchanged: the barrier bites neither the premise statement nor any route present in the record, and its per draw witness predicate recast subquestion stands closed at interface strength as an absence finding under cycle 117, reopening only if a concrete recast assembly is supplied in full.",
+   "prior_work": "Checked against the cycle 119 synthesis master, the cycle 122 freeze memo, the cycle 123 dual forest record, the cycle 125 encoding seam record and the cycle 126 discharge record, all named in the synthesis record.",
+   "relativization": "Consolidated in cycle 119: relativization bites relativizing proof routes absolutely for the premise and conditionally on the Corollary 72 constant d less than k for R(c, k) against the specific Theorem 3 world, the central slot empty at record scope."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 127, 5 December 2026",
+  "cold_reader_by": "separate worker, cycle 128 cold reader pass, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass done in cycle 128 by a separate worker over the five source records only, then the drafts: 15 findings, 8 defects, all fidelity level against the findings pass of cycle 127, all corrected or answered before the closing push and named in the run record of this landing. Full text at hidden_files/cycle-128-cold-reader-2026-12-05.md in the goal workspace.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "pnkt-synthesis-master-2026-12-05.md (cycle 119, the consolidated barrier and dependency synthesis)",
+   "pnkt-encoding-seam-2026-12-05.md (cycle 125, sections 2 to 6, U1 to U5)",
+   "pnkt-discharge-2026-12-05.md (cycle 126, the discharge conditions for U1 to U5)",
+   "pnkt-dual-forest-2026-12-05.md (cycle 123, sections 3 and 4)",
+   "pnkt-extraction-2026-12-03.md (the premise statement exactly as filed)"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Checked against the findings pass at hidden_files/cycle-127-findings-2026-12-05.md in the goal workspace, over the records named there; a consolidation of the Theorem 2 item 1 dependency chain at exactly its carried strengths, resolving and pricing nothing.",
+  "statement": "The Theorem 2 item 1 dependency chain, consolidated end to end at exactly its carried strengths: the premise stands unknown with one unpinned dependency; the project implication to R(c) and the step to Theorem 59 item 2 stand sound with notes; the premise to TAUT not in AM link stands as paper proved conditional as a claim about the paper and, on the project side, at asserted step strength, conditional on seam discharge for any project verified use, because U2 stands unrepaired inside the Claim 64 consumption and the U5 draw length seams stand inside the conditional measure, with U1 at the joint measure interface, U3 at the Theorem 59 padding crossing and U4 unvalued; the downstream bridge stands explicit, TAUT not in AM implies coNP not contained in AM by the coNP completeness of TAUT, and NP contained in BPP would imply coNP contained in coBPP equals BPP contained in AM, so NP is not contained in BPP, and NP not contained in BPP gives P not equal to NP, both at the standard downstream strength the record already carries; and no link is upgraded, resolved or priced by this filing.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "A live constraint, not a closed one, as filed in the premise target record of cycle 20 and carried unchanged.",
+   "definition_collision": "pnKt is a distinct measure from K^t, Kt, rKt and pKt, as filed in the extraction record of cycle 21 and carried unchanged.",
+   "finite_to_general": "No finite instrument result bears on this premise; cycle 50 states the bottleneck architecture at general lengths and exhibits no pair.",
+   "finite_transfer": "No transfer from a finite instrument is claimed or used.",
+   "natural_proofs": "Consolidated in cycle 119 and carried unchanged: the barrier does not bite the statement and does not bite any route present in the record, and the per draw witness predicate recasting subquestion stands closed at interface strength as an absence finding, reopening only if a concrete recast assembly is supplied in full.",
+   "prior_work": "Checked: the premise is the published hypothesis of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as filed in cycle 20 and carried unchanged.",
+   "relativization": "This barrier bites directly on the premise, as filed in cycle 20."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, cycle 127, 5 December 2026",
+  "cold_reader_by": "separate worker, cycle 128 cold reader pass, 5 December 2026",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass done in cycle 128 by a separate worker over the five source records only, then the drafts: 15 findings, 8 defects, all fidelity level against the findings pass of cycle 127, all corrected or answered before the closing push and named in the run record of this landing. Full text at hidden_files/cycle-128-cold-reader-2026-12-05.md in the goal workspace.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1, as verified in the project record, citation and statement read verbatim",
+   "the pnKt extraction record of 3 December 2026, docs/infrastructure-documents/project/pnkt-extraction-2026-12-03.md"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The premise itself stands unchecked as a statement: no scope of it stands proved or disproved by the project. This cycle consolidates its dependency chain and changes no scope; the premise grade is unchanged, with its one unpinned dependency.",
+  "statement": "Worst case symmetry of information for pnKt, in the paper own form, extracted from the arXiv rendering of Goldberg and coauthors, ECCC TR26-290, Theorem 2 item 1 (section 1.2), restated as Theorem 59 item 1 (section 6.1): there exists a constant c greater than 0 such that for all large enough n and all x and y in {0,1} to the n, pnKt(x, y) is at least pnKt(x) plus pnKt(y given x) minus log to the c of n, whose truth would imply TAUT is not in AM, hence NP is not contained in BPP, hence P is not equal to NP",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "a non relativizing proof of the worst case pnKt symmetry premise, or a disproof of it in the standard model: the field that would move this record from unknown"
+  ],
+  "verdict": "unknown"
+ }
+]
