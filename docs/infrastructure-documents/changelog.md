@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.0.44.3 - 2026-12-05
+
+- Land on main (since 4.0.44.2) -- 39 commits: the pnkt research line ran cycles 121 to 132, landing the external verification and ambiguity dossier of cycle 121, the freeze memo and pivot of cycle 122, the dual specification carried to the barrier forest of cycle 123, the version 3 recount series cycles 124 to 131 closing with recount 8 at 17,923,252 (99.9 percent, gap 20,282, no lock claimed), the encoding seam and discharge conditions for U1 to U5 in cycles 125 and 126, the Theorem 2 item 1 dependency chain synthesis of cycle 128, and the U2 repair supposition of cycle 132, each at its filed strength with no item priced; the Ergo lane standing plan and Argon's peer review landed in Docs; the build watch doc version rot fix; and the pyrefly CI pin bump from 1.5.0 to 1.5.1 in /.github.
+- The version was computed by runner/ops/version4.py next 4.0.44.2 --fresh on a fresh uncached recount at the cut; the 44 million line holds and the counter advances to 3. The figure refresh stands in the commit before this one, with the local shape guard green (runner.tests.test_core, 40 tests OK).
+
 ## 4.0.44.2 - 2026-12-05
 
 - Land on main (since 4.0.44.1) -- 26 commits: the pnkt research line ran cycles 112 to 120, landing the Lemma 60 primary source extraction of cycle 112, the Lemma 61 proof chain extraction of cycle 113, the version 1 exhaustive sweep of cycle 114, the natural proofs recheck of cycle 115, the onset threshold audit of cycle 116, the witness predicate audit of cycle 117, the pair encoding audit of cycle 118, the synthesis master of cycle 119, and the instantiation stress test of cycle 120, each at its filed strength with no item priced; the public policy Democracy Now segment offer letter at the top in its cleaned public version; the build watch gate CPU reading fix; and the CI pin bumps for hypothesis, mutmut, and softprops/action-gh-release.
