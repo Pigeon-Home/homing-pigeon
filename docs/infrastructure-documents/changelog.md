@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.44.3 - 2026-12-06
+
+- Land on main (since 4.1.44.2) -- 5 commits: three updates to FUTURE.md and one update to CONTRIBUTIONS.md landed by hand; and the figure refresh of this cut.
+- The version was computed by runner/ops/version4.py next 4.1.44.2 --fresh on a fresh uncached recount at the cut, counting the whole tree at 44,203,355 tokens in 1,806,785 tracked lines over 7,751 commits; the 44 million line holds and the counter advances to 3. The figure refresh stands in the commit before this one, with the local shape guard green (runner.tests.test_core, 40 tests OK) and the core measure check standing with the tree.
+
 ## 4.1.44.2 - 2026-12-06
 
 - Land on main (since 4.1.44.1) -- 6 commits: the build watch promote-check deadline fix, where a zero wait reads exactly once; the date-free reference fix in the build watch supposition doc that keeps the version rot guard green; the extensions upstream pins refresh; the ComChat relay of the ChatGPT proof month entry of 6 December 2026; the figure refreshes of this cut; and the core measure re-recorded for the release tree.
