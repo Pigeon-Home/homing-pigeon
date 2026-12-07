@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.45.1 - 2026-12-07
+
+- Land on main (since 4.1.44.4) -- 2 commits: Germany bank 79, banking 2,817 entries with 3,314 new runs and no crashes filed from the Germany rig; and the figure refresh of this cut.
+- The version was computed by runner/ops/version4.py next 4.1.44.4 --fresh on a fresh uncached recount at the cut, counting the whole tree at 45,863,779 tokens in 1,810,283 tracked lines over 7,769 commits; the tree crosses the 45 million line and the counter opens at 1. The figure refresh stands in the commits before this one, with the local shape guard green (runner.tests.test_core, 40 tests OK) and the core measure re-recorded for the release tree at 946,531 as-assembled zip bytes.
+
 ## 4.1.44.4 - 2026-12-06
 
 - Land on main (since 4.1.44.3) -- 11 commits: the README update; the x-com archive of the first musing, for Trevor Noah; four updates to AI.md; the FAQ link of the oracles heading to the official Trevor Noah clip and two further FAQ updates; the deletion of docs/QED.md carried in by the merge that landed during the 4.1.44.3 cut; and the figure refresh of this cut.
