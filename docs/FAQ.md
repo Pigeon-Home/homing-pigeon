@@ -406,7 +406,7 @@ protection. It exists so the assistant and the human both see
 it. What happens next is on them, and on the vendor who said
 their model could handle it.
 
-## Why are there so many oracles?
+## Why are there so many [oracles](https://www.youtube.com/watch?v=QhMO5SSmiaA)?
 
 We picked the name Oracle for Homing Pigeon because we like The Matrix, period, moving on.
 
