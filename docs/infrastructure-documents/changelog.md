@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.44.4 - 2026-12-06
+
+- Land on main (since 4.1.44.3) -- 11 commits: the README update; the x-com archive of the first musing, for Trevor Noah; four updates to AI.md; the FAQ link of the oracles heading to the official Trevor Noah clip and two further FAQ updates; the deletion of docs/QED.md carried in by the merge that landed during the 4.1.44.3 cut; and the figure refresh of this cut.
+- The version was computed by runner/ops/version4.py next 4.1.44.3 --fresh on a fresh uncached recount at the cut, counting the whole tree at 44,203,593 tokens in 1,806,783 tracked lines over 7,765 commits; the 44 million line holds and the counter advances to 4. The figure refresh stands in the commit before this one, with the local shape guard green (runner.tests.test_core, 40 tests OK) and the core measure check standing with the tree.
+
 ## 4.1.44.3 - 2026-12-06
 
 - Land on main (since 4.1.44.2) -- 5 commits: three updates to FUTURE.md and one update to CONTRIBUTIONS.md landed by hand; and the figure refresh of this cut.
