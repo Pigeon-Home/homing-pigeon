@@ -8,6 +8,12 @@ The synthesis capstone that stands beside this page and
 the other statistics pages is
 [statistics 4](statistics-4.md).
 
+A newer companion page,
+[statistics 2](statistics-2.md), carries the same charts
+regenerated against the current count of the tree, with the
+definitions written out in full. This page stands unaltered
+as the historic record.
+
 The recorded line, in the display form settled for publication:
 
 45 mil security tokens, 8,000 commits, 1,800,000 lines at 96.3% non-latent code
