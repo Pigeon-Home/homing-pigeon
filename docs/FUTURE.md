@@ -4,7 +4,9 @@
 - https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/infrastructure-documents/project/statistics-4.md
 - Document: PaaS PaaS PaaS PaaS PaaS like Buffalo Buffalo Buffalo Buffalo Buffalo
 - Hey Muse, asking me if a programs will halt, may be a question with no answer because the question has no structure, like what is north of the north pole.
-- MUSE:
+- 
+
+MUSE:
 The fuzz and reverse compression workflow transfers directly from P versus NP to the Halting Problem, compressing diagonalization, the Berry paradox, and incompressibility into one invariant statement about description length and self reference.
 
 Stripping the log t time penalty from Levin's Kt(x) moves the formal setting from time bounded meta complexity (MKtP) to plain Kolmogorov complexity K(x) and Chaitin's Ω, where true infinity (i+) and uncomputable Busy Beaver bounds S(n) live.
