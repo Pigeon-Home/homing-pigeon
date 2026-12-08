@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" font-family="Helvetica, Arial, sans-serif">
+<title>The 2 parts against each other, to 8 December 2026</title>
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="50" y="40" fill="#21050b" font-size="21" font-weight="bold">The 2 parts against each other, to 8 December 2026</text>
+<text x="50" y="64" fill="#45121d" font-size="14">Time is not an axis here: right is everything else, up is the fuzz run log; the dots are the dated measures</text>
+<path d="M 80.0 424.0 L 850.0 424.0" fill="none" stroke="#d9a9b1" stroke-width="1"/>
+<text x="70" y="428.5" fill="#45121d" font-size="13" text-anchor="end">0M</text>
+<path d="M 80.0 424.0 L 80.0 430.0" fill="none" stroke="#6a2130" stroke-width="1"/>
+<text x="80.0" y="448" fill="#45121d" font-size="13" text-anchor="middle">0M</text>
+<path d="M 80.0 321.5 L 850.0 321.5" fill="none" stroke="#d9a9b1" stroke-width="1"/>
+<text x="70" y="326.0" fill="#45121d" font-size="13" text-anchor="end">10M</text>
+<path d="M 320.6 424.0 L 320.6 430.0" fill="none" stroke="#6a2130" stroke-width="1"/>
+<text x="320.6" y="448" fill="#45121d" font-size="13" text-anchor="middle">10M</text>
+<path d="M 80.0 219.0 L 850.0 219.0" fill="none" stroke="#d9a9b1" stroke-width="1"/>
+<text x="70" y="223.5" fill="#45121d" font-size="13" text-anchor="end">20M</text>
+<path d="M 561.2 424.0 L 561.2 430.0" fill="none" stroke="#6a2130" stroke-width="1"/>
+<text x="561.2" y="448" fill="#45121d" font-size="13" text-anchor="middle">20M</text>
+<path d="M 80.0 116.5 L 850.0 116.5" fill="none" stroke="#d9a9b1" stroke-width="1"/>
+<text x="70" y="121.0" fill="#45121d" font-size="13" text-anchor="end">30M</text>
+<path d="M 801.9 424.0 L 801.9 430.0" fill="none" stroke="#6a2130" stroke-width="1"/>
+<text x="801.9" y="448" fill="#45121d" font-size="13" text-anchor="middle">30M</text>
+<path d="M 80.0 424.0 L 850.0 424.0" fill="none" stroke="#6a2130" stroke-width="1"/>
+<path d="M 416.9 96.0 L 850.0 280.5" fill="none" stroke="#b03a2e" stroke-width="2"/>
+<text x="838.0" y="295.4" fill="#b03a2e" font-size="13" text-anchor="end">the whole tree at 46.0 million</text>
+<path d="M 80.0 424.0 L 850.0 96.0" fill="none" stroke="#6a2130" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="224.4" y="352.5" fill="#45121d" font-size="13">the 2 parts equal</text>
+<path d="M 511.8 96.0 L 511.8 424.0" fill="none" stroke="#3987e5" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="517.8" y="110.0" fill="#3987e5" font-size="13">everything else at its line of 17,943,534</text>
+<path d="M 430.2 298.5 L 513.0 138.3 L 514.3 138.3" fill="none" stroke="#3987e5" stroke-width="2.5"/>
+<circle cx="430.2" cy="298.5" r="4" fill="#3987e5"/>
+<text x="422.2" y="288.5" fill="#21050b" font-size="13" font-weight="bold" text-anchor="end">16 Nov</text>
+<circle cx="513.0" cy="138.3" r="4" fill="#3987e5"/>
+<text x="505.0" y="128.3" fill="#21050b" font-size="13" font-weight="bold" text-anchor="end">7 Dec</text>
+<circle cx="514.3" cy="138.3" r="4" fill="#3987e5"/>
+<text x="506.3" y="128.3" fill="#21050b" font-size="13" font-weight="bold" text-anchor="end">8 Dec</text>
+<text x="50" y="492" fill="#45121d" font-size="13">Everything else stopped at its line and the log climbed beside it. Tonight the pair stands just under the red line.</text>
+</svg>

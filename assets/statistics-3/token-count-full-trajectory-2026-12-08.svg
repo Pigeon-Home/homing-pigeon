@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" font-family="Helvetica, Arial, sans-serif">
+<title>Security tokens in the tree: the whole climb, to 8 December 2026</title>
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="50" y="40" fill="#21050b" font-size="21" font-weight="bold">Security tokens in the tree: the whole climb, to 8 December 2026</text>
+<text x="50" y="64" fill="#45121d" font-size="14">15 October to 8 December 2026: every dated count in the record, and the limit of 46.0 million</text>
+<path d="M 80.0 424.0 L 850.0 424.0" fill="none" stroke="#d9a9b1" stroke-width="1"/>
+<text x="70" y="428.5" fill="#45121d" font-size="13" text-anchor="end">0M</text>
+<path d="M 80.0 358.4 L 850.0 358.4" fill="none" stroke="#d9a9b1" stroke-width="1"/>
+<text x="70" y="362.9" fill="#45121d" font-size="13" text-anchor="end">10M</text>
+<path d="M 80.0 292.8 L 850.0 292.8" fill="none" stroke="#d9a9b1" stroke-width="1"/>
+<text x="70" y="297.3" fill="#45121d" font-size="13" text-anchor="end">20M</text>
+<path d="M 80.0 227.2 L 850.0 227.2" fill="none" stroke="#d9a9b1" stroke-width="1"/>
+<text x="70" y="231.7" fill="#45121d" font-size="13" text-anchor="end">30M</text>
+<path d="M 80.0 161.6 L 850.0 161.6" fill="none" stroke="#d9a9b1" stroke-width="1"/>
+<text x="70" y="166.1" fill="#45121d" font-size="13" text-anchor="end">40M</text>
+<path d="M 80.0 96.0 L 850.0 96.0" fill="none" stroke="#d9a9b1" stroke-width="1"/>
+<text x="70" y="100.5" fill="#45121d" font-size="13" text-anchor="end">50M</text>
+<path d="M 80.0 424.0 L 850.0 424.0" fill="none" stroke="#6a2130" stroke-width="1"/>
+<path d="M 80.0 424.0 L 80.0 430.0" fill="none" stroke="#6a2130" stroke-width="1"/>
+<text x="80.0" y="448" fill="#45121d" font-size="13" text-anchor="middle">Oct 15</text>
+<path d="M 313.8 424.0 L 313.8 430.0" fill="none" stroke="#6a2130" stroke-width="1"/>
+<text x="313.8" y="448" fill="#45121d" font-size="13" text-anchor="middle">Nov 1</text>
+<path d="M 506.2 424.0 L 506.2 430.0" fill="none" stroke="#6a2130" stroke-width="1"/>
+<text x="506.2" y="448" fill="#45121d" font-size="13" text-anchor="middle">Nov 15</text>
+<path d="M 726.2 424.0 L 726.2 430.0" fill="none" stroke="#6a2130" stroke-width="1"/>
+<text x="726.2" y="448" fill="#45121d" font-size="13" text-anchor="middle">Dec 1</text>
+<path d="M 822.5 424.0 L 822.5 430.0" fill="none" stroke="#6a2130" stroke-width="1"/>
+<text x="822.5" y="448" fill="#45121d" font-size="13" text-anchor="middle">Dec 8</text>
+<path d="M 80.0 122.2 L 850.0 122.2" fill="none" stroke="#b03a2e" stroke-width="2"/>
+<text x="850.0" y="114.2" fill="#b03a2e" font-size="13" text-anchor="end">the limit of 46.0 million</text>
+<path d="M 80.0 421.1 L 410.0 291.1 L 478.8 264.0 L 506.2 250.5 L 520.0 248.2 L 616.2 198.2 L 740.0 173.4 L 753.8 173.0 L 767.5 171.0 L 781.2 134.2 L 808.8 123.1 L 822.5 122.8" fill="none" stroke="#3987e5" stroke-width="2.5"/>
+<circle cx="80.0" cy="421.1" r="3.5" fill="#3987e5"/>
+<circle cx="410.0" cy="291.1" r="3.5" fill="#3987e5"/>
+<circle cx="478.8" cy="264.0" r="3.5" fill="#3987e5"/>
+<circle cx="506.2" cy="250.5" r="3.5" fill="#3987e5"/>
+<circle cx="520.0" cy="248.2" r="3.5" fill="#3987e5"/>
+<circle cx="616.2" cy="198.2" r="3.5" fill="#3987e5"/>
+<circle cx="740.0" cy="173.4" r="3.5" fill="#3987e5"/>
+<circle cx="753.8" cy="173.0" r="3.5" fill="#3987e5"/>
+<circle cx="767.5" cy="171.0" r="3.5" fill="#3987e5"/>
+<circle cx="781.2" cy="134.2" r="3.5" fill="#3987e5"/>
+<circle cx="808.8" cy="123.1" r="3.5" fill="#3987e5"/>
+<circle cx="822.5" cy="122.8" r="3.5" fill="#3987e5"/>
+<circle cx="822.5" cy="122.8" r="6" fill="none" stroke="#b03a2e" stroke-width="2"/>
+<text x="812.5" y="144.8" fill="#21050b" font-size="14" font-weight="bold" text-anchor="end">tonight, 8 Dec: 45,919,195</text>
+<text x="50" y="492" fill="#45121d" font-size="13">Each dot is a dated count from the record. The line between dots joins the counts in the order they were taken.</text>
+</svg>
