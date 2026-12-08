@@ -470,11 +470,9 @@ The runner is fully inspectable, so audit what it would do before it does it, an
 
 ![2 lines that close: the 2 parts of the security-token count counted to 1 December 2026, a ceiling for the fuzz run log at 21.0 million and a floor for everything else at 17.9 million, the gap of 4,587,485 between them on 1 December 2026 closing by a factor of 0.61 a week to 0 in whole tokens at about week 32, the whole tree at 35.9 million where the 2 lines meet, and the 2 lines of today adding to 38.0 million](assets/security-tokens-2-lines-that-close-2026-12-01.png)
 
-- The same count, opened in its 2 parts and read for the limit a
-  rule gives each, drawn again on 2026-12-04 and marked up with the
-  fuzzing campaigns that fed the 2 lines:
+- The same count
 
-![2 lines, 2 limits, marked up with all the fuzzing campaigns: the 2 parts of the security-token count counted to 1 December 2026, everything else under its line toward 17.9 million and the fuzz run log toward 27.5 million if it keeps the same rule, with the campaigns that fed each line named on the chart, from the late October banks that opened the run log to the Germany banks, the fy_iceworld F series and the late November pushes of Grok](assets/security-tokens-two-limits-campaigns-2026-12-04.png)
+![2 lines, 2 limits](assets/statistics-2/token-count-snapshots-6-to-15.svg)
 
 ## Questions people ask
 
