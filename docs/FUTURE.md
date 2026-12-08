@@ -1,7 +1,6 @@
 - Follow up info@abdulforsenate.com
 - Anna AI OS Founding Builder Program 2026 (https://luma.com/kmc1ddf9) [funding secured]
 - Homing Pigeon is a self-hosted PvsNP-Proof-As-A-Service platform (Muse PaaS). The project enables continuous AI-SI-driven research, to proactively harden the secure runner (v3) until it is provably secure (v4), based on ... to ... prove; goto START. (https://raw.githubusercontent.com/Pigeon-Home/homing-pigeon/refs/heads/main/assets/context-exhaust-boundary-diagram-2026-12-03.svg) OKLETSGO
-- https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/images/argon-research/way-06.png
-- https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/images/argon-research/way-09.png
+- assets/statistics-3/token-count-phase-space-2026-12-08.svg COMPRESS THEORY
 - Document: PaaS PaaS PaaS PaaS PaaS like Buffalo Buffalo Buffalo Buffalo Buffalo
 - Hey Muse, asking me if a programs will halt, may be a question with no answer because the question has no structure, like what is north of the north pole.
