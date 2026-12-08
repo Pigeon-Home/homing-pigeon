@@ -6854,3 +6854,4 @@ extensions in 3.10.0.
   small local models are detected and executed (known tool
   names only); the system prompt teaches the model the
   project's vocabulary and this box's real state paths.
+
