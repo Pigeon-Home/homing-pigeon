@@ -54,8 +54,8 @@ CLI output:
   590,053, not 619,845.
 
 Lines are counted live the same way, never recorded for the
-canonical list: the as-assembled set runs to 73,525 lines,
-66,718 of them non-blank (AS_ASSEMBLED_LINES and
+canonical list: the as-assembled set runs to 73,560 lines,
+66,747 of them non-blank (AS_ASSEMBLED_LINES and
 AS_ASSEMBLED_NONBLANK_LINES below), and the CLI prints the
 canonical list's own line count beside its token counts.
 
@@ -690,14 +690,14 @@ except ImportError:  # plain script: python3 runner/ops/core.py
 # here come from this module's own deterministic build and
 # counter over the current tree.
 AS_ASSEMBLED_FILES = 142
-AS_ASSEMBLED_ZIP_BYTES = 946532
-AS_ASSEMBLED_LINES = 73525
-AS_ASSEMBLED_NONBLANK_LINES = 66718
+AS_ASSEMBLED_ZIP_BYTES = 947068
+AS_ASSEMBLED_LINES = 73560
+AS_ASSEMBLED_NONBLANK_LINES = 66747
 # The as-assembled set's lines, part by part; the parts sum
 # to AS_ASSEMBLED_LINES. A part is a folder under runner/, or
 # a file standing directly under runner/ as its own part.
 AS_ASSEMBLED_PART_LINES = {
-    "runner/ops": 24517,
+    "runner/ops": 24552,
     "runner/tools": 10129,
     "runner/wire": 9230,
     "runner/runner.py": 7444,
@@ -930,8 +930,30 @@ def measure_core_tokens(root: str,
     total = 0
     for name in files:
         data = _read_core_file(root, name)
-        total += version4.count_text_tokens(data.decode("utf-8", "replace"))
+        total += version4.count_text_tokens(data.decode("utf-8"))
     return total
+
+
+def count_text_lines(text: str) -> Tuple[int, int]:
+    """(total lines, non-blank lines) of a text, split on
+    the newline character only.
+
+    The record holds one definition of a line: a line ends
+    at a newline, and a final line with no trailing newline
+    still counts. str.splitlines() is not that definition:
+    it also splits on a form feed, a vertical tab, and the
+    Unicode line separators, so one stored line carrying
+    such a character inside a string literal would count
+    as 2. A line is non-blank when it holds more than
+    whitespace.
+    """
+    if not text:
+        return (0, 0)
+    lines = text.split("\n")
+    if lines[-1] == "":
+        lines.pop()
+    nonblank = sum(1 for line in lines if line.strip())
+    return (len(lines), nonblank)
 
 
 def measure_core_lines(root: str,
@@ -942,15 +964,18 @@ def measure_core_lines(root: str,
     Counted live over the listed files, so the figure stays
     honest as the set changes; the recorded as-assembled
     figures are the constants above. A line is non-blank when
-    it holds more than whitespace.
+    it holds more than whitespace. The decode is strict: a
+    core source that is not valid UTF-8 is an error, never a
+    figure quietly built on replacement characters.
     """
     total = 0
     nonblank = 0
     for name in files:
         data = _read_core_file(root, name)
-        lines = data.decode("utf-8", "replace").splitlines()
-        total += len(lines)
-        nonblank += sum(1 for line in lines if line.strip())
+        file_lines, file_nonblank = count_text_lines(
+            data.decode("utf-8"))
+        total += file_lines
+        nonblank += file_nonblank
     return (total, nonblank)
 
 
@@ -976,7 +1001,7 @@ def measure_core_lines_by_part(root: str,
     parts = {}
     for name in files:
         data = _read_core_file(root, name)
-        count = len(data.decode("utf-8", "replace").splitlines())
+        count = count_text_lines(data.decode("utf-8"))[0]
         part = _part_of(name)
         parts[part] = parts.get(part, 0) + count
     return parts

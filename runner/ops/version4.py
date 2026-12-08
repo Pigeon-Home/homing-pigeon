@@ -92,10 +92,11 @@ _TOKEN_RE = re.compile(r"[A-Za-z]+|[0-9]+|[^\sA-Za-z0-9]")
 
 _BINARY_EXTENSIONS = frozenset([
     ".png", ".jpg", ".jpeg", ".gif", ".ico", ".bmp", ".webp",
-    ".pdf", ".zip", ".gz", ".tgz", ".bz2", ".xz", ".7z", ".whl",
-    ".pyc", ".pyo", ".so", ".dll", ".exe", ".bin", ".dat",
+    ".icns", ".pdf", ".zip", ".gz", ".tgz", ".tar", ".bz2", ".xz",
+    ".zst", ".7z", ".whl",
+    ".pyc", ".pyo", ".so", ".dylib", ".dll", ".exe", ".bin", ".dat",
     ".woff", ".woff2", ".ttf", ".otf", ".mp3", ".mp4", ".mov",
-    ".sqlite", ".db",
+    ".sqlite", ".db", ".parquet",
 ])
 
 _SNIFF_BYTES = 8192
@@ -199,28 +200,62 @@ def _tracked_files(root: str) -> List[str]:
     return [name for name in names if name]
 
 
+def is_binary_file(name: str, data: bytes) -> bool:
+    """The one binary test every figure measure shares.
+
+    A tracked file is binary when its extension is a known
+    binary extension, or when a NUL byte appears in its first
+    _SNIFF_BYTES bytes. The token count and the line count
+    both gate on this test, so the text of the repository
+    has one meaning across the record's figures.
+    """
+    if os.path.splitext(name)[1].lower() in _BINARY_EXTENSIONS:
+        return True
+    return b"\0" in data[:_SNIFF_BYTES]
+
+
+def count_file_lines(data: bytes) -> int:
+    """Lines in one text file's bytes.
+
+    A line ends at the newline byte, and a final line with
+    no trailing newline still counts, so a 1-line file with
+    no trailing newline counts 1 where a bare newline count
+    would say 0. An empty file counts 0. Only the newline
+    byte delimits: no other byte is a line ending, whatever
+    a text decoder's split would make of it.
+    """
+    if not data:
+        return 0
+    count = data.count(b"\n")
+    return count if data.endswith(b"\n") else count + 1
+
+
 def measure_repo_tokens(root: str) -> int:
     """Total estimated tokens over the tracked text files of root.
 
-    Binary files (known binary extension, or a NUL in the first
-    bytes) and entries that are not plain files (submodule
-    gitlinks, files deleted from the worktree) are skipped.
+    Binary files are skipped by the shared is_binary_file
+    test. A tracked file missing from the working tree is a
+    refusal, never a skip: a measure taken on a partial tree
+    would publish a partial figure as the project's, and the
+    count itself cannot tell the difference afterwards. The
+    decode drops bytes that are not valid UTF-8 instead of
+    replacing them: a replacement character is a
+    non-whitespace character the estimator would count as a
+    token, so a stray byte in a text file would mint a token
+    no reader ever wrote.
     """
     total = 0
     for name in _tracked_files(root):
         path = os.path.join(root, name)
         if not os.path.isfile(path):
+            raise RuntimeError(
+                "tracked file missing from the working tree "
+                "during the token measure: %s" % name)
+        with open(path, "rb") as fh:
+            data = fh.read()
+        if is_binary_file(name, data):
             continue
-        if os.path.splitext(name)[1].lower() in _BINARY_EXTENSIONS:
-            continue
-        try:
-            with open(path, "rb") as fh:
-                data = fh.read()
-        except OSError:
-            continue
-        if b"\0" in data[:_SNIFF_BYTES]:
-            continue
-        total += count_text_tokens(data.decode("utf-8", "replace"))
+        total += count_text_tokens(data.decode("utf-8", "ignore"))
     return total
 
 

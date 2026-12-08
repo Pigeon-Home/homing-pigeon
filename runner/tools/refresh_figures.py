@@ -357,6 +357,51 @@ def validate_commit_count(commits, previous):
     return commits
 
 
+def validate_assembled_figures(core, lines, nonblank, zip_bytes):
+    """The recorded as-assembled constants answer to a live
+    measurement of the same tree: the refresh republishes
+    them beside figures it measured seconds earlier, so a
+    constant that no longer matches the tree it stands
+    beside is a stale figure, never a publishable fact.
+    Returns the live figures it was handed."""
+    recorded = (core.AS_ASSEMBLED_LINES,
+                core.AS_ASSEMBLED_NONBLANK_LINES,
+                core.AS_ASSEMBLED_ZIP_BYTES)
+    live = (lines, nonblank, zip_bytes)
+    if live != recorded:
+        raise ValueError(
+            "live as-assembled figures %r do not match the "
+            "recorded constants %r; the constants are stale "
+            "-- re-record them from the live measure before "
+            "refreshing" % (live, recorded))
+    return live
+
+
+def count_tracked_lines(root, version4):
+    """Lines over the tracked text files of root, under the
+    record's one definition of a line: the shared binary
+    test decides which files are text, a line ends at the
+    newline byte, and a final line with no trailing newline
+    still counts. A tracked file missing from the working
+    tree is a refusal, never a skip: a refresh measured on
+    a partial tree publishes a partial figure as the
+    project's, and the count cannot tell the difference
+    afterwards."""
+    lines = 0
+    for rel in _git(root, "ls-files").splitlines():
+        path = os.path.join(root, rel)
+        if not os.path.isfile(path):
+            raise ValueError(
+                "tracked file missing from the working tree "
+                "during the line measure: %s" % rel)
+        with open(path, "rb") as fh:
+            data = fh.read()
+        if version4.is_binary_file(rel, data):
+            continue
+        lines += version4.count_file_lines(data)
+    return lines
+
+
 def measure_facts(root, previous):
     """Fresh facts for the tree at root's HEAD. The audit's
     percentages carry forward; everything else is measured.
@@ -365,16 +410,12 @@ def measure_facts(root, previous):
     commits = validate_commit_count(count_commits(root), previous)
     version4, core = _load_ops(root)
     tokens = version4.measure_repo_tokens(root)
-    lines = 0
-    for rel in _git(root, "ls-files").splitlines():
-        try:
-            with open(os.path.join(root, rel), "rb") as fh:
-                lines += len(
-                    fh.read().decode("utf-8", "replace").splitlines())
-        except OSError:
-            continue
+    lines = count_tracked_lines(root, version4)
     core_lines, core_nonblank = core.measure_core_lines(root)
     assembled = list(core.CORE_FILES) + list(ASSEMBLED_EXTRA)
+    assembled_figures = validate_assembled_figures(
+        core, *core.measure_core_lines(root, assembled),
+        len(core.core_zip_bytes(root, assembled)))
     facts = {
         # the UTC day, the hosted record's clock: a seat's local
         # day ran the figure's date backwards between two cuts
@@ -394,9 +435,9 @@ def measure_facts(root, previous):
         "core_lines": core_lines,
         "core_lines_nonblank": core_nonblank,
         "core_tokens": core.measure_core_tokens(root),
-        "core_assembled_lines": core.AS_ASSEMBLED_LINES,
-        "core_assembled_nonblank": core.AS_ASSEMBLED_NONBLANK_LINES,
-        "core_assembled_zip_bytes": core.AS_ASSEMBLED_ZIP_BYTES,
+        "core_assembled_lines": assembled_figures[0],
+        "core_assembled_nonblank": assembled_figures[1],
+        "core_assembled_zip_bytes": assembled_figures[2],
         "core_assembled_tokens": core.measure_core_tokens(
             root, assembled),
     }
