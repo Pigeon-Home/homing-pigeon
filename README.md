@@ -470,9 +470,9 @@ The runner is fully inspectable, so audit what it would do before it does it, an
 
 ![2 lines that close: the 2 parts of the security-token count counted to 1 December 2026, a ceiling for the fuzz run log at 21.0 million and a floor for everything else at 17.9 million, the gap of 4,587,485 between them on 1 December 2026 closing by a factor of 0.61 a week to 0 in whole tokens at about week 32, the whole tree at 35.9 million where the 2 lines meet, and the 2 lines of today adding to 38.0 million](assets/security-tokens-2-lines-that-close-2026-12-01.png)
 
-- The same count
+- The same count, drawn again as snapshots 6 to 15: the 2 parts of the security token count, each against its limit, reading of 24 November 2026
 
-![2 lines, 2 limits](assets/statistics-2/token-count-snapshots-6-to-15.svg)
+![The 2 parts of the security token count, each against its limit, reading of 2026-11-24, snapshots 6 to 15, with the counts that followed](assets/statistics-2/token-count-snapshots-6-to-15.svg)
 
 ## Questions people ask
 

@@ -774,22 +774,38 @@ class TestNinthDrawing(unittest.TestCase):
     # in total. The counted figures are the seventh
     # drawing's own (the whole tree at 38.0 million, the
     # run log at 21.31 million, everything else at
-    # 16.72 million, under the same 2 limits). The README
-    # shows this drawing in the second chart bullet,
-    # where the seventh drawing stood; the seventh
-    # drawing is not deleted, and it stands on the
-    # statistics page.
-    CHART = "security-tokens-two-limits-campaigns-2026-12-04.png"
+    # 16.72 million, under the same 2 limits).
+    # On 2026-12-08 the owner directed the README to show
+    # a different drawing in the second chart bullet: the
+    # statistics 2 chart of snapshots 6 to 15, the 2 parts
+    # of the security token count, each against its limit,
+    # reading of 24 November 2026, with the counts that
+    # followed. The campaigns drawing is not deleted, and
+    # it stays in the tree; the seventh drawing is not
+    # deleted either, and it stands on the statistics page.
+    CHART = "statistics-2/token-count-snapshots-6-to-15.svg"
+    CAMPAIGNS_CHART = ("security-tokens-two-limits-campaigns-"
+                       "2026-12-04.png")
     OLD_CHART = "security-tokens-two-limits-readme-2026-12-01.png"
 
     def test_the_readme_shows_the_new_drawing(self):
         readme = _read(os.path.join(REPO, "README.md"))
-        self.assertIn("drawn again on 2026-12-04 and marked "
-                      "up with the", readme)
+        self.assertIn("The same count, drawn again as snapshots "
+                      "6 to 15", readme)
+        self.assertIn("the 2 parts of the security token count, "
+                      "each against its limit, reading of "
+                      "24 November 2026", readme)
+        self.assertIn("reading of 2026-11-24, snapshots 6 to 15, "
+                      "with the counts that followed", readme)
         self.assertIn("assets/" + self.CHART, readme)
+        self.assertNotIn("assets/" + self.CAMPAIGNS_CHART, readme)
         self.assertNotIn("assets/" + self.OLD_CHART, readme)
         path = os.path.join(REPO, "assets", self.CHART)
         self.assertTrue(os.path.isfile(path), self.CHART)
+
+    def test_the_campaigns_drawing_is_kept(self):
+        path = os.path.join(REPO, "assets", self.CAMPAIGNS_CHART)
+        self.assertTrue(os.path.isfile(path), self.CAMPAIGNS_CHART)
 
     def test_the_old_drawing_is_kept(self):
         path = os.path.join(REPO, "assets", self.OLD_CHART)
