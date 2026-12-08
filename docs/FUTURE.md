@@ -4,3 +4,4 @@
 - https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/images/argon-research/way-06.png
 - https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/images/argon-research/way-09.png
 - Document: PaaS PaaS PaaS PaaS PaaS like Buffalo Buffalo Buffalo Buffalo Buffalo
+- Hey Muse, asking me if a programs will halt, may be a question with no answer because the question has no structure, like what is north of the north pole.
