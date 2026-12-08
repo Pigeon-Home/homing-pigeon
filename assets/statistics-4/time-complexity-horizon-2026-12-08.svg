@@ -1,70 +1,186 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="680" viewBox="0 0 1040 680" font-family="Helvetica, Arial, sans-serif">
-<title>The Time Complexity Horizon: Feasible Interior (Kt) vs. Infinity Boundary (K, Omega)</title>
-<rect width="1040" height="680" fill="#ffffff"/>
-<text x="40" y="38" fill="#21050b" font-size="20" font-weight="bold">The Time Complexity Horizon: Feasible Interior (Kt) vs. Infinity Boundary (K, Ω)</text>
-<text x="40" y="60" fill="#45121d" font-size="13">Two panels, one invariant: compressing a search into a checkable certificate. The left panel is finite. The right panel is compactified, so infinity is a drawn edge.</text>
-<text x="60" y="92" fill="#21050b" font-size="15" font-weight="bold">Left panel: the finite feasible cone (P vs. NP, Levin’s Kt)</text>
-<rect x="60" y="110" width="370" height="410" fill="none" stroke="#6a2130" stroke-width="2"/>
-<text x="60" y="102" fill="#b03a2e" font-size="12" font-weight="bold">ceiling: t = 2^poly(n), the derived brute force bound</text>
-<text x="60" y="538" fill="#45121d" font-size="12">floor: t = 0. Every run in this panel ends. True infinity never enters.</text>
-<rect x="150" y="380" width="150" height="120" fill="#3987e5" opacity="0.14"/>
-<text x="150" y="518" fill="#21050b" font-size="12" font-weight="bold">the polynomial core: t = poly(n)</text>
-<path d="M 225 514 L 225 394" stroke="#3987e5" stroke-width="3" fill="none"/>
-<circle cx="225" cy="390" r="5" fill="#3987e5"/>
-<text x="233" y="424" fill="#21050b" font-size="12" font-weight="bold">checking: the witness is handed over,</text>
-<text x="233" y="440" fill="#21050b" font-size="12" font-weight="bold">a direct path inside the core</text>
-<path d="M 225 514 L 90 126" stroke="#21050b" stroke-width="1.6" fill="none" opacity="0.75"/>
-<path d="M 225 514 L 150 126" stroke="#21050b" stroke-width="1.6" fill="none" opacity="0.75"/>
-<path d="M 225 514 L 300 126" stroke="#21050b" stroke-width="1.6" fill="none" opacity="0.75"/>
-<path d="M 225 514 L 400 126" stroke="#21050b" stroke-width="1.6" fill="none" opacity="0.75"/>
-<text x="68" y="144" fill="#21050b" font-size="12" font-weight="bold">finding: no structure handed over,</text>
-<text x="68" y="160" fill="#21050b" font-size="12" font-weight="bold">fanning across the whole width</text>
-<path d="M 356 170 L 356 480" stroke="#b03a2e" stroke-width="3" stroke-dasharray="9 6" fill="none"/>
-<path d="M 300 300 L 348 300" stroke="#b03a2e" stroke-width="2" fill="none" marker-end="url(#arrR)"/>
-<text x="362" y="240" fill="#b03a2e" font-size="12" font-weight="bold">the natural proofs wall</text>
-<text x="362" y="256" fill="#b03a2e" font-size="12" font-weight="bold">(Razborov and Rudich</text>
-<text x="362" y="272" fill="#b03a2e" font-size="12" font-weight="bold">1994/1997)</text>
-<text x="180" y="286" fill="#45121d" font-size="12">counting (Shannon 1949:</text>
-<text x="180" y="302" fill="#45121d" font-size="12">most functions need circuits</text>
-<text x="180" y="318" fill="#45121d" font-size="12">of size about 2^n / n)</text>
-<text x="60" y="566" fill="#21050b" font-size="13" font-weight="bold">Kt(x) = min over p of { |p| + log t } (Levin 1973). Its decision problem is MKtP.</text>
-<text x="60" y="586" fill="#45121d" font-size="12">Counting proves hard objects exist. The wall blocks counting from naming one.</text>
-<defs><marker id="arrR" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#6a2130"/></marker><marker id="arrB" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#3987e5"/></marker></defs>
-<path d="M 448 300 L 592 300" stroke="#6a2130" stroke-width="3" fill="none" marker-end="url(#arrB)"/>
-<text x="520" y="252" fill="#21050b" font-size="12" font-weight="bold" text-anchor="middle">strip the log t term:</text>
-<text x="520" y="268" fill="#21050b" font-size="12" font-weight="bold" text-anchor="middle">cross from MKtP to Ω</text>
-<text x="520" y="330" fill="#45121d" font-size="11.5" text-anchor="middle">the counting barrier unblocks</text>
-<text x="520" y="346" fill="#45121d" font-size="11.5" text-anchor="middle">via the Berry paradox, and the</text>
-<text x="520" y="362" fill="#45121d" font-size="11.5" text-anchor="middle">crossing motivates P ≠ NP as</text>
-<text x="520" y="378" fill="#45121d" font-size="11.5" text-anchor="middle">an axiom when formal proof</text>
-<text x="520" y="394" fill="#45121d" font-size="11.5" text-anchor="middle">hits the L horizon</text>
-<text x="610" y="92" fill="#21050b" font-size="15" font-weight="bold">Right panel: the compactified Penrose diagram (halting, K and Ω)</text>
-<path d="M 795 520 L 980 315 L 795 110 L 610 315 Z" fill="none" stroke="#6a2130" stroke-width="2"/>
-<text x="795" y="100" fill="#21050b" font-size="13" font-weight="bold" text-anchor="middle">i+, future timelike infinity: the top apex</text>
-<path d="M 682 235 L 908 235" stroke="#b03a2e" stroke-width="2.5" fill="none"/>
-<text x="916" y="213" fill="#b03a2e" font-size="12" font-weight="bold">the formal axiom horizon L</text>
-<text x="916" y="229" fill="#b03a2e" font-size="12" font-weight="bold">(a computably axiomatized,</text>
-<text x="916" y="245" fill="#b03a2e" font-size="12" font-weight="bold">Π₁ sound system)</text>
-<text x="616" y="227" fill="#45121d" font-size="12">above L: Chaitin 1974 forbids proving K(s) ≥ L</text>
-<text x="616" y="255" fill="#45121d" font-size="12">below L: finite invariant proofs can certify specific cases</text>
-<path d="M 670 490 C 735 460, 825 325, 891 175" stroke="#3987e5" stroke-width="2.5" fill="none"/>
-<text x="650" y="476" fill="#3987e5" font-size="12" font-weight="bold">the Busy Beaver curve S(n) (Rado 1962),</text>
-<text x="650" y="492" fill="#3987e5" font-size="12" font-weight="bold">outgrowing every computable bound</text>
-<path d="M 795 512 L 705 400" stroke="#21050b" stroke-width="1.6" fill="none" opacity="0.8"/>
-<circle cx="705" cy="400" r="5" fill="#21050b"/>
-<path d="M 795 512 L 765 350" stroke="#21050b" stroke-width="1.6" fill="none" opacity="0.8"/>
-<circle cx="765" cy="350" r="5" fill="#21050b"/>
-<path d="M 795 512 L 855 430" stroke="#21050b" stroke-width="1.6" fill="none" opacity="0.8"/>
-<circle cx="855" cy="430" r="5" fill="#21050b"/>
-<text x="626" y="392" fill="#21050b" font-size="12" font-weight="bold">halting runs (Σ₁): each ends</text>
-<text x="626" y="408" fill="#21050b" font-size="12" font-weight="bold">at a finite marker inside</text>
-<path d="M 772 512 L 749 136" stroke="#21050b" stroke-width="1.6" stroke-dasharray="6 4" fill="none" opacity="0.8"/>
-<path d="M 795 512 L 795 136" stroke="#21050b" stroke-width="1.6" stroke-dasharray="6 4" fill="none" opacity="0.8"/>
-<path d="M 818 512 L 841 136" stroke="#21050b" stroke-width="1.6" stroke-dasharray="6 4" fill="none" opacity="0.8"/>
-<text x="855" y="162" fill="#21050b" font-size="12" font-weight="bold">non halting runs (Π₁): no finite end;</text>
-<text x="855" y="178" fill="#21050b" font-size="12" font-weight="bold">they run all the way to i+</text>
-<text x="610" y="566" fill="#21050b" font-size="13" font-weight="bold">Plain K(x), and Ω, the halting probability: the first n bits of Ω decide</text>
-<text x="610" y="586" fill="#21050b" font-size="13" font-weight="bold">halting for every program of length at most n.</text>
-<text x="610" y="606" fill="#45121d" font-size="12">A Malament Hogarth observer must reach i+ to witness a non halting run (Hogarth 1992).</text>
-<text x="40" y="652" fill="#45121d" font-size="12">What the figure keeps: which side of each boundary a trajectory ends on. What it throws away: exact times and lengths, squeezed near the edges, as a Penrose diagram throws away distances.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .panel-bg { fill: #eef2f6; stroke: #334155; stroke-width: 2; }
+      .core-bg { fill: #d1fae5; fill-opacity: 0.45; stroke: #0284c7; stroke-width: 1; stroke-opacity: 0.5; }
+      .cone-bg { fill: #e2e8f0; fill-opacity: 0.4; }
+      .title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; fill: #334155; }
+      .panel-title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .axis-label { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #1e293b; }
+      .axis-sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; fill: #334155; }
+      .box-text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11px; fill: #1e293b; }
+      .box-bold { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #0f172a; }
+      .wall-bold { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #7f1d1d; }
+      .bb-bold { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #1d4ed8; }
+      .bb-text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11px; fill: #1e3a8a; }
+      .foot-bold { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .foot-text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #334155; }
+      .label-box { fill: #f8fafc; fill-opacity: 0.92; stroke: #cbd5e1; stroke-width: 1; rx: 4; }
+      .check-box { fill: #f0f9ff; fill-opacity: 0.92; stroke: #7dd3fc; stroke-width: 1; rx: 4; }
+      .wall-box { fill: #fef2f2; fill-opacity: 0.96; stroke: #7f1d1d; stroke-width: 1.2; rx: 4; }
+      .bb-box { fill: #eff6ff; fill-opacity: 0.94; stroke: #1d4ed8; stroke-width: 1; rx: 4; }
+      .horizon-pill { fill: #f8fafc; fill-opacity: 0.94; rx: 3; }
+      .traj { stroke: #1e293b; stroke-width: 1.5; fill: none; }
+      .traj-check { stroke: #1d4ed8; stroke-width: 2.5; fill: none; }
+      .grid-curve { stroke: #475569; stroke-width: 1.3; stroke-dasharray: 5,4; fill: none; }
+      .wall-line { stroke: #7f1d1d; stroke-width: 2.5; stroke-dasharray: 8,5; }
+      .horizon-line { stroke: #7f1d1d; stroke-width: 3; }
+      .bb-curve { stroke: #1d4ed8; stroke-width: 2.5; fill: none; }
+      .bridge-line { stroke: #1d4ed8; stroke-width: 3; fill: none; }
+    </style>
+
+    <marker id="blue-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="maroon-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7f1d1d" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1120" height="680" class="bg" />
+
+  <!-- Header -->
+  <text x="36" y="34" class="title">The Time Complexity Horizon: Feasible Interior (Kt) vs. Infinity Boundary (K, Ω)</text>
+  <text x="36" y="54" class="subtitle">Two panels, one invariant: compressing a search into a checkable certificate. The left panel is finite. The right panel is compactified, so infinity is a drawn edge.</text>
+
+  <!-- ==================== LEFT PANEL ==================== -->
+  <text x="36" y="84" class="panel-title">Left panel: the finite feasible cone (P vs. NP, Levin's Kt)</text>
+  <text x="36" y="102" class="axis-sub">ceiling: t = 2^poly(n), the derived brute force bound</text>
+
+  <!-- Left Panel Frame -->
+  <rect x="36" y="112" width="414" height="390" class="panel-bg" />
+
+  <!-- Faint Search Cone Polygon -->
+  <polygon points="220,480 68,125 372,125" class="cone-bg" />
+
+  <!-- Polynomial Core Box -->
+  <rect x="134" y="366" width="172" height="114" class="core-bg" />
+  <text x="220" y="496" text-anchor="middle" class="axis-label">the polynomial core: t = poly(n)</text>
+
+  <!-- Search Rays fanning from (220, 480) -->
+  <line x1="220" y1="480" x2="68" y2="125" class="traj" />
+  <line x1="220" y1="480" x2="156" y2="125" class="traj" />
+  <line x1="220" y1="480" x2="284" y2="125" class="traj" />
+  <line x1="220" y1="480" x2="372" y2="125" class="traj" />
+
+  <!-- Checking Trajectory inside the core -->
+  <line x1="220" y1="480" x2="220" y2="384" class="traj-check" />
+  <circle cx="220" cy="384" r="4.5" fill="#1d4ed8" />
+
+  <!-- Natural Proofs Vertical Dashed Wall -->
+  <line x1="354" y1="158" x2="354" y2="462" class="wall-line" />
+
+  <!-- Left Panel Callout: Finding -->
+  <rect x="48" y="132" width="224" height="40" class="label-box" />
+  <text x="56" y="148" class="box-bold">finding: no structure handed over,</text>
+  <text x="56" y="164" class="box-bold">fanning across the whole width</text>
+
+  <!-- Left Panel Callout: Natural Proofs Wall -->
+  <rect x="242" y="186" width="198" height="54" class="wall-box" />
+  <text x="250" y="202" class="wall-bold">the natural proofs wall</text>
+  <text x="250" y="218" class="box-text">(Razborov and Rudich</text>
+  <text x="250" y="232" class="box-text">1994/1997)</text>
+
+  <!-- Left Panel Callout: Counting -->
+  <rect x="106" y="272" width="200" height="56" class="label-box" />
+  <text x="114" y="288" class="box-bold">counting (Shannon 1949:</text>
+  <text x="114" y="304" class="box-text">most functions need circuits</text>
+  <text x="114" y="320" class="box-text">of size about 2^n / n)</text>
+  <line x1="306" y1="300" x2="346" y2="300" stroke="#7f1d1d" stroke-width="1.8" marker-end="url(#maroon-arrow)" />
+
+  <!-- Left Panel Callout: Checking -->
+  <rect x="228" y="390" width="214" height="40" class="check-box" />
+  <text x="236" y="406" class="box-bold">checking: the witness is handed over,</text>
+  <text x="236" y="422" class="box-text">a direct path inside the core</text>
+
+  <!-- ==================== CENTER BRIDGE ==================== -->
+  <rect x="462" y="226" width="144" height="42" class="label-box" />
+  <text x="534" y="243" text-anchor="middle" class="box-bold">strip the log t term:</text>
+  <text x="534" y="259" text-anchor="middle" class="box-bold">cross from MKtP to Ω</text>
+
+  <line x1="468" y1="286" x2="596" y2="286" class="bridge-line" marker-end="url(#blue-arrow)" />
+
+  <rect x="458" y="304" width="152" height="86" class="label-box" />
+  <text x="534" y="320" text-anchor="middle" class="box-text">the counting barrier unblocks</text>
+  <text x="534" y="336" text-anchor="middle" class="box-text">via the Berry paradox, and the</text>
+  <text x="534" y="352" text-anchor="middle" class="box-text">crossing motivates P ≠ NP as</text>
+  <text x="534" y="368" text-anchor="middle" class="box-text">an axiom when formal proof</text>
+  <text x="534" y="384" text-anchor="middle" class="box-text">hits the L horizon</text>
+
+  <!-- ==================== RIGHT PANEL ==================== -->
+  <text x="616" y="84" class="panel-title">Right panel: the compactified Penrose diagram (halting, K and Ω)</text>
+  <text x="800" y="102" text-anchor="middle" class="axis-label">i+, future timelike infinity: the top apex</text>
+
+  <!-- Penrose Diamond: top(800,115), right(980,308), bottom(800,500), left(620,308) -->
+  <polygon points="800,115 980,308 800,500 620,308" class="panel-bg" />
+
+  <!-- Compactified Timelike Grid Curves from bottom(800,500) to top(800,115) -->
+  <line x1="800" y1="500" x2="800" y2="115" class="grid-curve" />
+  <path d="M 800 500 Q 765 308 800 115" class="grid-curve" />
+  <path d="M 800 500 Q 835 308 800 115" class="grid-curve" />
+
+  <!-- Halting Runs (terminating inside the diamond) -->
+  <line x1="800" y1="500" x2="736" y2="384" class="traj" />
+  <circle cx="736" cy="384" r="4" fill="#1e293b" />
+
+  <line x1="800" y1="500" x2="778" y2="334" class="traj" />
+  <circle cx="778" cy="334" r="4" fill="#1e293b" />
+
+  <line x1="800" y1="500" x2="856" y2="398" class="traj" />
+  <circle cx="856" cy="398" r="4" fill="#1e293b" />
+
+  <!-- Formal Axiom Horizon L (Horizontal Maroon Line at y=255) -->
+  <!-- Diamond width at y=255 is x from 670 to 930 -->
+  <line x1="684" y1="255" x2="916" y2="255" class="horizon-line" />
+  <!-- Pointer stub connecting horizon line to callout box -->
+  <line x1="916" y1="255" x2="924" y2="255" stroke="#7f1d1d" stroke-width="1.5" />
+
+  <!-- Horizon Pills (shifted left so 'above L' clears the blue BB curve and 'below L' clears both the BB curve and the callout box) -->
+  <rect x="602" y="230" width="234" height="20" class="horizon-pill" />
+  <text x="610" y="244" class="wall-bold">above L: Chaitin 1974 forbids proving K(s) &gt; L</text>
+
+  <rect x="602" y="260" width="242" height="20" class="horizon-pill" />
+  <text x="610" y="274" class="box-bold">below L: finite invariant proofs certify specific cases</text>
+
+  <!-- Busy Beaver Curve S(n) (drawn over horizon pills so its crossing to i+ is unbroken) -->
+  <path d="M 800 500 Q 818 355 856 206" class="bb-curve" />
+
+  <!-- Right Panel Callout: Non-halting runs -->
+  <rect x="862" y="134" width="204" height="40" class="label-box" />
+  <text x="870" y="150" class="box-bold">non halting runs (Π₁): no finite end,</text>
+  <text x="870" y="166" class="box-bold">they run all the way to i+</text>
+
+  <!-- Right Panel Callout: Formal Axiom Horizon L (widened to 164px so title clears right border with 18px to spare) -->
+  <rect x="924" y="226" width="164" height="54" class="wall-box" />
+  <text x="932" y="242" class="wall-bold">the formal axiom horizon L</text>
+  <text x="932" y="258" class="box-text">(a computably axiomatized</text>
+  <text x="932" y="272" class="box-text">Π₁ sound system)</text>
+
+  <!-- Right Panel Callout: Halting runs -->
+  <rect x="634" y="346" width="144" height="40" class="label-box" />
+  <text x="642" y="362" class="box-bold">halting runs (Σ₁): each ends</text>
+  <text x="642" y="378" class="box-text">at a finite marker inside</text>
+
+  <!-- Right Panel Callout: Busy Beaver pill (shifted left of bottom apex) -->
+  <rect x="614" y="428" width="202" height="40" class="bb-box" />
+  <text x="622" y="444" class="bb-bold">the Busy Beaver curve S(n) (Rado 1962),</text>
+  <text x="622" y="460" class="bb-text">outgrowing every computable bound</text>
+
+  <!-- ==================== FOOTER ==================== -->
+  <!-- Left Footer -->
+  <text x="36" y="524" class="foot-text">floor: t = 0. Every run in this panel ends. True infinity never enters.</text>
+  <text x="36" y="552" class="foot-bold">Kt(x) = min over p of { |p| + log t } (Levin 1973). Its decision problem is MKtP.</text>
+  <text x="36" y="574" class="foot-text">Counting proves hard objects exist. The wall blocks counting from naming one.</text>
+
+  <!-- Right Footer -->
+  <text x="616" y="552" class="foot-bold">Plain K(x), and Ω, the halting probability: the first n bits of Ω decide</text>
+  <text x="616" y="570" class="foot-bold">halting for every program of length at most n.</text>
+  <text x="616" y="592" class="foot-text">A Malament Hogarth observer must reach i+ to witness a non halting run (Hogarth 1992).</text>
+
+  <!-- Bottom Divider & Takeaway -->
+  <line x1="36" y1="612" x2="1084" y2="612" stroke="#cbd5e1" stroke-width="1" />
+  <text x="36" y="636" class="foot-text">What the figure keeps: which side of each boundary a trajectory ends on. What it throws away: exact times and lengths, squeezed near the edges, as a Penrose diagram throws away distance.</text>
 </svg>
