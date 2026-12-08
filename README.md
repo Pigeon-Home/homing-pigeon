@@ -567,6 +567,8 @@ the argument.
 
 [Argon Research](docs/argon-research.md) holds Argon's ten views of the token finish, picked by her scoring from 25 candidates, with the finish stated in plain terms.
 
+[![How it fits together](assets/statistics-4/time-complexity-horizon-2026-12-08.svg)](https://raw.githubusercontent.com/Pigeon-Home/homing-pigeon/main/assetsassets/statistics-4/time-complexity-horizon-2026-12-08.svgg)
+
 ## Mirrors and links
 
 - SourceForge: https://sourceforge.net/projects/homing-pigeon
