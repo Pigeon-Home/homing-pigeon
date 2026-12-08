@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" font-family="Helvetica, Arial, sans-serif">
+<title>2 lines that close</title>
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="50" y="40" fill="#21050b" font-size="21" font-weight="bold">2 lines that close</text>
+<text x="50" y="64" fill="#45121d" font-size="14">A ceiling for the fuzz run log at 21.0 million closing onto the line of everything else at 17.9 million</text>
+<path d="M 80.0 424.0 L 850.0 424.0" fill="none" stroke="#6a2130" stroke-width="1"/>
+<text x="70" y="428.5" fill="#45121d" font-size="13" text-anchor="end" >15M</text>
+<path d="M 80.0 331.4 L 850.0 331.4" fill="none" stroke="#d9a9b1" stroke-width="1"/>
+<text x="70" y="335.92857142857144" fill="#45121d" font-size="13" text-anchor="end" >17M</text>
+<path d="M 80.0 238.9 L 850.0 238.9" fill="none" stroke="#d9a9b1" stroke-width="1"/>
+<text x="70" y="243.35714285714286" fill="#45121d" font-size="13" text-anchor="end" >19M</text>
+<path d="M 80.0 146.3 L 850.0 146.3" fill="none" stroke="#d9a9b1" stroke-width="1"/>
+<text x="70" y="150.78571428571428" fill="#45121d" font-size="13" text-anchor="end" >21M</text>
+<path d="M 80.0 424.0 L 80.0 430.0" fill="none" stroke="#6a2130" stroke-width="1"/>
+<text x="80.0" y="448" fill="#45121d" font-size="13" text-anchor="middle" >Week 0</text>
+<path d="M 208.3 424.0 L 208.3 430.0" fill="none" stroke="#6a2130" stroke-width="1"/>
+<text x="208.33333333333334" y="448" fill="#45121d" font-size="13" text-anchor="middle" >Week 5</text>
+<path d="M 336.7 424.0 L 336.7 430.0" fill="none" stroke="#6a2130" stroke-width="1"/>
+<text x="336.6666666666667" y="448" fill="#45121d" font-size="13" text-anchor="middle" >Week 10</text>
+<path d="M 465.0 424.0 L 465.0 430.0" fill="none" stroke="#6a2130" stroke-width="1"/>
+<text x="465.0" y="448" fill="#45121d" font-size="13" text-anchor="middle" >Week 15</text>
+<path d="M 593.3 424.0 L 593.3 430.0" fill="none" stroke="#6a2130" stroke-width="1"/>
+<text x="593.3333333333334" y="448" fill="#45121d" font-size="13" text-anchor="middle" >Week 20</text>
+<path d="M 721.7 424.0 L 721.7 430.0" fill="none" stroke="#6a2130" stroke-width="1"/>
+<text x="721.6666666666666" y="448" fill="#45121d" font-size="13" text-anchor="middle" >Week 25</text>
+<path d="M 850.0 424.0 L 850.0 430.0" fill="none" stroke="#6a2130" stroke-width="1"/>
+<text x="850.0" y="448" fill="#45121d" font-size="13" text-anchor="middle" >Week 30</text>
+<path d="M 80.0 146.3 L 105.7 201.5 L 131.3 235.1 L 157.0 255.6 L 182.7 268.2 L 208.3 275.8 L 234.0 280.5 L 259.7 283.3 L 285.3 285.0 L 311.0 286.1 L 336.7 286.7 L 362.3 287.1 L 388.0 287.4 L 413.7 287.5 L 439.3 287.6 L 465.0 287.7 L 490.7 287.7 L 516.3 287.7 L 542.0 287.7 L 567.7 287.7 L 593.3 287.7 L 619.0 287.8 L 644.7 287.8 L 670.3 287.8 L 696.0 287.8 L 721.7 287.8 L 747.3 287.8 L 773.0 287.8 L 798.7 287.8 L 824.3 287.8 L 850.0 287.8 L 850.0 287.8 L 80.0 287.8" fill="#ffd7de" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M 80.0 146.3 L 105.7 201.5 L 131.3 235.1 L 157.0 255.6 L 182.7 268.2 L 208.3 275.8 L 234.0 280.5 L 259.7 283.3 L 285.3 285.0 L 311.0 286.1 L 336.7 286.7 L 362.3 287.1 L 388.0 287.4 L 413.7 287.5 L 439.3 287.6 L 465.0 287.7 L 490.7 287.7 L 516.3 287.7 L 542.0 287.7 L 567.7 287.7 L 593.3 287.7 L 619.0 287.8 L 644.7 287.8 L 670.3 287.8 L 696.0 287.8 L 721.7 287.8 L 747.3 287.8 L 773.0 287.8 L 798.7 287.8 L 824.3 287.8 L 850.0 287.8" fill="none" stroke="#c98500" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 80.0 287.8 L 850.0 287.8" fill="none" stroke="#3987e5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80.0" cy="146.3" r="5" fill="#c98500" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="850.0" cy="287.8" r="6" fill="#21050b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="88.0" y="136.28571428571428" fill="#21050b" font-size="13" text-anchor="start" font-weight="bold" >Fuzz run log ceiling: 21.0M</text>
+<text x="88.0" y="309.75642628571427" fill="#21050b" font-size="13" text-anchor="start" >Everything else: 17.9M (17,943,534)</text>
+<text x="413.6666666666667" y="211.0857142857143" fill="#6a2130" font-size="13" text-anchor="start" >The gap: 3,056,466, closing by at least 0.39 of itself a week</text>
+<text x="850.0" y="273.75642628571427" fill="#21050b" font-size="13" text-anchor="end" font-weight="bold" >Week 30 at the latest: the gap stands at 0; whole tree 35.9M where the 2 lines meet</text>
+<rect x="80.0" y="458.0" width="770.0" height="48.0" fill="#ffffff" stroke="#6a2130" stroke-width="1.5"/>
+<text x="92" y="478" fill="#21050b" font-size="12.5" text-anchor="start" >Current unfolded tree (2026-12-07, day 53 of the measure): 45,863,778 tokens. The fold has not begun; a fold under the project's rule retains</text>
+<text x="92" y="496" fill="#21050b" font-size="12.5" text-anchor="start" >every non-latent witness. The 35.9M at the meeting is the folded target, not a fall in the tree's count.</text>
+</svg>

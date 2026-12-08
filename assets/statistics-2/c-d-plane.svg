@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="660" viewBox="0 0 900 660" font-family="Helvetica, Arial, sans-serif">
+<title>The (c, d) plane: one machine, and the pairs that defeat it</title>
+<rect width="900" height="660" fill="#f0e6e6"/>
+<text x="50" y="40" fill="#21050b" font-size="21" font-weight="bold">The (c, d) plane: one machine, and the pairs that defeat it</text>
+<text x="50" y="64" fill="#45121d" font-size="14">A(c, d) runs every U program of length at most c log2(n + 2) for at most (n + 2)^d steps</text>
+<path d="M 80.0 110.0 L 80.0 520.0" fill="none" stroke="#c9a3a3" stroke-width="0.7"/>
+<path d="M 80.0 520.0 L 560.0 520.0" fill="none" stroke="#c9a3a3" stroke-width="0.7"/>
+<text x="80.0" y="542" fill="#45121d" font-size="12.5" text-anchor="middle" >0</text>
+<text x="70" y="524.0" fill="#45121d" font-size="12.5" text-anchor="end" >0</text>
+<path d="M 140.0 110.0 L 140.0 520.0" fill="none" stroke="#c9a3a3" stroke-width="0.7"/>
+<path d="M 80.0 468.8 L 560.0 468.8" fill="none" stroke="#c9a3a3" stroke-width="0.7"/>
+<text x="140.0" y="542" fill="#45121d" font-size="12.5" text-anchor="middle" >1</text>
+<text x="70" y="472.75" fill="#45121d" font-size="12.5" text-anchor="end" >1</text>
+<path d="M 200.0 110.0 L 200.0 520.0" fill="none" stroke="#c9a3a3" stroke-width="0.7"/>
+<path d="M 80.0 417.5 L 560.0 417.5" fill="none" stroke="#c9a3a3" stroke-width="0.7"/>
+<text x="200.0" y="542" fill="#45121d" font-size="12.5" text-anchor="middle" >2</text>
+<text x="70" y="421.5" fill="#45121d" font-size="12.5" text-anchor="end" >2</text>
+<path d="M 260.0 110.0 L 260.0 520.0" fill="none" stroke="#c9a3a3" stroke-width="0.7"/>
+<path d="M 80.0 366.2 L 560.0 366.2" fill="none" stroke="#c9a3a3" stroke-width="0.7"/>
+<text x="260.0" y="542" fill="#45121d" font-size="12.5" text-anchor="middle" >3</text>
+<text x="70" y="370.25" fill="#45121d" font-size="12.5" text-anchor="end" >3</text>
+<path d="M 320.0 110.0 L 320.0 520.0" fill="none" stroke="#c9a3a3" stroke-width="0.7"/>
+<path d="M 80.0 315.0 L 560.0 315.0" fill="none" stroke="#c9a3a3" stroke-width="0.7"/>
+<text x="320.0" y="542" fill="#45121d" font-size="12.5" text-anchor="middle" >4</text>
+<text x="70" y="319.0" fill="#45121d" font-size="12.5" text-anchor="end" >4</text>
+<path d="M 380.0 110.0 L 380.0 520.0" fill="none" stroke="#c9a3a3" stroke-width="0.7"/>
+<path d="M 80.0 263.8 L 560.0 263.8" fill="none" stroke="#c9a3a3" stroke-width="0.7"/>
+<text x="380.0" y="542" fill="#45121d" font-size="12.5" text-anchor="middle" >5</text>
+<text x="70" y="267.75" fill="#45121d" font-size="12.5" text-anchor="end" >5</text>
+<path d="M 440.0 110.0 L 440.0 520.0" fill="none" stroke="#c9a3a3" stroke-width="0.7"/>
+<path d="M 80.0 212.5 L 560.0 212.5" fill="none" stroke="#c9a3a3" stroke-width="0.7"/>
+<text x="440.0" y="542" fill="#45121d" font-size="12.5" text-anchor="middle" >6</text>
+<text x="70" y="216.5" fill="#45121d" font-size="12.5" text-anchor="end" >6</text>
+<path d="M 500.0 110.0 L 500.0 520.0" fill="none" stroke="#c9a3a3" stroke-width="0.7"/>
+<path d="M 80.0 161.2 L 560.0 161.2" fill="none" stroke="#c9a3a3" stroke-width="0.7"/>
+<text x="500.0" y="542" fill="#45121d" font-size="12.5" text-anchor="middle" >7</text>
+<text x="70" y="165.25" fill="#45121d" font-size="12.5" text-anchor="end" >7</text>
+<path d="M 560.0 110.0 L 560.0 520.0" fill="none" stroke="#c9a3a3" stroke-width="0.7"/>
+<path d="M 80.0 110.0 L 560.0 110.0" fill="none" stroke="#c9a3a3" stroke-width="0.7"/>
+<text x="560.0" y="542" fill="#45121d" font-size="12.5" text-anchor="middle" >8</text>
+<text x="70" y="114.0" fill="#45121d" font-size="12.5" text-anchor="end" >8</text>
+<text x="320.0" y="564" fill="#21050b" font-size="13" text-anchor="middle" >c: the program length budget</text>
+<text x="34" y="315.0" fill="#21050b" font-size="13" text-anchor="middle" transform="rotate(-90 34 315.0)">d: the time budget</text>
+<rect x="116.0" y="345.8" width="204.0" height="143.5" fill="#f0c9c9" stroke="#6a2130" stroke-width="1.5"/>
+<circle cx="140.0" cy="468.8" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="140.0" cy="417.5" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="140.0" cy="366.2" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="140.0" cy="315.0" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="140.0" cy="263.8" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="140.0" cy="212.5" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="140.0" cy="161.2" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="140.0" cy="110.0" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="200.0" cy="468.8" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="200.0" cy="417.5" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="200.0" cy="366.2" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="200.0" cy="315.0" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="200.0" cy="263.8" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="200.0" cy="212.5" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="200.0" cy="161.2" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="200.0" cy="110.0" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="260.0" cy="468.8" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="260.0" cy="417.5" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="260.0" cy="366.2" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="260.0" cy="315.0" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="260.0" cy="263.8" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="260.0" cy="212.5" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="260.0" cy="161.2" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="260.0" cy="110.0" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="320.0" cy="468.8" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="320.0" cy="417.5" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="320.0" cy="366.2" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="320.0" cy="315.0" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="320.0" cy="263.8" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="320.0" cy="212.5" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="320.0" cy="161.2" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="320.0" cy="110.0" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="380.0" cy="468.8" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="380.0" cy="417.5" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="380.0" cy="366.2" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="380.0" cy="315.0" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="380.0" cy="263.8" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="380.0" cy="212.5" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="380.0" cy="161.2" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="380.0" cy="110.0" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="440.0" cy="468.8" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="440.0" cy="417.5" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="440.0" cy="366.2" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="440.0" cy="315.0" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="440.0" cy="263.8" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="440.0" cy="212.5" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="440.0" cy="161.2" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="440.0" cy="110.0" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="500.0" cy="468.8" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="500.0" cy="417.5" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="500.0" cy="366.2" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="500.0" cy="315.0" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="500.0" cy="263.8" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="500.0" cy="212.5" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="500.0" cy="161.2" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="500.0" cy="110.0" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="560.0" cy="468.8" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="560.0" cy="417.5" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="560.0" cy="366.2" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="560.0" cy="315.0" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="560.0" cy="263.8" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="560.0" cy="212.5" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="560.0" cy="161.2" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="560.0" cy="110.0" r="5" fill="#ffffff" stroke="#21050b" stroke-width="1.2"/>
+<circle cx="320.0" cy="315.0" r="8" fill="#21050b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="334.0" y="307.0" fill="#21050b" font-size="12.5" text-anchor="start" font-weight="bold" >One hypothetical pair, drawn as an example</text>
+<text x="124.0" y="473.875" fill="#6a2130" font-size="12" text-anchor="start" >A defeat here defeats every pair in the box</text>
+<path d="M 80.0 520.0 L 560.0 110.0" fill="none" stroke="#3987e5" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="536.0" y="98.0" fill="#3987e5" font-size="12.5" text-anchor="start" >The pairs (k, k)</text>
+<path d="M 104.0 130.5 L 137.0 147.2 L 170.0 168.4 L 203.0 194.3 L 236.0 224.8 L 269.0 259.9 L 302.0 299.6 L 335.0 344.0 L 368.0 392.9 L 401.0 446.5 L 434.0 504.6 L 467.0 567.4 L 500.0 634.8" fill="none" stroke="#c98500" stroke-width="2" stroke-dasharray="3 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="404.0" y="166.375" fill="#45121d" font-size="12" text-anchor="start" >The frontier of present knowledge (schematic)</text>
+<text x="80" y="580" fill="#45121d" font-size="12.5" text-anchor="start" >No pair stands checked against the general machine; every point on the plane stands open. Solid marks are measured or proved; dashed marks are schematic.</text>
+<text x="80" y="600" fill="#45121d" font-size="12.5" text-anchor="start" >A corpus pass at (c, d) clears every pair above and to the right of it, for that corpus.</text>
+<rect x="590.0" y="110.0" width="280.0" height="300.0" fill="#ffffff" stroke="#21050b" stroke-width="1.5"/>
+<text x="604" y="140" fill="#21050b" font-size="14" text-anchor="start" font-weight="bold" >Evidence off the plane</text>
+<text x="604" y="160" fill="#21050b" font-size="12" text-anchor="start" >Worked example: 800 instances,</text>
+<text x="604" y="180" fill="#21050b" font-size="12" text-anchor="start" >53,272 assignments scored</text>
+<text x="604" y="200" fill="#21050b" font-size="12" text-anchor="start" >Corpus: 651,086,719 inputs over</text>
+<text x="604" y="220" fill="#21050b" font-size="12" text-anchor="start" >35,270 grow runs; 31 fuzz targets,</text>
+<text x="604" y="240" fill="#21050b" font-size="12" text-anchor="start" >18 of them bound to a constraint</text>
+<text x="604" y="280" fill="#21050b" font-size="13" text-anchor="start" font-weight="bold" >Stamp of the current count</text>
+<text x="604" y="300" fill="#21050b" font-size="12" text-anchor="start" >Whole tree, 2026-12-07:</text>
+<text x="604" y="320" fill="#21050b" font-size="13" text-anchor="start" font-weight="bold" >45,863,778 tokens</text>
+<text x="604" y="340" fill="#21050b" font-size="12" text-anchor="start" >Core: 139 files, 72,406 lines,</text>
+<text x="604" y="360" fill="#21050b" font-size="12" text-anchor="start" >794,742 tokens</text>
+<text x="604" y="380" fill="#21050b" font-size="12" text-anchor="start" >Assembled core: 806,321 tokens,</text>
+<text x="604" y="400" fill="#21050b" font-size="12" text-anchor="start" >946,531 bytes as a zip</text>
+</svg>
