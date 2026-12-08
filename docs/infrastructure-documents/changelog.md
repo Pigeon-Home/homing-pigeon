@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.45.3 - 2026-12-08
+
+- Land on main (since 4.1.45.2) -- 1 commit: statistics 2, the companion record to the historic statistics page, with all 11 charts regenerated against the measure of 2026-12-07 and 2 new closing charts, its definitions written out in full and its FAQ for a public reader; and the figure refreshes of this cut.
+- The version was computed by runner/ops/version4.py next 4.1.45.2 --fresh on a fresh uncached recount at the cut, counting the whole tree at 45,919,195 tokens in 1,814,035 tracked lines over 7,776 commits. The figure refresh stands in the commit before this one, with the local shape guard green (runner.tests.test_core, 40 tests OK) and the core measure check standing with the tree at 946,531 as-assembled zip bytes.
+
 ## 4.1.45.2 - 2026-12-07
 
 - Land on main (since 4.1.45.1) -- 1 commit: the nightly upstream pins refresh, moving the Suricata and Zeek feed pins to their current upstream tips with the drift tests green against them; and the figure refreshes of this cut.
