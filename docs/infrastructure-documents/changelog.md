@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.46.2 - 2026-12-08
+
+- Land on main (since 4.1.46.1) -- the figure refresh of this cut. The 4.1.46.1 cut did not stand as verified: its tag build failed on a test-windows timing assertion and no release was published for it.
+- The version was computed by runner/ops/version4.py next 4.1.46.1 --fresh on a fresh uncached recount at the cut, counting the whole tree at 46,748,336 tokens. The figure refresh stands in the commit before this one, with the local shape guard green (runner.tests.test_core and runner.tests.test_doc_version_rot, 42 tests OK) and the core measure standing with the tree at 946,532 as-assembled zip bytes.
+
 ## 4.1.46.1 - 2026-12-08
 
 - Land on main (since 4.1.45.4) -- the statistics pointer note on the original statistics page, noting that statistics 2 carries the same charts regenerated against the current count with the definitions written out in full and that the original page stands unaltered as the historic record; Germany bank 80, banking 2,831 entries with 1,626 new runs and no crashes filed; the 4.1.45.5 cut and its figure refresh (that release published short on assets and did not stand as verified); and the figure refresh of this cut.
