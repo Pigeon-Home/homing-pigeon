@@ -571,7 +571,7 @@ the argument.
 
 [Diagram Explanation](docs/infrastructure-documents/project/statistics-4.md)
 
-[![How it fits together](assets/statistics-4/time-complexity-horizon-2026-12-08.svg)](https://raw.githubusercontent.com/Pigeon-Home/homing-pigeon/main/assetsassets/statistics-4/time-complexity-horizon-2026-12-08.svg)
+[![How it fits together](assets/statistics-4/time-complexity-horizon-2026-12-08.svg)](https://raw.githubusercontent.com/Pigeon-Home/homing-pigeon/main/assets/statistics-4/time-complexity-horizon-2026-12-08.svg)
 
 ## Mirrors and links
 
