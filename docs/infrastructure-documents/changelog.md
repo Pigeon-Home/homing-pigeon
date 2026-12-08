@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.45.5 - 2026-12-08
+
+- Land on main (since 4.1.45.4) -- 2 commits: the statistics pointer note on the original statistics page, noting that statistics 2 carries the same charts regenerated against the current count with the definitions written out in full and that the original page stands unaltered as the historic record; and the figure refresh of this cut.
+- The version was computed by runner/ops/version4.py next 4.1.45.4 --fresh on a fresh uncached recount at the cut, counting the whole tree at 45,935,909 tokens in 1,814,902 tracked lines over 7,799 commits. The figure refresh stands in the commit before this one, with the local shape guard green (runner.tests.test_core, 40 tests OK) and the core measure check standing with the tree at 946,531 as-assembled zip bytes.
+
 ## 4.1.45.4 - 2026-12-08
 
 - Land on main (since 4.1.45.3) -- 18 commits: statistics 4, on halting, meta complexity, and the axiom case for P versus NP, with the Argon generation 6 diagram, the readable drawing; statistics 3, the plain guide through 2026-12-08; statistics linking from statistics, statistics 2, and statistics 3; carlin.md created; and README, FUTURE, and CONTRIBUTIONS updates, with the README second chart bullet re-pinned to the snapshots 6 to 15 drawing and a single-newline changelog test; and the figure refreshes of this cut.
