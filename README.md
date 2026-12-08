@@ -579,4 +579,5 @@ the argument.
 - CV: https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/archive/resume.txt
 - "[Humor between a system and its user is load-bearing, not decoration.](https://www.youtube.com/watch?v=uRGljemfwUE)" (Me)
 - Compression as Theory, Simplest, Theory is program, - Lack of Structure/Order/Pattern, Logical/Structure Randomness vs Physical Unpredictability -https://www.youtube.com/watch?v=39gQbNq7Bno (Noam connected idea https://en.wikipedia.org/wiki/Cognitive_closure_(philosophy))
+- Muse: "[Convenience is the sales pitch, control is the product, and surveillance is the receipt.](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/archive/carlin.md )" 
   
