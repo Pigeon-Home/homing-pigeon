@@ -3,7 +3,9 @@
 This page is the plain guide to the project's statistics.
 It stands beside [statistics 2](statistics-2.md) and the
 [historic statistics page](statistics.md), and it changes
-nothing on either of them. Every picture from statistics 2
+nothing on either of them. The synthesis capstone
+[statistics 4](statistics-4.md) stands beside this page
+as well. Every picture from statistics 2
 stands here again, unchanged, with a short plain explanation
 under it: what you are looking at, what the lines mean,
 where the picture stops, and why it stops there. New

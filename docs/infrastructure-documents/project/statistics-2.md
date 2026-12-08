@@ -10,7 +10,9 @@ companion carries the same 11 charts, regenerated on
 notes on each chart updated to the measure of 2026-12-07,
 and with the definitions written out in full for a reader
 who arrives here first. Two further charts, drawn new for
-this update, stand at the bottom of the page.
+this update, stand at the bottom of the page. The
+synthesis capstone that stands beside this page is
+[statistics 4](statistics-4.md).
 
 The project is considering publishing its research, and the
 conductor expects a large number of public questions when it

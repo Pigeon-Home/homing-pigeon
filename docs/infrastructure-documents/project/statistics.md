@@ -4,6 +4,10 @@ Dated 2026-12-08. Measured on main at commit
 f5d90d10b0908e4bbf39bd2d2240a3808c52695a, the head this
 refresh was measured on.
 
+The synthesis capstone that stands beside this page and
+the other statistics pages is
+[statistics 4](statistics-4.md).
+
 The recorded line, in the display form settled for publication:
 
 45 mil security tokens, 8,000 commits, 1,800,000 lines at 96.3% non-latent code
