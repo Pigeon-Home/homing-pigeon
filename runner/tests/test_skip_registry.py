@@ -482,6 +482,14 @@ REGISTERED = {
     "unconnected UDP sends are blocked in this environment; a DTLS server "
     "cannot run here (the pipe-level tests cover the same code over a "
     "connected socket)": "the pipe-level DTLS tests run everywhere",
+    "the commit count refuses a shallow checkout, so the full measure "
+    "cannot run on one":
+        "test_refresh_figures_lines' full tree line count: the measure "
+        "counts commits, and the refresh refuses a shallow checkout "
+        "before it writes anything; the CI test jobs check out the "
+        "full history, so it runs in every CI job, and on a shallow "
+        "local clone it stands aside instead of measuring a count "
+        "that would be the clone's depth",
     # ---- inside a mutant copy (Q170) --------------------------------
     "inside a mutant copy: this test measures the "
     "tracked tree, and mutmut's copy is not it":
