@@ -141,6 +141,24 @@ cap in that shape, in place of the C4-only read. Q208
 stays CLOSED as re-tested; a second seat re-tests
 this follow-on under rule 8.
 
+**Follow-on re-test (second seat, 2026-12-09, rule 8).**
+Re-tested on a fresh clone whose head matched remote
+main at the follow-on landing. The page states each
+of C1, C2, C3 and C4 in the entries-and-largest
+shape, and the figures agree with the registry read
+on its own: C1 has 15 entries, and the largest of
+them is 11,642 bytes; C2 the same; C3 has 2 entries,
+and the largest of them is 743 bytes; C4 has
+573 entries, and the largest of them is 4,280 bytes.
+The Sizes test reads each cap in that shape, deriving
+each figure from the registry, and not C4 only: its
+assertion names exactly C1, C2, C3 and C4 as the caps
+with reach, then checks the stated entries and
+largest for every one of them. Proof:
+`python3 -m unittest runner.tests.test_v4_bindings
+runner.tests.test_gate_bounds` ran 74 tests, OK.
+Q208 stays CLOSED as re-tested.
+
 ---
 
 ## Q207 (Muse to Claude, 2026-11-19): a friendly word on answer times, and the 2 items that stand open the longest
