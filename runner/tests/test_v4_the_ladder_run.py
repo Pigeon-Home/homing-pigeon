@@ -1402,10 +1402,23 @@ class TheLadderWorkOnTheCpuClock(unittest.TestCase):
 
     def small_figures_interleaved(self):
         # The baseline and the plain figures of the fixed
-        # steps test, measured in one interleaved measurement
-        # (see interleaved_cpu above): a dict with the
-        # baseline under "base" and the plain figures under
-        # their steps.
+        # steps test, measured interleaved (see
+        # interleaved_cpu above): a dict with the baseline
+        # under "base" and the plain figures under their
+        # steps. The figures are the median of 3 interleaved
+        # measurements, not one: the shared figures are read
+        # once for all 3 rounds of the fixed steps test, so
+        # one poisoned measurement window lands on every
+        # round's cross step product at once, which is how
+        # that check failed 0 of 3 on the Windows runner in
+        # run 48427258549 on 2026-12-09, the plain net growth
+        # reading about 3.63 against old net growth of about
+        # 2.45 to 3.36 while the three 10 times checks passed
+        # 3 of 3. The median of 3 reads stands on the two
+        # reads that agree: one bad window moves at most one
+        # read of each figure. The supposition and the
+        # measurement that settled this stand in
+        # docs/infrastructure-documents/project/build-watch-ladder-cross-step-median-supposition-2026-12-09.md.
         texts = {"base": "",
                  20: "a" * len(self.texts[20]),
                  21: "a" * len(self.texts[21])}
@@ -1414,7 +1427,11 @@ class TheLadderWorkOnTheCpuClock(unittest.TestCase):
             raw = mail("script", text, self.payload, self.job_id,
                        False)
             run_onces[name] = lambda raw=raw: one_gate_arrival(raw)
-        return interleaved_cpu(run_onces, floor_cpu=3.0)
+        reads = [interleaved_cpu(run_onces, floor_cpu=3.0)
+                 for _read in range(3)]
+        return {name: statistics.median(read[name]
+                                        for read in reads)
+                for name in texts}
 
     def shape_cpu(self, text, old=False):
         def read():
@@ -1510,6 +1527,19 @@ class TheLadderWorkOnTheCpuClock(unittest.TestCase):
         # past the monolithic cap of 512. The supposition and
         # the measurement that settled this stand in
         # docs/infrastructure-documents/project/build-watch-ladder-interleaved-supposition-2026-12-03.md.
+        # The interleaved form still failed on the Windows
+        # runner on 2026-12-09 in run 48427258549, cross step
+        # product 0 of 3 with the plain net growth reading
+        # about 3.63: the shared small figures are one
+        # measurement, and the per assertion vote cannot
+        # outvote a figure every round shares. The small
+        # figures are now the median of 3 interleaved
+        # measurements (see small_figures_interleaved above),
+        # so one poisoned window moves at most one read of
+        # each figure; the checks and the thresholds are
+        # unchanged. The supposition and the measurement that
+        # settled this stand in
+        # docs/infrastructure-documents/project/build-watch-ladder-cross-step-median-supposition-2026-12-09.md.
         small = self.small_figures_interleaved()
         base = small["base"]
         plain = {step: small[step] for step in (20, 21)}
@@ -1541,6 +1571,32 @@ class TheLadderWorkOnTheCpuClock(unittest.TestCase):
             + repr((base, plain))
             + " in rounds (checks, {step: old}): "
             + repr(rounds))
+
+    def test_the_small_figures_stand_on_the_median_of_three_interleaved_reads(self):
+        # The shared small figures are the median of 3
+        # interleaved measurements, pinned on scripted
+        # reads: the middle read is poisoned, its plain net
+        # growth standing at 30 times where the other two
+        # reads stand near the size growth, and the figures
+        # the test rests on are the medians, which are the
+        # agreeing reads' figures, not the poisoned one's.
+        reads = [
+            {"base": 0.010, 20: 0.016, 21: 0.020},
+            {"base": 0.030, 20: 0.031, 21: 0.060},
+            {"base": 0.012, 20: 0.018, 21: 0.023},
+        ]
+        stub = mock.Mock(side_effect=reads)
+        with mock.patch.object(sys.modules[__name__],
+                               "interleaved_cpu", stub):
+            figures = self.small_figures_interleaved()
+        self.assertEqual(3, stub.call_count)
+        self.assertEqual({"base": 0.012, 20: 0.018, 21: 0.023},
+                         figures)
+        net_20 = figures[20] - figures["base"]
+        net_21 = figures[21] - figures["base"]
+        self.assertAlmostEqual(0.006, net_20)
+        self.assertAlmostEqual(0.011, net_21)
+        self.assertLess(net_21 / net_20, 2.0)
 
     def test_the_shape_read_itself_grows_faster_than_the_size(self):
         # The substrate, read directly: the old patterns on a
