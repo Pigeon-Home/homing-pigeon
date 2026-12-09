@@ -955,12 +955,17 @@ class Sizes(unittest.TestCase):
         # Of the 4, the page names the caps that have entries at
         # their code, and how large the largest of them is. The
         # gate target put C1, C2 and C3 on this list beside C4
-        # (Q208, open for the v4 seat's re-test).
+        # (Q208), and the page states each of the 4 in the same
+        # entries-and-largest shape, so the test reads each one
+        # the same way.
         reach = {row["id"]: row["reach"] for row in self.reg["constraints"]}
         self.assertEqual(["C1", "C2", "C3", "C4"],
                          [cid for cid in caps if reach[cid]])
-        self.assertIn("%s entries, and the largest of them is %s bytes" % (
-            _n(reach["C4"]["entries"]), _n(reach["C4"]["largest"])), flat)
+        for cid in caps:
+            self.assertIn(
+                "%s entries, and the largest of them is %s bytes" % (
+                    _n(reach[cid]["entries"]), _n(reach[cid]["largest"])),
+                flat, cid)
 
     def test_the_page_sizes_the_signature_s_reach_as_the_registry_does(self):
         # The page reads finding F10 against the largest entry

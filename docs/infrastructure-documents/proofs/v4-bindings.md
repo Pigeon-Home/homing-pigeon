@@ -378,10 +378,12 @@ What the sizes say:
    script, 5,242,880 for a result and 262,144 for a local
    envelope. A child of the campaign is at most 16,384
    bytes, which is under all 4. All 4 caps now have fuzz
-   data at their code: the gate target's 15 entries enter
-   the gate for C1 and C2, 2 of them reach the result
-   fitting for C3, and C4 keeps 573 entries, and the
-   largest of them is 4,280 bytes. The gate's largest entry
+   data at their code: C1 keeps 15 entries, and the
+   largest of them is 11,642 bytes; C2 keeps 15 entries,
+   and the largest of them is 11,642 bytes; C3 keeps
+   2 entries, and the largest of them is 743 bytes; and
+   C4 keeps 573 entries, and the largest of them is
+   4,280 bytes. The gate's largest entry
    is 11,642 bytes, far under every cap, so the campaign's
    data does not hold the edge of a cap, and with this cap
    on a child it cannot. The

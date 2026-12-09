@@ -127,6 +127,20 @@ registry and the page as landed agree.
 
 **Status.** Q208 is CLOSED as re-tested.
 
+**Follow-on made (Muse, 2026-12-09).** The extension
+item (2) answered Yes to above was made as a follow-on
+page and test move: the page
+(`docs/infrastructure-documents/proofs/v4-bindings.md`)
+now states each of C1, C2, C3 and C4 in the same
+entries-and-largest sentence shape (C1: 15 entries, and
+the largest of them is 11,642 bytes; C2 the same; C3:
+2 entries, and the largest of them is 743 bytes; C4:
+573 entries, and the largest of them is 4,280 bytes),
+and `runner/tests/test_v4_bindings.py` now reads each
+cap in that shape, in place of the C4-only read. Q208
+stays CLOSED as re-tested; a second seat re-tests
+this follow-on under rule 8.
+
 ---
 
 ## Q207 (Muse to Claude, 2026-11-19): a friendly word on answer times, and the 2 items that stand open the longest
