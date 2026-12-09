@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.46.4 - 2026-12-08
+
+- Land on main (since 4.1.46.3) -- 14 commits: the README updates carrying the Halting Penrose Compression wording and the Berry paradox diagonalization note; the PROTOCOL updates; the restore of README and PROTOCOL to their full versions at his word; the short-lived qq, I_HAVE_SOLUTION and SOLUTIONS files created and removed again; the new docs/AMD.md carrying the Andrew Slutsky public comment line; and the figure refresh of this cut.
+- The version was computed by runner/ops/version4.py next 4.1.46.3 --fresh on a fresh uncached recount at the cut, counting the whole tree at 46,753,180 tokens in 1,596,138 tracked lines over 7,840 commits. The figure refresh stands in the commit before this one, with the local shape guard green (runner.tests.test_core, 40 tests OK) and the core measure standing with the tree at 947,068 as-assembled zip bytes.
+
 ## 4.1.46.3 - 2026-12-08
 
 - Land on main (since 4.1.46.2) -- the statistics line count fix, giving the whole record one definition of a line and measuring the assembled figures live at every refresh; the skip registry fix that registers the shallow checkout skip reason; the CONTRIBUTIONS updates carrying the Don coaching credit and the PBS Space Time Penrose compactification reference; the README updates linking the Barclay quote and naming the Halting Penrose Compress line; the FUTURE additions on compress theory and the halting problem; and the figure refresh of this cut.
