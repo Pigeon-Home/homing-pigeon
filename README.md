@@ -581,7 +581,7 @@ the argument.
 - https://news.ycombinator.com/item?id=50397008
 - Randall Munroe: [xkcd 568](https://xkcd.com/568/) "You'll never find a programming language that frees you from the burden of clarifying your ideas." (Except with English + SI + a long context paragraph clarifying your ideas => the cycle begins again)
 - "I once saw a forklift lift a crate of forks. And it was way to literal for me" (Mitch Hedberg)
-- "No problem, here is how you build one." (Lieutenant Barclay, S04E19)
+- "[No problem, here is how you build one.](https://www.youtube.com/watch?v=VddS5IWxHd8)" (Lieutenant Barclay, S04E19)
 - CV: https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/archive/resume.txt
 - "[Humor between a system and its user is load-bearing, not decoration.](https://www.youtube.com/watch?v=uRGljemfwUE)" (Me)
 - Compression as Theory, Simplest, Theory is program, - Lack of Structure/Order/Pattern, Logical/Structure Randomness vs Physical Unpredictability -https://www.youtube.com/watch?v=39gQbNq7Bno (Noam connected idea https://en.wikipedia.org/wiki/Cognitive_closure_(philosophy))
