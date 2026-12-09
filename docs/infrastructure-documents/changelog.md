@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.46.5 - 2026-12-09
+
+- Land on main (since 4.1.46.4) -- 2 commits: the core zip figure fix recording the live assembled size at 947,067 bytes in the code, its test and the statistics record; and the build watch refresh of the fuzzing core zip slot in docs/steady/fuzzing.md to match that figure, after the stale slot failed the figure slot test on the prior main build; and the figure refresh of this cut.
+- The version was computed by runner/ops/version4.py next 4.1.46.4 --fresh on a fresh uncached recount at the cut, counting the whole tree at 46,753,750 tokens in 1,596,179 tracked lines over 7,844 commits. The figure refresh stands in the commit before this one, with the local shape guard green (runner.tests.test_core and runner.tests.test_doc_version_rot, 42 tests OK) and the core measure standing with the tree at 947,067 as-assembled zip bytes.
+
 ## 4.1.46.4 - 2026-12-08
 
 - Land on main (since 4.1.46.3) -- 14 commits: the README updates carrying the Halting Penrose Compression wording and the Berry paradox diagonalization note; the PROTOCOL updates; the restore of README and PROTOCOL to their full versions at his word; the short-lived qq, I_HAVE_SOLUTION and SOLUTIONS files created and removed again; the new docs/AMD.md carrying the Andrew Slutsky public comment line; and the figure refresh of this cut.
