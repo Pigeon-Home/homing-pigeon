@@ -2,7 +2,7 @@
 
 ## The failure
 
-Main build 48383451274, on the release 4.1.46.6 head, failed
+Main build 48383451274 (2026-12-09), on the release 4.1.46.6 head, failed
 one check on the Windows runner: test-windows (1), shard 10,
 TheGateOnTheLadder.test_the_ladder_finds_f14_with_nobody_pointing_at_it,
 at the final assertion,
