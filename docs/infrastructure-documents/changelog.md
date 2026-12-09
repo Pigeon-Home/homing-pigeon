@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.46.3 - 2026-12-08
+
+- Land on main (since 4.1.46.2) -- the statistics line count fix, giving the whole record one definition of a line and measuring the assembled figures live at every refresh; the skip registry fix that registers the shallow checkout skip reason; the CONTRIBUTIONS updates carrying the Don coaching credit and the PBS Space Time Penrose compactification reference; the README updates linking the Barclay quote and naming the Halting Penrose Compress line; the FUTURE additions on compress theory and the halting problem; and the figure refresh of this cut.
+- The version was computed by runner/ops/version4.py next 4.1.46.2 --fresh on a fresh uncached recount at the cut, counting the whole tree at 46,752,880 tokens in 1,596,131 tracked lines over 7,824 commits. The figure refresh stands in the commit before this one, with the local shape guard green (runner.tests.test_core, 40 tests OK) and the core measure standing with the tree at 946,532 as-assembled zip bytes.
+
 ## 4.1.46.2 - 2026-12-08
 
 - Land on main (since 4.1.46.1) -- the figure refresh of this cut. The 4.1.46.1 cut did not stand as verified: its tag build failed on a test-windows timing assertion and no release was published for it.
