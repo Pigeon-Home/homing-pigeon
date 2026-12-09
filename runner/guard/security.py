@@ -25,6 +25,8 @@ from __future__ import annotations
 
 import hashlib
 import importlib
+import shutil
+import subprocess
 import json
 import math
 import os
@@ -74,6 +76,21 @@ DEFAULT_AUDIT_MAX_LINES = 20000
 AUDIT_FILE = "security-audit.jsonl"
 AUDIT_ROLLED_FILE = "security-audit.jsonl.1"
 COUNTS_FILE = "security-audit-counts.json"
+AUDIT_MIRROR_FILE = AUDIT_FILE
+# Audit-log integrity hardening: an operator may name a mirror
+# directory outside the base dir (security.audit_mirror_dir) and
+# every audit line is also appended there, fsynced, before the
+# write returns, so a later edit or truncation of the primary log
+# can be checked against a second copy (verify_audit_mirror in
+# runner.ops.auditreport). The operator may also ask for the
+# OS append-only flag (security.audit_append_only): on Linux the
+# writer applies chattr +a to the live (and mirror) log after
+# each append and clears it before a rollover rename. Both are
+# best effort: a platform or privilege that cannot set the flag
+# leaves the log working, and the mirror alone still gives the
+# second copy. Neither is a remote copy by itself: the mirror
+# dir should live on a different filesystem or be synced off-box
+# by the operator for it to count as remote.
 
 # Tamper-evident audit chain. Every audit record carries "seq" (a
 # monotonic integer, its position in the retained log counting any
@@ -476,6 +493,32 @@ def require_posture_problem(cfg):
             "or unset require_posture.")
 
 
+def audit_mirror_dir(cfg):
+    """Mirror directory for the audit log, or None when unset.
+
+    Read from security.audit_mirror_dir. Only a non-empty string
+    without a NUL or newline names a directory; anything else is
+    treated as unset here and rejected at startup validation.
+    """
+    sec = cfg.get("security") if isinstance(cfg, dict) else None
+    if not isinstance(sec, dict):
+        return None
+    value = sec.get("audit_mirror_dir")
+    if not isinstance(value, str) or not value:
+        return None
+    if any(c in value for c in "\x00\n\r"):
+        return None
+    return value
+
+
+def audit_append_only(cfg):
+    """True when security.audit_append_only is exactly True."""
+    sec = cfg.get("security") if isinstance(cfg, dict) else None
+    if not isinstance(sec, dict):
+        return False
+    return sec.get("audit_append_only") is True
+
+
 def audit_max_lines(cfg):
     """Bound for the audit log. Default 20000."""
     sec = cfg.get("security") if isinstance(cfg, dict) else None
@@ -532,6 +575,19 @@ def validate_security_config(cfg):
         raise RuntimeError(
             "config error: security.audit_max_lines must be at least 1 "
             "(got %r)" % (max_lines,))
+    mirror_dir = sec.get("audit_mirror_dir")
+    if mirror_dir is not None:
+        if not isinstance(mirror_dir, str) or not mirror_dir \
+                or any(c in mirror_dir for c in "\x00\n\r"):
+            raise RuntimeError(
+                "config error: security.audit_mirror_dir must be a "
+                "non-empty string naming a directory (got %r)"
+                % (mirror_dir,))
+    append_only = sec.get("audit_append_only")
+    if append_only is not None and not isinstance(append_only, bool):
+        raise RuntimeError(
+            "config error: security.audit_append_only must be a "
+            "boolean (got %r)" % (append_only,))
     # Hardening M6: validate the confinement block. The sandbox module
     # owns the schema; import lazily to avoid a cycle.
     if "confinement" in sec:
@@ -589,11 +645,70 @@ def _audit_path(base_dir):
 _AUDIT_LOCK = threading.RLock()
 
 
+def set_append_only_flag(path, enable):
+    """Best-effort OS append-only flag on `path`. Returns success.
+
+    Linux only: chattr +a / -a. Any other platform, a missing
+    chattr, or a filesystem or privilege that refuses leaves the
+    file unchanged and returns False. Never raises. A symlink is
+    not followed.
+    """
+    try:
+        if os.name != "posix" or os.path.islink(path):
+            return False
+        chattr = shutil.which("chattr")
+        if not chattr:
+            return False
+        rc = subprocess.run(
+            [chattr, "+a" if enable else "-a", "--", path],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            timeout=10).returncode
+        return rc == 0
+    except Exception:
+        return False
+
+
+def _append_audit_mirror(base_dir, cfg, line):
+    """Append one already-written audit line to the mirror copy.
+
+    The mirror directory is operator-configured and should sit
+    outside the base dir; a mirror that resolves to the base dir
+    itself is skipped, since a copy in the same directory is not
+    a second copy. Creates the directory when missing. fsyncs
+    before returning. Best effort: never raises.
+    """
+    try:
+        mirror = audit_mirror_dir(cfg or {})
+        if not mirror:
+            return False
+        if os.path.abspath(mirror) == os.path.abspath(base_dir):
+            return False
+        os.makedirs(mirror, mode=0o700, exist_ok=True)
+        path = os.path.join(mirror, AUDIT_MIRROR_FILE)
+        if os.path.islink(path):
+            return False
+        flags = os.O_APPEND | os.O_CREAT | os.O_WRONLY
+        if hasattr(os, "O_NOFOLLOW"):
+            flags |= os.O_NOFOLLOW
+        if hasattr(os, "O_BINARY"):
+            flags |= os.O_BINARY
+        fd = os.open(path, flags, 0o600)
+        try:
+            os.write(fd, line)
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+        return True
+    except Exception:
+        return False
+
+
 def _enforce_bound(base_dir, max_lines):
     """Roll the audit log to .1 when it reaches the bound.
 
     A symlink is not followed. Rolling renames the name, it does not
-    read or rewrite the target.
+    read or rewrite the target. An append-only file cannot be
+    renamed, so the OS flag is cleared first (best effort).
     """
     path = _audit_path(base_dir)
     if os.path.islink(path):
@@ -604,6 +719,7 @@ def _enforce_bound(base_dir, max_lines):
     except OSError:
         return
     if count >= max_lines:
+        set_append_only_flag(path, False)
         try:
             os.replace(path, os.path.join(base_dir, AUDIT_ROLLED_FILE))
         except OSError:
@@ -813,6 +929,14 @@ def _write_audit_entry_locked(base_dir, feature, decision, reason,
                     os.chmod(path, 0o600)
             except OSError:
                 pass
+        mirrored = _append_audit_mirror(base_dir, cfg, line)
+        if audit_append_only(cfg or {}):
+            set_append_only_flag(path, True)
+            if mirrored:
+                mirror = audit_mirror_dir(cfg or {})
+                if mirror:
+                    set_append_only_flag(
+                        os.path.join(mirror, AUDIT_MIRROR_FILE), True)
         _bump_counts(base_dir, feature, decision)
         _record_chain_head_locked(base_dir, seq, entry["chain"])
     except Exception:

@@ -106,13 +106,13 @@ stays their source of truth.
   "latent_exact_percent": 0.02,
   "audit_date": "2026-11-16",
   "core_files": 139,
-  "core_lines": 72441,
-  "core_lines_nonblank": 65746,
-  "core_tokens": 795098,
-  "core_assembled_lines": 73560,
-  "core_assembled_nonblank": 66747,
-  "core_assembled_zip_bytes": 947068,
-  "core_assembled_tokens": 806677
+  "core_lines": 72650,
+  "core_lines_nonblank": 65939,
+  "core_tokens": 797132,
+  "core_assembled_lines": 73769,
+  "core_assembled_nonblank": 66940,
+  "core_assembled_zip_bytes": 949149,
+  "core_assembled_tokens": 808711
 }
 ```
 

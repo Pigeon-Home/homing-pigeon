@@ -115,14 +115,30 @@ where each one stands. Items marked absent are listed in docs/FUTURE.md.
   exists, on by default where a backend with a network control
   can engage.
 - **Audit log integrity.** Neither log is append-only in the
-  runner's own hands: past 5,000 lines `security-events.jsonl` is
-  rewritten to its last 5,000 (by atomic replace), and
-  `security-audit.jsonl` rolls to `.1` at 20,000
-  (`security.audit_max_lines`). The watched principal can edit or
-  truncate either; on the audit log the tamper-evident hash chain
-  (`runner/guard/security.py`), verified through
-  `runner/ops/auditreport.py`, makes an edit show. No append-only
-  flag (`chattr +a`), no remote copy. Status: partial.
+  runner's own hands by default: past 5,000 lines
+  `security-events.jsonl` is rewritten to its last 5,000 (by
+  atomic replace), and `security-audit.jsonl` rolls to `.1` at
+  20,000 (`security.audit_max_lines`). The watched principal can
+  edit or truncate either; on the audit log the tamper-evident
+  hash chain (`runner/guard/security.py`), verified through
+  `runner/ops/auditreport.py`, makes an edit show. The audit log
+  now also carries two opt-in mechanisms in the same code: a
+  mirror copy (`security.audit_mirror_dir` names a directory
+  outside the base dir and every audit line is appended there,
+  fsynced, as it is written; the mirror never rolls, and
+  `verify_audit_mirror` in `runner/ops/auditreport.py` detects
+  an edit, a deletion and a tail truncation of the primary
+  against it, including the tail truncation the chain alone
+  cannot detect once the counts checkpoint is gone), and an
+  append-only flag (`security.audit_append_only`: on Linux the
+  writer applies `chattr +a` to the live and mirror logs after
+  each append and clears it before a rollover rename; where the
+  platform or privilege cannot set it, the write still succeeds
+  and no flag stands). Neither mechanism is on by default, the
+  mirror is a second copy only where the operator puts it (a
+  different filesystem, or a directory synced off the box, is
+  what makes it a remote copy), and `security-events.jsonl`
+  has neither mechanism. Status: partial.
 - **Supply chain.** Releases ship `SHA384SUMS`, but nothing in the
   install path verifies them; the installer itself runs `curl | sh`
   for Ollama. PyPI trusted publishing is the one solid link.

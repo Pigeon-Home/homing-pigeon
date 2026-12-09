@@ -64,18 +64,18 @@ lines, which that landing left unrecorded, and again on
 (runner/guard/macos_confine.py) joined the canonical list and
 its wiring grew runner/ops, runner/guard and the runner proper,
 the as-assembled set stands at
-<!--hp-fig:core_assembled_lines-->73,560<!--/hp-fig--> lines
-(<!--hp-fig:core_assembled_nonblank-->66,747<!--/hp-fig-->
+<!--hp-fig:core_assembled_lines-->73,769<!--/hp-fig--> lines
+(<!--hp-fig:core_assembled_nonblank-->66,940<!--/hp-fig-->
 non-blank) and a
-<!--hp-fig:core_assembled_zip_bytes-->947,068<!--/hp-fig-->-byte
+<!--hp-fig:core_assembled_zip_bytes-->949,149<!--/hp-fig-->-byte
 zip, and the project's own estimator counts it at
-<!--hp-fig:core_assembled_tokens-->806,677<!--/hp-fig--> tokens;
+<!--hp-fig:core_assembled_tokens-->808,711<!--/hp-fig--> tokens;
 the Gemini figure above still describes the 2026-11-04 assembly.
 The project's own estimator counts the canonical
 <!--hp-fig:core_files-->139<!--/hp-fig-->-file list at
-<!--hp-fig:core_tokens-->795,098<!--/hp-fig--> tokens across
-<!--hp-fig:core_lines-->72,441<!--/hp-fig--> lines
-(<!--hp-fig:core_lines_nonblank-->65,746<!--/hp-fig-->
+<!--hp-fig:core_tokens-->797,132<!--/hp-fig--> tokens across
+<!--hp-fig:core_lines-->72,650<!--/hp-fig--> lines
+(<!--hp-fig:core_lines_nonblank-->65,939<!--/hp-fig-->
 non-blank); the 2 token counts come from different counters and
 are not interchangeable. 3 of the 133 files were the suite's own
 runners (runner/tools/run_tests_parallel.py,
@@ -91,16 +91,16 @@ no others, and a result reported for core covers exactly
 them.
 
 The runner proper is 7,444 lines; the core around it is
-66,081. The set as assembled, part by part (re-measured
-2026-12-08):
+66,325. The set as assembled, part by part (re-measured
+2026-12-09):
 
-- runner/ops: 24,517 lines
+- runner/ops: 24,637 lines
 - runner/tools: 10,129
 - runner/wire: 9,230
 - runner/runner.py: 7,444
 - runner/oracle: 5,423
 - runner/transport_extensions: 2,796
-- runner/guard: 9,884
+- runner/guard: 10,008
 - runner/cloud: 2,358
 - runner/hosting: 1,711
 - runner/__init__.py: 23

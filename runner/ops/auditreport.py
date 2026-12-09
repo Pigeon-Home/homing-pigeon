@@ -100,6 +100,91 @@ def _is_chained(rec):
         and not isinstance(rec.get("seq"), bool)
 
 
+def verify_audit_mirror(base_dir, mirror_dir):
+    """Check the primary audit log against its mirror copy.
+
+    Returns (ok, detail). The mirror (security.audit_mirror_dir)
+    receives every audit line as it is written and never rolls,
+    so it holds the full sequence written while it was configured.
+    Every record present in both logs under the same seq must be
+    identical, the mirror's own chained records must form an
+    unbroken chain over consecutive seqs, and a primary record
+    with a seq inside the mirror's range that the mirror lacks
+    (or the reverse, inside the primary's retained range) is a
+    break. Records outside the other log's range are reported as
+    an anchor, honestly: a mirror started later cannot vouch for
+    what came before it.
+    """
+    if _security is None:
+        return False, "audit mirror cannot be verified: the security " \
+            "module is unavailable"
+    if not isinstance(mirror_dir, str) or not mirror_dir:
+        return False, "audit mirror cannot be verified: no mirror " \
+            "directory is configured"
+
+    def _load(base, names):
+        rows = {}
+        order = []
+        if _security is None:
+            return rows, order
+        for name in names:
+            path = os.path.join(base, name)
+            if os.path.islink(path):
+                continue
+            try:
+                with open(path, encoding="utf-8") as fh:
+                    for line in fh:
+                        if not line.strip():
+                            continue
+                        try:
+                            rec = json.loads(line)
+                        except ValueError:
+                            rec = None
+                        if isinstance(rec, dict) and _is_chained(rec):
+                            rows[rec["seq"]] = rec
+                            order.append(rec["seq"])
+            except OSError:
+                continue
+        return rows, order
+
+    primary, _p_order = _load(
+        base_dir, (_security.AUDIT_ROLLED_FILE, _security.AUDIT_FILE))
+    mirror, m_order = _load(mirror_dir, (_security.AUDIT_MIRROR_FILE,))
+    if not mirror:
+        return False, "audit mirror holds no chained records in %s" \
+            % mirror_dir
+    for prev_seq, seq in zip(m_order, m_order[1:]):
+        if seq != prev_seq + 1:
+            return False, "mirror chain break: seq %d follows seq %d " \
+                "in the mirror -- a mirrored record was deleted or " \
+                "reordered" % (seq, prev_seq)
+        expect = _security.audit_chain_next(
+            mirror[prev_seq]["chain"], mirror[seq])
+        if mirror[seq]["chain"] != expect:
+            return False, "mirror chain break at seq %d: the mirrored " \
+                "record was altered" % seq
+    for seq, rec in primary.items():
+        if seq in mirror and mirror[seq] != rec:
+            return False, "audit mirror mismatch at seq %d: the " \
+                "primary record differs from its mirror copy -- the " \
+                "primary log was altered" % seq
+    if primary and max(primary) != max(mirror):
+        return False, "audit mirror mismatch: the mirror head is seq " \
+            "%d but the primary log ends at seq %d -- the primary " \
+            "log was truncated at the tail" % (max(mirror), max(primary))
+    if primary:
+        lo, hi = min(primary), max(primary)
+        missing = [seq for seq in mirror if lo <= seq <= hi
+                   and seq not in primary]
+        if missing:
+            return False, "audit mirror mismatch: seq %d is in the " \
+                "mirror but missing from the primary log -- the " \
+                "primary log was truncated or a record was deleted" \
+                % missing[0]
+    return True, "audit mirror ok: %d mirrored record(s) checked, " \
+        "seq %d to %d" % (len(mirror), min(mirror), max(mirror))
+
+
 def verify_audit_chain(base_dir):
     """Verify the audit log's hash chain. Returns (ok, detail).
 
