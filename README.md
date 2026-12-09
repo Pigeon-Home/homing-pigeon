@@ -570,7 +570,7 @@ the argument.
 [Argon Research](docs/argon-research.md) holds Argon's ten views of the token finish, picked by her scoring from 25 candidates, with the finish stated in plain terms.
 
 [Diagram Explanation](docs/infrastructure-documents/project/statistics-4.md)
-Halting Penrose Compress of P vs NP
+Halting Penrose Compression of P vs NP
 [![How it fits together](assets/statistics-4/time-complexity-horizon-2026-12-08.svg)](https://raw.githubusercontent.com/Pigeon-Home/homing-pigeon/main/assets/statistics-4/time-complexity-horizon-2026-12-08.svg)
 
 ## Mirrors and links
