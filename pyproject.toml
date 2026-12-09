@@ -109,6 +109,7 @@ pytest_add_cli_args_test_selection = [
     "runner/tests/test_audience.py",
     "runner/tests/test_audience_transport_record.py",
     "runner/tests/test_audit_chain.py",
+    "runner/tests/test_audit_mirror.py",
     "runner/tests/test_audit_report.py",
     "runner/tests/test_binary_writes.py",
     "runner/tests/test_blackbox_findings.py",
