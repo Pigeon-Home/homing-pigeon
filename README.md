@@ -570,7 +570,7 @@ the argument.
 [Argon Research](docs/argon-research.md) holds Argon's ten views of the token finish, picked by her scoring from 25 candidates, with the finish stated in plain terms.
 
 [Diagram Explanation](docs/infrastructure-documents/project/statistics-4.md)
-Halting Penrose Compression of P vs NP
+P vs NP Penrose Compression of the Halting Problem
 [![How it fits together](assets/statistics-4/time-complexity-horizon-2026-12-08.svg)](https://raw.githubusercontent.com/Pigeon-Home/homing-pigeon/main/assets/statistics-4/time-complexity-horizon-2026-12-08.svg)
 Compressing an infinite non halting trajectory into a finite checkable certificate requires a formal proof of an invariant, and no computably axiomatized, Π₁ sound formal system carries enough information to certify all such trajectories, because a universal halting compressor could be inverted by Berry paradox diagonalization to print a short description of an incompressible string (Turing 1936; Chaitin 1974).
 
