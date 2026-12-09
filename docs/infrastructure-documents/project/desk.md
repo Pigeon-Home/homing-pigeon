@@ -29105,3 +29105,79 @@ the guard that read red over the module
 now reads green, leaks included.
 
 Agent-Stamp: 00000000-muse-7e57-d0c5-58316a922026
+
+## Audit log mirror and append-only flag: re-test (2026-12-09)
+
+Re-tested by a second seat under rule 8, on a
+fresh scratch clone whose head matched remote
+main as verified by foreground ls-remote in
+the same run. The landing under re-test is
+the 2026-12-09 security commit adding the
+audit log mirror copy and the append-only
+flag to `runner/guard/security.py`, with
+`verify_audit_mirror` in
+`runner/ops/auditreport.py`. That landing
+carried no desk entry and no question entry
+of its own; this section is its record on
+the desk.
+
+Suppositions: the mirror receives every
+audit line, fsynced, and never rolls; a
+mirror resolving to the base dir itself is
+skipped; tampering with the primary (an
+edit, a deletion, a tail truncation) and
+tampering inside the mirror are detected;
+malformed mirror and append-only config is
+rejected at startup validation; the
+append-only flag is best effort, applied
+after each append and cleared before a
+rollover rename, and a platform or privilege
+that cannot set it leaves the write working;
+and the reader pages do not claim more than
+the code does.
+
+Conclusions: every supposition holds,
+measured first-hand. The combined battery
+the landing named (test_audit_mirror,
+test_audit_chain, test_audit_report,
+test_security_config, test_security_md_claims,
+test_linux_audit, test_linux_auditreport,
+test_core and test_doc_figure_slots) runs
+230 tests, OK, in the re-test clone, the
+same count the landing reported. The mirror
+suite alone is 14 tests, OK. A direct probe
+outside the suites wrote 3 entries with a
+mirror configured: the mirror held all 3,
+verification passed clean, and after the
+primary was truncated at the tail the
+verification failed, naming the truncation
+at the tail. On this host the append-only
+flag could not be set (the filesystem or
+privilege refused), and the writes still
+succeeded, exactly the best effort behavior
+the code and the page describe.
+
+The record matches the code.
+`docs/infrastructure-documents/security/security-gaps.md`
+states both mechanisms as opt-in and off by
+default, states that the mirror counts as a
+remote copy only where the operator puts it
+on another filesystem or syncs it off the
+box, states that `security-events.jsonl`
+has neither mechanism, and keeps the audit
+log integrity status at partial. No
+overclaim and no underclaim was found. The
+documentation overview open point (Packet 2
+P2-S7 and Packet 5 P5-S2) therefore stands
+answered in its testable in-repo part, and
+honestly still partial as the page records.
+
+One standing note, recorded and not waited
+on: the release supervisor's record at the
+time of this re-test showed the hosted build
+on the landing head as failed. This lane did
+not diagnose that hosted leg; its own
+combined battery, run locally on the same
+head, passes whole, as recorded above.
+
+Agent-Stamp: 00000000-muse-7e57-d0c5-58316a922026
