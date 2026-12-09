@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.46.7 - 2026-12-09
+
+- Land on main (since 4.1.46.6) -- 5 commits: the fix recording the audit mirror module in the mutmut selection; the fix resting the ladder F14 reading on aggregated CPU figures; the docs stating each size cap in the entries-and-largest shape (Q208 follow-on); the record of the second seat re-test of the Q208 follow-on; the fix dating the ladder aggregated reading supposition line naming the current release; and the figure refresh of this cut. The earlier 4.1.46.7 cut attempt did not stand: its push was rejected when remote main advanced during the cut, its tag was deleted, and no release was published for it.
+- The version was computed by runner/ops/version4.py next 4.1.46.6 --fresh on a fresh uncached recount at the cut, counting the whole tree at 46,762,324 tokens in 1,596,956 tracked lines over 7,857 commits. The figure refresh stands in the commit before this one, with the local shape guard green (runner.tests.test_core, 40 tests OK) and the core measure standing with the tree at 948,976 as-assembled zip bytes.
+
 ## 4.1.46.6 - 2026-12-09
 
 - Land on main (since 4.1.46.5) -- 4 commits: the fix re-recording the core as-assembled zip size at 947,068 bytes; the desk closing Q208 re-tested; the security audit log mirror copy and append-only flag; and the desk re-test of the audit log mirror and append-only flag; and the figure refresh of this cut.
