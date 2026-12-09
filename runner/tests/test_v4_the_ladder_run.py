@@ -554,6 +554,50 @@ def gate_ladder(place, first, second, top, payload, job_id,
     return rows
 
 
+def reading_rows_aggregated(place, first, second, rows, payload,
+                            job_id, floor_cpu=0.25, back=10):
+    """The rows of a CPU clock climb with the cpu figures
+    reading_cpu will consume re-read aggregated, in place.
+    reading_cpu keeps the last up to 5 cpu ratios of a climb,
+    so the last `back` steps, and the 2 steps before them
+    that their ratios divide by, have their cpu figures
+    re-read with gate_cpu_aggregated at `floor_cpu`, and the
+    cpu ratios of the last `back` steps are recomputed from
+    those figures: every ratio the reading can keep is then
+    a ratio of batch averaged figures, whose grid error on a
+    quantized clock is about one tick per batch instead of
+    one tick per few tick step. The steps before that window
+    keep their single arrival figures; the reading never
+    reaches them. Only a climb read on the CPU clock may be
+    re-read this way, because a re-read row's inside figure
+    is its cpu figure. Aggregating every step of a climb was
+    measured first and rejected on cost: the current
+    patterns' climb alone took 69.1 seconds aggregated end
+    to end on this machine, most of it the small early steps
+    running their batches up to the repeat cap, where the
+    steps the reading consumes are the large last ones and
+    aggregate in a few repeats each. The supposition and the
+    measurement stand in
+    docs/infrastructure-documents/project/build-watch-ladder-aggregated-reading-supposition-2026-12-09.md."""
+    if len(rows) < 3:
+        return rows
+    texts = {step: text for step, text
+             in words(first, second, rows[-1]["step"])}
+    cpus = {row["step"]: row["cpu"] for row in rows}
+    start = max(0, len(rows) - back - 2)
+    for row in rows[start:]:
+        raw = mail(place, texts[row["step"]], payload, job_id)
+        row["cpu"] = gate_cpu_aggregated(raw, floor_cpu=floor_cpu)
+        row["inside"] = row["cpu"]
+        cpus[row["step"]] = row["cpu"]
+    for row in rows[start + 2:]:
+        step = row["step"]
+        if step >= 3 and step - 1 in cpus and step - 2 in cpus:
+            ahead = cpus[step - 1] + cpus[step - 2]
+            row["cpu_ratio"] = row["cpu"] / ahead if ahead else None
+    return rows
+
+
 SHAPES = ("colons in the sender", "comments nested in the sender",
           "parts nested")
 
@@ -1147,8 +1191,12 @@ class TheGateOnTheLadder(unittest.TestCase):
                                LIMIT.WAS_BASH_ONLY), \
                 mock.patch.object(OPINION, "_EXPORT_RE", LIMIT.WAS_EXPORT):
             was = self.climb("script", "\n", budget=0.5, clock="cpu")
+            was = reading_rows_aggregated(
+                "script", "\n", "\n", was, self.payload, self.job_id)
             plain = self.climb("script", "a", budget=0.5, clock="cpu")
         now = self.climb("script", "\n", budget=0.5, clock="cpu")
+        now = reading_rows_aggregated(
+            "script", "\n", "\n", now, self.payload, self.job_id)
         self.assertLess(was[-1]["step"], 24)
         self.assertLess(was[-1]["size"], 100000)
         self.assertTrue(was[-1]["stopped"])
@@ -1249,7 +1297,48 @@ class TheGateOnTheLadder(unittest.TestCase):
         # the reading of the patterns that stand now. The
         # supposition and its measurement stand in
         # docs/infrastructure-documents/project/build-watch-gate-cpu-reading-supposition-2026-12-05.md.
+        # The CPU form of the same assertion then failed in
+        # build 48383451274 on 2026-12-09, again at exactly
+        # 1.0 against 1.0: the CPU ratios underneath both
+        # forms were still ratios of best of 3 single
+        # arrivals, whose few tick figures quantize on the
+        # Windows grid to small whole number ratios, a large
+        # family of them exactly 1.0. So the rows of the
+        # was and now climbs above that this reading
+        # consumes now carry aggregated per step CPU figures
+        # (reading_rows_aggregated, at a floor of 0.25
+        # seconds), the cure this file already proved for
+        # the fixed step decision above. The median, the
+        # strict greater than and every threshold are
+        # unchanged. The supposition, stated before the
+        # measurement, and its conclusions stand in
+        # docs/infrastructure-documents/project/build-watch-ladder-aggregated-reading-supposition-2026-12-09.md.
         self.assertGreater(reading_cpu(was), reading_cpu(now))
+
+    def test_the_reading_rows_carry_the_aggregated_cpu_figures(self):
+        # The pin for the aggregated re-read the F14 test
+        # above rests its final comparison on: the steps
+        # inside the re-read window (the last `back` steps
+        # and the 2 before them) carry the aggregated
+        # figures, the cpu ratios of the last `back` steps
+        # are ratios of those figures, and the steps before
+        # the window keep their single arrival figures.
+        module = sys.modules[__name__]
+        rows = [{"step": step, "cpu": 999.0, "inside": 999.0,
+                 "cpu_ratio": 999.0} for step in range(6)]
+        aggregated = iter([1.0, 2.0, 4.0, 8.0])
+        with mock.patch.object(
+                module, "gate_cpu_aggregated",
+                lambda raw, floor_cpu=0.25: next(aggregated)):
+            rows = reading_rows_aggregated(
+                "script", "a", "a", rows, self.payload,
+                self.job_id, back=2)
+        self.assertEqual([999.0, 999.0, 1.0, 2.0, 4.0, 8.0],
+                         [row["cpu"] for row in rows])
+        self.assertEqual(4.0 / (2.0 + 1.0), rows[4]["cpu_ratio"])
+        self.assertEqual(8.0 / (4.0 + 2.0), rows[5]["cpu_ratio"])
+        self.assertEqual(999.0, rows[3]["cpu_ratio"])
+        self.assertEqual(8.0, rows[5]["inside"])
 
     def test_in_front_of_the_signature_the_work_has_a_law(self):
         # A message that fails at the signature, with a script
