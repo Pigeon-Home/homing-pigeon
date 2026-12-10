@@ -458,7 +458,13 @@ jobs:
       # --full-log, as on the Linux leg: a shard that hits its wall
       # ends the job log with a row of dots and no test name (the
       # 3.16.21.1 build, shard 1, 20 minutes); the -v log names it.
-      - run: python runner/tools/run_tests_parallel.py --jobs 3 --durations 15 --wall-clock 20 --full-log test-output-macos.log --split runner/tools/split_modules.json
+      # Packed by measured duration from macos_durations.json, as
+      # the Windows leg packs from its table: the count split
+      # balanced this leg's shards by number while their walls ran
+      # 583.7s, 905.7s and past the wall (build 48448114517,
+      # 2026-12-09, shard 2 killed inside the proof-content
+      # boundary test). The table's refresh rule rides in it.
+      - run: python runner/tools/run_tests_parallel.py --duration-table runner/tools/macos_durations.json --durations 15 --wall-clock 20 --full-log test-output-macos.log --split runner/tools/split_modules.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

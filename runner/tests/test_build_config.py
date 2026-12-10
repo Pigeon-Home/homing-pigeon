@@ -317,9 +317,18 @@ class MutationGateTest(unittest.TestCase):
         # The macOS leg keeps its -v log too (a walled shard
         # names its test there), uploaded under its own name so
         # the release snapshot's merged download keeps the
-        # Linux log at test-output.log.
+        # Linux log at test-output.log. Since 2026-12-09 it
+        # packs by measured duration from its own table, as
+        # the Windows leg does from its: the count split's
+        # shards balanced by number while their walls ran
+        # 583.7s, 905.7s and past the 20-minute wall (build
+        # 48448114517), and the pin moves with the workflow
+        # in the same change, as the Linux clock pin above
+        # does.
         macos = _uncommented(_job_block(workflow, "test-macos"))
-        self.assertIn("python runner/tools/run_tests_parallel.py --jobs 3 "
+        self.assertIn("python runner/tools/run_tests_parallel.py "
+                      "--duration-table "
+                      "runner/tools/macos_durations.json "
                       "--durations 15 --wall-clock 20 "
                       "--full-log test-output-macos.log "
                       "--split runner/tools/split_modules.json", macos)
