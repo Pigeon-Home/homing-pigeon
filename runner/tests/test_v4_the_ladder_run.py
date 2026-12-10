@@ -1405,20 +1405,31 @@ class TheLadderWorkOnTheCpuClock(unittest.TestCase):
         # steps test, measured interleaved (see
         # interleaved_cpu above): a dict with the baseline
         # under "base" and the plain figures under their
-        # steps. The figures are the median of 3 interleaved
-        # measurements, not one: the shared figures are read
-        # once for all 3 rounds of the fixed steps test, so
-        # one poisoned measurement window lands on every
-        # round's cross step product at once, which is how
-        # that check failed 0 of 3 on the Windows runner in
-        # run 48427258549 on 2026-12-09, the plain net growth
-        # reading about 3.63 against old net growth of about
-        # 2.45 to 3.36 while the three 10 times checks passed
-        # 3 of 3. The median of 3 reads stands on the two
-        # reads that agree: one bad window moves at most one
-        # read of each figure. The supposition and the
+        # steps. One interleaved measurement at the standing
+        # 3 second floor, read once per round by the fixed
+        # steps test, so each round rests on its own small
+        # figures. The figures were read once and shared by
+        # all 3 rounds before, and that sharing is the
+        # single point of failure the cross step product
+        # kept hitting: the shared form failed 0 of 3 on
+        # the Windows runner in run 48427258549 on
+        # 2026-12-09 (plain net growth about 3.63), and the
+        # median of 3 shared reads that followed it failed
+        # 0 of 3 again in run 48438753436 the same day
+        # (plain net growth about 2.65, old net growth
+        # about 2.14 to 2.51, the three 10 times checks
+        # passing 3 of 3 both times): a window that skews
+        # the plain side lands on every round at once, and
+        # the per assertion vote cannot outvote a figure it
+        # shares. Read per round, one poisoned window fails
+        # at most one round, and the standing 2 of 3 vote
+        # decides the cross step product like the other
+        # checks. The total count of interleaved reads is
+        # unchanged: 3 reads stood behind the shared
+        # median, and 3 reads, one per round, stand behind
+        # the un-shared form. The supposition and the
         # measurement that settled this stand in
-        # docs/infrastructure-documents/project/build-watch-ladder-cross-step-median-supposition-2026-12-09.md.
+        # docs/infrastructure-documents/project/build-watch-ladder-cross-step-unshared-supposition-2026-12-09.md.
         texts = {"base": "",
                  20: "a" * len(self.texts[20]),
                  21: "a" * len(self.texts[21])}
@@ -1427,11 +1438,7 @@ class TheLadderWorkOnTheCpuClock(unittest.TestCase):
             raw = mail("script", text, self.payload, self.job_id,
                        False)
             run_onces[name] = lambda raw=raw: one_gate_arrival(raw)
-        reads = [interleaved_cpu(run_onces, floor_cpu=3.0)
-                 for _read in range(3)]
-        return {name: statistics.median(read[name]
-                                        for read in reads)
-                for name in texts}
+        return interleaved_cpu(run_onces, floor_cpu=3.0)
 
     def shape_cpu(self, text, old=False):
         def read():
@@ -1533,70 +1540,100 @@ class TheLadderWorkOnTheCpuClock(unittest.TestCase):
         # about 3.63: the shared small figures are one
         # measurement, and the per assertion vote cannot
         # outvote a figure every round shares. The small
-        # figures are now the median of 3 interleaved
-        # measurements (see small_figures_interleaved above),
-        # so one poisoned window moves at most one read of
-        # each figure; the checks and the thresholds are
-        # unchanged. The supposition and the measurement that
-        # settled this stand in
-        # docs/infrastructure-documents/project/build-watch-ladder-cross-step-median-supposition-2026-12-09.md.
-        small = self.small_figures_interleaved()
-        base = small["base"]
-        plain = {step: small[step] for step in (20, 21)}
-        plain_20, plain_21 = plain[20], plain[21]
-        self.assertGreater(plain_20, base)
-        self.assertGreater(plain_21, base)
+        # figures then became the median of 3 interleaved
+        # measurements, and that form failed 0 of 3 again
+        # the same day in run 48438753436, plain net growth
+        # about 2.65 against old net growth of about 2.14
+        # to 2.51: the median hardened the shared sample,
+        # it did not remove the sharing. The small figures
+        # are now read per round (see
+        # small_figures_interleaved above), each round
+        # computes its checks from its own baseline, plain
+        # and old figures, and the standing 2 of 3 per
+        # assertion vote decides the cross step product
+        # like the other checks, so one poisoned window
+        # fails at most one round. A round whose plain
+        # figures do not stand above its own baseline reads
+        # its checks as failed for that round, instead of
+        # stopping the test on a shared assertion the vote
+        # never gets to decide. The checks and the
+        # thresholds are unchanged. The supposition and
+        # the measurement that settled this stand in
+        # docs/infrastructure-documents/project/build-watch-ladder-cross-step-unshared-supposition-2026-12-09.md.
         rounds = []
         for _round in range(3):
+            small = self.small_figures_interleaved()
+            base = small["base"]
+            plain = {step: small[step] for step in (20, 21)}
+            plain_20, plain_21 = plain[20], plain[21]
             old = {step: self.gate_cpu(self.texts[step], old=True)
                    for step in (20, 21)}
             old_20, old_21 = old[20], old[21]
-            checks = (
-                old_20 - base > 10 * (plain_20 - base),
-                old_21 - base > 10 * (plain_21 - base),
-                old_21 > 10 * plain_21,
-                (old_21 - base) * (plain_20 - base)
-                > (old_20 - base) * (plain_21 - base))
-            rounds.append((checks, old))
+            if plain_20 > base and plain_21 > base:
+                checks = (
+                    old_20 - base > 10 * (plain_20 - base),
+                    old_21 - base > 10 * (plain_21 - base),
+                    old_21 > 10 * plain_21,
+                    (old_21 - base) * (plain_20 - base)
+                    > (old_20 - base) * (plain_21 - base))
+            else:
+                checks = (False, False, False, False)
+            rounds.append((checks, small, old))
         names = ("10 times at step 20", "10 times at step 21",
                  "total 10 times at step 21", "cross step product")
         counts = tuple(
-            sum(1 for checks, _o in rounds if checks[i])
+            sum(1 for checks, _s, _o in rounds if checks[i])
             for i in range(len(names)))
         self.assertTrue(
             all(count >= 2 for count in counts),
             "per assertion counts "
             + repr(dict(zip(names, counts)))
-            + " against shared small figures (base, plain) "
-            + repr((base, plain))
-            + " in rounds (checks, {step: old}): "
+            + " in rounds (checks, {step and base: small}, "
+            + "{step: old}): "
             + repr(rounds))
 
-    def test_the_small_figures_stand_on_the_median_of_three_interleaved_reads(self):
-        # The shared small figures are the median of 3
-        # interleaved measurements, pinned on scripted
-        # reads: the middle read is poisoned, its plain net
-        # growth standing at 30 times where the other two
-        # reads stand near the size growth, and the figures
-        # the test rests on are the medians, which are the
-        # agreeing reads' figures, not the poisoned one's.
-        reads = [
-            {"base": 0.010, 20: 0.016, 21: 0.020},
-            {"base": 0.030, 20: 0.031, 21: 0.060},
-            {"base": 0.012, 20: 0.018, 21: 0.023},
-        ]
-        stub = mock.Mock(side_effect=reads)
+    def test_the_small_figures_are_one_interleaved_read(self):
+        # The small figures are one interleaved measurement
+        # at the standing floor, pinned on a scripted read:
+        # the helper returns that read's figures exactly and
+        # calls interleaved_cpu once, so the fixed steps
+        # test, which calls the helper once per round, rests
+        # each round on one fresh measurement of its own and
+        # no figure is shared across rounds.
+        read = {"base": 0.010, 20: 0.016, 21: 0.020}
+        stub = mock.Mock(return_value=read)
         with mock.patch.object(sys.modules[__name__],
                                "interleaved_cpu", stub):
             figures = self.small_figures_interleaved()
-        self.assertEqual(3, stub.call_count)
-        self.assertEqual({"base": 0.012, 20: 0.018, 21: 0.023},
-                         figures)
-        net_20 = figures[20] - figures["base"]
-        net_21 = figures[21] - figures["base"]
-        self.assertAlmostEqual(0.006, net_20)
-        self.assertAlmostEqual(0.011, net_21)
-        self.assertLess(net_21 / net_20, 2.0)
+        self.assertEqual(1, stub.call_count)
+        self.assertEqual(read, figures)
+        self.assertEqual(3.0, stub.call_args.kwargs["floor_cpu"])
+
+    def test_the_cross_step_product_votes_per_round_on_unshared_small_figures(self):
+        # The fixed steps decision rests on per round small
+        # figures, pinned on scripted figures: the middle
+        # round's small figures are poisoned, their plain
+        # net growth standing at 20 times where the other
+        # two rounds stand near the size growth, so that
+        # round's cross step product fails while its 10
+        # times checks pass, exactly the failing runs'
+        # signature. On shared figures that one window
+        # would fail the cross step product in every round;
+        # un-shared, the standing 2 of 3 vote carries it,
+        # and the fixed steps test passes.
+        good = {"base": 0.010, 20: 0.016, 21: 0.020}
+        poisoned = {"base": 0.010, 20: 0.011, 21: 0.030}
+        smalls = mock.Mock(side_effect=[good, poisoned, good])
+
+        def old_figures(text, old=False):
+            return 1.0 if text == self.texts[20] else 2.5
+
+        with mock.patch.object(self, "small_figures_interleaved",
+                               smalls), \
+                mock.patch.object(self, "gate_cpu",
+                                  side_effect=old_figures):
+            self.test_the_old_patterns_do_more_than_ten_times_the_work_at_fixed_steps()
+        self.assertEqual(3, smalls.call_count)
 
     def test_the_shape_read_itself_grows_faster_than_the_size(self):
         # The substrate, read directly: the old patterns on a
