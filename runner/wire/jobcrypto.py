@@ -288,7 +288,14 @@ def aead_decrypt(key, nonce, ct_and_tag, aad):
     for off in range(0, len(ct), 16):
         ks = _aes_encrypt_block(counter, rk)
         chunk = ct[off:off+16]
-        pt.extend(a ^ b for a, b in zip(chunk, ks))
+        n = len(chunk)
+        # Bulk XOR: the whole chunk as one integer, identical to
+        # the byte-at-a-time loop it replaces (same keystream
+        # octets, leading zero octets restored by the fixed
+        # length), but without the per-octet Python loop that
+        # made decrypting a large body the suite's slowest path.
+        mixed = int.from_bytes(chunk, "big") ^ int.from_bytes(ks[:n], "big")
+        pt.extend(mixed.to_bytes(n, "big"))
         counter = _inc32(counter)
     return bytes(pt)
 

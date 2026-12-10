@@ -99,6 +99,95 @@ class AeadVectorTest(unittest.TestCase):
                                    b"\x00" * 8, b"aad")
 
 
+class AeadBulkXorEquivalenceTest(unittest.TestCase):
+    """aead_decrypt XORs each chunk as one integer instead of
+    byte-at-a-time. These tests pin that the bulk form is
+    semantically identical to the old loop: round-trips at
+    empty, short, chunk-boundary and large sizes, bodies with
+    leading zero octets (which a careless integer conversion
+    would drop), and a direct comparison against a reference
+    byte-at-a-time CTR decrypt built from the same internals."""
+
+    KEY = bytes.fromhex(
+        "000102030405060708090a0b0c0d0e0f"
+        "101112131415161718191a1b1c1d1e1f")
+    NONCE = bytes(range(12))
+    AAD = b"job-id\x00key-id\x00aes-256-gcm/hkdf-sha384"
+
+    @staticmethod
+    def _body(n, seed=b"bulk-xor"):
+        return hashlib.shake_256(seed).digest(n)
+
+    @staticmethod
+    def _reference_decrypt(key, nonce, ct_and_tag, aad):
+        # The pre-fix algorithm, byte-at-a-time, tag check aside:
+        # recompute the CTR keystream and XOR octet by octet.
+        ct = ct_and_tag[:-16]
+        rk = jobcrypto._aes256_expand(key)
+        j0 = nonce + b"\x00\x00\x00\x01"
+        counter = jobcrypto._inc32(j0)
+        pt = bytearray()
+        for off in range(0, len(ct), 16):
+            ks = jobcrypto._aes_encrypt_block(counter, rk)
+            chunk = ct[off:off + 16]
+            pt.extend(a ^ b for a, b in zip(chunk, ks))
+            counter = jobcrypto._inc32(counter)
+        return bytes(pt)
+
+    def test_roundtrip_empty_and_short_bodies(self):
+        for n in (0, 1, 2, 15):
+            with self.subTest(n=n):
+                pt = self._body(n, seed=b"short-%d" % n)
+                out = jobcrypto.aead_encrypt(self.KEY, self.NONCE,
+                                             pt, self.AAD)
+                self.assertEqual(
+                    jobcrypto.aead_decrypt(self.KEY, self.NONCE,
+                                           out, self.AAD), pt)
+
+    def test_roundtrip_chunk_boundary_sizes(self):
+        for n in (16, 17, 31, 32, 33, 47, 48, 49, 64, 100):
+            with self.subTest(n=n):
+                pt = self._body(n, seed=b"edge-%d" % n)
+                out = jobcrypto.aead_encrypt(self.KEY, self.NONCE,
+                                             pt, self.AAD)
+                self.assertEqual(
+                    jobcrypto.aead_decrypt(self.KEY, self.NONCE,
+                                           out, self.AAD), pt)
+
+    def test_roundtrip_large_body(self):
+        pt = self._body(131072 + 7)
+        out = jobcrypto.aead_encrypt(self.KEY, self.NONCE, pt, self.AAD)
+        self.assertEqual(
+            jobcrypto.aead_decrypt(self.KEY, self.NONCE, out, self.AAD),
+            pt)
+
+    def test_leading_zero_octets_survive(self):
+        for pt in (b"\x00" * 64,
+                   b"\x00" * 17 + self._body(45, seed=b"tail"),
+                   b"\x00" + self._body(15, seed=b"one-zero"),
+                   b"\xff" * 33,
+                   bytes(16) + b"\x00" * 16):
+            with self.subTest(head=pt[:4].hex(), n=len(pt)):
+                out = jobcrypto.aead_encrypt(self.KEY, self.NONCE,
+                                             pt, self.AAD)
+                got = jobcrypto.aead_decrypt(self.KEY, self.NONCE,
+                                             out, self.AAD)
+                self.assertEqual(got, pt)
+                self.assertEqual(len(got), len(pt))
+
+    def test_decrypt_matches_byte_at_a_time_reference(self):
+        for n in (0, 1, 16, 17, 63, 4096, 65537):
+            with self.subTest(n=n):
+                pt = self._body(n, seed=b"ref-%d" % n)
+                out = jobcrypto.aead_encrypt(self.KEY, self.NONCE,
+                                             pt, self.AAD)
+                self.assertEqual(
+                    jobcrypto.aead_decrypt(self.KEY, self.NONCE,
+                                           out, self.AAD),
+                    self._reference_decrypt(self.KEY, self.NONCE,
+                                            out, self.AAD))
+
+
 class HkdfVectorTest(unittest.TestCase):
     def test_rfc5869_test_case_1_sha256(self):
         # RFC 5869 publishes SHA-256/SHA-1 cases; this one pins
