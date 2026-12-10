@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.46.9 - 2026-12-09
+
+- Land on main (since 4.1.46.8) -- 4 commits: the fix resting the ladder cross step product on the median of three small figure reads; the FUTURE updates; and the figure refresh of this cut.
+- The version was computed by runner/ops/version4.py next 4.1.46.8 --fresh on a fresh uncached recount at the cut, counting the whole tree at 46,764,559 tokens in 1,597,126 tracked lines over 7,867 commits. The figure refresh stands in the commit before this one, with the local shape guard green (runner.tests.test_core, 40 tests OK) and the core measure standing with the tree at 949,149 as-assembled zip bytes.
+
 ## 4.1.46.8 - 2026-12-09
 
 - Land on main (since 4.1.46.7) -- 2 commits: the extensions refresh of upstream pins; the README update; and the figure refresh of this cut.
