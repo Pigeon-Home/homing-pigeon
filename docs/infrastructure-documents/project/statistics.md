@@ -111,7 +111,7 @@ stays their source of truth.
   "core_tokens": 797231,
   "core_assembled_lines": 73776,
   "core_assembled_nonblank": 66947,
-  "core_assembled_zip_bytes": 949334,
+  "core_assembled_zip_bytes": 949335,
   "core_assembled_tokens": 808810
 }
 ```
