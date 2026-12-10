@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.46.12 - 2026-12-09
+
+- Land on main (since 4.1.46.11) -- 2 commits: the fix refreshing the as-assembled zip figure for 4.1.46.11 (949,334 bytes, correcting the 949,335 figure that failed the 4.1.46.11 shape guard in CI); and the figure refresh of this cut.
+- The version was computed by runner/ops/version4.py next 4.1.46.11 --fresh on a fresh uncached recount at the cut, counting the whole tree at 46,787,350 tokens in 1,598,431 tracked lines over 7,880 commits. The figure refresh stands in the commit before this one, with the local shape guard green (runner.tests.test_core, 40 tests OK) and the core measure standing with the tree at 949,334 as-assembled zip bytes.
+
 ## 4.1.46.11 - 2026-12-09
 
 - Land on main (since 4.1.46.10) -- 2 commits: the fix refreshing the as-assembled zip figure for 4.1.46.10 (949,335 bytes, correcting the 949,333 figure that failed the 4.1.46.10 shape guard in CI); and the figure refresh of this cut.
