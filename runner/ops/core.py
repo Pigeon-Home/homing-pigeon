@@ -690,16 +690,16 @@ except ImportError:  # plain script: python3 runner/ops/core.py
 # here come from this module's own deterministic build and
 # counter over the current tree.
 AS_ASSEMBLED_FILES = 142
-AS_ASSEMBLED_ZIP_BYTES = 949149
-AS_ASSEMBLED_LINES = 73769
-AS_ASSEMBLED_NONBLANK_LINES = 66940
+AS_ASSEMBLED_ZIP_BYTES = 949333
+AS_ASSEMBLED_LINES = 73776
+AS_ASSEMBLED_NONBLANK_LINES = 66947
 # The as-assembled set's lines, part by part; the parts sum
 # to AS_ASSEMBLED_LINES. A part is a folder under runner/, or
 # a file standing directly under runner/ as its own part.
 AS_ASSEMBLED_PART_LINES = {
     "runner/ops": 24637,
     "runner/tools": 10129,
-    "runner/wire": 9230,
+    "runner/wire": 9237,
     "runner/runner.py": 7444,
     "runner/oracle": 5423,
     "runner/transport_extensions": 2796,
