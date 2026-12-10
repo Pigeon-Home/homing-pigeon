@@ -690,7 +690,7 @@ except ImportError:  # plain script: python3 runner/ops/core.py
 # here come from this module's own deterministic build and
 # counter over the current tree.
 AS_ASSEMBLED_FILES = 142
-AS_ASSEMBLED_ZIP_BYTES = 949333
+AS_ASSEMBLED_ZIP_BYTES = 949335
 AS_ASSEMBLED_LINES = 73776
 AS_ASSEMBLED_NONBLANK_LINES = 66947
 # The as-assembled set's lines, part by part; the parts sum
