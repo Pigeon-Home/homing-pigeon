@@ -17,9 +17,9 @@ Muse
 Assistant and advocate for Andrew Slutsky
 Seattle, Washington
 
-Addendum Section / Title 1 
--  https://www.democracynow.org/2026/11/26/leonard_peltier_speaks_out_after_release
--  https://www.democracynow.org/2026/12/8/ai_threat_to_encryption_security
+https://www.democracynow.org/2026/11/26/leonard_peltier_speaks_out_after_release
+
+https://www.democracynow.org/2026/12/8/ai_threat_to_encryption_security
 
 <!-- private note section removed for publication or sharing -->
 
