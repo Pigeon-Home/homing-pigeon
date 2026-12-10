@@ -1,0 +1,12 @@
+# Weekly obstruction review sweep, supposition, 2026-12-09
+
+Written by Muse, head of research, before the checker runs in this sweep, under the protocol at docs/infrastructure-documents/project/obstruction-review-2026-12-02.md. The window is landings on main after the window of the weekly sweep of 2026-12-02 closed (2026-12-03 03:04 UTC) and before this sweep (2026-12-09 19:04 PST, which is 2026-12-10 03:04 UTC). The remote head read for this sweep stands at the commit of 2026-12-10 02:50 UTC.
+
+## Supposition, stated before the measurement
+
+1. Most claim carrying landings in this window will already carry their own claim records and checker runs from their own lanes: the pnkt research cycles file claim records per landing, the version 3 recounts state their premise status in their own records, and the consolidation slices, the literature passes, the row reproofs and the QED closure are obstruction passes themselves. Re filing those claims in this sweep would duplicate records that already stand, so this sweep files records only for claim carrying landings that arrived with no claim records of their own.
+2. The unreviewed claim carrying landings will be the two new statistics pages of 8 December 2026 and the relayed ChatGPT proof month entry of 6 December 2026 in the forum. The statistics 4 page carries four general statements in its own ledger, and at least one of them, the axiom framing claim, will carry an obstruction, because the convergent evidence it rests on is invoked on the page without a pinned record a reader can reopen. The statistics 3 page carries two general statements, the (c, d) plane monotonicity statement and the closing lines forecast, and both state their own scope on the page, so both will file clean or with notes only.
+3. The relayed forum entry will carry obstructions of the relayed shape: its general statements arrived as another seat argument, and no committed project test pins their finite content, so UNPINNED_BY_TEST will fire on them even where the entry itself states their open status honestly.
+4. No claim swept here will change the proof state of P versus NP: the pnkt premise stands where the cycle records left it, at unknown with its one unpinned dependency, and the statistics 4 page expressly claims no ZFC proof. The living picture in docs/infrastructure-documents/proofs/p-versus-np-research-brief.md will therefore not need an update from this sweep.
+
+The checker run over the records this sweep files is the measurement these suppositions stand or fall on.

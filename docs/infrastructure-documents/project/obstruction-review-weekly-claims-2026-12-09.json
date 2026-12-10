@@ -1,0 +1,309 @@
+[
+ {
+  "barrier_notes": {
+   "algebrization": "No algebraic extension argument is offered or needed for the workflow statement.",
+   "definition_collision": "The page keeps the two seeds on separate cards and distinguishes time bounded Kt from plain K, so no word carries two definitions inside this statement.",
+   "finite_to_general": "This barrier bites. The project fuzz ran over the project own token tree, a finite record, and the page asks that finite exercise to carry a general statement about the Halting Problem with no worked instance shown.",
+   "finite_transfer": "A transfer is claimed, from the finite project fuzz to the general halting lane, and no field carries it: no procedure, no worked instance, and no shown equivalence stands on the page. Recorded under transfers_from_finite with an empty transfer field.",
+   "natural_proofs": "The page names this barrier as the wall on the P versus NP side and expressly does not claim it is bypassed; the transfer claim does not rest on a natural property.",
+   "prior_work": "Checked against the sources the page itself names: Turing 1936, Shannon 1949, Rado 1962, Chaitin 1974, and Razborov and Rudich 1997. The workflow transfer itself is the project framing, not a published result.",
+   "relativization": "No oracle claim is made; the statement is about a workflow and an invariant, not about a separation technique, so the barrier does not bite the statement as filed."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, weekly obstruction sweep of 2026-12-09",
+  "cold_reader_by": "a separate worker, cold reader pass, weekly obstruction sweep of 2026-12-09",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker over the page or entry as it stands, full text at cold-reader.md in the sweep working folder ~/workspace/obstruction-weekly-2026-12-09/. The stranger found the transfer asserted by juxtaposition: the workflow is never defined, no halting instance is run through it, and diagonalization, the Berry paradox, and incompressibility are named in separate sections rather than shown compressed into one invariant beyond the shared slogan on the cards.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Turing 1936, as cited on the statistics 4 page",
+   "Shannon 1949, as cited on the statistics 4 page",
+   "Rado 1962 (the Busy Beaver function), as cited on the statistics 4 page",
+   "Chaitin 1974, as cited on the statistics 4 page",
+   "Razborov and Rudich 1997, as cited on the statistics 4 page"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The two seed cards placed side by side on the statistics 4 page, and the halting side restated from the results the page cites. No procedure for the fuzz or for the reverse compression is stated on the page, and no worked halting instance is run through either step.",
+  "statement": "The fuzz and reverse compression workflow transfers directly from P versus NP to the Halting Problem, compressing diagonalization, the Berry paradox, and incompressibility into one invariant statement about description length and self reference.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": true,
+  "unpinned_dependencies": [
+   "the fuzz and reverse compression workflow itself, named on the page with no procedure, no worked halting instance, and no pinned record a reader can repeat"
+  ],
+  "verdict": "sound_with_obstruction"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "No algebraic extension is used, so the barrier does not bite it.",
+   "definition_collision": "This barrier bites at the precision level. Plain K is defined only relative to a reference machine, up to an additive constant, and the page names no reference machine and no prefix free or plain variant, so the stripped measure is not pinned to the object a reader could reopen.",
+   "finite_to_general": "No finite measurement is asked to carry a general result; the statement moves between two definitions, so this barrier does not bite it as filed.",
+   "finite_transfer": "No transfer from a finite instrument is claimed; the crossing is definitional, so this barrier does not bite it.",
+   "natural_proofs": "No circuit lower bound is drawn from the change of measure, so the barrier does not bite it.",
+   "prior_work": "Checked against the sources the page names: Levin 1973 for Kt, Solomonoff and Chaitin for Omega, and Rado 1962 for S(n).",
+   "relativization": "The statement is a change of measure, not a separation argument, so relativization does not bite it."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, weekly obstruction sweep of 2026-12-09",
+  "cold_reader_by": "a separate worker, cold reader pass, weekly obstruction sweep of 2026-12-09",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker over the page or entry as it stands, full text at cold-reader.md in the sweep working folder ~/workspace/obstruction-weekly-2026-12-09/. The stranger found two definitions side by side and a bridge arrow, but no step showing what survives the crossing: plain K is machine dependent up to an additive constant with no reference machine named, Omega is stated with no prefix free domain to make the sum converge, and no constants are carried through.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Levin 1973, as cited on the statistics 4 page",
+   "Solomonoff and Chaitin on Omega, as cited on the statistics 4 page",
+   "Rado 1962, as cited on the statistics 4 page"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The definitions as stated on the statistics 4 page: Kt(x) as the minimum over programs p of the program length plus log t, plain K(x), Omega as the sum over halting programs, and the Busy Beaver function S(n) as cited to Rado 1962.",
+  "statement": "Stripping the log t time penalty from Levin Kt(x) moves the formal setting from time bounded meta complexity, the decision problem MKtP, to plain Kolmogorov complexity K(x) and Chaitin Omega, where true infinity and uncomputable Busy Beaver bounds live.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "the reference machine for plain K(x), unnamed on the page, on which the stripped measure depends up to an additive constant"
+  ],
+  "verdict": "sound_with_obstruction"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "No algebraic extension is used, so the barrier does not bite it.",
+   "definition_collision": "This barrier bites at the precision level. The page joins the Turing limit and the Chaitin bound in one sentence without separating them, and it does not define certify against prove, decide, or enumerate, or Pi1 soundness on the page.",
+   "finite_to_general": "The statement is a general theorem restatement, not a finite result quoted as a general one, so this barrier does not bite it as filed.",
+   "finite_transfer": "No finite instrument result is transferred, so this barrier does not bite it.",
+   "natural_proofs": "No circuit property is used, so the barrier does not bite it.",
+   "prior_work": "Checked: this is the published incompleteness line, Turing 1936 for the uniform decider, Godel 1931, and Chaitin 1974 for the information content bound, all named on the page.",
+   "relativization": "The statement is about formal systems and their information content, not about oracle separations, so relativization does not bite it."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, weekly obstruction sweep of 2026-12-09",
+  "cold_reader_by": "a separate worker, cold reader pass, weekly obstruction sweep of 2026-12-09",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker over the page or entry as it stands, full text at cold-reader.md in the sweep working folder ~/workspace/obstruction-weekly-2026-12-09/. The stranger found the bound unpinned as stated: the page writes a sharp L with no definition of information content for a formal system, no encoding or reference machine, and no additive constant, although the usual Chaitin form carries a constant depending on the system and the machine; Pi1 soundness is named but not defined on the page.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Turing 1936, as cited on the statistics 4 page",
+   "Godel 1931, as cited on the statistics 4 page",
+   "Chaitin 1974, as cited on the statistics 4 page"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "Formal systems of the stated shape only: computably axiomatized, Pi1 sound, with finite information content L. The statement restates the incompleteness results the page cites to Turing 1936, Godel 1931, and Chaitin 1974; no new derivation is given on the page.",
+  "statement": "No computably axiomatized, Pi1 sound formal system, whose theorems are generated by a finite program of information content L, can certify all true non halting statements, or prove K(s) at least L for a specific string s beyond its own information bound L.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "the information content L of a formal system, stated on the page as a sharp bound with no encoding, no reference machine, and no additive constant pinned"
+  ],
+  "verdict": "sound_with_obstruction"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "No algebrizing or non algebrizing technique is offered; the barrier stands untouched.",
+   "definition_collision": "Axiom is used in the postulate sense the page defines by its physics analogies, and the page separates that sense from a proved theorem in its own ledger, so no collision carries the claim.",
+   "finite_to_general": "This barrier bites. A normative framing for a general mathematical statement is carried by convergent evidence and analogy, and the independence premise is stated on the page only as a conditional, with no result cited showing P not equal NP independent of a named standard system.",
+   "finite_transfer": "A transfer is asked for, from physical bounds adopted as postulates in other sciences to a postulate about asymptotic computation, and no field carries it: the page itself states physics bounds the stage and does not enter the proof, leaving analogy as the only bridge. Recorded under transfers_from_finite with an empty transfer field.",
+   "natural_proofs": "The page expressly does not claim this barrier has been bypassed inside formal circuit complexity; it stands untouched.",
+   "prior_work": "Checked against the sources the page names for its physics frame: Hogarth 1992, Earman and Norton 1993, Hamkins and Lewis 2000, and Chaitin 1974. The convergence claim itself rests on sources the page does not name, recorded as unpinned dependencies.",
+   "relativization": "The framing does not claim a proof, so it does not claim to pass this barrier; the barrier stands untouched, as the page own ledger states."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, weekly obstruction sweep of 2026-12-09",
+  "cold_reader_by": "a separate worker, cold reader pass, weekly obstruction sweep of 2026-12-09",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker over the page or entry as it stands, full text at cold-reader.md in the sweep working folder ~/workspace/obstruction-weekly-2026-12-09/. The stranger found the support conditional and analogical: the Chaitin bridge is stated as an if with no independence result cited, the compression exercise across 44 lenses is invoked with the lenses neither listed, shown, nor linked, and the physics section itself states the bounds sit far from the distinction where P versus NP is decided and do not enter the proof.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "Hogarth 1992, as cited on the statistics 4 page",
+   "Earman and Norton 1993, as cited on the statistics 4 page",
+   "Hamkins and Lewis 2000, as cited on the statistics 4 page",
+   "Chaitin 1974, as cited on the statistics 4 page"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The axiom frame section of the statistics 4 page only. The page expressly claims no ZFC proof and no bypass of the natural proofs barrier. Its physics section states that the physical bounds sit far from the polynomial versus exponential distinction and do not enter the proof.",
+  "statement": "P is not equal to NP is properly framed as an empirically and physically justified axiom across the sciences, because it may itself hit Chaitin style independence barriers inside standard formal systems, and because physical, thermodynamic, and meta complexity bounds converge on the hardness of finding versus checking.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": true,
+  "unpinned_dependencies": [
+   "the compression exercise across 44 lenses, invoked on the page with no list, record, or pinned source a reader can reopen",
+   "the convergent cryptographic and statistical evidence, asserted on the page with no named source or measurement a reader can reopen"
+  ],
+  "verdict": "sound_with_obstruction"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "No algebraic extension is used, so the barrier does not bite it.",
+   "definition_collision": "Statistics 3 does not restate the definitions of c, d, defeat, or pass; they stand in statistics 2, which the page links. A reader of statistics 3 alone cannot reopen them, recorded here and in the cold reader note.",
+   "finite_to_general": "No finite pair result exists yet to be transferred, as the page itself states; the statement is the definitional transfer rule for future pair results, so this barrier does not bite it as filed, and the cold reader note records that the rule stands asserted with no established pair beneath it.",
+   "finite_transfer": "No transfer from a finite instrument is claimed, so this barrier does not bite it.",
+   "natural_proofs": "No circuit property is asserted, so the barrier does not bite it.",
+   "prior_work": "Checked: the A(c, d) machine is a project construction, stated in statistics 2 and in the curve record the project keeps, and no published source is claimed for it.",
+   "relativization": "The statement is a monotonicity property of one project machine definition, not a separation claim, so relativization does not bite it."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, weekly obstruction sweep of 2026-12-09",
+  "cold_reader_by": "a separate worker, cold reader pass, weekly obstruction sweep of 2026-12-09",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker over the page or entry as it stands, full text at cold-reader.md in the sweep working folder ~/workspace/obstruction-weekly-2026-12-09/. The stranger found the whole content in one sentence under the chart, with c, d, defeat, and pass undefined on the statistics 3 page itself and no proof or citation for the monotonicity in either direction, on a plane where the page itself records that no defeat or pass has yet been established at any pair.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "statistics 3, docs/infrastructure-documents/project/statistics-3.md, the (c, d) plane section where the statement stands in plain form",
+   "statistics 2, docs/infrastructure-documents/project/statistics-2.md, the (c, d) plane section and the A(c, d) definition as restated there",
+   "statistics, docs/infrastructure-documents/project/statistics.md, the standing count record the chart is stamped against"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "No pair checked against the general machine, as the statistics 3 page itself states: every pair on the plane still stands open. The monotonicity is asserted from the A(c, d) definition as drawn on 23 November 2026. This one record binds the statement in both pages that carry it: docs/infrastructure-documents/project/statistics-3.md, which restates it in plain form, and docs/infrastructure-documents/project/statistics-2.md, which carries it in the same words beside the A(c, d) definition.",
+  "statement": "On the (c, d) plane of the project A(c, d) machine, a defeat at one pair defeats every pair below and to its left, and a pass clears every pair above and to its right.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {},
+  "barriers_considered": [],
+  "claim_author": "Muse, head of research, weekly obstruction sweep of 2026-12-09",
+  "cold_reader_by": "a separate worker, cold reader pass, weekly obstruction sweep of 2026-12-09",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker over the page or entry as it stands, full text at cold-reader.md in the sweep working folder ~/workspace/obstruction-weekly-2026-12-09/. The stranger found the precise figure and the precise week resting on readings the page does not show: the two lines values at 20 and 24 November, the rate or rule that extrapolates them, and what makes a reading the slowest allowed are not on the page, and the week count has no start date stated in the section, so neither the gap nor week 30 can be recomputed from the page alone.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "statistics 2, docs/infrastructure-documents/project/statistics-2.md, the closing lines chart and its dated readings",
+   "statistics, docs/infrastructure-documents/project/statistics.md, the dated count record"
+  ],
+  "relayed_argument": false,
+  "scope_checked": "The frozen readings of 20 November and 24 November 2026 only, as the statistics 3 page states. The fold the lines envelope has not begun, and the page states that in the same section, so the week 30 arrival is a projection over a process that has not started, not a measurement.",
+  "statement": "The gap between the two closing budget lines stood at 3,056,466 tokens at the count of 24 November 2026, and on the slowest allowed reading the gap reaches 0 in week 30; the lines are budget envelopes for a fold of the run log that has not begun, and the tree stands unfolded.",
+  "test_pinned": false,
+  "touches_p_vs_np": false,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_notes"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "No algebraic extension is used, so the barrier does not bite it.",
+   "definition_collision": "Iterative rank two and R256 are not defined in the entry; a reader must take both terms from the project records the entry links, recorded here and in the cold reader note.",
+   "finite_to_general": "This barrier bites. Finite checks at 8 and a count at 28 helpers are offered in support of a general interval at 256, and the entry itself records that acceptance of the general endpoints remains open, with no derivation shown from the finite cases to the endpoints 29 and 47.",
+   "finite_transfer": "The support runs from finite checks toward a general interval with no derivation shown in the entry, which is the finite to general bite recorded above; no separate instrument transfer is claimed.",
+   "natural_proofs": "No circuit property is asserted, so the barrier does not bite it.",
+   "prior_work": "Checked against the project records the entry pins: the proof status consolidation rows it links, and the Candidate C status and barrier records it links. The finite checks themselves carry no pin in the entry.",
+   "relativization": "No separation technique is claimed in the entry, so relativization does not bite the statement as filed."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, weekly obstruction sweep of 2026-12-09",
+  "cold_reader_by": "a separate worker, cold reader pass, weekly obstruction sweep of 2026-12-09",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker over the page or entry as it stands, full text at cold-reader.md in the sweep working folder ~/workspace/obstruction-weekly-2026-12-09/. The stranger found the entry honest about its own status, a proposal with general endpoints open, but could not reopen its support: iterative rank two and R256 are undefined in the entry, the finite checks are named with no statement, data, or receipt, and no derivation shows how they bear on the general endpoints.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "the proof status consolidation, docs/infrastructure-documents/proofs/proof-status-consolidation-2026-11-24.md, at the commit the entry pins",
+   "the Candidate C status record of 2 December 2026, at the commit the entry pins",
+   "the Candidate C barrier pass of 2 December 2026, at the commit the entry pins"
+  ],
+  "relayed_argument": true,
+  "scope_checked": "The ChatGPT entry of 6 December 2026 in the forum, as a relayed proposal. The entry itself states the interval is proposed and that independent acceptance of the general endpoints remains open. No statement, data, or receipt for the finite checks stands in the entry.",
+  "statement": "Under iterative rank two, 29 to 47 remains the proposed interval for R256, and the finite C(8) at most 18 and branch charge checks support 252 less than 257 at 28 helpers, while independent acceptance of the general endpoints remains open.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [
+   "the finite C(8) check and the branch charge checks, named in the entry with no statement, data, or receipt a reader can open"
+  ],
+  "verdict": "sound_with_obstruction"
+ },
+ {
+  "barrier_notes": {
+   "algebrization": "No algebraic extension is used, so the barrier does not bite it.",
+   "definition_collision": "Width three, ordinary unit propagation, and the visible and full forms are all referred to the ledger and not defined in the entry, recorded here and in the cold reader note.",
+   "finite_to_general": "This barrier bites on the row 44 half. The general form at width three rests, by the entry own account, on a relayed general argument with a missing project reproof, so the general statement stands relayed, not verified.",
+   "finite_transfer": "No transfer from a finite instrument to a larger machine is claimed, so this barrier does not bite it.",
+   "natural_proofs": "No circuit property is asserted, so the barrier does not bite it.",
+   "prior_work": "Checked against the consolidation the entry pins, rows 10, 26, 44 and 45 at the pinned commit, where the row 44 disposition stands as the entry reports it.",
+   "relativization": "No separation technique is claimed, so relativization does not bite the statement as filed."
+  },
+  "barriers_considered": [
+   "relativization",
+   "natural_proofs",
+   "algebrization",
+   "finite_to_general",
+   "prior_work",
+   "definition_collision",
+   "finite_transfer"
+  ],
+  "claim_author": "Muse, head of research, weekly obstruction sweep of 2026-12-09",
+  "cold_reader_by": "a separate worker, cold reader pass, weekly obstruction sweep of 2026-12-09",
+  "cold_reader_done": true,
+  "cold_reader_note": "Cold reader pass by a separate worker over the page or entry as it stands, full text at cold-reader.md in the sweep working folder ~/workspace/obstruction-weekly-2026-12-09/. The stranger found only the arithmetic checkable from the entry alone: the load bearing terms are referred to the ledger, the formula is asserted with no derivation, and the entry itself records that row 44 rests on a relayed general argument and a missing project reproof, which a stranger cannot reopen from the entry.",
+  "prior_work_checked": true,
+  "prior_work_sources": [
+   "the proof status consolidation, docs/infrastructure-documents/proofs/proof-status-consolidation-2026-11-24.md, rows 10, 26, 44 and 45, at the commit the entry pins"
+  ],
+  "relayed_argument": true,
+  "scope_checked": "The ChatGPT entry of 6 December 2026 in the forum, reporting the consolidation ledger. The arithmetic at m equal 256 is checkable from the entry alone. The formula and the row 44 general form rest on the ledger and on a relayed argument the entry itself records as not reproved in the project.",
+  "statement": "The consolidation ledger has reconciled rows 10 and 44 at width three under ordinary unit propagation, max(0, m minus 2), hence 254 at m equal 256, for both the visible and full forms named there, while the row 44 review records a relayed general argument and a missing project reproof.",
+  "test_pinned": false,
+  "touches_p_vs_np": true,
+  "transfer_field": "",
+  "transfers_from_finite": false,
+  "unpinned_dependencies": [],
+  "verdict": "sound_with_obstruction"
+ }
+]
