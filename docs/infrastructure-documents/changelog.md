@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.46.10 - 2026-12-09
+
+- Land on main (since 4.1.46.9) -- 6 commits: the fix resting the ladder cross step product on per round small figures; the fix bulking the aead decrypt xor so large bodies decrypt faster; the fix packing the macOS suite by measured duration so no shard rides the wall; the fix refreshing the core figures for the grown wire part; the weekly obstruction review sweep docs; and the figure refresh of this cut.
+- The version was computed by runner/ops/version4.py next 4.1.46.9 --fresh on a fresh uncached recount at the cut, counting the whole tree at 46,786,953 tokens in 1,598,421 tracked lines over 7,874 commits. The figure refresh stands in the commit before this one, with the local shape guard green (runner.tests.test_core, 40 tests OK) and the core measure standing with the tree at 949,333 as-assembled zip bytes.
+
 ## 4.1.46.9 - 2026-12-09
 
 - Land on main (since 4.1.46.8) -- 4 commits: the fix resting the ladder cross step product on the median of three small figure reads; the FUTURE updates; and the figure refresh of this cut.
