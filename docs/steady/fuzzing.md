@@ -67,7 +67,7 @@ the as-assembled set stands at
 <!--hp-fig:core_assembled_lines-->73,776<!--/hp-fig--> lines
 (<!--hp-fig:core_assembled_nonblank-->66,947<!--/hp-fig-->
 non-blank) and a
-<!--hp-fig:core_assembled_zip_bytes-->949,335<!--/hp-fig-->-byte
+<!--hp-fig:core_assembled_zip_bytes-->949,333<!--/hp-fig-->-byte
 zip, and the project's own estimator counts it at
 <!--hp-fig:core_assembled_tokens-->808,810<!--/hp-fig--> tokens;
 the Gemini figure above still describes the 2026-11-04 assembly.
@@ -91,12 +91,12 @@ no others, and a result reported for core covers exactly
 them.
 
 The runner proper is 7,444 lines; the core around it is
-66,325. The set as assembled, part by part (re-measured
-2026-12-09):
+66,332. The set as assembled, part by part (re-measured
+2026-12-11):
 
 - runner/ops: 24,637 lines
 - runner/tools: 10,129
-- runner/wire: 9,230
+- runner/wire: 9,237
 - runner/runner.py: 7,444
 - runner/oracle: 5,423
 - runner/transport_extensions: 2,796
