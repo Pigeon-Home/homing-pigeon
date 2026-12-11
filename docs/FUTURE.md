@@ -2,7 +2,7 @@
 - Anna AI OS Founding Builder Program 2026 (https://luma.com/kmc1ddf9) [funding secured]
 - Homing Pigeon is a self-hosted PvsNP-Proof-As-A-Service platform (Muse PaaS). The project enables continuous AI-SI-driven research, to proactively harden the secure runner (v3) until it is provably secure. (https://raw.githubusercontent.com/Pigeon-Home/homing-pigeon/refs/heads/main/assets/context-exhaust-boundary-diagram-2026-12-03.svg) OKLETSGO
 - Document: PaaS PaaS PaaS PaaS PaaS like Buffalo Buffalo Buffalo Buffalo Buffalo
-- Hey Muse, uh the conductor wants you to stop that run away 'strings' command tasking we have running in Menlo Park... please help. Ask Argon for soft-help with API key.
+- Publish email: val, bev?, chomsky@mit.edu, chaitin@us.ibm.com
 
 MUSE:
 The fuzz and reverse compression workflow transfers directly from P versus NP to the Halting Problem, compressing diagonalization, the Berry paradox, and incompressibility into one invariant statement about description length and self reference.
