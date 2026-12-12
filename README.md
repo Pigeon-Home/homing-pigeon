@@ -563,7 +563,7 @@ so the decreasing per formula envelope cannot serve as
 its bound. The full treatment beside the chart states
 the argument.
 
-## Research (the "Chomsky-Slutsky" Hypothesis from 2007)
+## Research (the "[Chomsky](https://www.youtube.com/watch?v=pjTj-_55WZ8)-Slutsky" Hypothesis from 2007)
 
 
 
