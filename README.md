@@ -582,7 +582,7 @@ No computably axiomatized, Π₁ sound formal system (whose theorems are generat
 
 Because P ≠ NP may itself hit Chaitin style independence barriers inside standard formal systems, and because physical, thermodynamic, and meta complexity bounds converge on the hardness of finding versus checking, P ≠ NP is properly framed as an empirically and physically justified axiom across the sciences.
 
-(Turing-Gödel-Chaitin-Slutsky)
+(Gödel-Turing-Chaitin-Slutsky)
 
 ## Mirrors and links
 
