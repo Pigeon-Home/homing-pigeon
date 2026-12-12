@@ -24,7 +24,7 @@
   "upstream": {
     "repo": "https://github.com/osquery/osquery",
     "ref": "master",
-    "pin": "c1fe42b3956b3eff1543ce7f757e15bddeecf99d",
+    "pin": "e872d1375b0a2ae3f72e29bf29d1cfbdad2f0743",
     "paths": [
       "specs/processes.table",
       "specs/users.table",
