@@ -6,3 +6,4 @@ This page names contributions
 - claybabe: the neuralcube technique, batched scoring over cube symmetries, taken for the learned ranker work. Record: [the lift plan](infrastructure-documents/project/neuralcube-lift-plan-2026-11-28.md). Project: [github.com/claybabe](https://github.com/claybabe).
 - DRU: comchat has some other calls outs
 - https://www.youtube.com/@pbsspacetime: image generation reference for [Penrose compactification](https://raw.githubusercontent.com/Pigeon-Home/homing-pigeon/main/assets/statistics-4/time-complexity-horizon-2026-12-08.svg)
+- CHOMSKY: https://www.amazon.com/Manufacturing-Consent-Political-Economy-Media/dp/0375714499
