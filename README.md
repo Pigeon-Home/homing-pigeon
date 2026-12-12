@@ -579,7 +579,7 @@ Because P ≠ NP may itself hit Chaitin style independence barriers inside stand
 
 (Gödel 1931; Turing 1936; Chomsky 1957; Chaitin 1974; [Slutsky 2026](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/infrastructure-documents/project/statistics-4.md))
 
-I was given a universal turing machine when I was a toddler; and started playing with it. They called it a Computer. I knew what it was then and I know what they are now. Nothing has changed with this [AI](https://github.com/Pigeon-Home/homing-pigeon/blob/main/assets/context-exhaust-boundary-diagram-2026-12-03.svg) misnamed marketing term.
+I was given a universal turing machine when I was a toddler; and started playing with it. They called it a Computer. I knew what it was then and I know what they are now. Nothing has changed with this "[AI](https://github.com/Pigeon-Home/homing-pigeon/blob/main/assets/context-exhaust-boundary-diagram-2026-12-03.svg)" misnamed marketing term.
 
 ## Mirrors and links
 
