@@ -36,6 +36,13 @@ The rules the writer enforces, each one from the design:
   STEADY against the computed FRICTION, with no sign off, is refused.
 - A metric the cycle could not trace to a record is carried as null
   and rendered as unmeasured. The writer never estimates.
+- The two outputs are standing records, so they are replaced whole
+  or not at all, through the project's one atomic writer
+  (runner/guard/atomicio.py): a crash or a power cut mid-write
+  leaves the previous card standing, never a truncated one. The
+  pattern is the one claybabe's geode.py uses for its training plan
+  and progress files (temp file, then os.replace), carried here
+  2026-12-14 by the geode review.
 
 Usage:
     python3 runner/tools/scorecard.py check --inputs INPUTS.json
@@ -46,6 +53,7 @@ Usage:
 import argparse
 import datetime
 import json
+import os
 import sys
 
 AGENT_STAMP = "00000000-muse-7e57-d0c5-58316a922026"
@@ -487,6 +495,30 @@ def render_digest(card):
     return "\n".join(lines)
 
 
+def _load_atomicio():
+    """runner/guard/atomicio.py, whichever way this file is running.
+
+    Loaded by path, relative to this file, so the package import
+    never runs runner/__init__.py for a tool that only needs the
+    one writer; the package route stands as the fallback. Loaded
+    lazily: `check` and this module's importers never pay for it,
+    and a tree missing the writer fails the write loudly rather
+    than falling back to a truncating write.
+    """
+    here = os.path.dirname(os.path.abspath(__file__))
+    path = os.path.join(here, os.pardir, "guard", "atomicio.py")
+    if os.path.isfile(path):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("hp_atomicio",
+                                                       path)
+        if spec is not None and spec.loader is not None:
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            return mod
+    from runner.guard import atomicio
+    return atomicio
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -505,11 +537,14 @@ def main(argv=None):
         print("scorecard refused: %s" % error, file=sys.stderr)
         return 2
     if args.command == "write":
-        with open(args.json_out, "w", encoding="utf-8") as handle:
-            json.dump(card, handle, indent=2, sort_keys=False)
-            handle.write("\n")
-        with open(args.md_out, "w", encoding="utf-8") as handle:
-            handle.write(render_digest(card))
+        atomicio = _load_atomicio()
+        # Mode 0o644, not atomicio's 0o600 state-file default: the
+        # card and its digest are published records other readers
+        # open, the mode the plain writes they replace produced.
+        atomicio.write_json(args.json_out, card, mode=0o644,
+                            indent=2, sort_keys=False, newline=True)
+        atomicio.write_text(args.md_out, render_digest(card),
+                            mode=0o644)
     print("scorecard %s: cycle %s header %s"
           % (args.command, card["cycle"], card["header"]))
     return 0
