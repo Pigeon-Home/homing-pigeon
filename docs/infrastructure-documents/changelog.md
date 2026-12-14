@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.50.1 - 2026-12-13
+
+- Land on main (since 4.1.48.4) -- 13 commits: the Germany bank 82 (2,867 entries, 3,242 new runs of de_dust data); the 4 dependabot merges (PRs #134-#137: codeql-action init and analyze to 4.39.6, hypothesis to 6.170.35, pyrefly to 1.5.3); the README.md update; the CONTRIBUTIONS.md update with the Urie contribution; and the figure refresh of this cut.
+- The version was computed by runner/ops/version4.py next 4.1.48.4 --fresh on a fresh uncached recount at the cut, counting the whole tree at 50,213,701 tokens in 1,606,235 tracked lines over 7,956 commits. The recount crossed the 50-million line, so the odometer restarted on the new figure: the 3rd component carries 50 and the counter stands at 1. The figure refresh stands in the commit before this one, with the local shape guard green (runner.tests.test_core, 40 tests OK) and the core measure standing with the tree at 949,333 as-assembled zip bytes.
+
 ## 4.1.48.4 - 2026-12-12
 
 - Land on main (since 4.1.48.3) -- 39 commits: the 29 README.md updates (the research result, the "Chomsky-Slutsky" hypothesis from 2007, among them); the CONTRIBUTIONS.md update; sabine.md, created and twice updated; the 4 FUTURE.md updates; the extensions refresh of upstream pins; and the figure refresh of this cut.
