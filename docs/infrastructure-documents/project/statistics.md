@@ -1,7 +1,7 @@
 # The project's statistics: the 50-million-token measure
 
 Dated 2026-12-14. Measured on main at commit
-8fabfe076ab40b9a474794f94508c89ee033520d, the head this
+78210ce5a18e41d6b7dea4e64b8f7441c9691acd, the head this
 refresh was measured on.
 
 The synthesis capstone that stands beside this page and
@@ -23,7 +23,7 @@ The project's standing rule, settled the same evening: figures in this project's
 
 ## What stands behind each figure
 
-- Tokens: <!--hp-fig:tokens_exact-->50,213,701<!--/hp-fig-->, counted over the whole tree by the
+- Tokens: <!--hp-fig:tokens_exact-->50,213,943<!--/hp-fig-->, counted over the whole tree by the
   project's own estimator (runner/ops/version4.py). It is the
   measure the version number's 3rd component carries, in whole
   millions: <!--hp-fig:tokens_millions-->50<!--/hp-fig-->. The component holds its figure when a count
@@ -37,13 +37,13 @@ The project's standing rule, settled the same evening: figures in this project's
   is sec-tokens. Verify it on any checkout:
   `python3 runner/ops/version4.py measure` prints the count and
   its whole millions.
-- Lines: <!--hp-fig:lines_tracked-->1,606,235<!--/hp-fig--> lines in tracked text files at the measured
+- Lines: <!--hp-fig:lines_tracked-->1,606,240<!--/hp-fig--> lines in tracked text files at the measured
   head. A file counts as text under the same binary test the token count uses, a line ends at the
   newline byte, and a final line with no trailing newline still counts. The display figure,
   <!--hp-fig:display_lines-->1,600,000<!--/hp-fig-->, is that count rounded.
 - Commits: the display figure, <!--hp-fig:display_commits-->8,000<!--/hp-fig-->, is rounded from a
   full-history count at the measured head, taken from a
-  complete clone, which counts <!--hp-fig:commits-->7,956<!--/hp-fig-->. The project's local
+  complete clone, which counts <!--hp-fig:commits-->7,958<!--/hp-fig-->. The project's local
   mirrors are shallow (the hook mirror reached 171 commits
   at the 3.16.25.27 head) and cannot count the whole
   history on their own, so every count rests on a complete
@@ -94,11 +94,11 @@ stays their source of truth.
 ```json
 {
   "as_of": "2026-12-14",
-  "commit": "8fabfe076ab40b9a474794f94508c89ee033520d",
+  "commit": "78210ce5a18e41d6b7dea4e64b8f7441c9691acd",
   "counter": "runner/ops/version4.py",
-  "tokens": 50213701,
-  "lines_tracked": 1606235,
-  "commits": 7956,
+  "tokens": 50213943,
+  "lines_tracked": 1606240,
+  "commits": 7958,
   "display_commits": 8000,
   "display_lines": 1600000,
   "non_latent_percent": 96.31,
@@ -111,7 +111,7 @@ stays their source of truth.
   "core_tokens": 797231,
   "core_assembled_lines": 73776,
   "core_assembled_nonblank": 66947,
-  "core_assembled_zip_bytes": 949333,
+  "core_assembled_zip_bytes": 949332,
   "core_assembled_tokens": 808810
 }
 ```
@@ -119,8 +119,8 @@ stays their source of truth.
 ## The measure on 2 axes: size, and coverage
 
 The headline at the top of this record is the size axis.
-It counts the tree: <!--hp-fig:tokens_exact-->50,213,701<!--/hp-fig--> tokens in
-<!--hp-fig:lines_tracked-->1,606,235<!--/hp-fig--> lines of tracked files, and its
+It counts the tree: <!--hp-fig:tokens_exact-->50,213,943<!--/hp-fig--> tokens in
+<!--hp-fig:lines_tracked-->1,606,240<!--/hp-fig--> lines of tracked files, and its
 denominator is the tree itself. A size says how much
 stands here. It does not say how much of what stands here
 is covered: how many of the project's claims carry
@@ -1203,7 +1203,7 @@ The longer series changes what the shape can say. Across the
 the tree grew from 447,477 security tokens to 26,451,259,
 and since the fourth snapshot every point of that series is
 a count of the tagged tree, with nothing implied. The
-history behind it stands at <!--hp-fig:commits-->7,956<!--/hp-fig--> commits at the measure
+history behind it stands at <!--hp-fig:commits-->7,958<!--/hp-fig--> commits at the measure
 recorded at the top of this record; it stood at 6,004 at the
 v3.16.26.29 measure.
 
