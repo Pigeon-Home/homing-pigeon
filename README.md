@@ -577,9 +577,9 @@ No computably axiomatized, Π₁ sound formal system (whose theorems are generat
 
 Because P ≠ NP may itself hit Chaitin style independence barriers inside standard formal systems, and because physical, thermodynamic, and meta complexity bounds converge on the hardness of finding versus checking, P ≠ NP is properly framed as an empirically and physically justified axiom across the sciences.
 
-(Gödel 1931; Turing 1936; Chomsky 1957; Chaitin 1974; [Slutsky 2026](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/infrastructure-documents/project/statistics-4.md)) (5 years to spare)
+(Gödel 1931; Turing 1936; Chomsky 1957; Chaitin 1974; [Slutsky 2026](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/infrastructure-documents/project/statistics-4.md)) [5 years to spare]
 
-I was given a universal turing machine when I was a toddler; and started playing with it. They called it a Computer. I knew what it was then and I know what they are now. Nothing has changed with this "[AI](https://github.com/Pigeon-Home/homing-pigeon/blob/main/assets/context-exhaust-boundary-diagram-2026-12-03.svg)" misnamed marketing term.
+I was given a universal turing machine when I was a toddler; and started playing with it. They called it a Computer. I knew what it was then and I know what they are now. Nothing has changed with this "[AI](https://github.com/Pigeon-Home/homing-pigeon/blob/main/assets/context-exhaust-boundary-diagram-2026-12-03.svg)" misnamed [marketing](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/AI.md) term.
 
 LLM and other related machine learning systems are useful and they mimic cognition sufficiently for many tasks, however, they have a major limitation with self reference. And the limitation means the technology can cause harm too easily. Both Noam and I devoted our entire life to understand this. You should read our [public policy](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/PUB_POLICY.md) document pronto ;)
 ## Mirrors and links
