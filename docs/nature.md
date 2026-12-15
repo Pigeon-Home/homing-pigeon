@@ -6,4 +6,4 @@ OUR POINT
 - gerdel, turing, YEAH.,,,,
 
 - https://www.fredonia.edu/academics/colleges-schools/college-liberal-arts-sciences/mathematical-sciences/faculty/Julia-Wilson History of Math (2008)
--
+- Slutsky-Wilson ?
