@@ -7,3 +7,9 @@ OUR POINT
 
 - https://www.fredonia.edu/academics/colleges-schools/college-liberal-arts-sciences/mathematical-sciences/faculty/Julia-Wilson History of Math (2008)
 - Slutsky-Wilson ?
+
+Dr. Julia Wilson
+Associate Professor (Program Coordinator)
+245 Houghton Hall
+(716) 673-3865
+View email - first at l0st at at at at at at at at at school .ai
