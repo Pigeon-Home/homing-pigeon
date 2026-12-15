@@ -1,6 +1,6 @@
 {
   "bytes": 43787,
-  "fetched_at": "2026-12-12T23:20:47Z",
+  "fetched_at": "2026-12-15T04:00:22Z",
   "files": {
     "COPYING": {
       "bytes": 1838,
@@ -16,7 +16,7 @@
     }
   },
   "license": "BSD-3-Clause",
-  "pin": "cb5b30b4b73c99c7695ad6db4d180b1a8232ec97",
+  "pin": "01dce0c43f4c3f6e8b03402e12e690d0fb0f7ba1",
   "ref": "master",
   "repo": "https://github.com/zeek/zeek"
 }
