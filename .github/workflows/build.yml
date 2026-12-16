@@ -806,9 +806,13 @@ jobs:
           name: ${{ env.PKG_NAME }}
           path: ${{ env.PKG_NAME }}.tar.gz
 
+  # Disabled at the conductor's word (2026-12-16): the release does
+  # not wait on GitHub's arm64 Mac pool for a Python runner. The
+  # Intel Mac leg (build-macos-x86_64) still runs. This cut ships
+  # without the macos-arm64 tarball while the leg stands disabled.
   build-macos:
     needs: scope
-    if: needs.scope.outputs.corpus_only != 'true' && needs.scope.outputs.docs_only != 'true' && needs.scope.outputs.promote != 'true'
+    if: false
     runs-on: macos-15
     permissions:
       contents: read
