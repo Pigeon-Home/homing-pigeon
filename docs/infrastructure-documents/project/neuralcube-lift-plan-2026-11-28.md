@@ -5,7 +5,7 @@ PLANNING ONLY. Nothing in this plan is a purchase, an enablement, a
 submission, or a landing. It is a local document for DRU's review.
 
 DRU's commission, in substance: make an overarching research plan for our
-project using what Clayton did, just like we did for JFL with respect to
+project using what [Clayton](https://github.com/claybabe) did, just like we did for JFL with respect to
 privacy. Look up how the privacy integration with JFL was done, then do a
 corollary with Clayton and neuralcube. The knowledge in Clayton's work was
 put there specifically for DRU — DRU told Clayton to make changes in his
