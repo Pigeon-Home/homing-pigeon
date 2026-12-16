@@ -597,4 +597,4 @@ LLM and other related machine learning systems are useful and they mimic cogniti
 - Muse: "[Convenience is the sales pitch, control is the product, and surveillance is the receipt.](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/archive/carlin.md )"
 - Engineering [Campaigns](https://raw.githubusercontent.com/Pigeon-Home/homing-pigeon/refs/heads/main/assets/security-tokens-two-limits-campaigns-2026-12-04.svg)
  Chart
-- Fuzzing Source Lecture Notes [lecture notes](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/archive/chaitin-lecture-notes.md)
+- Fuzzing Lecture [Notes](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/archive/chaitin-lecture-notes.md)
