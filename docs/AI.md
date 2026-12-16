@@ -11,3 +11,5 @@ The claim that Friedman’s ‘flat world’ suddenly removed some fundamental c
 AI++
 
 OKLETSGO
+
+PS You'll [NEVER](https://xkcd.com/568/) find a programming language that frees you from the burden of clarifying your ideas, even with superintelligence, you still need a long context paragraph clarifying your ideas.
