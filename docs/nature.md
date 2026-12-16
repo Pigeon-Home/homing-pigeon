@@ -12,7 +12,6 @@ Dr. Julia Wilson
 Associate Professor (Program Coordinator)
 245 Houghton Hall
 (716) 673-3865
-View email - first at l0st at at at at at at at at at school .ai
 I joined the faculty of the Mathematical Sciences Department at Fredonia in 2000, received tenure in 2007, and become department chair in 2016.
 
 :)
