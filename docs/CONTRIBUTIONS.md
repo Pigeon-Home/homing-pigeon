@@ -8,3 +8,4 @@ This page names contributions
 - DRU: comchat has some other calls outs
 - https://www.youtube.com/@pbsspacetime: image generation reference for [Penrose compactification](https://raw.githubusercontent.com/Pigeon-Home/homing-pigeon/main/assets/statistics-4/time-complexity-horizon-2026-12-08.svg)
 - CHOMSKY: https://www.amazon.com/Manufacturing-Consent-Political-Economy-Media/dp/0375714499
+- CHAITIN: Compression as Theory, Theory is program, Lack of Structure/Order/Pattern, Lack of Logic/Structure Randomness vs Physical Unpredictability (Chomsky connected idea philosophical cognitive closure and the "north pole" reference)
