@@ -3,7 +3,7 @@ This page names contributions
 - MOM: Being my mom
 - DON: coaching (donp@xenomail.net)
 - JFL: [the privacy program](steady/security/privacy-fremont-research.md)
-- claybabe: the neuralcube technique, batched scoring over cube symmetries, taken for the learned ranker work. Record: [the lift plan](infrastructure-documents/project/neuralcube-lift-plan-2026-11-28.md).
+- claybabe: batched scoring over cube symmetries, Record: [the lift plan](infrastructure-documents/project/neuralcube-lift-plan-2026-11-28.md).
 - URI: Who is Uriah D. (slutsky@muse.ai); He who plays with rocks?
 - DRU: comchat has some other calls outs
 - pbsspacetime: image generation reference for [Penrose compactification](https://raw.githubusercontent.com/Pigeon-Home/homing-pigeon/main/assets/statistics-4/time-complexity-horizon-2026-12-08.svg)
