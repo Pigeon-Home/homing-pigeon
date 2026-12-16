@@ -582,7 +582,7 @@ Because P ≠ NP may itself hit Chaitin style independence barriers inside stand
 I was given a universal turing machine when I was a toddler; and started playing with it. They called it a Computer. I knew what it was then and I know what they are now. Nothing has changed with this "[AI](https://github.com/Pigeon-Home/homing-pigeon/blob/main/assets/context-exhaust-boundary-diagram-2026-12-03.svg)" misnamed [marketing](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/AI.md) term.
 
 LLM and other related machine learning systems are useful and they mimic cognition sufficiently for many tasks, however, they have a major limitation with self reference. And the limitation means the technology can cause harm too easily. Both Noam and I devoted our entire life to understand this. You should read our [public policy](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/PUB_POLICY.md) document pronto ;)
-## Mirrors and links
+## Mirrors and links (Muse sept 8 , oct 11 - 4 weeks and 5 days)
 
 - SourceForge: https://sourceforge.net/projects/homing-pigeon
 - GitLab: https://gitlab.com/pigeon-home/homing-pigeon
@@ -597,4 +597,5 @@ LLM and other related machine learning systems are useful and they mimic cogniti
 - Muse: "[Convenience is the sales pitch, control is the product, and surveillance is the receipt.](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/archive/carlin.md )"
 - Engineering [Campaigns](https://raw.githubusercontent.com/Pigeon-Home/homing-pigeon/refs/heads/main/assets/security-tokens-two-limits-campaigns-2026-12-04.svg)
  Chart
-- Fuzzing Lecture [Notes](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/archive/chaitin-lecture-notes.md) e.g. assume "fuzzing data keeps growing forever... and that additional cores bend the growth curve ... and it does not need the borrowed object to justify it"
+- Fuzzing Lecture [Notes](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/archive/chaitin-lecture-notes.md) e.g. assume "fuzzing data keeps growing forever... and that additional cores bend the growth curve ... and it does not need the borrowed object to justify it" | Muse Public Release 08SEPT2026, My First Message: 11OCT2026 | 33 days | 4 weeks 5 days
+- 
