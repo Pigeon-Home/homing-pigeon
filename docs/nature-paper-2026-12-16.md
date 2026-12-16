@@ -4,7 +4,7 @@ Andrew Slutsky*
 
 Independent researcher, Seattle, Washington, USA
 
-*Correspondence: slutsky5544@gmail.com
+*Correspondence: the author's mailbox, on request
 
 A Perspective, offered for Nature's Comment and Perspective pages.
 

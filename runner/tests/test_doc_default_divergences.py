@@ -43459,7 +43459,11 @@ class TestCertSentinelCleanStateAndMainModesFifteenShapes(unittest.TestCase):
         # Live mode over a listed cert file (decoder stubbed, the
         # shape the dedicated cert-sentinel tests use): the live
         # pass records the certificate in state, band ok for a
-        # far-future expiry.
+        # far-future expiry. The live pass reads the module clock,
+        # so the clock is pinned to this class's _NOW: against the
+        # wall clock the fixture's fixed Jan 2027 expiry ages into
+        # the warn band (it crossed on 2026-12-16), while against
+        # _NOW it stands far-future, as the shape intends.
         decoded = {
             "subject": ((("CN", "example.com"),),),
             "issuer": ((("CN", "Example CA"),),),
@@ -43471,7 +43475,9 @@ class TestCertSentinelCleanStateAndMainModesFifteenShapes(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             with unittest.mock.patch.object(
                     mod.ssl._ssl, "_test_decode_cert",
-                    return_value=dict(decoded)):
+                    return_value=dict(decoded)), \
+                    unittest.mock.patch.object(
+                    mod.time, "time", return_value=self._NOW):
                 rc, out, state = self._main(mod, td, live_manifest)
             self.assertEqual(rc, 0)
             self.assertEqual(out, "")
