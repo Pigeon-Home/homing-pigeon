@@ -591,6 +591,5 @@ LLM and other related machine learning systems are useful and they mimic cogniti
 - SourceForge: https://sourceforge.net/projects/homing-pigeon
 - GitLab: https://gitlab.com/pigeon-home/homing-pigeon
 - CV: https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/archive/resume.txt
-- Randall Munroe: [xkcd 568](https://xkcd.com/568/) "You'll never find a programming language that frees you from the burden of clarifying your ideas." (Except with English + SI + a long context paragraph clarifying your ideas => the cycle begins again)
 - Muse's favorite [Carlin + Chomsky](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/archive/carlin.md) quote "Convenience is the sales pitch, control is the product, and surveillance is the receipt."
 - RM+claybabe: "You'll [NEVER](https://xkcd.com/568/) find a programming language that frees you from the burden of clarifying your ideas, even with superinteligence, you still need a long context paragraph clarifying your ideas."
