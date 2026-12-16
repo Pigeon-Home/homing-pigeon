@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.51.2 - 2026-12-16
+
+- Land on main (since 4.1.51.1) -- 1 commit: the docs-job pair fix -- the Nature paper's correspondence line no longer names the mail provider (it reads as the author's mailbox, on request), and the cert-sentinel live-mode shape in the divergences suite runs against its class's pinned clock, so the fixture's fixed Jan 2027 expiry stands far-future again; the sentinel's warning behaviour is unchanged.
+- The version was computed by runner/ops/version4.py next 4.1.51.1 on the standing measure: the tree's figure did not advance past the 4.1.51.1 measure, so the counter increments on the same figure -- the 3rd component carries 51 and the counter stands at 2.
+
 ## 4.1.51.1 - 2026-12-16
 
 - Land on main (since 4.1.50.2) -- 45 commits: the Germany bank 83 (2,886 entries, 2,944 new runs of de_dust data); the 2 extensions refreshes of upstream pins; the 2 FUTURE.md updates; the PUB_POLICY.md updates; nature.md, created and carried forward in the conductor’s own hand (the hypothesis sketch: theme, proof, our point); NATIONS, created and updated; docs/paradox.md, added and updated; PROTÉGÉ.md, created, updated and in the end deleted; the README.md updates, the research result heading among them in the conductor’s own words; the Nature paper (docs/nature-paper-2026-12-16.md and its PDF), the halting-compression hypothesis written up as a Perspective and reviewed by Argon and by Claude; and the figure refresh of this cut.
