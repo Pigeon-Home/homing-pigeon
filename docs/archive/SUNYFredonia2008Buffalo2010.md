@@ -1,10 +1,10 @@
 SENT EMAIL ADDR: <\snip>
 
-SUBJECT: Happy Holidays from Andrew Slutsky halting-compression hypothesis <snip>
+SUBJECT: Happy Holidays from Andrew Slutsky halting-compression hypothesis <\snip>
 
 BODY:
 
-<snip>
+<\snip>
 
 Here is the draft of my paper for Nature (journal). It explains a complex paradox linking P vs NP and the halting problem and my hypothesis. Feel free to ask questions or provide feedback.
 
