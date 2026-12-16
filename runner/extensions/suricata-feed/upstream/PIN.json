@@ -1,18 +1,18 @@
 {
-  "bytes": 463779,
-  "fetched_at": "2026-12-12T23:20:45Z",
+  "bytes": 467799,
+  "fetched_at": "2026-12-16T03:08:53Z",
   "files": {
     "LICENSE": {
       "bytes": 18092,
       "sha384": "abd445a31452f3938f977819292c7f18d6858392732558d39d6128ec20aa88c500c3fe7df1b7fc0315f8d1711d75c9d0"
     },
     "etc/schema.json": {
-      "bytes": 445687,
-      "sha384": "d1d69086a493cf3b5fe6d4f9d2b20938f69707c347c4dab17ef86ebad1494488665dd19ce7ea964dc619cef2ecd3432b"
+      "bytes": 449707,
+      "sha384": "c51dc2bbba4315147ed581a04b9adf8f4c7d04c5cd8654b9b689cb997ce2acf0714d226944603374bb844b38a1862bce"
     }
   },
   "license": "GPL-2.0-only",
-  "pin": "d361418b8431c16de0a30e3e0d5cb73c2b3b241e",
+  "pin": "b02a0f818414fd621072c7fb798cc131074fb769",
   "ref": "main",
   "repo": "https://github.com/OISF/suricata"
 }

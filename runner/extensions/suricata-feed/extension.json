@@ -24,7 +24,7 @@
   "upstream": {
     "repo": "https://github.com/OISF/suricata",
     "ref": "main",
-    "pin": "d361418b8431c16de0a30e3e0d5cb73c2b3b241e",
+    "pin": "b02a0f818414fd621072c7fb798cc131074fb769",
     "paths": [
       "etc/schema.json",
       "LICENSE"
