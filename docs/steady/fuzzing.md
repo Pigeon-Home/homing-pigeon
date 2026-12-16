@@ -92,7 +92,7 @@ them.
 
 The runner proper is 7,444 lines; the core around it is
 66,332. The set as assembled, part by part (re-measured
-2026-12-11):
+2026-12-16):
 
 - runner/ops: 24,637 lines
 - runner/tools: 10,129
