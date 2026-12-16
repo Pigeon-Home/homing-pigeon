@@ -597,4 +597,4 @@ LLM and other related machine learning systems are useful and they mimic cogniti
 - Muse: "[Convenience is the sales pitch, control is the product, and surveillance is the receipt.](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/archive/carlin.md )"
 - Engineering [Campaigns](https://raw.githubusercontent.com/Pigeon-Home/homing-pigeon/refs/heads/main/assets/security-tokens-two-limits-campaigns-2026-12-04.svg)
  Chart
-- Fuzzing Lecture [Notes](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/archive/chaitin-lecture-notes.md)
+- Fuzzing Lecture [Notes](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/archive/chaitin-lecture-notes.md) e.g. assume "fuzzing data keeps growing forever... and that additional cores bend the growth curve ... and it does not need the borrowed object to justify it"
