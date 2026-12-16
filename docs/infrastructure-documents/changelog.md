@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.51.5 - 2026-12-16
+
+- Cut at the conductor's word, immediately: the release page carries the paper now, without waiting on the test legs. 4.1.51.4's race-free sequence still runs behind it for the mirror train (PyPI, SourceForge, GitLab, archives).
+- The counter increments on the standing figure under the odometer rule: the 3rd component carries 51 and the counter stands at 5.
+
 ## 4.1.51.4 - 2026-12-16
 
 - Land on main (since 4.1.51.3) -- the release commit itself only: this cut is the ship vehicle for the mirror train. 4.1.51.3's GitHub Release stands published with the paper attached, but the release workflow could not complete on it -- the repository's immutable-release setting locked the tag when the release published ahead of the workflow, and the tag run's promote-check raced the still-running main build. This cut runs the sequence race-free: the main build greens first, the draft release is pre-staged, and only then is the tag pushed.
