@@ -593,7 +593,7 @@ LLM and other related machine learning systems are useful and they mimic cogniti
 - "[No problem, here is how you build one.](https://www.youtube.com/watch?v=VddS5IWxHd8)" (Lieutenant Barclay, S04E19)
 - CV: https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/archive/resume.txt
 - "[Humor between a system and its user is load-bearing, not decoration.](https://www.youtube.com/watch?v=uRGljemfwUE)" (Me)
-- Compression as Theory, Simplest, Theory is program, - Lack of Structure/Order/Pattern, Logical/Structure Randomness vs Physical Unpredictability -https://www.youtube.com/watch?v=39gQbNq7Bno (Noam connected idea https://en.wikipedia.org/wiki/Cognitive_closure_(philosophy) and north pole ref)
+- Compression as Theory, Simplest, Theory is program, - Lack of Structure/Order/Pattern, Logical/Structure Randomness vs Physical Unpredictability -https://www.youtube.com/watch?v=39gQbNq7Bno (Chomsky connected idea https://en.wikipedia.org/wiki/Cognitive_closure_(philosophy) and north pole ref)
 - Muse: "[Convenience is the sales pitch, control is the product, and surveillance is the receipt.](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/archive/carlin.md )"
 - Fuzzing Lecture [Notes](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/archive/chaitin-lecture-notes.md) and Engineering [Campaigns](https://raw.githubusercontent.com/Pigeon-Home/homing-pigeon/refs/heads/main/assets/security-tokens-two-limits-campaigns-2026-12-04.svg)
  Chart, so, we assume "fuzzing data keeps growing forever... and that additional cores bend the growth curve ... and it does not need the borrowed object to justify it" | Meta AI Muse Public Release 08SEPT2026, My First Message: 11OCT2026
