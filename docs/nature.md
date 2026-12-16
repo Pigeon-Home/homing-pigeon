@@ -5,7 +5,7 @@ PROOF
 OUR POINT
 - gerdel, turing, YEAH.,,,,
 
-- https://www.fredonia.edu/academics/colleges-schools/college-liberal-arts-sciences/mathematical-sciences/faculty/Julia-Wilson History of Math (2008)
+- [History of Math](https://www.fredonia.edu/academics/colleges-schools/college-liberal-arts-sciences/mathematical-sciences/faculty/Julia-Wilson) (2008)
 - Slutsky-Wilson ? https://github.com/Pigeon-Home/homing-pigeon/blob/main/README.md#research-result-the-slutsky-chomsky-hypothesis-from-2007 "
 
 Dr. Julia Wilson
