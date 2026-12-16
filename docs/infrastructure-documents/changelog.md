@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.51.1 - 2026-12-16
+
+- Land on main (since 4.1.50.2) -- 45 commits: the Germany bank 83 (2,886 entries, 2,944 new runs of de_dust data); the 2 extensions refreshes of upstream pins; the 2 FUTURE.md updates; the PUB_POLICY.md updates; nature.md, created and carried forward in the conductor’s own hand (the hypothesis sketch: theme, proof, our point); NATIONS, created and updated; docs/paradox.md, added and updated; PROTÉGÉ.md, created, updated and in the end deleted; the README.md updates, the research result heading among them in the conductor’s own words; the Nature paper (docs/nature-paper-2026-12-16.md and its PDF), the halting-compression hypothesis written up as a Perspective and reviewed by Argon and by Claude; and the figure refresh of this cut.
+- The version was computed by runner/ops/version4.py next 4.1.50.2 --fresh on a fresh uncached recount at the cut, counting the whole tree at 51,686,502 tokens in 1,609,686 tracked lines over 8,017 commits. The recount crossed the 51-million line, so the odometer restarted on the new figure: the 3rd component carries 51 and the counter stands at 1. The figure refresh stands in the commit before this one, with the local guards green (187 tests OK) and the core measure standing with the tree at 949,333 as-assembled zip bytes.
+
 ## 4.1.50.2 - 2026-12-14
 
 - Land on main (since 4.1.50.1) -- 12 commits: the 5 ComChat entries (the Google Cloud tenant record; the dance video work and its timeline; the BIS export-control rule, read and settled for every seat; and claybabe's neuralcube advances -- geode.py, the 48-element O_h group derived from the cube, the frozen validation suite, and the frugalcube sting); the 5 FUTURE.md updates; the scorecard writer moved onto the project's one atomic writer (runner/guard/atomicio.py: temp file, then os.replace, so a crash mid-write cannot tear the standing record); and the figure refreshes of this cut, including the re-record of the as-assembled zip figure at 949,333 bytes for this release's own tree (the new version string moves the assembled zip, and the figure is recorded on the tree being shipped so the shape guard stands green on the release head itself).
