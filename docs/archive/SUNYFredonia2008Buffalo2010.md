@@ -1,4 +1,4 @@
-SENT EMAIL ADDR: <snip>
+SENT EMAIL ADDR: </snip>
 
 SUBJECT: Happy Holidays from Andrew Slutsky halting-compression hypothesis <snip>
 
