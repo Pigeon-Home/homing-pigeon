@@ -1,6 +1,6 @@
 THEME: [tbd](https://en.wikipedia.org/wiki/Black_Mirror)
 
-PROOF
+PAPER: [The Paradox at the Heart of Computation](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/nature-paper-2026-12-16.md)
 
 OUR POINT
 - gerdel, turing, YEAH.,,,,
