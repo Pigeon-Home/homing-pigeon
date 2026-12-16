@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.51.4 - 2026-12-16
+
+- Land on main (since 4.1.51.3) -- the release commit itself only: this cut is the ship vehicle for the mirror train. 4.1.51.3's GitHub Release stands published with the paper attached, but the release workflow could not complete on it -- the repository's immutable-release setting locked the tag when the release published ahead of the workflow, and the tag run's promote-check raced the still-running main build. This cut runs the sequence race-free: the main build greens first, the draft release is pre-staged, and only then is the tag pushed.
+- The counter increments on the standing figure under the odometer rule: the 3rd component carries 51 and the counter stands at 4.
+
 ## 4.1.51.3 - 2026-12-16
 
 - Land on main (since 4.1.51.2) -- 1 commit: the arm64 Mac build leg disabled at the conductor's word, so the release no longer waits on GitHub's Mac runner pool. The 4.1.51.2 tag stands on its release commit, but its GitHub Release could not be completed -- the repository's immutable-release setting had already locked that tag -- so this cut replaces it: same tree, same paper, new counter.
