@@ -584,7 +584,9 @@ Because P ≠ NP may itself hit Chaitin style independence barriers inside stand
 I was given a universal turing machine when I was a toddler; and started playing with it. They called it a Computer. I knew what it was then and I know what they are now. Nothing has changed with this "[AI](https://github.com/Pigeon-Home/homing-pigeon/blob/main/assets/context-exhaust-boundary-diagram-2026-12-03.svg)" misnamed [marketing](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/AI.md) term.
 
 LLM and other related machine learning systems are useful and they mimic cognition sufficiently for many tasks, however, they have a major limitation with self reference. And the limitation means the technology can cause harm too easily. Both Noam and I devoted our entire life to understand this. You should read our [public policy](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/PUB_POLICY.md) document pronto ;)
-## Mirrors and links
+
+
+## Mirrors
 
 - SourceForge: https://sourceforge.net/projects/homing-pigeon
 - GitLab: https://gitlab.com/pigeon-home/homing-pigeon
