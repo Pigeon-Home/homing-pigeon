@@ -563,7 +563,7 @@ so the decreasing per formula envelope cannot serve as
 its bound. The full treatment beside the chart states
 the argument.
 
-## Research Result (my "Slutsky-Chomsky" hypothesis from 2007)
+## Research Result (my "Slutsky-Chomsky hypothesis" from 2007)
 
 P vs NP Penrose Compression of the Halting Problem (the five structural shifts between P versus NP and halting)
 [![How it fits together](assets/statistics-4/time-complexity-horizon-2026-12-08.svg)](https://raw.githubusercontent.com/Pigeon-Home/homing-pigeon/main/assets/statistics-4/time-complexity-horizon-2026-12-08.svg)
