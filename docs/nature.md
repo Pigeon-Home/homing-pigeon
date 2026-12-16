@@ -1,12 +1,7 @@
-THEME: [tbd](https://en.wikipedia.org/wiki/Black_Mirror)
 
 PAPER: [The Paradox at the Heart of Computation](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/nature-paper-2026-12-16.md)
 
-OUR POINT
-- gerdel, turing, YEAH.,,,,
-
-- History of Math (2008)
-- Wilson review? https://github.com/Pigeon-Home/homing-pigeon/blob/main/README.md#research-result-the-slutsky-chomsky-hypothesis-from-2007
+[Inspired](https://github.com/Pigeon-Home/homing-pigeon/blob/main/README.md#research-result-the-slutsky-chomsky-hypothesis-from-2007) by course work: History of Math (2008)
 
 [Dr. Julia Wilson](https://www.fredonia.edu/academics/colleges-schools/college-liberal-arts-sciences/mathematical-sciences/faculty/Julia-Wilson)
 Associate Professor (Program Coordinator)
