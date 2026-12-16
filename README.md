@@ -589,7 +589,6 @@ LLM and other related machine learning systems are useful and they mimic cogniti
 - SourceForge: https://sourceforge.net/projects/homing-pigeon
 - GitLab: https://gitlab.com/pigeon-home/homing-pigeon
 - CV: https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/archive/resume.txt
-- https://news.ycombinator.com/item?id=50397008
 - Randall Munroe: [xkcd 568](https://xkcd.com/568/) "You'll never find a programming language that frees you from the burden of clarifying your ideas." (Except with English + SI + a long context paragraph clarifying your ideas => the cycle begins again)
 - "I once saw a forklift lift a crate of forks. And it was way to literal for me" (Mitch Hedberg)
 - Muse's favorite [Carlin + Chomsky](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/archive/carlin.md) quote "Convenience is the sales pitch, control is the product, and surveillance is the receipt."
