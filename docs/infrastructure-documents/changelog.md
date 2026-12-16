@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.51.3 - 2026-12-16
+
+- Land on main (since 4.1.51.2) -- 1 commit: the arm64 Mac build leg disabled at the conductor's word, so the release no longer waits on GitHub's Mac runner pool. The 4.1.51.2 tag stands on its release commit, but its GitHub Release could not be completed -- the repository's immutable-release setting had already locked that tag -- so this cut replaces it: same tree, same paper, new counter.
+- The counter increments on the standing figure under the odometer rule: the tree's figure did not advance past the standing measure, so the 3rd component carries 51 and the counter stands at 3.
+
 ## 4.1.51.2 - 2026-12-16
 
 - Land on main (since 4.1.51.1) -- 1 commit: the docs-job pair fix -- the Nature paper's correspondence line no longer names the mail provider (it reads as the author's mailbox, on request), and the cert-sentinel live-mode shape in the divergences suite runs against its class's pinned clock, so the fixture's fixed Jan 2027 expiry stands far-future again; the sentinel's warning behaviour is unchanged.
