@@ -8,4 +8,4 @@ This page names contributions
 - pbsspacetime: image generation reference for [Penrose compactification](https://raw.githubusercontent.com/Pigeon-Home/homing-pigeon/main/assets/statistics-4/time-complexity-horizon-2026-12-08.svg)
 - CHOMSKY: https://www.amazon.com/Manufacturing-Consent-Political-Economy-Media/dp/0375714499 philosophical cognitive closure and the "north pole" reference
 - CHAITIN: [A Century of Controversy Over the Foundations of Mathematics](https://arxiv.org/html/nlin/0004007/), Theory is program, Lack of Logic/Structure Randomness vs Physical Unpredictability
-- Feynman: Philosophy of Information using a coin and the "Feynman method" for researching in physics with fuzzing
+- Feynman: Philosophy of Information using a coin and the "[Feynman method](https://www.youtube.com/watch?v=kEx-gRfuhhk)" for researching in physics with fuzzing
