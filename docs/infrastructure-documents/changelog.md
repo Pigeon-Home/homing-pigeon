@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.51.6 - 2026-12-16
+
+- Cut at the conductor's word, immediately, same as 4.1.51.5: the newest release page carries the paper now.
+- The counter increments on the standing figure under the odometer rule: the 3rd component carries 51 and the counter stands at 6.
+
 ## 4.1.51.5 - 2026-12-16
 
 - Cut at the conductor's word, immediately: the release page carries the paper now, without waiting on the test legs. 4.1.51.4's race-free sequence still runs behind it for the mirror train (PyPI, SourceForge, GitLab, archives).
