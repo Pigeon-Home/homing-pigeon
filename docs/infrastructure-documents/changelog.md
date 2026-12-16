@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.51.7 - 2026-12-16
+
+- The ship cut for the mirror train: 4.1.51.5 and 4.1.51.6 stand published on GitHub with the paper, but their builds failed the shape leg — the as-assembled zip figure in runner/ops/core.py was never re-recorded after the manual cuts, and each cut's own bytes moved the live figure off the recorded one (949,332 recorded; 949,330 live on .5, 949,333 on .6). This cut re-records the as-assembled figures from a live measure of the final tree, the way the release train's own tooling does it, so the shape leg passes and the tag run can flow to PyPI, SourceForge, GitLab, and GHCR.
+- The counter increments on the standing figure under the odometer rule: the 3rd component carries 51 and the counter stands at 7.
+
 ## 4.1.51.6 - 2026-12-16
 
 - Cut at the conductor's word, immediately, same as 4.1.51.5: the newest release page carries the paper now.
