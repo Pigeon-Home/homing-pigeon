@@ -1,4 +1,4 @@
-# HOMING PIGEON by Andrew Slutsky [The Paradox at the Heart of Computation](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/nature-paper-2026-12-16.md)
+### HOMING PIGEON by Andrew Slutsky and [The Paradox at the Heart of Computation](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/nature-paper-2026-12-16.md)
 
 This python runner gives cloud AI like ChatGPT or Claude a secure and signed channel to a system you control. It could be a Raspberry Pi on your home network, or your personal laptop.
 
