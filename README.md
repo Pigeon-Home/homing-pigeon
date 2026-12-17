@@ -1,7 +1,5 @@
 # HOMING PIGEON by Andrew Slutsky
 
-:)
-
 ## Research Result (my paradox hypothesis from 2007)
 
 My [fuzzing lecture](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/archive/chaitin-lecture-notes.md) notes and Engineering [Campaigns](https://raw.githubusercontent.com/Pigeon-Home/homing-pigeon/refs/heads/main/assets/security-tokens-two-limits-campaigns-2026-12-04.svg) chart. Hence, we assume fuzzing data keeps growing forever and that additional cores bend the growth curve. And it does not need the borrowed object to justify it. For both problems, the obstruction is a self-referential bound on how much hardness a finite certificate, or a finite proof, can be made to attest. At infinity the bound is a theorem because the paradox can be run to [completion](https://www.youtube.com/watch?v=rbO1rsnt5qE); this was inspired by Hawking's black hole information paradox and Schrödinger, et all work. In finite time the bound is experienced as a barrier, because the paradox can only be approached and not closed.
