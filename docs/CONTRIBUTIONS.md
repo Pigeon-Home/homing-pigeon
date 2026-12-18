@@ -1,8 +1,8 @@
 This page names contributions
 
 - MOM: [Being my mom](https://www.themoviedb.org/movie/8393-the-gods-must-be-crazy)
-- Elwin Humphreys Powell: war exhibits suicide, nuclear nonproliferation, nonviolence, [Design of Discord](https://www.amazon.com/design-discord-Studies-anomie/dp/B0006C0FUW)
 - Cantor: counting to infinity (1874)
+- Elwin Humphreys Powell: war exhibits suicide, nuclear nonproliferation, nonviolence, [Design of Discord](https://www.amazon.com/design-discord-Studies-anomie/dp/B0006C0FUW)
 - LG: tB@google.domain
 - DON: coaching (donp@xenomail.net)
 - JFL: [the privacy program](steady/security/privacy-fremont-research.md)
