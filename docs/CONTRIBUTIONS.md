@@ -17,4 +17,3 @@ This page names contributions
 - René Descartes: I think, therefore I am (je pense, donc je suis)
 - [inspiration](https://www.themoviedb.org/tv/48866-the-100), [Bigger & Blacker](https://www.primevideo.com/detail/0FAXKNRZZJG8B5N5YVI1VVZHJ7)
 - Physics: https://www.youtube.com/watch?v=XjsgoXvnStY + Einstein "On the Relativity Principle and the Conclusions Drawn from It" (1907)
-- 
