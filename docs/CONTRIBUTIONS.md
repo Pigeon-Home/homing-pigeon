@@ -1,6 +1,7 @@
 This page names contributions
 
 - MOM: Being my mom
+- LG: tbd
 - DON: coaching (donp@xenomail.net)
 - JFL: [the privacy program](steady/security/privacy-fremont-research.md)
 - claybabe: batched scoring over cube symmetries, record: [the lift plan](infrastructure-documents/project/neuralcube-lift-plan-2026-11-28.md)
