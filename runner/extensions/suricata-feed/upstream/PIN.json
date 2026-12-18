@@ -1,6 +1,6 @@
 {
   "bytes": 467799,
-  "fetched_at": "2026-12-17T14:35:41Z",
+  "fetched_at": "2026-12-18T14:21:12Z",
   "files": {
     "LICENSE": {
       "bytes": 18092,
@@ -12,7 +12,7 @@
     }
   },
   "license": "GPL-2.0-only",
-  "pin": "75950d359f3a02bb163ac9fc19267b71d78b1b57",
+  "pin": "5135149954e3f757f824df53cc0bb05a1e54548c",
   "ref": "main",
   "repo": "https://github.com/OISF/suricata"
 }
