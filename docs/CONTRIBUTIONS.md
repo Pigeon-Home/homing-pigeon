@@ -1,6 +1,7 @@
 This page names contributions
 
 - MOM: [Being my mom](https://www.themoviedb.org/movie/8393-the-gods-must-be-crazy)
+- Elwin Humphreys Powell: [war exhibits suicide](https://www.amazon.com/design-discord-Studies-anomie/dp/B0006C0FUW)
 - Cantor: counting to infinity (1874)
 - LG: t@bgoogle.com
 - DON: coaching (donp@xenomail.net)
