@@ -1,6 +1,6 @@
 This page names contributions
 
-- MOM: Being my mom
+- MOM: [Being my mom](https://www.themoviedb.org/movie/8393-the-gods-must-be-crazy)
 - LG: tbd
 - DON: coaching (donp@xenomail.net)
 - JFL: [the privacy program](steady/security/privacy-fremont-research.md)
