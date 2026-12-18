@@ -18,4 +18,4 @@ This page names contributions
 - [inspiration](https://www.themoviedb.org/tv/48866-the-100), [Bigger & Blacker](https://www.primevideo.com/detail/0FAXKNRZZJG8B5N5YVI1VVZHJ7)
 - Physics: https://www.youtube.com/watch?v=XjsgoXvnStY + Einstein "On the Relativity Principle and the Conclusions Drawn from It" (1907)
 - SRC: https://en.wikipedia.org/wiki/The_7_Habits_of_Highly_Effective_People
-- goto step 1,,.
+- Repeat
