@@ -13,4 +13,4 @@ This page names contributions
 - CHAITIN: [A Century of Controversy Over the Foundations of Mathematics](https://arxiv.org/html/nlin/0004007/), Theory is program, Lack of Logic/Structure Randomness vs Physical Unpredictability
 - Feynman: Philosophy of Information using a coin and the "[Feynman method](https://www.youtube.com/watch?v=kEx-gRfuhhk)" for researching in physics with fuzzing
 - Hilbert asked [23 questions](https://en.wikipedia.org/wiki/David_Hilbert#23_problems) at the International Congress of Mathematicians in Paris in 1900
-- BBC: Motivation for life in [Dangerous Knowledge](https://www.imdb.com/title/tt1520274) and understanding their deaths - Georg Cantor, Ludwig Boltzmann, Kurt Gödel and Alan Turing
+- BBC: Motivation for life in [Dangerous Knowledge](https://www.imdb.com/title/tt1520274) understanding the deaths: Georg Cantor, Ludwig Boltzmann, Kurt Gödel and Alan Turing
