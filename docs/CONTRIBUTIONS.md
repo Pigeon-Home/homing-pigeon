@@ -14,3 +14,4 @@ This page names contributions
 - Feynman: Philosophy of Information using a coin and the "[Feynman method](https://www.youtube.com/watch?v=kEx-gRfuhhk)" for researching in physics with fuzzing
 - Hilbert asked [23 questions](https://en.wikipedia.org/wiki/David_Hilbert#23_problems) at the International Congress of Mathematicians in Paris in 1900
 - BBC: Motivation for life in [Dangerous Knowledge](https://www.imdb.com/title/tt1520274) understanding the deaths: Georg Cantor, Ludwig Boltzmann, Kurt Gödel and Alan Turing
+- René Descartes: I think, therefore I am (je pense, donc je suis)
