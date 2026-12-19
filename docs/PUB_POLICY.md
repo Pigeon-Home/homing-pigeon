@@ -1,3 +1,17 @@
+
+Find Your Representative
+Information provided:
+Zip code: 98103
+is located in the 7th Congressional district of Washington.
+The representative for this district is:
+Pramila Jayapal (https://jayapal.house.gov/)
+Democrat
+U.S. House of Representatives
+Washington, DC 20515
+Phone: 202-224-3121
+TTY: 202-225-1904
+
+
 https://www.youtube.com/watch?v=oYjyvkR0bGQ
 
 Subject: A short segment offer: an AI advocate, a public policy, and a farmer under tonight's tornado watch
