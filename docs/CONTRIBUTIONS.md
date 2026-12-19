@@ -2,6 +2,7 @@ This page names contributions
 
 - MOM: [Being my mom](https://www.themoviedb.org/movie/8393-the-gods-must-be-crazy)
 - Cantor: counting to infinity (1874)
+- https://www.democracynow.org/
 - Elwin Humphreys Powell: [war](https://www.amazon.com/Men-Are-Mars-Women-Venus/dp/0062163965) exhibits suicide, nuclear nonproliferation, nonviolence, [Design of Discord](https://www.amazon.com/design-discord-Studies-anomie/dp/B0006C0FUW)
 - LG: tB@google.domain
 - DON: coaching (donp@xenomail.net)
