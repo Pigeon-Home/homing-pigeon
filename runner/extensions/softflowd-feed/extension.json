@@ -40,7 +40,7 @@
       "compat/netflow9.c",
       "LICENSE"
     ],
-    "pin": "328f9710bdbc4b1620fe3b1703bffbb03965893d",
+    "pin": "639cdcfa1d421642e6e0df160312557c3ec573b1",
     "ref": "master",
     "repo": "https://github.com/irino/softflowd"
   },
