@@ -1,6 +1,6 @@
 {
-  "bytes": 54084,
-  "fetched_at": "2026-12-24T15:04:59Z",
+  "bytes": 56180,
+  "fetched_at": "2026-12-25T15:08:33Z",
   "files": {
     "LICENSE": {
       "bytes": 7371,
@@ -11,8 +11,8 @@
       "sha384": "07e99ddd57f50050625e34c4278dbfc5bfacb0eb766465fa064b5a96eae1e2ddc515d25748aabb456da1e3c85a58634a"
     },
     "compat/netflow9.c": {
-      "bytes": 18201,
-      "sha384": "6c2d357f1c43470d76683168fdb53bdda375a25fe27070ce5499e6154150f58f9073bb269ef2dd57a4011dbbed04945e"
+      "bytes": 20297,
+      "sha384": "01fa4d01f0ee7238488da6a092e06320ff70c070743c868a5709a8c2e473af0c4730be1ab43bd19fd6838c79f8395b90"
     },
     "softflowd.h": {
       "bytes": 19464,
@@ -20,7 +20,7 @@
     }
   },
   "license": "BSD-3-Clause",
-  "pin": "92455320e86982d43ff67082832b530e41d4da20",
+  "pin": "d0c10d15d444b08033bba2063ae7d44f4048be3c",
   "ref": "master",
   "repo": "https://github.com/irino/softflowd"
 }

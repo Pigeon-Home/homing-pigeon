@@ -1,6 +1,6 @@
 {
   "bytes": 6317,
-  "fetched_at": "2026-12-23T15:10:16Z",
+  "fetched_at": "2026-12-25T15:08:32Z",
   "files": {
     "LICENSE": {
       "bytes": 373,
@@ -20,7 +20,7 @@
     }
   },
   "license": "Apache-2.0 OR GPL-2.0-only",
-  "pin": "f7ff4d1cfcb4e278a47deb0e87be2c5c0218933b",
+  "pin": "507aea48a2e0f9e9c483fa5e7ce5b082e4942746",
   "ref": "master",
   "repo": "https://github.com/osquery/osquery"
 }
