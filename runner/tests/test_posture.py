@@ -46,10 +46,19 @@ def _backend_present():
     host without bwrap, or a FreeBSD host whose suite is not
     root, reads a WARN there, as it should. Both seams are
     answered here, so a test that asks for a clean report gets
-    one on every host."""
+    one on every host. The Darwin seam has a third door: the
+    Seatbelt backend's report adds an advice WARN when the
+    runner is root and names no job user, so a suite running
+    as root on macOS (the switch-proofs macos-root leg) read
+    that advice as a dirty report and the clean-report tests
+    failed there alone. The backend's root door is answered
+    here too; a real root runner's own --posture still gets
+    the advice, because only this fixture answers for it."""
+    from runner.guard import macos_confine as _mc
     with mock.patch.object(P.shutil, "which", return_value="/usr/bin/bwrap"), \
             mock.patch.object(P, "_freebsd_confinement_lines",
-                              return_value=[("OK", "FreeBSD jail backend: answered present")]):
+                              return_value=[("OK", "FreeBSD jail backend: answered present")]), \
+            mock.patch.object(_mc, "_runner_is_root", return_value=False):
         yield
 
 
