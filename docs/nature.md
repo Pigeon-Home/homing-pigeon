@@ -50,3 +50,39 @@ Details of the confidentiality and pre-publicity policy may be found here http:/
 Privacy Policy | Update Profile
 
 
+
+
+
+
+
+
+
+
+
+---------- Forwarded message ---------
+From: <naturemanuscripts@nature.com>
+Date: Wed, Dec 16, 2026 at 10:06 PM
+Subject: Enquiry acknowledgement - Nature 2026-12-37654
+To: <slutsky5544@gmail.com>
+
+
+Dear Mr Slutsky,
+
+Thank you for submitting your enquiry. We have logged it onto our system and have assigned it the following tracking number: 2026-12-37654. Please quote this in any communication with the editorial office. We will be in touch with you shortly.
+
+Yours sincerely,
+Manuscript Administration, Nature
+
+
+
+
+
+This email has been sent through the Springer Nature Manuscript Tracking System NY-610A-SN&MTS
+
+Confidentiality Statement:
+
+This e-mail is confidential and subject to copyright. Any unauthorised use or disclosure of its contents is prohibited. If you have received this email in error please notify our Manuscript Tracking System Helpdesk team at https://digitalsubmissions.freshdesk.com/support/tickets/new .
+
+Details of the confidentiality and pre-publicity policy may be found here http://www.nature.com/authors/policies/confidentiality.html
+
+Privacy Policy | Update Profile
