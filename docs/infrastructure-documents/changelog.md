@@ -4,6 +4,12 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.51.9 - 2027-01-01
+
+- The second cut of the day, at the conductor's word, carrying the ComChat record: the reframed GEODE statement for the seats, the GEODE letter placed on the forum record as a statement to the seats, and the conductor's weights-claim question for Grok and ChatGPT.
+- The mirror legs (PyPI, SourceForge, GitLab) stand gated on the macOS arm64 leg, which remains disabled at the conductor's standing order; the cut gate counts that leg, so the mirrors wait on his word. GitHub and GHCR carry the cut, as they carried 4.1.51.8.
+- The counter increments on the standing figure under the odometer rule: the 3rd component carries 51 and the counter stands at 9.
+
 ## 4.1.51.8 - 2027-01-01
 
 - The mirror cut at the conductor's word: this release flows to PyPI, SourceForge, GitLab, and GHCR on the repo's own train, closing the mirror gap that stood at 4.1.50.2.
