@@ -67,9 +67,13 @@ def _live_docs():
             # moved out of docs/archive/ (the connector round-trip
             # capture, the docker record) are records, not live
             # docs: exempt by name, as the changelog always was.
+            # The nature record (the forwarded Nature decision mail
+            # of 2026-12-18, kept as received) is a dated record of
+            # the same kind: exempt by name on the same terms.
             if name.endswith(".md") and name not in (
                     "CHANGELOG.md", "changelog.md",
-                    "connector-roundtrip.md", "docker.md"):
+                    "connector-roundtrip.md", "docker.md",
+                    "nature.md"):
                 found.append(os.path.join(dirpath, name))
     return sorted(found)
 
