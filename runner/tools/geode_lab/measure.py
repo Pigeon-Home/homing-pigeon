@@ -146,9 +146,20 @@ def _suite_reading(states_with_depth, judge, **solve_kwargs):
     }
 
 
+def _checkpoint(out, path):
+    if path:
+        with open(path, "w") as fh:
+            json.dump(out, fh, indent=1, sort_keys=True)
+
+
 def run_prototype(table_depth=5, train_examples=6000, seed=20270101,
-                  log=print):
-    """Assemble the prototype reading. Returns the readings dict."""
+                  log=print, checkpoint_path=None):
+    """Assemble the prototype reading. Returns the readings dict.
+
+    When checkpoint_path is given, the readings assembled so far
+    are written after each stage, so an interrupted run leaves
+    its finished stages on disk rather than nothing.
+    """
     out = {
         "kind": "geode_lab prototype reading",
         "hardware": "%s, %s, python prototype on CPU" % (
@@ -213,6 +224,7 @@ def run_prototype(table_depth=5, train_examples=6000, seed=20270101,
         log("trained %s (%d params) in %.1fs"
             % (name, stu.parameter_count(), record["wall_seconds"]))
     out["students"] = gradings
+    _checkpoint(out, checkpoint_path)
 
     # Depth 6 grading through reducing sets (claim three's reach).
     depth6 = []
@@ -249,6 +261,7 @@ def run_prototype(table_depth=5, train_examples=6000, seed=20270101,
         log("curve %s: %d/%d solved" % (name, curve[name]["solved"],
                                         curve[name]["states"]))
     out["curve_locked_search"] = curve
+    _checkpoint(out, checkpoint_path)
 
     # The view dial and the summary dial on the largest student
     # (claims five and seven), same states.
@@ -281,6 +294,7 @@ def run_prototype(table_depth=5, train_examples=6000, seed=20270101,
         }
         log("ablation %s trained in %.1fs" % (label, record["wall_seconds"]))
     out["pillar_ablation_student_form"] = pair
+    _checkpoint(out, checkpoint_path)
 
     # A censored reading on the superflip itself with the largest
     # student: the honest expectation at this scale, recorded as
@@ -329,7 +343,7 @@ def main(argv=None):
     import sys
     argv = list(sys.argv[1:] if argv is None else argv)
     out_path = argv[0] if argv else "geode-lab-readings.json"
-    readings = run_prototype()
+    readings = run_prototype(checkpoint_path=out_path)
     with open(out_path, "w") as fh:
         json.dump(readings, fh, indent=1, sort_keys=True)
     print("readings written to %s" % out_path)
