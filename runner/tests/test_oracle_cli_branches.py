@@ -14,6 +14,7 @@ import unittest
 from unittest import mock
 
 from runner import runner as R
+from runner.tests._compat import lenient_tempdir
 
 INF = {"endpoint": "http://127.0.0.1:11434/v1", "model": "m",
        "max_answer_chars": 2000}
@@ -63,8 +64,11 @@ def _drive(lines, ask, cfg_extra=None, inf=INF, record=None,
     # late closing handle, or the indexer can touch a file in the
     # temp dir while rmtree unlinks it, failing cleanup with
     # WinError 145 (build run 47217823093, shard 10). _drive tests
-    # CLI seams, not temp dir deletion semantics.
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+    # CLI seams, not temp dir deletion semantics. lenient_tempdir
+    # carries that on any Python: the bare TemporaryDirectory kwarg
+    # is 3.10+ and errored all thirteen of these tests on the
+    # python-range 3.9 leg.
+    with lenient_tempdir() as d:
         cfg = {"base_dir": d}
         if inf is not None:
             cfg["inference"] = dict(inf)
