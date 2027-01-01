@@ -18,8 +18,12 @@ release.
 import json
 import os
 import re
-import tomllib
 import unittest
+
+try:
+    import tomllib
+except ImportError:  # the 3.9 floor has no tomllib (3.11+)
+    tomllib = None
 
 
 def _root():
@@ -225,6 +229,13 @@ class ExecutaPackageInTreeTest(unittest.TestCase):
     PKG_DIR = os.path.join("packaging", "anna-executa")
 
     def _pyproject(self):
+        # The bare module-level import of tomllib (3.11+) made the
+        # whole module unimportable on the python-range 3.9 leg, so
+        # the floor lost every test in this file, not just the ones
+        # that parse TOML. The registered skip names the reason, and
+        # it covers only the tests that read a pyproject.
+        if tomllib is None:
+            self.skipTest("no tomllib on this interpreter")
         with open(os.path.join(_root(), self.PKG_DIR, "pyproject.toml"),
                   "rb") as fh:
             return tomllib.load(fh)
@@ -254,6 +265,8 @@ class ExecutaPackageInTreeTest(unittest.TestCase):
         self.assertEqual("0.2.0", manifest["version"])
 
     def test_the_main_package_keeps_its_own_name(self):
+        if tomllib is None:
+            self.skipTest("no tomllib on this interpreter")
         with open(os.path.join(_root(), "pyproject.toml"), "rb") as fh:
             project = tomllib.load(fh)["project"]
         self.assertEqual("pigeon-home-runner", project["name"])
