@@ -8,8 +8,6 @@ The two questions share a single structural heart, and at the heart is a paradox
 
 FULL DRAFT: https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/nature-paper-2026-12-16.md
 
-https://www.youtube.com/watch?v=rbO1rsnt5qE
-
 Computer science and maths, philosophy of maths, etc...
 
 You don't see the paradox? It is caused the very problems identified before you.
