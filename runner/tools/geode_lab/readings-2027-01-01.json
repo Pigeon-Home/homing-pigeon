@@ -1,0 +1,839 @@
+{
+ "antipode_solve_attempt_mid": {
+  "censored": 1,
+  "excess_moves": {
+   "n": 0
+  },
+  "neural_evals": {
+   "mean": 20075.0,
+   "median": 20075,
+   "n": 1,
+   "p95": 20075,
+   "p99": 20075,
+   "p999": 20075,
+   "worst": 20075
+  },
+  "positions_examined": {
+   "mean": 1501.0,
+   "median": 1501,
+   "n": 1,
+   "p95": 1501,
+   "p99": 1501,
+   "p999": 1501,
+   "worst": 1501
+  },
+  "solve_rate": 0.0,
+  "solved": 0,
+  "states": 1,
+  "wall_seconds_per_solve": {
+   "mean": 226.29,
+   "median": 226.286,
+   "n": 1,
+   "p95": 226.286,
+   "p99": 226.286,
+   "p999": 226.286,
+   "worst": 226.286
+  }
+ },
+ "any_target_standing_check": [
+  {
+   "arrived": true,
+   "solved": true
+  },
+  {
+   "arrived": true,
+   "solved": true
+  },
+  {
+   "arrived": true,
+   "solved": true
+  },
+  {
+   "arrived": true,
+   "solved": true
+  },
+  {
+   "arrived": true,
+   "solved": true
+  },
+  {
+   "arrived": true,
+   "solved": true
+  }
+ ],
+ "claims": {
+  "claim1_reproduction": {
+   "reason": "Reproduction runs claybabe's published weights from his repository. The cloned repository did not pass this environment's execution-risk check, and loading third-party weights executes the file's own code paths; the step waits on the conductor's explicit approval. The suites, the harness and the verification the claim needs are built and are proven in this run against the exact judge.",
+   "status": "not_yet_runnable"
+  },
+  "claim2_student_holds_quality": {
+   "reading": "size-versus-quality curve on the depth-4 block of the shallow suite, students trained on exact ground truth and graded at depths 4, 5 and 6 beside the curve; the deep end of the curve waits on claim one's teacher.",
+   "status": "read_at_prototype_scale"
+  },
+  "claim3_heads_shrink_differently": {
+   "reading": "per-head grading against ground truth at exact depths 4, 5 and 6 (depth 6 graded through its reducing sets), at three student sizes.",
+   "status": "read_at_prototype_scale"
+  },
+  "claim4_pillars_student_form": {
+   "reading": "the error-shape terms (tail and triangle) toggled on and off at the pocket size under a matched budget, graded against ground truth.",
+   "status": "read_at_prototype_scale"
+  },
+  "claim4_pillars_teacher_form": {
+   "reason": "The teacher form retrains claybabe's full five-pillar stack in both directions; that is his training pipeline on a graphics card, neither of which this laboratory runs.",
+   "status": "not_yet_runnable"
+  },
+  "claim5_view_dial": {
+   "reading": "the distance head's consensus dial over the 24 proper rotations (claybabe's dial runs over 48 views including mirrors), read on the shallow suite on the pocket student, the size at which the dial's expensive end stays within this laboratory's sitting; the policy is read single-view in this laboratory, and the readings say so.",
+   "status": "read_at_prototype_scale"
+  },
+  "claim6_any_target": {
+   "reading": "the reduction is exercised and verified on shallow start-target pairs in every run; it rises to a full claim only under the plan's revival condition, which does not hold here.",
+   "status": "standing_check"
+  },
+  "claim7_error_shape": {
+   "reading": "overshoot and undershoot graded separately at every size, on the shallow suite and on the superflip's certified geodesic at exact distances 15 to 20; the summary dial (expectation, mode, cautious quantile) is turned on the shallow suite.",
+   "status": "read_at_prototype_scale"
+  }
+ },
+ "curve_locked_search": {
+  "mid": {
+   "censored": 0,
+   "excess_moves": {
+    "mean": 0.0,
+    "median": 0,
+    "n": 16,
+    "p95": 0,
+    "p99": 0,
+    "p999": 0,
+    "worst": 0
+   },
+   "neural_evals": {
+    "mean": 158.12,
+    "median": 88,
+    "n": 16,
+    "p95": 619,
+    "p99": 691,
+    "p999": 691,
+    "worst": 691
+   },
+   "positions_examined": {
+    "mean": 12.5,
+    "median": 7,
+    "n": 16,
+    "p95": 47,
+    "p99": 52,
+    "p999": 52,
+    "worst": 52
+   },
+   "solve_rate": 1.0,
+   "solved": 16,
+   "states": 16,
+   "wall_seconds_per_solve": {
+    "mean": 1.6,
+    "median": 0.8646,
+    "n": 16,
+    "p95": 6.3003,
+    "p99": 6.9872,
+    "p999": 6.9872,
+    "worst": 6.9872
+   }
+  },
+  "pocket": {
+   "censored": 0,
+   "excess_moves": {
+    "mean": 0.0,
+    "median": 0,
+    "n": 16,
+    "p95": 0,
+    "p99": 0,
+    "p999": 0,
+    "worst": 0
+   },
+   "neural_evals": {
+    "mean": 280.94,
+    "median": 217,
+    "n": 16,
+    "p95": 778,
+    "p99": 829,
+    "p999": 829,
+    "worst": 829
+   },
+   "positions_examined": {
+    "mean": 21.69,
+    "median": 17,
+    "n": 16,
+    "p95": 59,
+    "p99": 63,
+    "p999": 63,
+    "worst": 63
+   },
+   "solve_rate": 1.0,
+   "solved": 16,
+   "states": 16,
+   "wall_seconds_per_solve": {
+    "mean": 0.29,
+    "median": 0.2102,
+    "n": 16,
+    "p95": 0.7448,
+    "p99": 0.8642,
+    "p999": 0.8642,
+    "worst": 0.8642
+   }
+  },
+  "small": {
+   "censored": 0,
+   "excess_moves": {
+    "mean": 0.0,
+    "median": 0,
+    "n": 16,
+    "p95": 0,
+    "p99": 0,
+    "p999": 0,
+    "worst": 0
+   },
+   "neural_evals": {
+    "mean": 136.56,
+    "median": 85,
+    "n": 16,
+    "p95": 394,
+    "p99": 625,
+    "p999": 625,
+    "worst": 625
+   },
+   "positions_examined": {
+    "mean": 10.88,
+    "median": 7,
+    "n": 16,
+    "p95": 30,
+    "p99": 47,
+    "p999": 47,
+    "worst": 47
+   },
+   "solve_rate": 1.0,
+   "solved": 16,
+   "states": 16,
+   "wall_seconds_per_solve": {
+    "mean": 0.47,
+    "median": 0.2909,
+    "n": 16,
+    "p95": 1.3512,
+    "p99": 2.1951,
+    "p999": 2.1951,
+    "worst": 2.1951
+   }
+  }
+ },
+ "hardware": "x86_64, Linux-7.0.0-58-generic-x86_64-with-glibc2.39, python prototype on CPU",
+ "harness_proof_exact_judge": {
+  "censored": 0,
+  "excess_moves": {
+   "mean": 0.0,
+   "median": 0,
+   "n": 240,
+   "p95": 0,
+   "p99": 0,
+   "p999": 0,
+   "worst": 0
+  },
+  "neural_evals": {
+   "mean": 60.97,
+   "median": 61,
+   "n": 240,
+   "p95": 73,
+   "p99": 76,
+   "p999": 88,
+   "worst": 88
+  },
+  "positions_examined": {
+   "mean": 5.67,
+   "median": 6,
+   "n": 240,
+   "p95": 7,
+   "p99": 7,
+   "p999": 8,
+   "worst": 8
+  },
+  "solve_rate": 1.0,
+  "solved": 240,
+  "states": 240,
+  "wall_seconds_per_solve": {
+   "mean": 0.01,
+   "median": 0.0042,
+   "n": 240,
+   "p95": 0.0291,
+   "p99": 0.042,
+   "p999": 0.0493,
+   "worst": 0.0493
+  }
+ },
+ "kind": "geode_lab prototype reading",
+ "notes": [
+  "Training examples are sampled uniformly per depth. A first attempt sampled in proportion to shell size; its per-depth grading (pocket, small, mid in order) showed depth-4 expected overshoot of 0.9556, 0.9024 and 0.9184 against depth-5 overshoot of 0.0004, 0.0001 and 0.0, with depth-4 argmax accuracy near zero against depth-5 accuracy at 1.0, 1.0 and 0.995: the students had learned the deep shell's prior rather than the geometry. The sample was corrected and the readings below are the corrected run's. The contrast is itself a small student-form reading for the per-depth curriculum pillar.",
+  "The shallow suite is ordered depth 4 before depth 5, so the curve's first 16 states are the depth-4 block and the dials' first 6 are depth-4 states; the readings are labelled with the depths they cover."
+ ],
+ "pillar_ablation_student_form": {
+  "shape_terms_off": {
+   "grade_depth5": {
+    "distance_argmax_accuracy": 0.735,
+    "ev_mean_abs_error": 0.4513,
+    "mean_expected_overshoot": 0.0,
+    "mean_expected_undershoot": 0.4513,
+    "policy_mass_on_reducing": 0.5499,
+    "policy_top1_in_reducing_rate": 0.65,
+    "states": 200
+   },
+   "train": {
+    "config": {
+     "batch": 128,
+     "epochs": 3,
+     "lambda_over": 1.0,
+     "lambda_sink": 1.0,
+     "lambda_tri": 0.5,
+     "lr": 0.05,
+     "seed": 4242,
+     "tri_pairs_per_epoch": 800,
+     "use_tail": false,
+     "use_triangle": false
+    },
+    "examples_seen": 18000,
+    "wall_seconds": 48.161
+   }
+  },
+  "shape_terms_on": {
+   "grade_depth5": {
+    "distance_argmax_accuracy": 0.0,
+    "ev_mean_abs_error": 1.0819,
+    "mean_expected_overshoot": 0.0,
+    "mean_expected_undershoot": 1.0819,
+    "policy_mass_on_reducing": 0.397,
+    "policy_top1_in_reducing_rate": 0.435,
+    "states": 200
+   },
+   "train": {
+    "config": {
+     "batch": 128,
+     "epochs": 3,
+     "lambda_over": 1.0,
+     "lambda_sink": 1.0,
+     "lambda_tri": 0.5,
+     "lr": 0.05,
+     "seed": 4242,
+     "tri_pairs_per_epoch": 800,
+     "use_tail": true,
+     "use_triangle": true
+    },
+    "examples_seen": 18000,
+    "wall_seconds": 46.105
+   }
+  }
+ },
+ "students": {
+  "mid": {
+   "grade_antipode_superflip": {
+    "distance_argmax_accuracy": 0.0,
+    "ev_mean_abs_error": 15.0002,
+    "mean_expected_overshoot": 0.0,
+    "mean_expected_undershoot": 15.0002,
+    "policy_mass_on_reducing": null,
+    "policy_top1_in_reducing_rate": null,
+    "states": 1
+   },
+   "grade_depth4": {
+    "distance_argmax_accuracy": 0.995,
+    "ev_mean_abs_error": 0.041,
+    "mean_expected_overshoot": 0.0229,
+    "mean_expected_undershoot": 0.0194,
+    "policy_mass_on_reducing": 0.7003,
+    "policy_top1_in_reducing_rate": 0.81,
+    "states": 200
+   },
+   "grade_depth5": {
+    "distance_argmax_accuracy": 0.055,
+    "ev_mean_abs_error": 0.8694,
+    "mean_expected_overshoot": 0.0,
+    "mean_expected_undershoot": 0.8694,
+    "policy_mass_on_reducing": 0.5328,
+    "policy_top1_in_reducing_rate": 0.67,
+    "states": 200
+   },
+   "grade_depth6_reducing": {
+    "policy_mass_on_reducing": 0.3328,
+    "policy_top1_in_reducing_rate": 0.45,
+    "states": 200
+   },
+   "grade_geodesic_deep": {
+    "distance_argmax_accuracy": 0.0,
+    "ev_mean_abs_error": 12.5079,
+    "mean_expected_overshoot": 0.0,
+    "mean_expected_undershoot": 12.5079,
+    "policy_mass_on_reducing": null,
+    "policy_top1_in_reducing_rate": null,
+    "states": 6
+   },
+   "parameters": 753191,
+   "train": {
+    "config": {
+     "batch": 128,
+     "epochs": 3,
+     "lambda_over": 1.0,
+     "lambda_sink": 1.0,
+     "lambda_tri": 0.5,
+     "lr": 0.05,
+     "seed": 4242,
+     "tri_pairs_per_epoch": 800,
+     "use_tail": true,
+     "use_triangle": true
+    },
+    "examples_seen": 18000,
+    "wall_seconds": 502.486
+   }
+  },
+  "pocket": {
+   "grade_antipode_superflip": {
+    "distance_argmax_accuracy": 0.0,
+    "ev_mean_abs_error": 15.7191,
+    "mean_expected_overshoot": 0.0,
+    "mean_expected_undershoot": 15.7191,
+    "policy_mass_on_reducing": null,
+    "policy_top1_in_reducing_rate": null,
+    "states": 1
+   },
+   "grade_depth4": {
+    "distance_argmax_accuracy": 0.81,
+    "ev_mean_abs_error": 0.2506,
+    "mean_expected_overshoot": 0.0057,
+    "mean_expected_undershoot": 0.2494,
+    "policy_mass_on_reducing": 0.5675,
+    "policy_top1_in_reducing_rate": 0.62,
+    "states": 200
+   },
+   "grade_depth5": {
+    "distance_argmax_accuracy": 0.0,
+    "ev_mean_abs_error": 1.0819,
+    "mean_expected_overshoot": 0.0,
+    "mean_expected_undershoot": 1.0819,
+    "policy_mass_on_reducing": 0.397,
+    "policy_top1_in_reducing_rate": 0.435,
+    "states": 200
+   },
+   "grade_depth6_reducing": {
+    "policy_mass_on_reducing": 0.2626,
+    "policy_top1_in_reducing_rate": 0.315,
+    "states": 200
+   },
+   "grade_geodesic_deep": {
+    "distance_argmax_accuracy": 0.0,
+    "ev_mean_abs_error": 13.1713,
+    "mean_expected_overshoot": 0.0,
+    "mean_expected_undershoot": 13.1713,
+    "policy_mass_on_reducing": null,
+    "policy_top1_in_reducing_rate": null,
+    "states": 6
+   },
+   "parameters": 70647,
+   "train": {
+    "config": {
+     "batch": 128,
+     "epochs": 3,
+     "lambda_over": 1.0,
+     "lambda_sink": 1.0,
+     "lambda_tri": 0.5,
+     "lr": 0.05,
+     "seed": 4242,
+     "tri_pairs_per_epoch": 800,
+     "use_tail": true,
+     "use_triangle": true
+    },
+    "examples_seen": 18000,
+    "wall_seconds": 45.027
+   }
+  },
+  "small": {
+   "grade_antipode_superflip": {
+    "distance_argmax_accuracy": 0.0,
+    "ev_mean_abs_error": 15.0,
+    "mean_expected_overshoot": 0.0,
+    "mean_expected_undershoot": 15.0,
+    "policy_mass_on_reducing": null,
+    "policy_top1_in_reducing_rate": null,
+    "states": 1
+   },
+   "grade_depth4": {
+    "distance_argmax_accuracy": 0.17,
+    "ev_mean_abs_error": 0.7761,
+    "mean_expected_overshoot": 0.7779,
+    "mean_expected_undershoot": 0.0031,
+    "policy_mass_on_reducing": 0.6659,
+    "policy_top1_in_reducing_rate": 0.775,
+    "states": 200
+   },
+   "grade_depth5": {
+    "distance_argmax_accuracy": 0.97,
+    "ev_mean_abs_error": 0.0557,
+    "mean_expected_overshoot": 0.0,
+    "mean_expected_undershoot": 0.0557,
+    "policy_mass_on_reducing": 0.4676,
+    "policy_top1_in_reducing_rate": 0.59,
+    "states": 200
+   },
+   "grade_depth6_reducing": {
+    "policy_mass_on_reducing": 0.314,
+    "policy_top1_in_reducing_rate": 0.4,
+    "states": 200
+   },
+   "grade_geodesic_deep": {
+    "distance_argmax_accuracy": 0.0,
+    "ev_mean_abs_error": 12.5,
+    "mean_expected_overshoot": 0.0,
+    "mean_expected_undershoot": 12.5,
+    "policy_mass_on_reducing": null,
+    "policy_top1_in_reducing_rate": null,
+    "states": 6
+   },
+   "parameters": 282471,
+   "train": {
+    "config": {
+     "batch": 128,
+     "epochs": 3,
+     "lambda_over": 1.0,
+     "lambda_sink": 1.0,
+     "lambda_tri": 0.5,
+     "lr": 0.05,
+     "seed": 4242,
+     "tri_pairs_per_epoch": 800,
+     "use_tail": true,
+     "use_triangle": true
+    },
+    "examples_seen": 18000,
+    "wall_seconds": 174.703
+   }
+  }
+ },
+ "suite_manifests": {
+  "antipode_geodesic": {
+   "materialised": 21,
+   "rule": "the superflip and the states along its certified 20-move geodesic to solved, deepest first; labels exact by the geodesic prefix argument, the superflip's lower bound resting on the published God's-number result",
+   "seed": 20270102,
+   "sha256": "88d75d729999463719840839f1f257827ab5e8f16c5309ef7d704571b7f63441",
+   "suite": "antipode_geodesic"
+  },
+  "scrambles42_first64": {
+   "materialised": 64,
+   "rule": "random 42-twist scrambles, no face repeated in a row",
+   "seed": 20270101,
+   "sha256": "ed677d259a2337652027596a78ca12c2f9d87601ada17a578463c50b7829f856",
+   "suite": "scrambles42"
+  },
+  "shallow": {
+   "materialised": 240,
+   "rule": "120 states at exact distance 4 and 120 at exact distance 5, sampled from the distance table's shells",
+   "seed": 20270104,
+   "sha256": "b3ca1a3a6e7d02c00008c7035c00f171045b5221874715d794c0c26e74ef26a3",
+   "suite": "shallow"
+  }
+ },
+ "summary_dial_pocket": {
+  "ev": {
+   "censored": 0,
+   "excess_moves": {
+    "mean": 0.0,
+    "median": 0,
+    "n": 6,
+    "p95": 0,
+    "p99": 0,
+    "p999": 0,
+    "worst": 0
+   },
+   "neural_evals": {
+    "mean": 231.0,
+    "median": 196,
+    "n": 6,
+    "p95": 424,
+    "p99": 424,
+    "p999": 424,
+    "worst": 424
+   },
+   "positions_examined": {
+    "mean": 17.83,
+    "median": 15,
+    "n": 6,
+    "p95": 32,
+    "p99": 32,
+    "p999": 32,
+    "worst": 32
+   },
+   "solve_rate": 1.0,
+   "solved": 6,
+   "states": 6,
+   "wall_seconds_per_solve": {
+    "mean": 0.27,
+    "median": 0.2203,
+    "n": 6,
+    "p95": 0.5149,
+    "p99": 0.5149,
+    "p999": 0.5149,
+    "worst": 0.5149
+   }
+  },
+  "mode": {
+   "censored": 0,
+   "excess_moves": {
+    "mean": 0.0,
+    "median": 0,
+    "n": 6,
+    "p95": 0,
+    "p99": 0,
+    "p999": 0,
+    "worst": 0
+   },
+   "neural_evals": {
+    "mean": 99.5,
+    "median": 73,
+    "n": 6,
+    "p95": 205,
+    "p99": 205,
+    "p999": 205,
+    "worst": 205
+   },
+   "positions_examined": {
+    "mean": 8.0,
+    "median": 6,
+    "n": 6,
+    "p95": 15,
+    "p99": 15,
+    "p999": 15,
+    "worst": 15
+   },
+   "solve_rate": 1.0,
+   "solved": 6,
+   "states": 6,
+   "wall_seconds_per_solve": {
+    "mean": 0.11,
+    "median": 0.0775,
+    "n": 6,
+    "p95": 0.2552,
+    "p99": 0.2552,
+    "p999": 0.2552,
+    "worst": 0.2552
+   }
+  },
+  "quantile": {
+   "censored": 0,
+   "excess_moves": {
+    "mean": 0.0,
+    "median": 0,
+    "n": 6,
+    "p95": 0,
+    "p99": 0,
+    "p999": 0,
+    "worst": 0
+   },
+   "neural_evals": {
+    "mean": 108.5,
+    "median": 94,
+    "n": 6,
+    "p95": 205,
+    "p99": 205,
+    "p999": 205,
+    "worst": 205
+   },
+   "positions_examined": {
+    "mean": 8.67,
+    "median": 8,
+    "n": 6,
+    "p95": 15,
+    "p99": 15,
+    "p999": 15,
+    "worst": 15
+   },
+   "solve_rate": 1.0,
+   "solved": 6,
+   "states": 6,
+   "wall_seconds_per_solve": {
+    "mean": 0.14,
+    "median": 0.1437,
+    "n": 6,
+    "p95": 0.243,
+    "p99": 0.243,
+    "p999": 0.243,
+    "worst": 0.243
+   }
+  }
+ },
+ "table": {
+  "build_seconds": 4.26,
+  "states": 621649
+ },
+ "table_depth": 5,
+ "view_dial_pocket": {
+  "1": {
+   "censored": 0,
+   "excess_moves": {
+    "mean": 0.0,
+    "median": 0,
+    "n": 6,
+    "p95": 0,
+    "p99": 0,
+    "p999": 0,
+    "worst": 0
+   },
+   "neural_evals": {
+    "mean": 231.0,
+    "median": 196,
+    "n": 6,
+    "p95": 424,
+    "p99": 424,
+    "p999": 424,
+    "worst": 424
+   },
+   "positions_examined": {
+    "mean": 17.83,
+    "median": 15,
+    "n": 6,
+    "p95": 32,
+    "p99": 32,
+    "p999": 32,
+    "worst": 32
+   },
+   "solve_rate": 1.0,
+   "solved": 6,
+   "states": 6,
+   "wall_seconds_per_solve": {
+    "mean": 0.23,
+    "median": 0.1799,
+    "n": 6,
+    "p95": 0.4346,
+    "p99": 0.4346,
+    "p999": 0.4346,
+    "worst": 0.4346
+   }
+  },
+  "24": {
+   "censored": 0,
+   "excess_moves": {
+    "mean": 0.0,
+    "median": 0,
+    "n": 6,
+    "p95": 0,
+    "p99": 0,
+    "p999": 0,
+    "worst": 0
+   },
+   "neural_evals": {
+    "mean": 5712.0,
+    "median": 4416,
+    "n": 6,
+    "p95": 11472,
+    "p99": 11472,
+    "p999": 11472,
+    "worst": 11472
+   },
+   "positions_examined": {
+    "mean": 18.33,
+    "median": 14,
+    "n": 6,
+    "p95": 36,
+    "p99": 36,
+    "p999": 36,
+    "worst": 36
+   },
+   "solve_rate": 1.0,
+   "solved": 6,
+   "states": 6,
+   "wall_seconds_per_solve": {
+    "mean": 5.86,
+    "median": 4.6005,
+    "n": 6,
+    "p95": 11.38,
+    "p99": 11.38,
+    "p999": 11.38,
+    "worst": 11.38
+   }
+  },
+  "4": {
+   "censored": 0,
+   "excess_moves": {
+    "mean": 0.0,
+    "median": 0,
+    "n": 6,
+    "p95": 0,
+    "p99": 0,
+    "p999": 0,
+    "worst": 0
+   },
+   "neural_evals": {
+    "mean": 898.0,
+    "median": 844,
+    "n": 6,
+    "p95": 1648,
+    "p99": 1648,
+    "p999": 1648,
+    "worst": 1648
+   },
+   "positions_examined": {
+    "mean": 17.33,
+    "median": 16,
+    "n": 6,
+    "p95": 31,
+    "p99": 31,
+    "p999": 31,
+    "worst": 31
+   },
+   "solve_rate": 1.0,
+   "solved": 6,
+   "states": 6,
+   "wall_seconds_per_solve": {
+    "mean": 0.88,
+    "median": 0.7974,
+    "n": 6,
+    "p95": 1.6112,
+    "p99": 1.6112,
+    "p999": 1.6112,
+    "worst": 1.6112
+   }
+  },
+  "8": {
+   "censored": 0,
+   "excess_moves": {
+    "mean": 0.0,
+    "median": 0,
+    "n": 6,
+    "p95": 0,
+    "p99": 0,
+    "p999": 0,
+    "worst": 0
+   },
+   "neural_evals": {
+    "mean": 1932.0,
+    "median": 1568,
+    "n": 6,
+    "p95": 3824,
+    "p99": 3824,
+    "p999": 3824,
+    "worst": 3824
+   },
+   "positions_examined": {
+    "mean": 18.67,
+    "median": 16,
+    "n": 6,
+    "p95": 36,
+    "p99": 36,
+    "p999": 36,
+    "worst": 36
+   },
+   "solve_rate": 1.0,
+   "solved": 6,
+   "states": 6,
+   "wall_seconds_per_solve": {
+    "mean": 1.87,
+    "median": 1.4953,
+    "n": 6,
+    "p95": 3.6526,
+    "p99": 3.6526,
+    "p999": 3.6526,
+    "worst": 3.6526
+   }
+  }
+ },
+ "wall_seconds_total": 1157.9
+}
