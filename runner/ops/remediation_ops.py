@@ -26,23 +26,41 @@ def _windows_confine(backend=None):
 
     Whichever name loads it first, the module is registered
     under both names it carries (runner.guard.windows_confine
-    and guard.windows_confine) when the other name is still
-    unregistered: the backend holds the confinement trial's
-    cached verdict, and a process that imported it twice
-    under its two names would hold two verdicts, one for the
-    startup gate and one for the spawn seam, each able to
-    disagree with the other in silence (the Lane 8 wiring
-    hardening, recorded in windows_confine.py's header).
-    One instance, one verdict, consulted by both.
+    and guard.windows_confine): the backend holds the
+    confinement trial's cached verdict, and a process that
+    imported it twice under its two names would hold two
+    verdicts, one for the startup gate and one for the spawn
+    seam, each able to disagree with the other in silence
+    (the Lane 8 wiring hardening, recorded in
+    windows_confine.py's header). One instance, one verdict,
+    consulted by both.
+
+    The registration is checked before any import, and it is
+    not a setdefault: a module that reached this process
+    without the loader -- a direct import under either name,
+    as mutmut's harness performs in its clean run -- used to
+    leave the two names holding two instances while the
+    loader's setdefault politely kept both, and the wiring
+    test caught the split (mutation-seeded, 2027-01-01). An
+    instance already registered under either name is adopted
+    as the one instance, so the module is never executed a
+    second time, and both names are made to carry it.
     """
     if backend is not None:
         return backend
     mod = None
-    try:
-        from runner.guard import windows_confine
-        mod = windows_confine
-    except ImportError:
-        pass
+    for alias in ("runner.guard.windows_confine",
+                  "guard.windows_confine"):
+        existing = sys.modules.get(alias)
+        if existing is not None:
+            mod = existing
+            break
+    if mod is None:
+        try:
+            from runner.guard import windows_confine
+            mod = windows_confine
+        except ImportError:
+            pass
     if mod is None:
         try:
             from guard import windows_confine  # type: ignore
@@ -51,7 +69,7 @@ def _windows_confine(backend=None):
             return None
     for alias in ("runner.guard.windows_confine",
                   "guard.windows_confine"):
-        sys.modules.setdefault(alias, mod)
+        sys.modules[alias] = mod
     return mod
 
 # The mark _confinement_spawn leaves on a Windows confined
