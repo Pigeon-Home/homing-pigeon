@@ -55,17 +55,26 @@ DEFAULT_CONFIG = {
 def build_examples(table, count, seed=99, max_depth=5):
     """Sample tabled states as (features, distance, reducing set).
 
-    The sample is drawn uniformly over the shells 1..max_depth in
-    proportion to their sizes, from the laboratory's own stream.
-    Depth 0 is excluded: at solved there is no policy to teach.
+    The sample is uniform per depth: each draw picks a depth in
+    1..max_depth with equal probability and then a uniform state
+    of that shell, from the laboratory's own stream. The first
+    prototype run sampled in proportion to shell size instead,
+    and its per-depth grading showed what that buys: the depth-5
+    shell is over nine tenths of the table, so the students
+    learned its prior and judged depth-4 states about nine
+    tenths of a step too far, almost purely as overshoot, while
+    grading near-perfectly at depth 5. Per-depth sampling is the
+    laboratory's form of claybabe's per-depth curriculum pillar,
+    adopted on that evidence. Depth 0 is excluded: at solved
+    there is no policy to teach.
     """
     rng = SplitMix64(seed)
-    pool = []
-    for d in range(1, max_depth + 1):
-        pool.extend((s, d) for s in table.by_depth.get(d, []))
+    shells = [(d, table.by_depth[d])
+              for d in range(1, max_depth + 1) if table.by_depth.get(d)]
     examples = []
     for _ in range(count):
-        state, d = pool[rng.below(len(pool))]
+        d, shell = shells[rng.below(len(shells))]
+        state = shell[rng.below(len(shell))]
         examples.append((active_features(state), d,
                          table.reducing_moves(state)))
     return examples

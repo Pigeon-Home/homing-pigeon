@@ -47,10 +47,11 @@ CLAIM_REGISTRY = {
     },
     "claim2_student_holds_quality": {
         "status": "read_at_prototype_scale",
-        "reading": "size-versus-quality curve on the shallow suite "
-                   "(exact depths 4 and 5), students trained on "
-                   "exact ground truth; the deep end of the curve "
-                   "waits on claim one's teacher.",
+        "reading": "size-versus-quality curve on the depth-4 "
+                   "block of the shallow suite, students trained "
+                   "on exact ground truth and graded at depths 4, "
+                   "5 and 6 beside the curve; the deep end of the "
+                   "curve waits on claim one's teacher.",
     },
     "claim3_heads_shrink_differently": {
         "status": "read_at_prototype_scale",
@@ -169,6 +170,24 @@ def run_prototype(table_depth=5, train_examples=6000, seed=20270101,
             platform.machine(), platform.platform()),
         "table_depth": table_depth,
         "claims": CLAIM_REGISTRY,
+        "notes": [
+            "Training examples are sampled uniformly per depth. "
+            "A first attempt sampled in proportion to shell size; "
+            "its per-depth grading (pocket, small, mid in order) "
+            "showed depth-4 expected overshoot of 0.9556, 0.9024 "
+            "and 0.9184 against depth-5 overshoot of 0.0004, "
+            "0.0001 and 0.0, with depth-4 argmax accuracy near "
+            "zero against depth-5 accuracy at 1.0, 1.0 and 0.995: "
+            "the students had learned the deep shell's prior "
+            "rather than the geometry. The sample was corrected "
+            "and the readings below are the corrected run's. The "
+            "contrast is itself a small student-form reading for "
+            "the per-depth curriculum pillar.",
+            "The shallow suite is ordered depth 4 before depth 5, "
+            "so the curve's first 16 states are the depth-4 block "
+            "and the dials' first 6 are depth-4 states; the "
+            "readings are labelled with the depths they cover.",
+        ],
     }
     started = time.time()
     table = DistanceTable(table_depth)
