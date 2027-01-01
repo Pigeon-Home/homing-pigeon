@@ -113,9 +113,12 @@ class CoreListTest(unittest.TestCase):
         # the briefing's contradiction mark and the posture
         # stamp producer, and again on 2026-11-20 at the
         # re-measure that took up the install record's CPU
-        # fact; the Gemini token count above still
-        # describes the 2026-11-04 assembly.
-        self.assertEqual(949333, core.AS_ASSEMBLED_ZIP_BYTES)
+        # fact, and again on 2027-01-01 at the re-measure
+        # that took up the windows_confine loader's
+        # adopt-a-registered-instance fix; the Gemini token
+        # count above still describes the 2026-11-04
+        # assembly.
+        self.assertEqual(949582, core.AS_ASSEMBLED_ZIP_BYTES)
 
     def test_the_recorded_line_measure_stays_named(self):
         # Re-measured 2026-11-05, after the Q-new runner fixes
@@ -281,8 +284,8 @@ class CoreListTest(unittest.TestCase):
         # its hard drive, by 33 lines of
         # runner/ops/setup.py (the setup wizard's system
         # facts).
-        self.assertEqual(73776, core.AS_ASSEMBLED_LINES)
-        self.assertEqual(66947, core.AS_ASSEMBLED_NONBLANK_LINES)
+        self.assertEqual(73794, core.AS_ASSEMBLED_LINES)
+        self.assertEqual(66964, core.AS_ASSEMBLED_NONBLANK_LINES)
         self.assertLess(core.AS_ASSEMBLED_NONBLANK_LINES,
                         core.AS_ASSEMBLED_LINES)
 

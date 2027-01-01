@@ -678,6 +678,11 @@ except ImportError:  # plain script: python3 runner/ops/core.py
 # runner/transport_extensions (the file pipe's staging skip)
 # by 18 lines: the set stands 48 lines taller with 43 more
 # non-blank lines, and the as-assembled zip 1034 bytes larger.
+# Re-measured on 2027-01-01 after the windows_confine loader
+# came to adopt a pre-registered instance instead of
+# setdefault, growing runner/ops by 18 lines: the set stands
+# 18 lines taller with 17 more non-blank lines, and the
+# as-assembled zip 249 bytes larger.
 # Recorded constants: they describe the as-assembled set (the
 # canonical list as first recorded -- 132 files -- plus the 3 suite runners named in
 # the module docstring; the list itself stands at 137 since
@@ -690,14 +695,14 @@ except ImportError:  # plain script: python3 runner/ops/core.py
 # here come from this module's own deterministic build and
 # counter over the current tree.
 AS_ASSEMBLED_FILES = 142
-AS_ASSEMBLED_ZIP_BYTES = 949333
-AS_ASSEMBLED_LINES = 73776
-AS_ASSEMBLED_NONBLANK_LINES = 66947
+AS_ASSEMBLED_ZIP_BYTES = 949582
+AS_ASSEMBLED_LINES = 73794
+AS_ASSEMBLED_NONBLANK_LINES = 66964
 # The as-assembled set's lines, part by part; the parts sum
 # to AS_ASSEMBLED_LINES. A part is a folder under runner/, or
 # a file standing directly under runner/ as its own part.
 AS_ASSEMBLED_PART_LINES = {
-    "runner/ops": 24637,
+    "runner/ops": 24655,
     "runner/tools": 10129,
     "runner/wire": 9237,
     "runner/runner.py": 7444,
