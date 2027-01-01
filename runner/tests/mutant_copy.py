@@ -19,6 +19,17 @@ mutmut sets `MUTANT_UNDER_TEST` for the stats pass (to
 ``stats``) and for every mutant (to the mutant's id), so the
 helper keys on the variable's presence, any value. The reason
 is registered in `runner/tests/test_skip_registry.py`.
+
+The variable alone proved not to be enough: in the hosted
+runner's stats pass (mutation-seeded, 2026-12-31) it never
+reached the test process -- mutmut's fork path there does not
+carry the parent's late env write -- and the tree-walk test
+failed the stats pass on mutmut's own ``__mutmut_orig``
+copies. The copy's location is the same fact stated without
+the environment: this module's own file lives under a
+directory named ``mutants`` exactly when the suite runs in
+the copy (mutmut's default layout, which this tree uses),
+so the helper reads that too.
 """
 import os
 import unittest
@@ -26,7 +37,10 @@ import unittest
 
 def in_mutant_copy():
     """True when this process runs inside a mutmut copy."""
-    return "MUTANT_UNDER_TEST" in os.environ
+    if "MUTANT_UNDER_TEST" in os.environ:
+        return True
+    parts = os.path.abspath(__file__).split(os.sep)
+    return "mutants" in parts
 
 
 def skip_in_mutant_copy(target=None):
@@ -34,10 +48,10 @@ def skip_in_mutant_copy(target=None):
     mutant copy; a no-op outside one."""
     if isinstance(target, type):
         return unittest.skipIf(
-            "MUTANT_UNDER_TEST" in os.environ,
+            in_mutant_copy(),
             "inside a mutant copy: this test measures the "
             "tracked tree, and mutmut's copy is not it")(target)
-    if "MUTANT_UNDER_TEST" in os.environ:
+    if in_mutant_copy():
         raise unittest.SkipTest(
             "inside a mutant copy: this test measures the "
             "tracked tree, and mutmut's copy is not it")
