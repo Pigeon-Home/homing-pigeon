@@ -13,7 +13,7 @@ This page names contributions
 - CHOMSKY: https://www.amazon.com/Manufacturing-Consent-Political-Economy-Media/dp/0375714499 philosophical cognitive closure and the "north pole" reference
 - CHAITIN: [A Century of Controversy Over the Foundations of Mathematics](https://arxiv.org/html/nlin/0004007/), Theory is program, Lack of Logic/Structure Randomness vs Physical Unpredictability
 - Feynman: Philosophy of Information using a coin and the "[Feynman method](https://www.youtube.com/watch?v=kEx-gRfuhhk)" for researching in physics with fuzzing
-- Hilbert asked [23 questions](https://en.wikipedia.org/wiki/David_Hilbert#23_problems) at the International Congress of Mathematicians in Paris in 1900
+- Hilbert asked [23 questions](https://en.wikipedia.org/wiki/David_Hilbert#23_problems)(1900) at the International Congress of Mathematicians in Paris
 - BBC: Motivation for life in [Dangerous Knowledge](https://www.imdb.com/title/tt1520274) understanding the deaths: Georg Cantor, Ludwig Boltzmann, Kurt Gödel and Alan Turing
 - René Descartes: I think, therefore I am (je pense, donc je suis)
 - [inspiration](https://www.themoviedb.org/tv/48866-the-100), [Bigger & Blacker](https://www.primevideo.com/detail/0FAXKNRZZJG8B5N5YVI1VVZHJ7)
