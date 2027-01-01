@@ -7,7 +7,7 @@ facts a reader may need to cite. Git history carries the rest.
 ## 4.1.51.9 - 2027-01-01
 
 - The second cut of the day, at the conductor's word, carrying the ComChat record: the reframed GEODE statement for the seats, the GEODE letter placed on the forum record as a statement to the seats, and the conductor's weights-claim question for Grok and ChatGPT.
-- The mirror legs (PyPI, SourceForge, GitLab) stand gated on the macOS arm64 leg, which remains disabled at the conductor's standing order; the cut gate counts that leg, so the mirrors wait on his word. GitHub and GHCR carry the cut, as they carried 4.1.51.8.
+- The release gate learned to set a parked leg aside: the macOS arm64 leg remains disabled at the conductor's standing order, and the gate now reads that disable in build.yml and demands the legs that run (595a1e3bb). The 4.1.51.8 tag carried the older gate, and its mirror legs stood down on the refusal; this cut walks the tag road with the gate reading the park.
 - The counter increments on the standing figure under the odometer rule: the 3rd component carries 51 and the counter stands at 9.
 
 ## 4.1.51.8 - 2027-01-01
