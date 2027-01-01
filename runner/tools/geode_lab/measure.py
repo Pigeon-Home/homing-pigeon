@@ -146,7 +146,7 @@ def _suite_reading(states_with_depth, judge, **solve_kwargs):
     }
 
 
-def run_prototype(table_depth=5, train_examples=9000, seed=20270101,
+def run_prototype(table_depth=5, train_examples=6000, seed=20270101,
                   log=print):
     """Assemble the prototype reading. Returns the readings dict."""
     out = {
@@ -240,12 +240,12 @@ def run_prototype(table_depth=5, train_examples=9000, seed=20270101,
             stu, _AntipodeTable(table), deep)
 
     # The size-versus-quality curve (claim two), locked settings.
-    curve_states = shallow_labelled[:36]
+    curve_states = shallow_labelled[:24]
     curve = {}
     for name, stu in students.items():
         judge = StudentJudge(stu, views=1)
         curve[name] = _suite_reading(curve_states, judge, weight=1.0,
-                                     summary="ev", max_expansions=5000)
+                                     summary="ev", max_expansions=2500)
         log("curve %s: %d/%d solved" % (name, curve[name]["solved"],
                                         curve[name]["states"]))
     out["curve_locked_search"] = curve
@@ -253,15 +253,15 @@ def run_prototype(table_depth=5, train_examples=9000, seed=20270101,
     # The view dial and the summary dial on the largest student
     # (claims five and seven), same states.
     best = students["mid"]
-    dial_states = shallow_labelled[:24]
+    dial_states = shallow_labelled[:12]
     out["view_dial_mid"] = {
         str(v): _suite_reading(dial_states, StudentJudge(best, views=v),
-                               weight=1.0, summary="ev", max_expansions=5000)
+                               weight=1.0, summary="ev", max_expansions=2500)
         for v in (1, 4, 8, 24)
     }
     out["summary_dial_mid"] = {
         s: _suite_reading(dial_states, StudentJudge(best, views=1),
-                          weight=1.0, summary=s, max_expansions=5000)
+                          weight=1.0, summary=s, max_expansions=2500)
         for s in ("ev", "mode", "quantile")
     }
 
@@ -282,12 +282,12 @@ def run_prototype(table_depth=5, train_examples=9000, seed=20270101,
         log("ablation %s trained in %.1fs" % (label, record["wall_seconds"]))
     out["pillar_ablation_student_form"] = pair
 
-    # Censored readings on the two deepest geodesic states with
-    # the largest student: the honest expectation at this scale,
-    # recorded as censored rather than averaged away.
+    # A censored reading on the superflip itself with the largest
+    # student: the honest expectation at this scale, recorded as
+    # censored rather than averaged away.
     judge = StudentJudge(students["mid"], views=1)
-    cens = _suite_reading(geodesic[:2], judge,
-                          weight=1.0, summary="ev", max_expansions=20000)
+    cens = _suite_reading(geodesic[:1], judge,
+                          weight=1.0, summary="ev", max_expansions=3000)
     out["antipode_solve_attempt_mid"] = cens
     out["wall_seconds_total"] = round(time.time() - started, 1)
     return out

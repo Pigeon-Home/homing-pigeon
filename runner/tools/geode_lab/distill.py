@@ -209,7 +209,8 @@ def _triangle_pass(student, table, cfg, grads, velocity, rng):
         student.backward(dz_a, [0.0] * MOVES, grads)
         student._cache = cache_b
         student.backward(dz_b, [0.0] * MOVES, grads)
-        student.apply_grads(grads, velocity, cfg["lr"] * 0.1)
+        student.apply_grads(grads, velocity, cfg["lr"] * 0.1,
+                            w1_rows=sorted(touched))
         pairs += 1
 
 

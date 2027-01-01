@@ -148,15 +148,28 @@ class Student:
             "bp": array("d", [0.0]) * MOVES,
         }
 
-    def apply_grads(self, grads, velocity, lr, momentum=0.9, weight_decay=0.0):
-        """One SGD-with-momentum step, in place."""
+    def apply_grads(self, grads, velocity, lr, momentum=0.9,
+                    weight_decay=0.0, w1_rows=None):
+        """One SGD-with-momentum step, in place.
+
+        When w1_rows is given, only those first-layer rows are
+        stepped; the velocity of an untouched row is left as it
+        stands and resumes when the row is next touched. The
+        triangle pass in distill.py steps this way, because it
+        updates from a single pair of states and a dense step over
+        all 1,431 rows per pair would cost more than the training
+        it serves. The batch path steps densely.
+        """
         def step(param, grad, vel):
             for i in range(len(param)):
                 vel[i] = momentum * vel[i] - lr * (grad[i] + weight_decay * param[i])
                 param[i] += vel[i]
 
+        if w1_rows is None:
+            w1_rows = range(len(self.w1))
+        for idx in w1_rows:
+            step(self.w1[idx], grads["w1"][idx], velocity["w1"][idx])
         for rows_p, rows_g, rows_v in (
-                (self.w1, grads["w1"], velocity["w1"]),
                 (self.wd, grads["wd"], velocity["wd"]),
                 (self.wp, grads["wp"], velocity["wp"])):
             for p, g, v in zip(rows_p, rows_g, rows_v):
