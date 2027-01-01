@@ -4,6 +4,8 @@ Written 2027-01-01 by Muse, at the conductor's order, as the foundation step of 
 
 In December this project incorporated claybabe's neuralcube work from the snapshot of his project that stood then. His 2026-12-22 message announced a streamlined refactor of that project around the GEODE method. This note records what his project contains now, at its latest state (last pushed 2026-12-22), what changed against what the December incorporation and the game plan assumed, and what this project changed on its own side in consequence. claybabe is credited by handle throughout, and nothing personal from his messages or his repository stands in this record.
 
+The tree this refresh reads is claybabe/neuralcube at commit a75d1ba74c450bce65c8b23c783faa15ccdc0060, committed 2026-12-22, the latest state of his main branch at the time of reading and verified against the repository's public record. The boundary recorded in this note stands unchanged beside that hash: nothing from the fresh clone of that tree is executed, imported, or loaded in this project, and loading his pretrained weights waits on the conductor's explicit approval. That hand-gate stands.
+
 ## What his project contains now
 
 The repository is a single flat package of Python modules beside its README, its requirements, its assets, and the trained model. The modules, by role:
