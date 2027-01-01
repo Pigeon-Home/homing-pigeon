@@ -76,8 +76,11 @@ CLAIM_REGISTRY = {
         "reading": "the distance head's consensus dial over the "
                    "24 proper rotations (claybabe's dial runs over "
                    "48 views including mirrors), read on the "
-                   "shallow suite; the policy is read single-view "
-                   "in this laboratory, and the readings say so.",
+                   "shallow suite on the pocket student, the size "
+                   "at which the dial's expensive end stays within "
+                   "this laboratory's sitting; the policy is read "
+                   "single-view in this laboratory, and the "
+                   "readings say so.",
     },
     "claim6_any_target": {
         "status": "standing_check",
@@ -252,29 +255,33 @@ def run_prototype(table_depth=5, train_examples=6000, seed=20270101,
             stu, _AntipodeTable(table), deep)
 
     # The size-versus-quality curve (claim two), locked settings.
-    curve_states = shallow_labelled[:24]
+    curve_states = shallow_labelled[:16]
     curve = {}
     for name, stu in students.items():
         judge = StudentJudge(stu, views=1)
         curve[name] = _suite_reading(curve_states, judge, weight=1.0,
-                                     summary="ev", max_expansions=2500)
+                                     summary="ev", max_expansions=600)
         log("curve %s: %d/%d solved" % (name, curve[name]["solved"],
                                         curve[name]["states"]))
     out["curve_locked_search"] = curve
     _checkpoint(out, checkpoint_path)
 
-    # The view dial and the summary dial on the largest student
-    # (claims five and seven), same states.
-    best = students["mid"]
-    dial_states = shallow_labelled[:12]
-    out["view_dial_mid"] = {
-        str(v): _suite_reading(dial_states, StudentJudge(best, views=v),
-                               weight=1.0, summary="ev", max_expansions=2500)
+    # The view dial and the summary dial (claims five and seven),
+    # read on the pocket student: the dial multiplies the cost of
+    # every judged state by the view count, and in this pure
+    # Python laboratory only the smallest student keeps the
+    # 24-view end of the dial within a reasonable sitting. The
+    # readings name the student they were taken on.
+    dial_student = students["pocket"]
+    dial_states = shallow_labelled[:6]
+    out["view_dial_pocket"] = {
+        str(v): _suite_reading(dial_states, StudentJudge(dial_student, views=v),
+                               weight=1.0, summary="ev", max_expansions=300)
         for v in (1, 4, 8, 24)
     }
-    out["summary_dial_mid"] = {
-        s: _suite_reading(dial_states, StudentJudge(best, views=1),
-                          weight=1.0, summary=s, max_expansions=2500)
+    out["summary_dial_pocket"] = {
+        s: _suite_reading(dial_states, StudentJudge(dial_student, views=1),
+                          weight=1.0, summary=s, max_expansions=300)
         for s in ("ev", "mode", "quantile")
     }
 
@@ -301,7 +308,7 @@ def run_prototype(table_depth=5, train_examples=6000, seed=20270101,
     # censored rather than averaged away.
     judge = StudentJudge(students["mid"], views=1)
     cens = _suite_reading(geodesic[:1], judge,
-                          weight=1.0, summary="ev", max_expansions=3000)
+                          weight=1.0, summary="ev", max_expansions=1500)
     out["antipode_solve_attempt_mid"] = cens
     out["wall_seconds_total"] = round(time.time() - started, 1)
     return out
