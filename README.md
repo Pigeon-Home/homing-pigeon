@@ -588,7 +588,7 @@ its bound. The full treatment beside the chart states
 the argument.
 
 ## Journal Rejections
-- [Nature](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/nature-paper-2026-12-16.md)
+- [Nature Journal Paper](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/nature-paper-2026-12-16.md) - [Rejection](https://github.com/Pigeon-Home/homing-pigeon/blob/main/docs/nature.md)
 
 ## Mirrors
 
