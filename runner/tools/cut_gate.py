@@ -40,6 +40,23 @@ workflow carries a RELIEF-48H marker with the expiry) and the gate
 is the legs alone, whatever the release carries: `need` reads the
 marker from build.yml and the clock.
 
+A leg the workflow itself parks is outside the gate while it is
+parked. The conductor set the arm64 Mac leg aside on 2026-12-16
+(commits 69b416f866 and 48dff2196): its job condition in build.yml
+carries a trailing `&& false`, so the job concludes skipped in
+every build, by the owner's standing word rather than by any
+failure of the tree, and the tarball it alone would make is absent
+from a release on purpose. A gate that went on naming the leg
+would refuse every promotion until the word changes -- the
+v4.1.51.8 tag build's promotion check did exactly that, reading
+the designed skip as a concluded failure and failing fast beside
+suites still running. `need` therefore reads the parked legs from
+build.yml, the way it reads the relief marker, and sets them
+aside; every leg that does run is demanded exactly as strictly
+as before, and a skip that arrives from the scope conditions on
+an ordinary commit is still a refusal, since only the explicit
+`&& false` parks a leg.
+
 A record that cannot be read is a refusal, never a pass: no
 previous release, a compare the API will not give whole, a job
 missing from the run, a list of main's builds the API will not
@@ -131,6 +148,43 @@ def relief_active(root=ROOT, now=None):
         tzinfo=datetime.timezone.utc)
     now = now or datetime.datetime.now(datetime.timezone.utc)
     return now < expiry
+
+
+_JOB_HEAD = re.compile(r"^  ([a-z][a-z0-9_-]*):\s*$")
+_JOB_IF = re.compile(r"^    if:\s*(.+?)\s*$")
+
+
+def parked_legs(root=ROOT):
+    """The artifact legs build.yml parks at the conductor's word:
+    a leg whose job condition ends in `&& false` never runs, in any
+    build, until the word changes. Read from the workflow the way
+    the relief marker is read, so the gate's expectations and the
+    workflow's own schedule share one source. A workflow that
+    cannot be read parks nothing: the gate then names every leg,
+    and a record that cannot be read stays a refusal downstream,
+    never a pass."""
+    path = os.path.join(root, ".github", "workflows", "build.yml")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            lines = fh.read().splitlines()
+    except OSError:
+        return frozenset()
+    parked, job = set(), None
+    for line in lines:
+        m = _JOB_HEAD.match(line)
+        if m:
+            job = m.group(1)
+            continue
+        m = _JOB_IF.match(line)
+        if m and job in LEGS and m.group(1).endswith("&& false"):
+            parked.add(job)
+    return frozenset(parked)
+
+
+def _parked_note(parked):
+    if not parked:
+        return ""
+    return "; %s parked at the conductor's word" % ", ".join(sorted(parked))
 
 
 # The lines every release commit moves under runner/: the version
@@ -327,39 +381,42 @@ def need(sha, version, api=api, relief=None, root=ROOT, red_main=True):
     """
     if relief is None:
         relief = relief_active(root)
+    parked = parked_legs(root)
+    legs = set(LEGS) - parked
+    note = _parked_note(parked)
     if relief:
-        return set(LEGS), "the relief window: the legs alone"
+        return legs, "the relief window: the legs alone" + note
     prev = previous_release(version, api)
     if prev is None:
-        return set(LEGS) | set(SUITES), "no previous release to compare against: the suites too"
+        return legs | set(SUITES), "no previous release to compare against: the suites too" + note
     paths = changed_since(prev, sha, api)
     if paths is None:
-        return set(LEGS) | set(SUITES), "the change set since %s cannot be read whole: the suites too" % prev
+        return legs | set(SUITES), "the change set since %s cannot be read whole: the suites too" % prev + note
     core = core_files(root)
     code = sorted(p for p in paths if is_code(p, core, paths.get(p)))
     if code:
-        return set(LEGS) | set(SUITES), "runner code since %s (%s%s): the suites too" % (
-            prev, ", ".join(code[:4]), "" if len(code) <= 4 else " and %d more" % (len(code) - 4))
+        return legs | set(SUITES), "runner code since %s (%s%s): the suites too" % (
+            prev, ", ".join(code[:4]), "" if len(code) <= 4 else " and %d more" % (len(code) - 4)) + note
     if red_main:
-        both = set(LEGS) | set(SUITES)
+        both = legs | set(SUITES)
         own = own_build(sha, api)
         if own is not None:
             # a job that has failed on the commit's own build stays
             # failed: this half of the reading only ever grows
             jobs = run_jobs(own, api)
             if jobs is None:
-                return both, "no runner code since %s, but this commit's own build (run %s) cannot be read: the suites too" % (prev, own)
+                return both, "no runner code since %s, but this commit's own build (run %s) cannot be read: the suites too" % (prev, own) + note
             red = failed_watched(jobs)
             if red:
                 return both, ("no runner code since %s, but %s failed on this commit's own build (run %s): "
-                              "the suites too" % (prev, ", ".join(red), own))
+                              "the suites too" % (prev, ", ".join(red), own)) + note
         state, vsha, run, red, _newer = suite_verdict(api, before=own)
         if state == "red":
             return both, ("no runner code since %s, but main's newest suite verdict before this commit is red "
-                          "(%s on %s, run %s): the suites too" % (prev, ", ".join(red), vsha[:8], run))
+                          "(%s on %s, run %s): the suites too" % (prev, ", ".join(red), vsha[:8], run)) + note
         if state == "unread":
-            return both, "no runner code since %s, but main's suite verdict cannot be read: the suites too" % prev
-    return set(LEGS), "no runner code since %s: the legs alone" % prev
+            return both, "no runner code since %s, but main's suite verdict cannot be read: the suites too" % prev + note
+    return legs, "no runner code since %s: the legs alone" % prev + note
 
 
 def match(name, jobs):

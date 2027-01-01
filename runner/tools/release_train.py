@@ -163,11 +163,13 @@ def gate_jobs(sha=None, version=None, red_main=True):
     """The job names the release on `sha` waits for: the rule in
     runner/tools/cut_gate.py, read by the cut, the promotion check
     and this train alike. Without a commit and a version, the legs
-    that always gate (the eight artifact legs). `red_main` is the
+    that always gate (the artifact legs the workflow runs; a leg
+    parked at the conductor's word gates nothing while it is
+    parked, see cut_gate.parked_legs). `red_main` is the
     cut's reading of main's suite (see cut_gate.need); the
     promotion check passes False."""
     if sha is None or version is None:
-        return set(cut_gate.LEGS)
+        return set(cut_gate.LEGS) - cut_gate.parked_legs()
     need, _why = cut_gate.need(sha, version, api=api, red_main=red_main)
     return need
 
@@ -991,6 +993,21 @@ PROMOTED_ARTIFACTS = ("homing-pigeon-linux-x86_64-", "homing-pigeon-linux-arm64-
                       "homing-pigeon-windows-x86_64-", "homing-pigeon-windows-arm64-",
                       "homing-pigeon-pi-light-arm64-", "homing-pigeon-python")
 
+# The leg that makes each promoted artifact. A leg parked at the
+# conductor's word (cut_gate.parked_legs) makes nothing while it
+# is parked, so its artifact is not a release's to promote: the
+# arm64 Mac tarball has been absent on purpose since the leg was
+# set aside on 2026-12-16, and demanding it refused the v4.1.51.8
+# promotion even once every running leg stood green.
+ARTIFACT_LEGS = {"homing-pigeon-linux-x86_64-": "build-linux",
+                 "homing-pigeon-linux-arm64-": "build-linux-arm64",
+                 "homing-pigeon-macos-arm64-": "build-macos",
+                 "homing-pigeon-macos-x86_64-": "build-macos-x86_64",
+                 "homing-pigeon-windows-x86_64-": "build-windows",
+                 "homing-pigeon-windows-arm64-": "build-windows-arm64",
+                 "homing-pigeon-pi-light-arm64-": "build-pi-light",
+                 "homing-pigeon-python": "build-python"}
+
 
 def promote_problem(run_id, sha, run=None, jobs=None, artifacts=None, version=None):
     """Why the build run `run_id` may not be promoted to the tag on
@@ -1004,10 +1021,11 @@ def promote_problem(run_id, sha, run=None, jobs=None, artifacts=None, version=No
     release carries runner code) must have completed success in it -- the run as a
     whole may still be going, or have been cancelled after the legs
     completed, since the advisory suites outlast the legs; and the
-    eight artifacts a release is made of must be there, none
-    expired. `run`, `jobs` and `artifacts` are the records, fetched
-    when not given; a record that cannot be read is a refusal,
-    never a pass.
+    artifacts a release is made of must be there, none expired --
+    one per leg the workflow runs, a parked leg's artifact aside
+    (see ARTIFACT_LEGS). `run`, `jobs` and `artifacts` are the
+    records, fetched when not given; a record that cannot be read
+    is a refusal, never a pass.
     """
     if not re.fullmatch(r"[0-9]+", str(run_id)):
         return "promote_from %r is not a run id" % (run_id,)
@@ -1040,8 +1058,10 @@ def promote_problem(run_id, sha, run=None, jobs=None, artifacts=None, version=No
     if artifacts is None:
         return "run %s: its artifacts cannot be read" % run_id
     names = [a.get("name", "") for a in artifacts if not a.get("expired")]
+    parked = cut_gate.parked_legs()
     absent = [p for p in PROMOTED_ARTIFACTS
-              if not any(n == p or (p.endswith("-") and n.startswith(p)) for n in names)]
+              if ARTIFACT_LEGS.get(p) not in parked
+              and not any(n == p or (p.endswith("-") and n.startswith(p)) for n in names)]
     if absent:
         return "run %s has no artifact for: %s" % (run_id, ", ".join(absent))
     return None
@@ -1168,8 +1188,10 @@ def cycle_clock(version, since=None):
         jobs = run_jobs(run["id"])
         # The legs' row is the gate every cut reads; the suites' row
         # follows when the cut gate's rule names them for this
-        # release (a core change since the previous release).
-        legs = sorted(cut_gate.LEGS)
+        # release (a core change since the previous release). A leg
+        # parked at the conductor's word is no part of the row: its
+        # skip concludes at once and would pose as a leg finishing.
+        legs = sorted(set(cut_gate.LEGS) - cut_gate.parked_legs())
         done = [_ts(jobs[n].get("completed_at")) for n in legs if n in jobs and jobs[n].get("completed_at")]
         if len(done) == len(legs):
             rows.append(("gate green (%d legs)" % len(legs), max(done)))

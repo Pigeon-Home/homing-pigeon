@@ -83,7 +83,10 @@ class GateTest(unittest.TestCase):
         need = rt.gate_jobs()
         self.assertIn("build-windows", need)
         self.assertIn("build-python", need)
-        self.assertGreaterEqual(len(need), 8)
+        # exactly the cut gate's legs, a parked leg aside: the count
+        # stood at eight until the conductor parked the arm64 Mac
+        # leg on 2026-12-16, and the gate reads the same rule
+        self.assertEqual(need, set(rt.cut_gate.LEGS) - rt.cut_gate.parked_legs())
 
     def test_the_verdict_reads_the_newest_uncancelled_run(self):
         # ... of main, by a push or a dispatch: a pull_request run
@@ -232,7 +235,11 @@ class ClockTest(unittest.TestCase):
         # chronological: the commit and its build came before the ask
         self.assertIn("asked for", text.splitlines()[2])
         self.assertRegex(text, r"release published \(0 assets\)\s+--$")
-        self.assertRegex(text, r"gate green \(\d+ legs\)\s+06:27:51Z\s+\+[\d.]+\s+10\.5 min")
+        # the last leg's completion is the gate's instant: the
+        # scripted record completes a leg a minute, and with the
+        # arm64 Mac leg parked the gate reads seven legs, so the
+        # seventh leg's 06:26:51Z stands where the eighth's stood
+        self.assertRegex(text, r"gate green \(\d+ legs\)\s+06:26:51Z\s+\+[\d.]+\s+9\.5 min")
 
 
 class PromoteCheckTest(unittest.TestCase):
@@ -343,6 +350,33 @@ class PromoteCheckTest(unittest.TestCase):
             "run 1 has no artifact for: homing-pigeon-python"))
         self.assertFalse(rt.promote_problem_waitable(
             "promote_from 'latest' is not a run id"))
+
+    def test_the_parked_leg_and_its_artifact_are_set_aside(self):
+        # the v4.1.51.8 shape, as the gate build recorded it: the
+        # arm64 Mac leg stands parked at the conductor's word, so it
+        # concludes skipped in the run and its tarball is absent,
+        # while every leg the workflow runs stands green with its
+        # artifact on the shelf. The unamended gate read the skip
+        # as a concluded failure, refused at once beside suites
+        # still running, and would have refused again on the empty
+        # shelf; the promotion passes now.
+        jobs = self._jobs()
+        jobs["build-macos"] = {"name": "build-macos", "status": "completed",
+                               "conclusion": "skipped"}
+        artifacts = [a for a in self._artifacts()
+                     if not a["name"].startswith("homing-pigeon-macos-arm64-")]
+        self.assertIsNone(self._ok(jobs=jobs, artifacts=artifacts))
+
+    def test_a_running_leg_still_refuses_when_skipped_or_unshipped(self):
+        # the setting-aside is the parked leg's alone: a leg the
+        # workflow runs that concludes skipped is named a refusal,
+        # and so is an active leg's missing artifact
+        self.assertIn("build-linux=completed/skipped",
+                      self._ok(jobs=self._jobs(**{"build-linux": {"conclusion": "skipped"}})))
+        artifacts = [a for a in self._artifacts()
+                     if not a["name"].startswith("homing-pigeon-linux-x86_64-")]
+        self.assertIn("no artifact for: homing-pigeon-linux-x86_64-",
+                      self._ok(artifacts=artifacts))
 
     def _fake_api(self, jobs_reads):
         """The hosted record, with the gate build's jobs read from

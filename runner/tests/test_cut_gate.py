@@ -119,6 +119,56 @@ class RuleTest(unittest.TestCase):
             self.assertFalse(rg.relief_active(os.path.join(d, "missing")))
 
 
+PARKED_WORKFLOW = """jobs:
+  scope:
+    runs-on: ubuntu-latest
+  build-linux:
+    needs: scope
+    if: needs.scope.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - if: true && false
+        run: "true"
+  build-macos:
+    needs: scope
+    if: needs.scope.outputs.corpus_only != 'true' && needs.scope.outputs.promote != 'true' && false
+    runs-on: macos-15
+  test:
+    if: false && false
+    runs-on: ubuntu-latest
+"""
+
+
+class ParkedLegsTest(unittest.TestCase):
+    def _root(self, workflow=PARKED_WORKFLOW):
+        d = tempfile.mkdtemp()
+        self.addCleanup(lambda: __import__("shutil").rmtree(d, ignore_errors=True))
+        os.makedirs(os.path.join(d, ".github", "workflows"))
+        os.makedirs(os.path.join(d, "runner", "ops"))
+        with open(os.path.join(d, "runner", "ops", "core.py"), "w", encoding="utf-8") as fh:
+            fh.write('CORE_FILES = (\n    "runner/runner.py",\n    "runner/ops/exec.py",\n    "runner/_version.py",\n)\n')
+        if workflow is not None:
+            with open(os.path.join(d, ".github", "workflows", "build.yml"), "w", encoding="utf-8") as fh:
+                fh.write(workflow)
+        return d
+
+    def test_a_leg_whose_condition_ends_in_false_is_parked(self):
+        # build-macos carries the conductor's disable; build-linux's
+        # step-level `if:` is not the job's, and `test` is no leg, so
+        # neither is parked by its line
+        self.assertEqual(rg.parked_legs(self._root()), frozenset({"build-macos"}))
+
+    def test_a_workflow_that_cannot_be_read_parks_nothing(self):
+        self.assertEqual(rg.parked_legs(self._root(workflow=None)), frozenset())
+        self.assertEqual(rg.parked_legs(os.path.join(self._root(), "missing")), frozenset())
+
+    def test_need_sets_the_parked_leg_aside_and_says_so(self):
+        need, why = rg.need(SHA, "3.16.24.11", api=_api(_releases("v3.16.24.10"), ["docs/x.md"]),
+                            relief=True, root=self._root())
+        self.assertEqual(need, LEGS - {"build-macos"})
+        self.assertIn("build-macos parked at the conductor's word", why)
+
+
 class NeedTest(unittest.TestCase):
     def _need(self, api, relief=False, root=None):
         with tempfile.TemporaryDirectory() as d:
