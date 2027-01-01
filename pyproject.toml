@@ -521,6 +521,20 @@ also_copy = [
     "AGENTS.md", "INSTALL.md",
     "PROTOCOL.md", "README.md",
     "SECURITY.md",
+    # The packaging tree: the publish-leg tests read the executa
+    # package's pyproject.toml and manifest from the tree root,
+    # and the store-packaging tests read its snap and MSIX
+    # drafts. Without it, stats collection dies on
+    # "packaging/anna-executa/pyproject.toml not found" (the
+    # failure that surfaced once the macOS shape failure ahead
+    # of it was fixed, 2026-12-31).
+    "packaging/",
+    # The root snap draft, which the store-packaging tests hold
+    # against the packaging copy.
+    "snap/",
+    # The projection figure the v4 page tests read from the
+    # tree root.
+    "assets/",
 ]
 [tool.ruff]
 line-length = 88
