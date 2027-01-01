@@ -812,7 +812,7 @@ jobs:
   # without the macos-arm64 tarball while the leg stands disabled.
   build-macos:
     needs: scope
-    if: false
+    if: needs.scope.outputs.corpus_only != 'true' && needs.scope.outputs.docs_only != 'true' && needs.scope.outputs.promote != 'true' && false
     runs-on: macos-15
     permissions:
       contents: read
