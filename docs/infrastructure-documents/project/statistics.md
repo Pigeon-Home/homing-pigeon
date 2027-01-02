@@ -57,7 +57,7 @@ The growth behind this measure is accounted for: of the 1,466,518 tokens added s
   5,874 was the first count the fixed tool measured.
 - Non-latent: 97.0%, the display form of the measured 96.95%, from the fresh dormant-code audit
   of 2027-01-02 (runner/tools/duplication_audit.py, run on
-  main at the 4.1.61.1 head):
+  main at the 4.1.61.1 head, on 2027-01-02):
   total latent code held at 3.05% of the tree, with 2.58% in
   near copies, 0.51% in templated lines (the lines of a
   written-out list, equal once the one varying token is
