@@ -81,6 +81,41 @@ class TestFactsBlock(unittest.TestCase):
         self.assertGreater(facts["python_latent_percent"],
                            100.0 - facts["non_latent_percent"])
 
+    def test_the_production_baseline_stands_in_the_facts(self):
+        # The audit of 2027-01-02 set the baseline for the
+        # production half of the Python-only figure: its
+        # measured production latent lines stand as the
+        # baseline in the facts, the warn line at twice
+        # them, warn-only, and the production figure
+        # itself rides beside the pair it splits.
+        facts = RF.parse_facts(_read(STATISTICS))
+        self.assertEqual(
+            6360, facts["production_latent_baseline_lines"])
+        self.assertEqual(
+            12720, facts["production_latent_warn_lines"])
+        self.assertEqual(
+            2 * facts["production_latent_baseline_lines"],
+            facts["production_latent_warn_lines"])
+        self.assertEqual(
+            5.19, facts["python_latent_production_percent"])
+        self.assertLess(facts["python_latent_production_percent"],
+                        facts["python_latent_percent"])
+
+    def test_the_record_states_the_baseline_in_its_list(self):
+        # The baseline stands in prose in the record's own
+        # list, in the Non-latent entry, with its warn
+        # line and its terms: re-set only by a recorded
+        # fresh audit.
+        listed = RF.record_list(_read(STATISTICS))
+        self.assertIn(
+            "stood at 6,360 at this audit, 5.19% of", listed)
+        self.assertIn(
+            "12,720 lines, twice the baseline", listed)
+        self.assertIn("never a bar to shipping", listed)
+        self.assertIn(
+            "re-set only by a fresh audit whose figures are",
+            listed)
+
     def test_security_tokens_is_glossed_at_the_record(self):
         # The display line's coinage is the owner's settled
         # naming; the record glosses it once, as the count of

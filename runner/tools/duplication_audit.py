@@ -59,6 +59,20 @@ The method, as the standing audit states it:
   side (the conductor's word, 2027-01-02): the first for
   the series' continuity, the second for the code's own
   reading.
+- The production-only latent figure: the Python-only
+  measure taken over the production Python lines alone
+  -- the Python outside the test suite's home
+  (runner/tests/). Its denominator is
+  python_production_lines, the production share of
+  python_lines, so neither the tests' deliberate
+  repetition nor the tree's data banks can move it: it
+  is the watch on the code that ships. The statistics
+  record keeps a baseline for it (settled 2027-01-02)
+  -- the production latent lines a recorded audit
+  measures, with a warn line at twice the baseline,
+  warn-only, the same posture as the tree's 5% line --
+  and a fresh audit re-sets the baseline by recording
+  its figures there.
 - Unreferenced Python files: a file counts as referenced when
   another tracked file names its module or its path, or when
   it stands where the suite's discovery reaches it
@@ -364,6 +378,10 @@ def audit(root):
                           for rel, vals in
                           templated_marked.items()}
     python_lines = sum(v[0] for v in per_file.values())
+    python_test_lines = sum(
+        v[0] for rel, v in per_file.items()
+        if rel.replace(os.sep, "/").startswith("runner/tests/"))
+    python_production_lines = python_lines - python_test_lines
     near_lines = sum(v[2] for v in per_file.values())
     test_lines = sum(v[2] for rel, v in per_file.items()
                      if rel.replace(os.sep, "/").startswith(
@@ -415,6 +433,8 @@ def audit(root):
         python_latent_lines - python_latent_test_lines)
     python_latent_percent = _percent(
         python_latent_lines, python_lines)
+    python_latent_production_percent = _percent(
+        python_latent_production_lines, python_production_lines)
     total_latent_lines = (latent_python
                           + (exact_lines - exact_python_lines)
                           + exact_python_file_lines)
@@ -462,6 +482,9 @@ def audit(root):
         "python_latent_test_lines": python_latent_test_lines,
         "python_latent_production_lines":
             python_latent_production_lines,
+        "python_production_lines": python_production_lines,
+        "python_latent_production_percent":
+            python_latent_production_percent,
         "exact_copy_lines": exact_lines,
         "exact_copy_percent_tree": _percent(exact_lines, tree_lines),
         "exact_copy_groups": [
@@ -521,6 +544,10 @@ def _summary(result):
         "  in tests: %d \u2014 in production: %d" % (
             result["python_latent_test_lines"],
             result["python_latent_production_lines"]),
+        "  production-only latent (over the production "
+        "Python lines alone): %s%% of %d lines" % (
+            result["python_latent_production_percent"],
+            result["python_production_lines"]),
         "  python non-latent (the complement of the "
         "python-only figure): %s%%" % (
             result["python_non_latent_percent"]),

@@ -177,7 +177,11 @@ class CarriedLatentFiguresTest(unittest.TestCase):
     record written before the pair existed carries
     neither, and the carry is None for each: unmeasured,
     never filled from the tree-wide figure, which is
-    taken over a different denominator."""
+    taken over a different denominator. The production
+    figure and its baseline facts (set by the audit of
+    2027-01-02, the warn line at twice the baseline)
+    ride on the same terms: carried whole when the
+    record holds them, None when it predates them."""
 
     def _previous(self):
         return {"non_latent_percent": 96.31,
@@ -185,6 +189,9 @@ class CarriedLatentFiguresTest(unittest.TestCase):
                 "latent_exact_percent": 0.02,
                 "python_non_latent_percent": 88.1,
                 "python_latent_percent": 11.9,
+                "python_latent_production_percent": 5.3,
+                "production_latent_baseline_lines": 6300,
+                "production_latent_warn_lines": 12600,
                 "audit_date": "2026-11-16"}
 
     def test_the_standing_figures_carry_whole(self):
@@ -203,11 +210,41 @@ class CarriedLatentFiguresTest(unittest.TestCase):
         self.assertEqual(3.11, carried["latent_near_percent"])
         self.assertEqual("2026-11-16", carried["audit_date"])
 
+    def test_a_record_before_the_baseline_carries_none(self):
+        # The production figure and its baseline facts
+        # ride on the pair's terms: a record written
+        # before the baseline was set (2027-01-02)
+        # carries all 3 as None -- unmeasured, never
+        # back-filled from the standing audit or derived
+        # by the refresh, which carries a baseline and
+        # never sets one.
+        previous = self._previous()
+        del previous["python_latent_production_percent"]
+        del previous["production_latent_baseline_lines"]
+        del previous["production_latent_warn_lines"]
+        carried = RF.carried_latent_figures(previous)
+        self.assertIsNone(
+            carried["python_latent_production_percent"])
+        self.assertIsNone(
+            carried["production_latent_baseline_lines"])
+        self.assertIsNone(
+            carried["production_latent_warn_lines"])
+        self.assertEqual(88.1, carried["python_non_latent_percent"])
+        self.assertEqual(11.9, carried["python_latent_percent"])
+
     def test_the_facts_keys_name_the_pair_with_the_family(self):
         keys = RF.FACT_KEYS
         self.assertLess(keys.index("latent_exact_percent"),
                         keys.index("python_non_latent_percent"))
         self.assertLess(keys.index("python_latent_percent"),
+                        keys.index("audit_date"))
+        self.assertLess(keys.index("python_latent_percent"),
+                        keys.index(
+                            "python_latent_production_percent"))
+        self.assertLess(
+            keys.index("production_latent_baseline_lines"),
+            keys.index("production_latent_warn_lines"))
+        self.assertLess(keys.index("production_latent_warn_lines"),
                         keys.index("audit_date"))
 
 

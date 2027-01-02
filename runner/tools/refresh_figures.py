@@ -40,6 +40,11 @@ said 24,396,328 under a display line that had moved on.
         hand. From 2027-01-02 the record carries the audit's
         2 figures side by side -- the tree-wide share and
         the Python-only share -- and the carry takes both.
+        The same audit set a baseline for the production
+        half of the Python-only figure -- its production
+        latent lines, with a warn line at twice them -- and
+        the carry takes the production figure and the
+        baseline facts with the pair.
         The record's prose around its slots is
         likewise reviewed by hand in the same commit; this
         tool owns the mechanical surfaces only.
@@ -102,7 +107,9 @@ FACT_KEYS = (
     "commits", "display_commits", "display_lines",
     "non_latent_percent", "latent_near_percent",
     "latent_exact_percent", "python_non_latent_percent",
-    "python_latent_percent", "audit_date", "core_files",
+    "python_latent_percent", "python_latent_production_percent",
+    "production_latent_baseline_lines",
+    "production_latent_warn_lines", "audit_date", "core_files",
     "core_lines", "core_lines_nonblank", "core_tokens",
     "core_assembled_lines", "core_assembled_nonblank",
     "core_assembled_zip_bytes", "core_assembled_tokens",
@@ -418,7 +425,15 @@ def carried_latent_figures(previous):
     neither, and the carry is None for each: the figure
     stands unmeasured in the new facts until an audit
     sets it, never filled from the tree-wide figure,
-    which is taken over a different denominator."""
+    which is taken over a different denominator. The
+    production figure and its baseline facts ride with
+    the pair on the same terms: the audit of 2027-01-02
+    set the baseline at its measured production latent
+    lines, with the warn line at twice them, and the
+    baseline is re-set only by a fresh audit recorded
+    in the record -- a refresh carries it, never
+    derives it. A record written before the baseline
+    was set carries all 3 as None."""
     return {
         "non_latent_percent": previous["non_latent_percent"],
         "latent_near_percent": previous["latent_near_percent"],
@@ -427,6 +442,12 @@ def carried_latent_figures(previous):
             "python_non_latent_percent"),
         "python_latent_percent": previous.get(
             "python_latent_percent"),
+        "python_latent_production_percent": previous.get(
+            "python_latent_production_percent"),
+        "production_latent_baseline_lines": previous.get(
+            "production_latent_baseline_lines"),
+        "production_latent_warn_lines": previous.get(
+            "production_latent_warn_lines"),
         "audit_date": previous["audit_date"],
     }
 

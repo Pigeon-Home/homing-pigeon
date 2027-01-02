@@ -40,7 +40,12 @@ by construction:
   exact copy is charged its whole length to it, a
   non-Python copy is not charged to it at all, and a
   tree swelled by non-Python lines dilutes the tree
-  figure while the Python figure stands.
+  figure while the Python figure stands;
+- the production-only figure (2027-01-02): the
+  Python-only measure over the production Python lines
+  alone, so the tests' bulk and repetition cannot move
+  it; a tree with no production Python reads it as 0,
+  and the summary states it beside the Python figure.
 """
 import os
 import sys
@@ -323,6 +328,8 @@ class WholeMeasureTests(unittest.TestCase):
                         "python_non_latent_percent",
                         "python_latent_test_lines",
                         "python_latent_production_lines",
+                        "python_production_lines",
+                        "python_latent_production_percent",
                         "top_templated_files",
                         "exact_copy_percent_tree",
                         "unreferenced_python", "generated_marked",
@@ -512,6 +519,85 @@ class PythonOnlyFigureTests(unittest.TestCase):
             self.assertIn(
                 "python non-latent (the complement of the "
                 "python-only figure): 20.0%", summary)
+
+
+class ProductionOnlyFigureTests(unittest.TestCase):
+    """The production-only latent figure (2027-01-02): the
+    Python-only measure taken over the production Python
+    lines alone -- the Python outside runner/tests/. Its
+    denominator is python_production_lines, so the tests'
+    bulk and their deliberate repetition cannot move it,
+    and the data banks never enter it at all: it is the
+    watch on the code that ships, the figure the
+    statistics record keeps its baseline against."""
+
+    def test_the_production_share_over_production_lines(self):
+        with tempfile.TemporaryDirectory() as root:
+            _write(root, "first.py",
+                   ["alpha = 1"] + BLOCK + ["omega = 2"])
+            _write(root, "second.py",
+                   ["beta = 1"] + BLOCK + ["zeta = 2"])
+            _write(root, "notes.txt",
+                   ["first and second share a block"])
+            result = DA.audit(root)
+            self.assertEqual(20, result["python_lines"])
+            self.assertEqual(
+                20, result["python_production_lines"])
+            self.assertEqual(
+                16, result["python_latent_production_lines"])
+            self.assertEqual(
+                80.0, result["python_latent_production_percent"])
+
+    def test_the_tests_bulk_does_not_move_it(self):
+        with tempfile.TemporaryDirectory() as root:
+            _write(root, "prod.py",
+                   BLOCK + ["prod_a = 1", "prod_b = 2"])
+            _write(root, os.path.join(
+                "runner", "tests", "test_dup.py"),
+                BLOCK + ["test_a = 1", "test_b = 2"])
+            _write(root, os.path.join(
+                "runner", "tests", "test_bulk.py"),
+                ["bulk_%d = %d" % (i, i) for i in range(200)])
+            result = DA.audit(root)
+            self.assertEqual(220, result["python_lines"])
+            self.assertEqual(
+                10, result["python_production_lines"])
+            self.assertEqual(
+                8, result["python_latent_production_lines"])
+            self.assertEqual(
+                80.0, result["python_latent_production_percent"])
+            # The Python-wide figure takes the tests'
+            # denominator and falls; the production
+            # figure stands where the production code
+            # put it.
+            self.assertEqual(
+                7.27, result["python_latent_percent"])
+
+    def test_no_production_python_reads_zero(self):
+        with tempfile.TemporaryDirectory() as root:
+            _write(root, os.path.join(
+                "runner", "tests", "test_only.py"),
+                BLOCK + ["test_a = 1", "test_b = 2"])
+            _write(root, "notes.txt", ["nothing ships here"])
+            result = DA.audit(root)
+            self.assertEqual(
+                0, result["python_production_lines"])
+            self.assertEqual(
+                0, result["python_latent_production_lines"])
+            self.assertEqual(
+                0.0, result["python_latent_production_percent"])
+
+    def test_the_summary_states_the_production_figure(self):
+        with tempfile.TemporaryDirectory() as root:
+            _write(root, "first.py",
+                   ["alpha = 1"] + BLOCK + ["omega = 2"])
+            _write(root, "second.py",
+                   ["beta = 1"] + BLOCK + ["zeta = 2"])
+            summary = DA._summary(DA.audit(root))
+            self.assertIn(
+                "production-only latent (over the "
+                "production Python lines alone): 80.0% "
+                "of 20 lines", summary)
 
 
 if __name__ == "__main__":

@@ -90,7 +90,18 @@ The growth behind this measure is accounted for: of the 1,466,518 tokens added s
   76.5% of the tree's tokens — so the tree-wide share
   is diluted by lines no audit of this kind could ever
   mark, and the code's own share is the Python-only one.
-  The audit supersedes
+  For the production half of that figure the record
+  keeps a baseline (settled 2027-01-02): production
+  latent lines stood at 6,360 at this audit, 5.19% of
+  the 122,634 production Python lines, and that count
+  is the baseline. The warn line for the production
+  figure stands at 12,720 lines, twice the baseline,
+  and it warns only, the same posture as the tree-wide
+  5% line: never a bar to shipping. The baseline is
+  re-set only by a fresh audit whose figures are
+  recorded in this record; between audits a fresh tree
+  measure carries it forward unchanged, as it carries
+  the audit's percentages. The audit supersedes
   the 2026-11-16 audit's figures (96.31%, from 3.69%
   total latent), whose record stands in
   [dormant-code-audit-2026-11-16.md](dormant-code-audit-2026-11-16.md); the
@@ -129,6 +140,9 @@ stays their source of truth.
   "latent_exact_percent": 0.02,
   "python_non_latent_percent": 88.06,
   "python_latent_percent": 11.94,
+  "python_latent_production_percent": 5.19,
+  "production_latent_baseline_lines": 6360,
+  "production_latent_warn_lines": 12720,
   "audit_date": "2027-01-02",
   "core_files": 139,
   "core_lines": 72675,
