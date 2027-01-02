@@ -80,7 +80,17 @@ The growth behind this measure is accounted for: of the 1,466,518 tokens added s
   the data banks included, while the marks land only in
   the Python; the Python-only figure is the same measure
   taken over the Python lines alone, and neither figure
-  is read as the other. The audit supersedes
+  is read as the other. The 5% line the project holds
+  itself to is read against the tree-wide figure, as it
+  always has been, and it warns only; it is never read
+  against the Python-only figure. The Python-only figure
+  stands beside it as the sharper watch on the code
+  itself: the data banks' lines cannot carry a
+  duplication mark — the fuzzing run bank alone is
+  76.5% of the tree's tokens — so the tree-wide share
+  is diluted by lines no audit of this kind could ever
+  mark, and the code's own share is the Python-only one.
+  The audit supersedes
   the 2026-11-16 audit's figures (96.31%, from 3.69%
   total latent), whose record stands in
   [dormant-code-audit-2026-11-16.md](dormant-code-audit-2026-11-16.md); the
