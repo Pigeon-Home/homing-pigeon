@@ -416,9 +416,9 @@ class PiLightArchiveTest(unittest.TestCase):
 
     def test_the_archive_name_trips_no_mirror_classifier(self):
         # The sourceforge job marks a release file as a platform's
-        # default download when its name contains windows, linux,
-        # or macos/darwin, and expects exactly 3 marks. The
-        # pi-light archive must contain none of those words, or
+        # default download when its name matches that OS's primary
+        # archive, and demands one mark per OS whose leg runs. The
+        # pi-light archive must trip none of the classifiers, or
         # the mirror publish fails on the next tag.
         for word in ("windows", "linux", "macos", "darwin"):
             self.assertNotIn(word, "homing-pigeon-pi-light-arm64-")
@@ -428,6 +428,61 @@ class PiLightArchiveTest(unittest.TestCase):
         for job in ("sourceforge", "gitlab"):
             self.assertIn("the install archives",
                           _job_block(workflow, job), job)
+
+
+class SourceForgeDefaultsTest(unittest.TestCase):
+    """The SourceForge default-download marking reads the same
+    parked-leg rule as the cut gate. The mac default is the arm64
+    Mac leg's archive alone; that leg stands parked at the
+    conductor's word (its job condition ends in && false), so a
+    release carries no macos-arm64 archive on purpose. A step that
+    went on demanding 3 defaults failed the v4.1.51.10 publish
+    after all 14 files had uploaded and been verified at the
+    destination: it marked 2 and exited 1. The step now reads the
+    leg's condition from the workflow at the tag, the way
+    cut_gate.parked_legs reads it, and demands the defaults of
+    the OSes whose legs run; a running leg's missing archive
+    still fails it, because the marked set must equal the
+    expected set exactly."""
+
+    def test_the_step_reads_the_parked_leg_from_the_workflow(self):
+        block = _job_block(_workflow(), "sourceforge")
+        # the same source the gate reads: this workflow, at the
+        # tag being published
+        self.assertIn("contents/.github/workflows/build.yml?ref={tag}",
+                      block)
+        # the same marker the gate reads: the leg's own job
+        # condition ending in && false
+        self.assertIn('"build-macos"', block)
+        self.assertIn('endswith("&& false")', block)
+
+    def test_the_step_demands_the_defaults_of_the_legs_that_run(self):
+        block = _job_block(_workflow(), "sourceforge")
+        self.assertIn('expected = {"windows", "linux"}', block)
+        self.assertIn('expected.add("mac")', block)
+        # the hard-coded three is gone: while the leg is parked
+        # the step marks the two defaults that ship and concludes
+        # success
+        self.assertNotIn("expected 3 default downloads", block)
+        self.assertNotIn("marked != 3", block)
+
+    def test_a_running_legs_missing_archive_still_fails_the_step(self):
+        block = _job_block(_workflow(), "sourceforge")
+        self.assertIn("if marked != expected:", block)
+
+    def test_the_step_and_the_gate_read_the_same_leg_as_parked(self):
+        # loaded by its path: an entry left on sys.path is a leak
+        # the pre-push guard names on whichever module runs next
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "cut_gate", os.path.join(_root(), "runner", "tools",
+                                     "cut_gate.py"))
+        cut_gate = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cut_gate)
+        self.assertEqual(set(cut_gate.parked_legs(_root())),
+                         {"build-macos"})
+        block = _job_block(_workflow(), "sourceforge")
+        self.assertIn('"build-macos"', block)
 
 
 def _also_copy():

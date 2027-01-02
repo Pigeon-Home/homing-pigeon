@@ -1313,7 +1313,7 @@ jobs:
             -e "ssh -i $HOME/.ssh/id_ed25519 -o BatchMode=yes -o IdentitiesOnly=yes" \
             publish/ "${SF_USER}@frs.sourceforge.net:/home/frs/project/${SF_PROJECT}/${TAG}/"
           python3 - <<'PY'
-          import os, pathlib, subprocess, time, urllib.parse
+          import base64, os, pathlib, re, subprocess, time, urllib.parse
           project = os.environ["SF_PROJECT"]
           tag = os.environ["TAG"]
           key = os.environ["SF_API"]
@@ -1362,14 +1362,56 @@ jobs:
               print(f"{tag} is not the newest tag ({newest}); files are "
                     f"published, the default download stays with {newest}")
               raise SystemExit(0)
-          marked = 0
+          # The defaults demanded are the OSes whose legs run. The
+          # mac default is the arm64 Mac leg's archive alone, and
+          # that leg stands parked at the conductor's word: its job
+          # condition in this workflow ends in && false
+          # (2026-12-16), so its archive is absent from every
+          # release on purpose, and demanding its default fails a
+          # publish that uploaded everything it should -- the
+          # v4.1.51.10 publish marked 2 of the expected 3 and
+          # exited 1 after all 14 files had landed. Read the leg's
+          # condition from the workflow at this tag, the way the
+          # cut gate reads it (runner/tools/cut_gate.py's
+          # parked_legs: the same job head, the same condition
+          # line, the same trailing && false), so the mirror and
+          # the gate share one definition of parked. A workflow
+          # that cannot be read parks nothing, as at the gate:
+          # the mac default is demanded, and a running leg's
+          # missing archive still fails the step below.
+          def leg_parked(text, leg):
+              job = None
+              for line in text.splitlines():
+                  m = re.match(r"^  ([a-z][a-z0-9_-]*):\s*$", line)
+                  if m:
+                      job = m.group(1)
+                      continue
+                  m = re.match(r"^    if:\s*(.+?)\s*$", line)
+                  if m and job == leg:
+                      return m.group(1).endswith("&& false")
+              return False
+          try:
+              raw = subprocess.check_output(
+                  ["gh", "api",
+                   f"repos/{os.environ['REPO']}/contents/.github/workflows/build.yml?ref={tag}",
+                   "--jq", ".content"], text=True)
+              workflow = base64.b64decode(raw).decode("utf-8")
+          except Exception:
+              workflow = ""
+          expected = {"windows", "linux"}
+          if leg_parked(workflow, "build-macos"):
+              print("build-macos is parked at the conductor's word; "
+                    "no mac default is demanded")
+          else:
+              expected.add("mac")
+          marked = set()
           for path in sorted(pathlib.Path("publish").iterdir()):
               name = path.name
               low = name.lower()
               # Only the primary archive of each OS is the default
               # download. The other architectures are published
-              # beside it and must not be marked, or the count
-              # below stops being 3.
+              # beside it and must not be marked, or the set below
+              # stops being the OSes that ship.
               if "windows" in low and "x86_64" in low and low.endswith(".zip"):
                   platforms = ["windows"]
               elif "linux" in low and "x86_64" in low and low.endswith((".tar.gz", ".tgz")):
@@ -1400,10 +1442,12 @@ jobs:
                       time.sleep(8)
               if last is not None:
                   raise last
-              marked += 1
+              marked.add(platforms[0])
               print(f"default {platforms[0]} -> {name}")
-          if marked != 3:
-              raise SystemExit(f"expected 3 default downloads, marked {marked}")
+          if marked != expected:
+              raise SystemExit(
+                  f"expected default downloads {sorted(expected)}, "
+                  f"marked {sorted(marked)}")
           PY
           git clone --mirror "https://github.com/${REPO}.git" sf-src
           export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/id_ed25519 -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
