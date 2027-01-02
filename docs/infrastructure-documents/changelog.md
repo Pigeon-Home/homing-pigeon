@@ -4,6 +4,14 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.51.12 - 2027-01-01
+
+- The fifth cut of the day, at the conductor's word -- one motion, everything in the repository carried into the release: the whole of main since the 4.1.51.11 tag, tagged whole and sent to every mirror on the repo's own train.
+- The release job now refuses to publish over an already-published release (687bd4621): the draft-first rule the 4.1.51.9 burn taught stands as code in the pipeline, and this cut's own release walks through it -- the pipeline creates its draft, places the paper assets, and finalizes, and no hand-placed release can burn the tag first again.
+- Clayton Baber's GEODE weights claims stand reproduced in the repo's own lab record (b469a9aa6): the full tallies are banked in runner/tools/geode_lab -- 10,000 of 10,000 random 42-twist scrambles and 10,000 of 10,000 distance-20 positions, every solve exactly verified, zero failures in 20,000 cases.
+- The ComChat record rides along: the Anthropic seat's round on the GEODE test plan, the repair that restored the full .com.chat after a large-file write truncated it, and the Grok and ChatGPT chairs marked offline for the weights round, their question unanswered as of this cut (e3a04c529, 811240b4c, d669f7b8b).
+- The counter increments on the standing figure under the odometer rule: the 3rd component carries 51 and the counter stands at 12.
+
 ## 4.1.51.11 - 2027-01-01
 
 - The fourth cut of the day, at the conductor's word -- run it, do it all again, PyPI named first among the mirrors: the green tree of main (5f3ff132c), tagged whole and sent to every mirror on the repo's own train.
