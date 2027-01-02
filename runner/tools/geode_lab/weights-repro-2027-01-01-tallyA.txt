@@ -1,0 +1,5 @@
+file=suiteA-random42.jsonl n=10000 solved=10000 verified=10000 verified_rate=100.0000%
+solve time (solver elapsed): mean=0.551s median=0.535s min=0.344s max=2.484s p95=0.694s
+moves: mean=20.70 min=15 max=26
+states_evaluated: mean=121647 max=529419
+failures=0 status_counts={}

@@ -1,0 +1,5 @@
+file=suiteB-endpoints20.jsonl n=10000 solved=10000 verified=10000 verified_rate=100.0000%
+solve time (solver elapsed): mean=0.611s median=0.593s min=0.493s max=2.422s p95=0.790s
+moves: mean=22.38 min=20 max=27
+states_evaluated: mean=134142 max=515984
+failures=0 status_counts={}
