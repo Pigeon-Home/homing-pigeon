@@ -64,18 +64,18 @@ lines, which that landing left unrecorded, and again on
 (runner/guard/macos_confine.py) joined the canonical list and
 its wiring grew runner/ops, runner/guard and the runner proper,
 the as-assembled set stands at
-<!--hp-fig:core_assembled_lines-->73,776<!--/hp-fig--> lines
-(<!--hp-fig:core_assembled_nonblank-->66,947<!--/hp-fig-->
+<!--hp-fig:core_assembled_lines-->73,794<!--/hp-fig--> lines
+(<!--hp-fig:core_assembled_nonblank-->66,964<!--/hp-fig-->
 non-blank) and a
-<!--hp-fig:core_assembled_zip_bytes-->949,332<!--/hp-fig-->-byte
+<!--hp-fig:core_assembled_zip_bytes-->949,581<!--/hp-fig-->-byte
 zip, and the project's own estimator counts it at
-<!--hp-fig:core_assembled_tokens-->808,810<!--/hp-fig--> tokens;
+<!--hp-fig:core_assembled_tokens-->808,965<!--/hp-fig--> tokens;
 the Gemini figure above still describes the 2026-11-04 assembly.
 The project's own estimator counts the canonical
 <!--hp-fig:core_files-->139<!--/hp-fig-->-file list at
-<!--hp-fig:core_tokens-->797,231<!--/hp-fig--> tokens across
-<!--hp-fig:core_lines-->72,657<!--/hp-fig--> lines
-(<!--hp-fig:core_lines_nonblank-->65,946<!--/hp-fig-->
+<!--hp-fig:core_tokens-->797,386<!--/hp-fig--> tokens across
+<!--hp-fig:core_lines-->72,675<!--/hp-fig--> lines
+(<!--hp-fig:core_lines_nonblank-->65,963<!--/hp-fig-->
 non-blank); the 2 token counts come from different counters and
 are not interchangeable. 3 of the 133 files were the suite's own
 runners (runner/tools/run_tests_parallel.py,
@@ -91,10 +91,10 @@ no others, and a result reported for core covers exactly
 them.
 
 The runner proper is 7,444 lines; the core around it is
-66,332. The set as assembled, part by part (re-measured
-2026-12-16):
+66,350. The set as assembled, part by part (re-measured
+2027-01-02):
 
-- runner/ops: 24,637 lines
+- runner/ops: 24,655 lines
 - runner/tools: 10,129
 - runner/wire: 9,237
 - runner/runner.py: 7,444

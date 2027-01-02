@@ -4,6 +4,11 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.61.1 - 2027-01-02
+
+- The 61 series opens at the conductor's word: version4's fresh measure of the tree reads 61,826,875 tokens, so the version's token component moves from 51 to 61 and the counter restarts at 1.
+- No code changes ride in this cut: the tree is v4.1.51.12's tree with the new version carried, and the core measure re-recorded over it.
+
 ## 4.1.51.12 - 2027-01-01
 
 - The fifth cut of the day, at the conductor's word -- one motion, everything in the repository carried into the release: the whole of main since the 4.1.51.11 tag, tagged whole and sent to every mirror on the repo's own train.

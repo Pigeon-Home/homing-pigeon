@@ -54,8 +54,8 @@ CLI output:
   590,053, not 619,845.
 
 Lines are counted live the same way, never recorded for the
-canonical list: the as-assembled set runs to 73,776 lines,
-66,947 of them non-blank (AS_ASSEMBLED_LINES and
+canonical list: the as-assembled set runs to 73,794 lines,
+66,964 of them non-blank (AS_ASSEMBLED_LINES and
 AS_ASSEMBLED_NONBLANK_LINES below), and the CLI prints the
 canonical list's own line count beside its token counts.
 
@@ -695,7 +695,7 @@ except ImportError:  # plain script: python3 runner/ops/core.py
 # here come from this module's own deterministic build and
 # counter over the current tree.
 AS_ASSEMBLED_FILES = 142
-AS_ASSEMBLED_ZIP_BYTES = 949583
+AS_ASSEMBLED_ZIP_BYTES = 949581
 AS_ASSEMBLED_LINES = 73794
 AS_ASSEMBLED_NONBLANK_LINES = 66964
 # The as-assembled set's lines, part by part; the parts sum
