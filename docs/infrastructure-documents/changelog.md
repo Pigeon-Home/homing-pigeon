@@ -4,6 +4,12 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.62.1 - 2027-01-02
+
+- The 62 series opens at Muse's decision, made as head of research at DRU's delegation (2027-01-02): version4's fresh measure of the tree reads 62,368,755 tokens, so the version's token component moves from 61 to 62 and the counter restarts at 1.
+- A bank rolled the odometer, not a code overhaul: Germany bank 96's 1,038 banked runs carried the tree from 61,830,840 to 62,368,755 tokens and rolled the series; the code change riding in this cut is the night's documentation and audit work.
+- Riding in this cut since v4.1.61.1: the latent-pair audit figures with the production baseline, the docs figure sweep and the statistics refresh, the ComChat record of the day's work, the version-rot repair, the bank-driver sentence in the statistics record (89d2b4248), and the Germany banks through bank 96; the core measure re-recorded over the tree where it moved.
+
 ## 4.1.61.1 - 2027-01-02
 
 - The 61 series opens at the conductor's word: version4's fresh measure of the tree reads 61,826,875 tokens, so the version's token component moves from 51 to 61 and the counter restarts at 1.

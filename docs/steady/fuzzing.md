@@ -67,7 +67,7 @@ the as-assembled set stands at
 <!--hp-fig:core_assembled_lines-->73,794<!--/hp-fig--> lines
 (<!--hp-fig:core_assembled_nonblank-->66,964<!--/hp-fig-->
 non-blank) and a
-<!--hp-fig:core_assembled_zip_bytes-->949,581<!--/hp-fig-->-byte
+<!--hp-fig:core_assembled_zip_bytes-->949,582<!--/hp-fig-->-byte
 zip, and the project's own estimator counts it at
 <!--hp-fig:core_assembled_tokens-->808,965<!--/hp-fig--> tokens;
 the Gemini figure above still describes the 2026-11-04 assembly.
