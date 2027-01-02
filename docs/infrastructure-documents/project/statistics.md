@@ -22,7 +22,7 @@ The recorded line, in the display form settled for publication:
 How the non-latent figure is referred to, settled by the conductor: always as the non-latent number itself, to one decimal place, 97.0%. The measured figure moves as audits land. The form of the reference does not.
 The project's standing rule, settled the same evening: figures in this project's documents and reports are rounded for human readability.
 
-The growth behind this measure is accounted for: of the 1,466,518 tokens added since 4.1.50.2, 1,459,849 stand in the Germany bank 83 test corpus in runner/tests/de_dust/ (1,436,377 of them in runs.jsonl alone), tracked test data counted at full weight under the settled whole-tree measure.
+The growth behind this measure is accounted for. A bank rolled the odometer, not a code overhaul: Germany bank 96's 1,038 banked runs carried the tree from 61,830,840 to 62,368,755 tokens and rolled the series from 61 to 62, and the code change riding in this cut is the night's documentation and audit work. The earlier growth stands as recorded: of the 1,466,518 tokens added since 4.1.50.2, 1,459,849 stand in the Germany bank 83 test corpus in runner/tests/de_dust/ (1,436,377 of them in runs.jsonl alone), tracked test data counted at full weight under the settled whole-tree measure.
 
 ## What stands behind each figure
 
