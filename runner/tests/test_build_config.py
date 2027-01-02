@@ -1500,10 +1500,15 @@ class PipelinePostureTest(unittest.TestCase):
 
     def test_the_cut_reads_the_cut_gates_rule(self):
         # One rule for the cut, the promotion check and the train
-        # (runner/tools/cut_gate.py): the eight legs always, the
-        # Linux suite and both Windows parts when the release
-        # carries core code since the previous published release,
-        # the suites too when the record cannot be read.
+        # (runner/tools/cut_gate.py): the legs the workflow runs,
+        # always -- a leg the workflow itself parks (its job
+        # condition ending in && false: the arm64 Mac leg, set
+        # aside at the conductor's word on 2026-12-16) stands
+        # aside while it is parked, and the gate goes on naming
+        # it in its full list -- the Linux suite and both Windows
+        # parts when the release carries core code since the
+        # previous published release, the suites too when the
+        # record cannot be read.
         with open(os.path.join(_root(), ".github", "workflows",
                                "cut-release.yml"),
                   encoding="utf-8") as fh:
@@ -1520,7 +1525,16 @@ class PipelinePostureTest(unittest.TestCase):
         spec.loader.exec_module(cut_gate)
         self.assertFalse(cut_gate.relief_active(_root()), "build.yml still carries a live relief marker")
         legs = set(cut_gate.LEGS)
-        both = legs | set(cut_gate.SUITES)
+        # The parked set is read off the real build.yml, the way
+        # the gate reads it: the arm64 Mac leg alone, parked by
+        # its trailing && false. The gate's need is the legs that
+        # run; the parked leg is demanded in neither shape of it,
+        # and the reason says it stands aside.
+        parked = set(cut_gate.parked_legs(_root()))
+        self.assertEqual(parked, {"build-macos"},
+                         "the gate no longer reads the arm64 Mac leg as parked")
+        running = legs - parked
+        both = running | set(cut_gate.SUITES)
         self.assertEqual(set(cut_gate.SUITES), {"test", "test-windows"})
         rels = [{"tag_name": "v0.0.0.9", "draft": False, "published_at": "2026-11-12T00:00:00Z"}]
 
@@ -1536,14 +1550,19 @@ class PipelinePostureTest(unittest.TestCase):
             return api
         need, why = cut_gate.need("0" * 40, "0.0.0.10", api=api_for(["runner/ops/exec.py", "docs/a.md"]), root=_root())
         self.assertEqual(need, both, why)
+        self.assertIn("build-macos parked at the conductor's word", why)
         need, why = cut_gate.need("0" * 40, "0.0.0.10", api=api_for(["docs/a.md", "runner/tests/test_a.py", "runner/_version.py"]), root=_root())
-        self.assertEqual(need, legs, why)
+        self.assertEqual(need, running, why)
         need, why = cut_gate.need("0" * 40, "0.0.0.10", api=lambda path: None, root=_root())
         self.assertEqual(need, both, why)
         for leg in ("build-python", "build-linux", "build-linux-arm64",
                     "build-windows", "build-windows-arm64", "build-macos",
                     "build-macos-x86_64", "build-pi-light"):
             self.assertIn(leg, legs, "the gate no longer reads %s" % leg)
+        for leg in parked:
+            self.assertNotIn(leg, need, "the gate still demands the parked %s" % leg)
+        for leg in running:
+            self.assertIn(leg, need, "the gate no longer demands the running %s" % leg)
 
     def test_a_full_tag_build_waits_on_the_suites(self):
         # On a promoted tag build the suites are skipped and the
