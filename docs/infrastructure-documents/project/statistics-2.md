@@ -1,10 +1,14 @@
 # The project's statistics 2: the 45.86 million token record (updated 2026-12-08)
 
 This page is the updated companion to
-[the project's statistics](statistics.md), which stands
+[the project's statistics](statistics.md), which stood
 unaltered as the historic record of the project's statistics
-and charts as they were recorded through 2026-12-07. Nothing
-on that page has been changed, moved, or archived. This
+and charts as they were recorded through 2026-12-07 when
+this companion was written: nothing on that page had been
+changed, moved, or archived. That page has since been
+refreshed, on 2027-01-02, and stands again as the live
+canonical record; this companion keeps the measure of
+2026-12-07. This
 companion carries the same 11 charts, regenerated on
 2026-12-08 against the current count of the tree, with the
 notes on each chart updated to the measure of 2026-12-07,

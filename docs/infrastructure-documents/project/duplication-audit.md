@@ -335,9 +335,17 @@ For the next maintainer or SI system deciding where to spend effort:
    implementations of the signature contract. Deduplicating any of
    them makes the tree smaller and the project weaker.
 3. **The standing limit:** duplicate or latent code stays under 5%
-   of the tree. The current measure is 3.65% near-duplicate (upper
-   bound) and 0.03% exact, with 0 orphan files, which is inside the
-   limit, with the composition understood. The limit is a tripwire,
+   of the tree. The measure at this audit (2026-11-03) is 3.65%
+   near-duplicate (upper bound) and 0.03% exact, with 0 orphan
+   files, which is inside the limit, with the composition
+   understood. The measure has been taken since: at the audit of
+   2027-01-02, total latent code stands at 3.05% of the tree
+   (non-latent 96.95%), and the audit carries a second figure
+   beside the tree-wide one, the Python-only share: latent code
+   at 11.94% of the Python lines (88.06% non-latent), its latent
+   lines split 50,224 in the tests and 6,360 in production. The
+   current figures, with their date, stand in the canonical
+   record, [statistics.md](statistics.md). The limit is a tripwire,
    not a target: if a future audit crosses it, the question is
    which family grew and whether its reason still holds, not how
    fast the lines can be deleted.

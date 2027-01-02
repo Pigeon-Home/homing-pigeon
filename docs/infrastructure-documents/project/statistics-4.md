@@ -4,8 +4,10 @@ This page is the synthesis capstone to the project's
 statistics pages. It stands beside
 [statistics 3](statistics-3.md),
 [statistics 2](statistics-2.md), and the
-[historic statistics page](statistics.md), and it changes
-nothing on any of them.
+[statistics page](statistics.md) (the historic record when
+this capstone was written; refreshed on 2027-01-02 as the
+live canonical record), and it changes nothing on any of
+them.
 
 We applied the same fuzz and reverse compression method
 used on P versus NP to Turing's Halting Problem. Where

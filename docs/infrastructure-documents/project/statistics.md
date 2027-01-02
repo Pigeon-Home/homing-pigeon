@@ -8,11 +8,12 @@ The synthesis capstone that stands beside this page and
 the other statistics pages is
 [statistics 4](statistics-4.md).
 
-A newer companion page,
+A companion page,
 [statistics 2](statistics-2.md), carries the same charts
-regenerated against the current count of the tree, with the
-definitions written out in full. This page stands unaltered
-as the historic record.
+regenerated against the count of 2026-12-07, with the
+definitions written out in full. This page is the live
+canonical record, refreshed at each fresh measure; the
+companion pages keep their own dated measures.
 
 The recorded line, in the display form settled for publication:
 

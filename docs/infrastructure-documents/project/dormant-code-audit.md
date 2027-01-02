@@ -12,6 +12,14 @@ The measured commit is
 4111ac4659145c8a6f4d2829ade2b1a35b9bdc24, the head of main
 when this audit was opened.
 
+**A note for today's reader.** This audit's figures are the
+measure of 2026-11-09 and stand as that day's record. The
+current figures stand in the canonical record,
+[statistics.md](statistics.md): at the audit of 2027-01-02,
+total latent code is 3.05% of the tree (non-latent 96.95%),
+with the Python-only share beside it, latent code at 11.94%
+of the Python lines (88.06% non-latent).
+
 The method now has a tool of its own in the tree,
 `runner/tools/duplication_audit.py`, so the next audit runs
 the measure instead of reconstructing it. The 2026-11-03
