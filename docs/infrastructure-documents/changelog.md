@@ -4,6 +4,12 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.51.11 - 2027-01-01
+
+- The fourth cut of the day, at the conductor's word -- run it, do it all again, PyPI named first among the mirrors: the green tree of main (5f3ff132c), tagged whole and sent to every mirror on the repo's own train.
+- The one tree change since the 4.1.51.10 tag beside the carriers: the SourceForge default-download marking in build.yml now reads the cut gate's parked-leg rule (5f3ff132c). While the macOS arm64 leg stands parked at the conductor's standing order, the marking step expects the defaults that ship -- windows and linux -- and concludes success; a leg that runs keeps the strict marking, and a running leg's missing archive still fails the step. The 4.1.51.10 files reached SourceForge whole and byte-identical, but that job's final step read the parked leg's absence as a failure; this cut's SourceForge job reads the park the same way the gate does.
+- The counter increments on the standing figure under the odometer rule: the 3rd component carries 51 and the counter stands at 11.
+
 ## 4.1.51.10 - 2027-01-01
 
 - The third cut of the day, at the conductor's word: the green tree of the posture-test reconciliation (b39a743a9), tagged whole and sent to every mirror. The one tree change since the 4.1.51.9 tag beside the carriers is that test: PipelinePostureTest now reads the cut gate's parked-leg rule, so main's build stands green end to end and the shipped code is 4.1.51.9's own.
