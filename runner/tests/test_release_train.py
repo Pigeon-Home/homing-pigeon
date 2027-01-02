@@ -444,6 +444,90 @@ class PromoteCheckTest(unittest.TestCase):
         self.assertEqual(state["reads"], 1)
 
 
+class ReleaseCheckTest(unittest.TestCase):
+    """The release job's draft-first reading: a published release
+    already standing on the tag is immutable, so the publish
+    step's finalize over it is refused by GitHub forever and the
+    tag stands burned -- v4.1.51.9, hand-published ahead of its
+    pipeline on 2027-01-01. A draft on the tag is the pipeline's
+    own shape (made first, the paper assets placed in it, the
+    publish step finalizing it) and passes; no release at all
+    passes; a record that cannot be read refuses."""
+    TAG = "v4.1.51.9"
+
+    def _api(self, direct=None, listing=None):
+        def fake(path, method="GET", body=None, raw=False):
+            if path.startswith("/releases/tags/"):
+                return direct
+            if path.startswith("/releases?"):
+                return listing
+            raise AssertionError(path)
+        return fake
+
+    def _published(self, **kw):
+        rel = {"id": 507040167, "tag_name": self.TAG, "draft": False,
+               "published_at": "2027-01-01T23:52:01Z"}
+        rel.update(kw)
+        return rel
+
+    def test_a_published_release_on_the_tag_refuses_by_name(self):
+        with mock.patch.object(rt, "api", self._api(direct=self._published())):
+            problem = rt.published_release_problem(self.TAG)
+        self.assertIn(self.TAG, problem)
+        self.assertIn("immutable", problem)
+        # the version without its v reads the same tag
+        with mock.patch.object(rt, "api", self._api(direct=self._published())):
+            self.assertIn(self.TAG, rt.published_release_problem("4.1.51.9"))
+
+    def test_a_draft_on_the_tag_is_the_pipelines_own_shape(self):
+        draft = self._published(draft=True, published_at=None)
+        with mock.patch.object(rt, "api", self._api(direct=draft)):
+            self.assertIsNone(rt.published_release_problem(self.TAG))
+
+    def test_no_release_on_the_tag_passes(self):
+        # a missing release reads two ways through the two
+        # transports: a 404's message body through curl, a failed
+        # call (None) through gh; the listing settles both
+        listing = [{"tag_name": "v4.1.51.8", "draft": False,
+                    "published_at": "2027-01-01T20:41:00Z"}]
+        with mock.patch.object(rt, "api", self._api(direct={"message": "Not Found"},
+                                                    listing=listing)):
+            self.assertIsNone(rt.published_release_problem(self.TAG))
+        with mock.patch.object(rt, "api", self._api(direct=None, listing=listing)):
+            self.assertIsNone(rt.published_release_problem(self.TAG))
+
+    def test_the_listing_finds_what_the_direct_read_missed(self):
+        with mock.patch.object(rt, "api", self._api(direct=None,
+                                                    listing=[self._published()])):
+            problem = rt.published_release_problem(self.TAG)
+        self.assertIn(self.TAG, problem)
+        self.assertIn("immutable", problem)
+        draft = self._published(draft=True, published_at=None)
+        with mock.patch.object(rt, "api", self._api(direct=None, listing=[draft])):
+            self.assertIsNone(rt.published_release_problem(self.TAG))
+
+    def test_an_unreadable_record_refuses(self):
+        with mock.patch.object(rt, "api", self._api(direct=None, listing=None)):
+            self.assertIn("cannot be read", rt.published_release_problem(self.TAG))
+        with mock.patch.object(rt, "api", self._api(direct={"message": "Server Error"},
+                                                    listing={})):
+            self.assertIn("cannot be read", rt.published_release_problem(self.TAG))
+
+    def test_the_command_exits_by_the_verdict(self):
+        with mock.patch.object(rt, "api", self._api(direct=self._published())), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            rc = rt.main(["release-check", "--tag", self.TAG])
+        self.assertEqual(rc, 1)
+        self.assertIn("::error title=release::", out.getvalue())
+        self.assertIn(self.TAG, out.getvalue())
+        draft = self._published(draft=True, published_at=None)
+        with mock.patch.object(rt, "api", self._api(direct=draft)), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            rc = rt.main(["release-check", "--tag", self.TAG])
+        self.assertEqual(rc, 0)
+        self.assertIn("no published release stands on " + self.TAG, out.getvalue())
+
+
 class WatchTest(unittest.TestCase):
     def test_the_publish_jobs_are_the_verdict_while_an_advisory_suite_still_runs(self):
         jobs = [{"name": n, "id": i, "status": "completed", "conclusion": "success"}

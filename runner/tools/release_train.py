@@ -7,6 +7,7 @@
     python3 runner/tools/release_train.py run --note "..." [--note ...]
     python3 runner/tools/release_train.py clock [--version V] [--since ISO-TIME]
     python3 runner/tools/release_train.py promote-check --run RUN_ID --sha SHA
+    python3 runner/tools/release_train.py release-check --tag TAG
     python3 runner/tools/release_train.py measure [--check]
 
 `status` reads the tree and the hosted record: the three version
@@ -45,6 +46,17 @@ can land while that gate build is still running its suites, so a
 refusal that names only jobs that have not concluded yet is waited
 out (the gate build is re-read until its jobs conclude or the wait
 runs out); every other refusal is final at once.
+
+`release-check` is the release job's first reading, before any of
+its publish work: the pipeline publishes draft-first -- a draft is
+made on the tag before the tag build, the paper assets are placed
+in it, and the publish step finalizes that draft -- and a
+published release already standing on the tag, a hand publish
+ahead of the pipeline, is immutable, so the finalize would be
+refused by GitHub forever and the tag would stand burned, as
+v4.1.51.9 stood burned on 2027-01-01. The check refuses by name;
+a draft on the tag, or no release at all, passes, and a record
+that cannot be read refuses, never passes.
 
 `measure` is prepare's re-measure on its own, for a landing that
 grows a core file: it re-records the core measure and the figures
@@ -1131,6 +1143,76 @@ def cmd_promote_check(args):
 
 
 # ----------------------------------------------------------------
+# the release check (no published release stands on the tag)
+# ----------------------------------------------------------------
+
+def published_release_problem(tag):
+    """Why the tag build must not publish a release on `tag`, or
+    None when it may.
+
+    The pipeline's shape is draft-first: a draft release is made
+    on the tag before the tag build runs, the assets that are not
+    the pipeline's own (the paper files) are placed in it, and the
+    release job's publish step finalizes that draft. A published
+    release already standing on the tag is another shape entirely
+    -- a hand publish ahead of the pipeline -- and a published
+    release is immutable: the finalize is refused with 422
+    ("tag_name was used by an immutable release") not once but
+    for as long as the tag stands, however the standing release
+    is deleted after, and the tag stands burned with no pipeline
+    release ever to stand on it. v4.1.51.9 burned that way on
+    2027-01-01: hand-published at 23:52Z, its pipeline draft of
+    the full set could never be published on the tag, and the
+    mirrors the release job feeds never landed. The check
+    refuses here, by name, before any of the publish work; the
+    remedy is a new version, never a publish over the standing
+    release.
+
+    A draft on the tag is the pipeline's own shape and passes;
+    no release at all passes (the publish step then makes the
+    release itself, the hand-placed tag's full build). A record
+    that cannot be read is a refusal, never a pass.
+    """
+    tag = tag if tag.startswith("v") else "v" + tag
+    rel = api("/releases/tags/%s" % tag)
+    if isinstance(rel, dict) and "draft" in rel:
+        found = rel
+    else:
+        # A missing release reads two ways through the two
+        # transports -- a 404's message body through curl, a
+        # failed call through gh -- so the listing settles which
+        # it was: the newest hundred releases, a release on this
+        # tag among them when one stands, since a release placed
+        # on a tag being built was placed within this cycle, at
+        # the head of the list.
+        rels = api("/releases?per_page=100")
+        if not isinstance(rels, list):
+            return ("the releases cannot be read, so whether a published "
+                    "release stands on %s cannot be told" % tag)
+        found = next((r for r in rels
+                      if isinstance(r, dict) and r.get("tag_name") == tag), None)
+    if found is None or found.get("draft"):
+        return None
+    return ("a published release already stands on %s (release %s, published %s): "
+            "a published release is immutable, and the publish step's finalize "
+            "would be refused by GitHub (422: tag_name was used by an immutable "
+            "release) for as long as the tag stands -- the v4.1.51.9 burn. The "
+            "pipeline publishes into a draft made first; the remedy is a new "
+            "version, not a publish over this release"
+            % (tag, found.get("id"), found.get("published_at")))
+
+
+def cmd_release_check(args):
+    tag = args.tag if args.tag.startswith("v") else "v" + args.tag
+    problem = published_release_problem(tag)
+    if problem:
+        _say("::error title=release::%s" % problem)
+        return 1
+    _say("no published release stands on %s; the release job may publish" % tag)
+    return 0
+
+
+# ----------------------------------------------------------------
 # the clock
 # ----------------------------------------------------------------
 
@@ -1327,6 +1409,10 @@ def main(argv=None):
     p.add_argument("--sha", required=True, help="the tag's commit (full sha)")
     p.add_argument("--version", default=None,
                    help="the version being released (default: the carriers')")
+    p = sub.add_parser("release-check",
+                       help="the release job's draft-first reading: refuse when a "
+                            "published release already stands on the tag")
+    p.add_argument("--tag", required=True, help="the tag the release job would publish on")
     p = sub.add_parser("measure", help="re-record the core measure and the figures over the tree (prepare's re-measure, alone)")
     p.add_argument("--check", action="store_true",
                    help="write nothing: say which recorded core figures the tree "
@@ -1345,6 +1431,8 @@ def main(argv=None):
             return cmd_measure(args)
         if args.cmd == "promote-check":
             return cmd_promote_check(args)
+        if args.cmd == "release-check":
+            return cmd_release_check(args)
         if args.cmd == "prepare":
             if not args.note:
                 ap.error("prepare needs at least one --note")

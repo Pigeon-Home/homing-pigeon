@@ -485,6 +485,34 @@ class SourceForgeDefaultsTest(unittest.TestCase):
         self.assertIn('"build-macos"', block)
 
 
+class DraftFirstReleaseTest(unittest.TestCase):
+    """Draft-first is code, not operator habit: build.yml's
+    release job reads release_train's release-check before any
+    of its publish work, and refuses when a published release
+    already stands on the tag. A published release is immutable,
+    so the publish step's finalize over a hand publish is
+    refused by GitHub forever (422, tag_name was used by an
+    immutable release) and the tag stands burned -- v4.1.51.9,
+    hand-published ahead of its pipeline on 2027-01-01, whose
+    pipeline draft of the full set could never be published on
+    the tag. The publish step itself is untouched."""
+
+    def test_the_release_job_checks_before_it_publishes(self):
+        block = _job_block(_workflow(), "release")
+        self.assertIn("release_train.py release-check --tag", block)
+        # the reading stands ahead of the publish step in the job
+        self.assertLess(block.index("release-check"),
+                        block.index("softprops/action-gh-release"))
+
+    def test_the_check_step_tolerates_no_failure(self):
+        block = _job_block(_workflow(), "release")
+        start = block.index("- name: no published release stands on this tag")
+        rest = block[start:]
+        nxt = rest.find("\n      - ", 1)
+        step = rest if nxt < 0 else rest[:nxt]
+        self.assertNotIn("continue-on-error", _uncommented(step))
+
+
 def _also_copy():
     with open(os.path.join(_root(), "pyproject.toml"),
               encoding="utf-8") as fh:

@@ -1091,6 +1091,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+      # Draft-first, in code rather than in habit: the pipeline
+      # publishes into a draft made on the tag before this build
+      # (the paper assets are placed in it) and the publish step
+      # below finalizes that draft. A published release already
+      # standing on the tag -- a hand publish ahead of the
+      # pipeline -- is immutable: the finalize would be refused
+      # forever (422, tag_name was used by an immutable release)
+      # and the tag would stand burned, as v4.1.51.9 burned on
+      # 2027-01-01. The check refuses here, by name, before any
+      # of the publish work below is done.
+      - name: no published release stands on this tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 runner/tools/release_train.py release-check --tag "${{ github.ref_name }}"
       # Promotion: the named run is read back before anything of it
       # is downloaded -- it must be a build.yml run on exactly this
       # commit with every gate leg green (the same set cut-release
