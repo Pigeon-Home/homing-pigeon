@@ -4,6 +4,12 @@ One section per release, newest first. Entries are compact by
 design: the headline changes, the fixes that mattered, and the
 facts a reader may need to cite. Git history carries the rest.
 
+## 4.1.51.10 - 2027-01-01
+
+- The third cut of the day, at the conductor's word: the green tree of the posture-test reconciliation (b39a743a9), tagged whole and sent to every mirror. The one tree change since the 4.1.51.9 tag beside the carriers is that test: PipelinePostureTest now reads the cut gate's parked-leg rule, so main's build stands green end to end and the shipped code is 4.1.51.9's own.
+- Why a new number carries it: a release placed on the 4.1.51.9 tag by hand was published before the pipeline's own release, and GitHub's immutable-release rule answers every later publication on that tag with "tag_name was used by an immutable release" -- the pipeline's finished draft stands on the tag with its full asset set, unpublished, and the mirror legs behind it never ran. This cut's tag is the pipeline's alone, and the release flows to PyPI, SourceForge, GitLab, and GHCR on the repo's own train.
+- The counter increments on the standing figure under the odometer rule: the 3rd component carries 51 and the counter stands at 10.
+
 ## 4.1.51.9 - 2027-01-01
 
 - The second cut of the day, at the conductor's word, carrying the ComChat record: the reframed GEODE statement for the seats, the GEODE letter placed on the forum record as a statement to the seats, and the conductor's weights-claim question for Grok and ChatGPT.
