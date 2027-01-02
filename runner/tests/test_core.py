@@ -115,10 +115,15 @@ class CoreListTest(unittest.TestCase):
         # re-measure that took up the install record's CPU
         # fact, and again on 2027-01-01 at the re-measure
         # that took up the windows_confine loader's
-        # adopt-a-registered-instance fix; the Gemini token
-        # count above still describes the 2026-11-04
+        # adopt-a-registered-instance fix, and again on
+        # 2027-01-01 at the re-measure that took up the
+        # 4.1.51.10 version carrier: the counter's second
+        # digit grows runner/ops/install.py's version line
+        # by one byte, and the zip stands one byte larger
+        # (lines and non-blank lines unmoved); the Gemini
+        # token count above still describes the 2026-11-04
         # assembly.
-        self.assertEqual(949582, core.AS_ASSEMBLED_ZIP_BYTES)
+        self.assertEqual(949583, core.AS_ASSEMBLED_ZIP_BYTES)
 
     def test_the_recorded_line_measure_stays_named(self):
         # Re-measured 2026-11-05, after the Q-new runner fixes
