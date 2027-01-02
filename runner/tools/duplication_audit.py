@@ -45,6 +45,20 @@ The method, as the standing audit states it:
   the near-only reading; the resolution is recorded in
   docs/infrastructure-documents/project/
   non-latent-definition-fix-2026-11-23.md.)
+- The Python-only latent figure: the total latent measure
+  taken over the Python lines alone. Its latent lines are
+  the union marks in the Python files plus the whole
+  length of a Python file that is itself a copy past the
+  first, and its denominator is python_lines, so the data
+  banks and documents that swell the tree figure's
+  denominator cannot dilute it. It carries its own
+  complement, python_non_latent_percent, and its latent
+  lines split between the tests and production, as the
+  near and templated figures split theirs. The record
+  carries the tree-wide and Python-only figures side by
+  side (the conductor's word, 2027-01-02): the first for
+  the series' continuity, the second for the code's own
+  reading.
 - Unreferenced Python files: a file counts as referenced when
   another tracked file names its module or its path, or when
   it stands where the suite's discovery reaches it
@@ -373,20 +387,37 @@ def audit(root):
         lines * sum(1 for copy in copies
                     if copy.endswith(".py"))
         for _kept, copies, lines in exact_groups)
+    latent_by_file = {}
     latent_python = 0
     for rel, vals in near_marked.items():
         if rel in exact_copy_files:
             continue
         near_marks = vals[2]
         templated_marks = templated_marked[rel][2]
-        latent_python += sum(
+        marked = sum(
             1 for a, b in zip(near_marks, templated_marks)
             if a or b)
+        latent_by_file[rel] = marked
+        latent_python += marked
+    # A Python file that is itself a copy past the first is
+    # charged its whole raw length, here as in the total.
+    exact_python_file_lines = sum(
+        per_file[rel][0] for rel in exact_copy_files
+        if rel in per_file)
+    for rel in exact_copy_files:
+        if rel in per_file:
+            latent_by_file[rel] = per_file[rel][0]
+    python_latent_lines = latent_python + exact_python_file_lines
+    python_latent_test_lines = sum(
+        count for rel, count in latent_by_file.items()
+        if rel.replace(os.sep, "/").startswith("runner/tests/"))
+    python_latent_production_lines = (
+        python_latent_lines - python_latent_test_lines)
+    python_latent_percent = _percent(
+        python_latent_lines, python_lines)
     total_latent_lines = (latent_python
                           + (exact_lines - exact_python_lines)
-                          + sum(per_file[rel][0]
-                                for rel in exact_copy_files
-                                if rel in per_file))
+                          + exact_python_file_lines)
     total_latent_percent = _percent(total_latent_lines,
                                     tree_lines)
     near_percent = _percent(near_lines, tree_lines)
@@ -424,6 +455,13 @@ def audit(root):
         "templated_production_lines": templated_prod,
         "total_latent_lines": total_latent_lines,
         "total_latent_percent_tree": total_latent_percent,
+        "python_latent_lines": python_latent_lines,
+        "python_latent_percent": python_latent_percent,
+        "python_non_latent_percent": round(
+            100.0 - python_latent_percent, 2),
+        "python_latent_test_lines": python_latent_test_lines,
+        "python_latent_production_lines":
+            python_latent_production_lines,
         "exact_copy_lines": exact_lines,
         "exact_copy_percent_tree": _percent(exact_lines, tree_lines),
         "exact_copy_groups": [
@@ -475,6 +513,17 @@ def _summary(result):
             result["total_latent_percent_tree"]),
         "non-latent (the complement of total latent): %s%%" % (
             result["non_latent_percent"]),
+        "python-only latent (the same measure over the "
+        "Python lines alone): %d lines \u2014 %s%% of the "
+        "Python" % (
+            result["python_latent_lines"],
+            result["python_latent_percent"]),
+        "  in tests: %d \u2014 in production: %d" % (
+            result["python_latent_test_lines"],
+            result["python_latent_production_lines"]),
+        "  python non-latent (the complement of the "
+        "python-only figure): %s%%" % (
+            result["python_non_latent_percent"]),
         "exact copies: %d lines beyond the first copy — %s%% "
         "of the tree" % (
             result["exact_copy_lines"],

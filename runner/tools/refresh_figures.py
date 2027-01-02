@@ -37,7 +37,10 @@ said 24,396,328 under a display line that had moved on.
         The latent percentages are the duplication audit's,
         not a tree measure: they are carried forward from the
         standing facts, and a fresh audit updates them by
-        hand. The record's prose around its slots is
+        hand. From 2027-01-02 the record carries the audit's
+        2 figures side by side -- the tree-wide share and
+        the Python-only share -- and the carry takes both.
+        The record's prose around its slots is
         likewise reviewed by hand in the same commit; this
         tool owns the mechanical surfaces only.
 
@@ -98,7 +101,8 @@ FACT_KEYS = (
     "as_of", "commit", "counter", "tokens", "lines_tracked",
     "commits", "display_commits", "display_lines",
     "non_latent_percent", "latent_near_percent",
-    "latent_exact_percent", "audit_date", "core_files",
+    "latent_exact_percent", "python_non_latent_percent",
+    "python_latent_percent", "audit_date", "core_files",
     "core_lines", "core_lines_nonblank", "core_tokens",
     "core_assembled_lines", "core_assembled_nonblank",
     "core_assembled_zip_bytes", "core_assembled_tokens",
@@ -402,6 +406,31 @@ def count_tracked_lines(root, version4):
     return lines
 
 
+def carried_latent_figures(previous):
+    """The latent figures a fresh measure carries forward
+    from the standing facts: the duplication audit's
+    percentages are not a tree measure, so the refresh
+    takes them as the record stands, and a fresh audit
+    updates them by hand. The Python-only pair rides
+    beside the tree-wide figures from 2027-01-02, when
+    the record began carrying the 2 side by side. A
+    record written before the pair existed carries
+    neither, and the carry is None for each: the figure
+    stands unmeasured in the new facts until an audit
+    sets it, never filled from the tree-wide figure,
+    which is taken over a different denominator."""
+    return {
+        "non_latent_percent": previous["non_latent_percent"],
+        "latent_near_percent": previous["latent_near_percent"],
+        "latent_exact_percent": previous["latent_exact_percent"],
+        "python_non_latent_percent": previous.get(
+            "python_non_latent_percent"),
+        "python_latent_percent": previous.get(
+            "python_latent_percent"),
+        "audit_date": previous["audit_date"],
+    }
+
+
 def measure_facts(root, previous):
     """Fresh facts for the tree at root's HEAD. The audit's
     percentages carry forward; everything else is measured.
@@ -427,10 +456,7 @@ def measure_facts(root, previous):
         "commits": commits,
         "display_commits": display_commits_for(commits),
         "display_lines": int((lines + 50_000) // 100_000) * 100_000,
-        "non_latent_percent": previous["non_latent_percent"],
-        "latent_near_percent": previous["latent_near_percent"],
-        "latent_exact_percent": previous["latent_exact_percent"],
-        "audit_date": previous["audit_date"],
+        **carried_latent_figures(previous),
         "core_files": len(core.CORE_FILES),
         "core_lines": core_lines,
         "core_lines_nonblank": core_nonblank,

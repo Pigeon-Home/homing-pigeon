@@ -68,6 +68,19 @@ class TestFactsBlock(unittest.TestCase):
         self.assertIn(RF.display_line(facts),
                       _read(STATISTICS).splitlines())
 
+    def test_the_python_pair_stands_beside_the_tree_figure(self):
+        # From the audit of 2027-01-02 the facts carry the
+        # duplication audit's 2 figures side by side: the
+        # tree-wide non-latent share the display line
+        # renders, and the Python-only pair, whose 2 halves
+        # are complements over the Python lines alone.
+        facts = RF.parse_facts(_read(STATISTICS))
+        self.assertEqual(
+            100.0, round(facts["python_latent_percent"]
+                         + facts["python_non_latent_percent"], 2))
+        self.assertGreater(facts["python_latent_percent"],
+                           100.0 - facts["non_latent_percent"])
+
     def test_security_tokens_is_glossed_at_the_record(self):
         # The display line's coinage is the owner's settled
         # naming; the record glosses it once, as the count of
@@ -101,15 +114,15 @@ class TestDisplayRounding(unittest.TestCase):
         return _display_line_for(percent)
 
     def test_the_standing_figure_displays_at_one_decimal(self):
-        line = self._line(96.31)
-        self.assertIn("at 96.3% non-latent code", line)
-        self.assertNotIn("96.31", line)
+        line = self._line(96.95)
+        self.assertIn("at 97.0% non-latent code", line)
+        self.assertNotIn("96.95", line)
 
     def test_the_record_displays_its_own_figure_rounded(self):
         facts = RF.parse_facts(_read(STATISTICS))
-        self.assertEqual(96.31, facts["non_latent_percent"])
+        self.assertEqual(96.95, facts["non_latent_percent"])
         line = RF.display_line(facts)
-        self.assertIn("at 96.3% non-latent code", line)
+        self.assertIn("at 97.0% non-latent code", line)
         self.assertIn(line, _read(STATISTICS).splitlines())
 
     def test_the_facts_keep_their_full_precision(self):
@@ -137,7 +150,7 @@ def _display_percent_case(value, shown):
 
 
 _DISPLAY_PERCENT_CASES = (
-    (96.31, "96.3"),   # the standing figure
+    (96.95, "97.0"),   # the standing figure
     (96.34, "96.3"),   # rounds down
     (96.36, "96.4"),   # rounds up
     (96.16, "96.2"),   # the commits suite's synthetic fact

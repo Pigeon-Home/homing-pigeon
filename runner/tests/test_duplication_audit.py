@@ -32,7 +32,15 @@ by construction:
   non-latent figure is 100 minus the total latent share;
   the near-only complement stands under its own name, and
   fixtures where exact or templated marks sit outside the
-  near marks pin the two quantities apart.
+  near marks pin the two quantities apart;
+- the Python-only figure (2027-01-02): the same total
+  latent measure over the Python lines alone, with its
+  own complement and its latent lines split between the
+  tests and production; a Python file that is itself an
+  exact copy is charged its whole length to it, a
+  non-Python copy is not charged to it at all, and a
+  tree swelled by non-Python lines dilutes the tree
+  figure while the Python figure stands.
 """
 import os
 import sys
@@ -310,6 +318,11 @@ class WholeMeasureTests(unittest.TestCase):
                         "templated_production_lines",
                         "total_latent_lines",
                         "total_latent_percent_tree",
+                        "python_latent_lines",
+                        "python_latent_percent",
+                        "python_non_latent_percent",
+                        "python_latent_test_lines",
+                        "python_latent_production_lines",
                         "top_templated_files",
                         "exact_copy_percent_tree",
                         "unreferenced_python", "generated_marked",
@@ -388,6 +401,117 @@ class NonLatentDefinitionTests(unittest.TestCase):
             self.assertIn(
                 "not marked near-duplicate: 100.0% of the tree",
                 summary)
+
+
+class PythonOnlyFigureTests(unittest.TestCase):
+    """The Python-only latent figure (2027-01-02): the total
+    latent measure over the Python lines alone, carried
+    beside the tree-wide figure. Its denominator is the
+    Python lines, so bulk outside the Python -- the data
+    banks, the documents -- cannot dilute it; its latent
+    lines are the union marks in the Python files plus a
+    Python file that is itself a copy past the first,
+    charged whole, and they split between the tests and
+    production as the near and templated figures split
+    theirs."""
+
+    def test_the_marks_over_python_alone(self):
+        with tempfile.TemporaryDirectory() as root:
+            _write(root, "first.py",
+                   ["alpha = 1"] + BLOCK + ["omega = 2"])
+            _write(root, "second.py",
+                   ["beta = 1"] + BLOCK + ["zeta = 2"])
+            _write(root, "notes.txt",
+                   ["first and second share a block"])
+            result = DA.audit(root)
+            self.assertEqual(20, result["python_lines"])
+            self.assertEqual(16, result["python_latent_lines"])
+            self.assertEqual(
+                80.0, result["python_latent_percent"])
+            self.assertEqual(
+                20.0, result["python_non_latent_percent"])
+            self.assertEqual(
+                0, result["python_latent_test_lines"])
+            self.assertEqual(
+                16, result["python_latent_production_lines"])
+            # The one text line outside the Python enters
+            # the tree figure's denominator only.
+            self.assertEqual(
+                76.19, result["total_latent_percent_tree"])
+
+    def test_the_split_follows_the_tests_prefix(self):
+        with tempfile.TemporaryDirectory() as root:
+            _write(root, "prod.py",
+                   BLOCK + ["prod_a = 1", "prod_b = 2"])
+            _write(root, os.path.join(
+                "runner", "tests", "test_dup.py"),
+                BLOCK + ["test_a = 1", "test_b = 2"])
+            result = DA.audit(root)
+            self.assertEqual(
+                8, result["python_latent_test_lines"])
+            self.assertEqual(
+                8, result["python_latent_production_lines"])
+            self.assertEqual(
+                16, result["python_latent_lines"])
+
+    def test_a_python_exact_copy_is_charged_whole(self):
+        with tempfile.TemporaryDirectory() as root:
+            body = ["x = 1", "y = 2", "z = 3"]
+            _write(root, "a.py", body)
+            _write(root, "b.py", body)
+            result = DA.audit(root)
+            self.assertEqual(3, result["exact_copy_lines"])
+            self.assertEqual(3, result["python_latent_lines"])
+            self.assertEqual(
+                50.0, result["python_latent_percent"])
+            self.assertEqual(3, result["total_latent_lines"])
+
+    def test_a_non_python_copy_is_not_charged_to_it(self):
+        with tempfile.TemporaryDirectory() as root:
+            body = ["alpha line", "beta line"]
+            _write(root, "x.txt", body)
+            _write(root, "y.txt", body)
+            result = DA.audit(root)
+            self.assertEqual(2, result["total_latent_lines"])
+            self.assertEqual(0, result["python_lines"])
+            self.assertEqual(0, result["python_latent_lines"])
+            self.assertEqual(
+                0.0, result["python_latent_percent"])
+            self.assertEqual(
+                100.0, result["python_non_latent_percent"])
+
+    def test_data_bulk_dilutes_the_tree_figure_not_this_one(self):
+        with tempfile.TemporaryDirectory() as root:
+            _write(root, "data.txt",
+                   ["row %d stands alone here" % i
+                    for i in range(200)])
+            _write(root, "first.py",
+                   ["alpha = 1"] + BLOCK + ["omega = 2"])
+            _write(root, "second.py",
+                   ["beta = 1"] + BLOCK + ["zeta = 2"])
+            result = DA.audit(root)
+            self.assertEqual(
+                7.27, result["total_latent_percent_tree"])
+            self.assertEqual(
+                80.0, result["python_latent_percent"])
+            self.assertGreater(
+                result["python_latent_percent"],
+                result["total_latent_percent_tree"])
+
+    def test_the_summary_states_the_python_figure(self):
+        with tempfile.TemporaryDirectory() as root:
+            _write(root, "first.py",
+                   ["alpha = 1"] + BLOCK + ["omega = 2"])
+            _write(root, "second.py",
+                   ["beta = 1"] + BLOCK + ["zeta = 2"])
+            summary = DA._summary(DA.audit(root))
+            self.assertIn(
+                "python-only latent (the same measure over "
+                "the Python lines alone): 16 lines", summary)
+            self.assertIn("80.0% of the Python", summary)
+            self.assertIn(
+                "python non-latent (the complement of the "
+                "python-only figure): 20.0%", summary)
 
 
 if __name__ == "__main__":

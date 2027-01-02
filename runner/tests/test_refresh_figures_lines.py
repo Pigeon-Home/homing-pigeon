@@ -167,6 +167,50 @@ class CoreTextLinesTest(unittest.TestCase):
         self.assertEqual((1, 1), core.count_text_lines("one"))
 
 
+class CarriedLatentFiguresTest(unittest.TestCase):
+    """The audit's percentages ride through a refresh
+    unchanged: the refresh measures the tree, and the
+    latent figures are the audit's, set by hand in the
+    record and carried, never re-derived. From 2027-01-02
+    the carry takes the audit's 2 figures side by side --
+    the tree-wide share and the Python-only share. A
+    record written before the pair existed carries
+    neither, and the carry is None for each: unmeasured,
+    never filled from the tree-wide figure, which is
+    taken over a different denominator."""
+
+    def _previous(self):
+        return {"non_latent_percent": 96.31,
+                "latent_near_percent": 3.11,
+                "latent_exact_percent": 0.02,
+                "python_non_latent_percent": 88.1,
+                "python_latent_percent": 11.9,
+                "audit_date": "2026-11-16"}
+
+    def test_the_standing_figures_carry_whole(self):
+        self.assertEqual(
+            self._previous(),
+            RF.carried_latent_figures(self._previous()))
+
+    def test_a_record_before_the_pair_carries_none_for_it(self):
+        previous = self._previous()
+        del previous["python_non_latent_percent"]
+        del previous["python_latent_percent"]
+        carried = RF.carried_latent_figures(previous)
+        self.assertIsNone(carried["python_non_latent_percent"])
+        self.assertIsNone(carried["python_latent_percent"])
+        self.assertEqual(96.31, carried["non_latent_percent"])
+        self.assertEqual(3.11, carried["latent_near_percent"])
+        self.assertEqual("2026-11-16", carried["audit_date"])
+
+    def test_the_facts_keys_name_the_pair_with_the_family(self):
+        keys = RF.FACT_KEYS
+        self.assertLess(keys.index("latent_exact_percent"),
+                        keys.index("python_non_latent_percent"))
+        self.assertLess(keys.index("python_latent_percent"),
+                        keys.index("audit_date"))
+
+
 class AssembledFiguresValidationTest(unittest.TestCase):
 
     def test_live_figures_matching_the_constants_pass(self):

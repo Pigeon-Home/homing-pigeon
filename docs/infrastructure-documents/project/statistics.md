@@ -16,9 +16,9 @@ as the historic record.
 
 The recorded line, in the display form settled for publication:
 
-61 mil security tokens, 8,000 commits, 1,600,000 lines at 96.3% non-latent code
+61 mil security tokens, 8,000 commits, 1,600,000 lines at 97.0% non-latent code
 
-How the non-latent figure is referred to, settled by the conductor: always as the non-latent number itself, to one decimal place, 96.3%. The measured figure moves as audits land. The form of the reference does not.
+How the non-latent figure is referred to, settled by the conductor: always as the non-latent number itself, to one decimal place, 97.0%. The measured figure moves as audits land. The form of the reference does not.
 The project's standing rule, settled the same evening: figures in this project's documents and reports are rounded for human readability.
 
 The growth behind this measure is accounted for: of the 1,466,518 tokens added since 4.1.50.2, 1,459,849 stand in the Germany bank 83 test corpus in runner/tests/de_dust/ (1,436,377 of them in runs.jsonl alone), tracked test data counted at full weight under the settled whole-tree measure.
@@ -54,25 +54,35 @@ The growth behind this measure is accounted for: of the 1,466,518 tokens added s
   its reachable count, 170, at display 0; the counting
   layer has refused an incomplete history ever since, and
   5,874 was the first count the fixed tool measured.
-- Non-latent: 96.3%, the display form of the measured 96.31%, from the fresh dormant-code audit
-  ([dormant-code-audit-2026-11-16.md](dormant-code-audit-2026-11-16.md), 2026-11-16):
-  total latent code held at 3.69% of the tree, with 3.11% in
-  near copies, 0.63% in templated lines (the lines of a
+- Non-latent: 97.0%, the display form of the measured 96.95%, from the fresh dormant-code audit
+  of 2027-01-02 (runner/tools/duplication_audit.py, run on
+  main at the 4.1.61.1 head):
+  total latent code held at 3.05% of the tree, with 2.58% in
+  near copies, 0.51% in templated lines (the lines of a
   written-out list, equal once the one varying token is
   masked) and 0.02% in exact copies. The 3 category
   percentages are each family's own share of the tree; they
-  do not sum to the 3.69% total, because a line marked by 2
-  families is counted once in the total. The 96.31% figure
+  do not sum to the 3.05% total, because a line marked by 2
+  families is counted once in the total. The 96.95% figure
   is this audit's measured tree-line share: its denominator
   is all tracked tree lines, the near and templated
   detection runs over the Python files, and exact copies
   are counted over tracked files; it does not by itself
-  measure what share of the code is active or useful. The
-  audit supersedes
-  the 2026-11-13 audit's figures (96.16%, from 3.84%
-  total latent, measured before and after the Q172
-  fold), whose record stands in
-  [dormant-code-audit-2026-11-13.md](dormant-code-audit-2026-11-13.md); the
+  measure what share of the code is active or useful.
+  Beside it the record carries the audit's second figure
+  from this audit on, the Python-only share (the
+  conductor's word, 2027-01-02: the 2 figures stand side
+  by side): latent code at 11.94% of the Python lines,
+  88.06% of them non-latent, its latent lines split
+  50,224 in the tests and 6,360 in production. The
+  tree-wide figure's denominator is every tracked line,
+  the data banks included, while the marks land only in
+  the Python; the Python-only figure is the same measure
+  taken over the Python lines alone, and neither figure
+  is read as the other. The audit supersedes
+  the 2026-11-16 audit's figures (96.31%, from 3.69%
+  total latent), whose record stands in
+  [dormant-code-audit-2026-11-16.md](dormant-code-audit-2026-11-16.md); the
   family-by-family analysis stands
   in [duplication-audit.md](duplication-audit.md).
 
@@ -103,10 +113,12 @@ stays their source of truth.
   "commits": 8236,
   "display_commits": 8000,
   "display_lines": 1600000,
-  "non_latent_percent": 96.31,
-  "latent_near_percent": 3.11,
+  "non_latent_percent": 96.95,
+  "latent_near_percent": 2.58,
   "latent_exact_percent": 0.02,
-  "audit_date": "2026-11-16",
+  "python_non_latent_percent": 88.06,
+  "python_latent_percent": 11.94,
+  "audit_date": "2027-01-02",
   "core_files": 139,
   "core_lines": 72675,
   "core_lines_nonblank": 65963,
